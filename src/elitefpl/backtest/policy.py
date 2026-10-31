@@ -46,8 +46,15 @@ def _projection_for(fc: pd.DataFrame, k: int, horizon: int, model: str, universe
 
 
 def realised_points(lineup: list[int], bench: list[int], captain: int, vice: int, et: dict[int, int],
-                    pts: dict[int, float], mins: dict[int, float]) -> float:
-    """FPL scoring of one gameweek including auto-subs and vice-captain fallback."""
+                    pts: dict[int, float], mins: dict[int, float], bench_boost: bool = False,
+                    captain_multiplier: int = 2) -> float:
+    """FPL scoring of one gameweek: auto-subs, vice-captain fallback, Bench Boost and Triple Captain
+    (if the captain does not play, the vice-captain receives the captain's multiplier)."""
+    if bench_boost:
+        played = lambda p: mins.get(p, 0) > 0  # noqa: E731
+        everyone = list(lineup) + list(bench)
+        cap = captain if played(captain) else (vice if played(vice) else None)
+        return sum(pts.get(p, 0.0) for p in everyone) + ((captain_multiplier - 1) * pts.get(cap, 0.0) if cap else 0.0)
     xi = list(lineup)
     played = lambda p: mins.get(p, 0) > 0  # noqa: E731
     # FPL order: each bench player in turn replaces the first non-playing starter it legally can.
@@ -65,7 +72,7 @@ def realised_points(lineup: list[int], bench: list[int], captain: int, vice: int
     total = sum(pts.get(p, 0.0) for p in xi)
     cap = captain if played(captain) else (vice if played(vice) else None)
     if cap is not None and cap in xi:
-        total += pts.get(cap, 0.0)
+        total += (captain_multiplier - 1) * pts.get(cap, 0.0)
     return total
 
 

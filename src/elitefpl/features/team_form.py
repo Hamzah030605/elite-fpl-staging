@@ -14,6 +14,8 @@ FORM_COLS = ["xgf5", "xga5", "gf5", "ga5", "pts5", "position"]
 
 
 def team_form(matches: pd.DataFrame, as_of_event: int, n: int = 5) -> pd.DataFrame:
+    if matches is None or matches.empty or "event" not in matches.columns:  # e.g. before GW1
+        return pd.DataFrame(columns=FORM_COLS)
     m = matches[(matches["event"] < as_of_event) & matches["goals_for"].notna()].sort_values("kickoff_time").copy()
     if m.empty:
         return pd.DataFrame(columns=FORM_COLS)

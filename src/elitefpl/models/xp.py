@@ -299,6 +299,15 @@ def project(snapshot, gws: list[int] | None = None, horizon: int = 8, params: Mo
 
     teams = sorted(snapshot.teams["id"].astype(int).tolist())
     matches = match_table(player_gw, fixtures)
+    prior = getattr(snapshot, "prior_matches", None)
+    if prior is not None and len(prior):
+        # Early-season bootstrap: last season's matches, placed before GW1 and faded out by GW9.
+        k = as_of_event or first_gw
+        taper = max(0.0, 1 - (k - 1) / 8)
+        if taper > 0 or matches.empty:
+            pm = prior.copy()
+            pm["w_extra"] = max(taper, 0.05)
+            matches = pd.concat([pm, matches.assign(w_extra=1.0)], ignore_index=True)
     tm = fit_team_model(matches, teams, xg_weight=params.xg_weight_team, alpha=params.team_alpha,
                         half_life_matches=params.team_half_life, as_of_event=as_of_event)
 

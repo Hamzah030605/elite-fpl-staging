@@ -76,6 +76,8 @@ def fit_team_model(matches: pd.DataFrame, teams: list[int], xg_weight: float = 0
     y = xg_weight * m["xg_for"] + (1 - xg_weight) * m["goals_for"]
     latest = m["event"].max()
     w = 0.5 ** ((latest - m["event"]) / half_life_matches)
+    if "w_extra" in m:  # pre-season prior rows carry a tapering weight
+        w = w * m["w_extra"].fillna(1.0)
 
     idx = {t: i for i, t in enumerate(teams)}
     n = len(teams)

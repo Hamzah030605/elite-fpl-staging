@@ -75,6 +75,19 @@ def train_ridge(backtest_frame: pd.DataFrame, alpha: float = 10.0, features: lis
     return meta
 
 
+def fit_form_model(rows: pd.DataFrame, alpha: float = 10.0, features: list[str] | None = None) -> dict:
+    """In-memory form model (nothing saved) - used for point-in-time season simulations."""
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    features = features or DEPLOYED_FEATURES
+    medians = rows[features].median()
+    model = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(rows[features].fillna(medians), rows["actual"])
+    return {"model": model, "features": features, "medians": medians.to_dict(), "n_rows": int(len(rows)),
+            "seasons": sorted(rows["season"].unique().tolist())}
+
+
 def load_ridge(build_if_missing: bool = True):
     """Load the trained form model; on a fresh machine/CI, rebuild it from the walk-forward backtest
     (downloads the MIT-licensed archive, ~1-2 minutes) rather than silently dropping to one model."""
@@ -91,10 +104,11 @@ def load_ridge(build_if_missing: bool = True):
     return train_ridge(pd.read_parquet(bt))
 
 
-def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_STRUCTURAL) -> Projection:
+def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_STRUCTURAL, meta: dict | None = None) -> Projection:
     """Blend structural xP with ridge form xP for every GW. Ridge output is scaled by the structural
-    model's availability for that GW (it has no injury knowledge) and set to 0 for blank GWs."""
-    meta = load_ridge()
+    model's availability for that GW (it has no injury knowledge) and set to 0 for blank GWs.
+    ``meta`` lets backtests pass a form model trained only on earlier seasons."""
+    meta = meta or load_ridge()
     if meta is None:
         log.warning("no ridge model available - using structural projections only")
         proj.players["model"] = "structural"
@@ -106,7 +120,9 @@ def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_ST
     feats = form_features(snapshot.player_gw, snapshot.player_past, getattr(snapshot, "prev_season", SEASON_PREV))
     feats = feats.reindex(w.index)
     avail = proj.detail.groupby(["player_id", "event"])["avail"].mean()
-    tform = player_fixture_form(proj.detail, team_form(match_table(snapshot.player_gw, snapshot.fixtures), proj.gws[0]))
+    uses_form = any(f.startswith(("tf_", "of_")) for f in features)
+    tform = (player_fixture_form(proj.detail, team_form(match_table(snapshot.player_gw, snapshot.fixtures), proj.gws[0]))
+             if uses_form else pd.DataFrame(index=pd.MultiIndex.from_arrays([[], []], names=["player_id", "event"])))
     for g in proj.gws:
         X = feats.copy()
         X["price"] = w["price"]

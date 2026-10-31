@@ -118,6 +118,28 @@ Honest caveats:
 * Historical injury news is not archived, so backtests run without it (the live model uses it).
 * The archive's own `xP` column was excluded as a baseline because it shows signs of post-kick-off capture.
 
+## Season agent: the full system playing whole seasons (`python -c "from elitefpl.backtest.agent import main; main(('2025-26',))"`)
+
+An independent manager starts at "GW0" with £100m and only pre-season information, then decides
+transfers, XI, captain, bench and chips before every deadline. It uses data from before that deadline only,
+plus a form model trained on earlier seasons only. Each week is scored with real FPL points (auto-subs,
+vice cover, Bench Boost, Triple Captain, hits, selling prices, free-transfer banking; 2025/26 included the
+AFCON free-transfer top-up at GW16).
+
+| Season | With chips | Without chips | Benchmark |
+|---|---|---|---|
+| 2025/26 (GW1-38) | **2,087** (54.9/GW, 13 weeks of 60+) | 2,047 | no official average available offline |
+| 2026/27 (GW1-8) | **486** | 466 | FPL average manager 461; this entry 487 (no chips used) |
+
+**Caveats:**
+* Historical injury news is not archived, so the agent cannot see pre-deadline injury flags.
+* Model settings were designed with knowledge of these seasons, so this is not a perfectly clean test.
+* The chip rules were corrected twice, both times after inspecting traces rather than outcomes:
+  1. after a GW1-3 smoke test showed Bench Boost/Triple Captain firing immediately on flat projections;
+  2. after first-half Bench Boost and Triple Captain expired unused because every chip's last chance fell in
+     GW19.
+* One Free Hit evaluation (2025/26 GW23) was infeasible; the agent safely skipped the chip that week.
+
 ## Experiment: bookmaker odds and explicit team form (2026-10-31, not deployed)
 
 **What was tested:**
