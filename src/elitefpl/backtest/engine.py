@@ -256,9 +256,10 @@ def main(seasons=None, quick: bool = False) -> int:
     mpath = BT_DIR / "metrics.json"
     if mpath.exists():  # keep results of the (slower) policy simulation across re-runs
         prev = json.loads(mpath.read_text())
-        if "policy" in prev:
-            out["policy"] = prev["policy"]
-            out["notes"] += [n for n in prev.get("notes", []) if n.startswith("Policy simulation")]
+        for key in ("policy", "policy_paired"):
+            if key in prev:
+                out[key] = prev[key]
+        out["notes"] += [n for n in prev.get("notes", []) if n.startswith("Policy simulation")]
     mpath.write_text(json.dumps(out, indent=2, default=float))
     from elitefpl.models.learned import train_ridge
 
