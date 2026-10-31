@@ -378,9 +378,15 @@ with tabs[5]:
         st.subheader("Chip opportunities (first-half chips expire after GW19)")
         cprow = [{"GW": x["gw"], "Chip": x["chip"], "Captain": x["captain_name"], "Lineup xP": round(x["xp_lineup"], 1)}
                  for x in plans["chips"]["gw_plans"] if x["chip"]]
-        nochip = max((p["objective"] for k, p in plans.items() if k not in ("chips",)), default=0)
-        st.write(f"Chip-enabled {plans['chips']['horizon']}-GW solve objective **{plans['chips']['objective']:.1f}** vs "
-                 f"best no-chip plan **{nochip:.1f}** (different horizons; treat chip timings as indicative only).")
+        if "nochip11" in plans:
+            gain = plans["chips"]["objective"] - plans["nochip11"]["objective"]
+            st.write(f"Over the same {plans['chips']['horizon']} GWs, the chip-enabled plan scores "
+                     f"**{plans['chips']['objective']:.1f}** vs **{plans['nochip11']['objective']:.1f}** without chips "
+                     f"(**{gain:+.1f}** objective points). First-half chips expire after GW19, so they should all be used "
+                     "by then; gains smaller than ~5 points are within model and solver noise - treat timings as indicative.")
+        else:
+            st.write(f"Chip-enabled {plans['chips']['horizon']}-GW solve objective **{plans['chips']['objective']:.1f}** "
+                     "(no like-for-like no-chip solve in this run; treat chip timings as indicative only).")
         if cprow:
             st.dataframe(pd.DataFrame(cprow), hide_index=True, use_container_width=True)
         rec_bench = {x["gw"]: x["bench"] for x in main["gw_plans"]}

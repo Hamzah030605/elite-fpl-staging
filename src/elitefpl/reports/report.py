@@ -92,6 +92,10 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
         chips = [f"{x['chip']} GW{x['gw']}" for x in p["gw_plans"] if x["chip"]]
         lines.append(f"| {lbl} ({p['horizon']} GW){' chips: ' + ', '.join(chips) if chips else ''} | {mv} | {g0['captain_name']} | {p['objective']:.1f} |")
     lines.append("")
+    if "chips" in summary["plans"] and "nochip11" in summary["plans"]:
+        gain = summary["plans"]["chips"]["objective"] - summary["plans"]["nochip11"]["objective"]
+        lines += [f"**Chip value (like-for-like, {summary['plans']['chips']['horizon']} GWs):** {gain:+.1f} objective points "
+                  "versus the same horizon without chips. First-half chips expire after GW19.", ""]
     if sensitivity:
         lines += ["## Robustness (perturbed re-solves)", "",
                   f"{sensitivity['n']} re-solves with projection noise; share of solves containing each move:", ""]

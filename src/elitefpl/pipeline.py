@@ -35,6 +35,7 @@ SOLVE_SPECS = [
     ("h3", 3, 60, 0.002, ()),
     ("h5", 5, 90, 0.005, ()),
     ("h8", 8, 150, 0.005, ()),
+    ("nochip11", 11, 240, 0.005, ()),  # same horizon as the chip solve, so chip value is like-for-like
     ("chips", 11, 240, 0.01, ("bb", "wc", "fh", "tc")),
 ]
 
@@ -158,7 +159,7 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
     specs = specs or SOLVE_SPECS
     jobs = [(proj, state, snap.bootstrap, *s) for s in specs]
     if parallel:
-        with ProcessPoolExecutor(max_workers=min(len(jobs), 5)) as ex:
+        with ProcessPoolExecutor(max_workers=min(len(jobs), 6)) as ex:
             plans = list(ex.map(_solve_job, jobs))
     else:
         plans = [_solve_job(j) for j in jobs]
