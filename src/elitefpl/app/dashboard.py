@@ -188,11 +188,11 @@ def pitch_figure(lineup, bench, captain, vice, gwk, title):
     W, H = 100, 110
     line = dict(color="rgba(255,255,255,0.45)", width=2)
     fig.add_shape(type="rect", x0=0, y0=0, x1=W, y1=H, fillcolor="#2f6b3a", line=line, layer="below")
-    for y0, y1 in ((0, 16), (H - 16, H)):
+    for y0, y1 in ((0, 14), (H - 12, H)):
         fig.add_shape(type="rect", x0=25, y0=y0, x1=75, y1=y1, line=line, layer="below")
     fig.add_shape(type="line", x0=0, y0=H / 2, x1=W, y1=H / 2, line=line, layer="below")
     fig.add_shape(type="circle", x0=43, y0=H / 2 - 6, x1=57, y1=H / 2 + 6, line=line, layer="below")
-    rows_y = {1: 10, 2: 35, 3: 73, 4: 98}
+    rows_y = {1: 9, 2: 34, 3: 72, 4: 90}
     xs, ys, texts, hovers, colors = [], [], [], [], []
     for et in (1, 2, 3, 4):
         group = sorted([p for p in lineup if proj.at[p, "element_type"] == et], key=lambda p: -proj.at[p, f"{gwk}_Pts"])
