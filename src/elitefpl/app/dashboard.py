@@ -55,8 +55,8 @@ def load(mtime: float):
 
 
 def run_pipeline():
-    with st.spinner("Refreshing FPL data and re-optimising (about 4-5 minutes)..."):
-        res = subprocess.run([sys.executable, "-m", "elitefpl.cli", "run", "--force"], cwd=ROOT,
+    with st.spinner("Refreshing FPL data, re-optimising and running the robustness check (about 6-8 minutes)..."):
+        res = subprocess.run([sys.executable, "-m", "elitefpl.cli", "run", "--force", "--sensitivity", "16"], cwd=ROOT,
                              capture_output=True, text=True)
     if res.returncode == 0:
         st.success("Refresh complete.")

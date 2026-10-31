@@ -34,9 +34,15 @@ jobs:
       - name: Restore data cache
         uses: actions/cache@v4
         with:
-          path: data/processed/runs
-          key: runs-${{ github.run_id }}
-          restore-keys: runs-
+          path: |
+            data/processed/runs
+            data/processed/backtest
+            data/processed/models
+            data/raw/vaastav
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Build backtest + form model if missing (first run only)
+        run: test -f data/processed/models/ridge_form.pkl || elitefpl backtest
       - name: Offline tests
         run: pytest -q -m "not live"
       - name: Refresh, project, optimise, validate

@@ -31,8 +31,11 @@ def cmd_run(args) -> int:
     summary = run(entry_id=args.entry, horizon=args.horizon, force=args.force, parallel=not args.serial)
     alerts = detect_changes()
     sens = None
+    stale = config.PROCESSED_DIR / "latest" / "sensitivity.json"
     if args.sensitivity:
         sens = _run_sensitivity(args.sensitivity)
+    elif stale.exists():
+        stale.unlink()  # never show robustness results from an earlier run next to new plans
     path = write_report(alerts=alerts, sensitivity=sens)
     bad = {k: v for k, v in summary["validation"].items() if not v["ok"]}
     print(f"report written to {path}")

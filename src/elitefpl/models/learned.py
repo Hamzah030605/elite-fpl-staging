@@ -66,13 +66,20 @@ def train_ridge(backtest_frame: pd.DataFrame, alpha: float = 10.0):
     return meta
 
 
-def load_ridge():
-    if not RIDGE_PATH.exists():
-        bt = config.PROCESSED_DIR / "backtest" / "forecasts_all.parquet"
-        if not bt.exists():
-            return None
-        return train_ridge(pd.read_parquet(bt))
-    return pickle.loads(RIDGE_PATH.read_bytes())
+def load_ridge(build_if_missing: bool = True):
+    """Load the trained form model; on a fresh machine/CI, rebuild it from the walk-forward backtest
+    (downloads the MIT-licensed archive, ~1-2 minutes) rather than silently dropping to one model."""
+    if RIDGE_PATH.exists():
+        return pickle.loads(RIDGE_PATH.read_bytes())
+    bt = config.PROCESSED_DIR / "backtest" / "forecasts_all.parquet"
+    if not bt.exists() and build_if_missing:
+        from elitefpl.backtest.engine import main as backtest_main
+
+        log.warning("no trained form model found - running the backtest to build it (one-off, ~1-2 min)")
+        backtest_main()
+    if not bt.exists():
+        return None
+    return train_ridge(pd.read_parquet(bt))
 
 
 def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_STRUCTURAL) -> Projection:

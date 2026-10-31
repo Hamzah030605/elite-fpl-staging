@@ -260,6 +260,9 @@ def main(seasons=None, quick: bool = False) -> int:
             out["policy"] = prev["policy"]
             out["notes"] += [n for n in prev.get("notes", []) if n.startswith("Policy simulation")]
     mpath.write_text(json.dumps(out, indent=2, default=float))
+    from elitefpl.models.learned import train_ridge
+
+    train_ridge(df)  # keep the deployed form model in sync with the validated backtest
     print(m_all.round(3).to_string())
     print(cap.round(2).to_string())
     print(f"backtest finished in {time.time() - t0:.0f}s")
