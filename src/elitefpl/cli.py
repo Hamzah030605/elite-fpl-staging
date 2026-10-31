@@ -1,0 +1,116 @@
+"""Command line interface.
+
+    elitefpl run        # refresh data, project, optimise, validate, write report
+    elitefpl report     # rebuild the Markdown report from the latest run
+    elitefpl alerts     # diff the latest two runs (injuries, prices, fixtures)
+    elitefpl backtest   # walk-forward backtest (multi-season)
+    elitefpl dashboard  # launch the Streamlit app
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import subprocess
+import sys
+
+from elitefpl import config
+
+
+def _setup_logging(verbose: bool) -> None:
+    logging.basicConfig(level=logging.INFO if verbose else logging.WARNING,
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+
+def cmd_run(args) -> int:
+    from elitefpl.alerts import detect_changes
+    from elitefpl.pipeline import run
+    from elitefpl.reports.report import write_report
+
+    summary = run(entry_id=args.entry, horizon=args.horizon, force=args.force, parallel=not args.serial)
+    alerts = detect_changes()
+    sens = None
+    if args.sensitivity:
+        sens = _run_sensitivity(args.sensitivity)
+    path = write_report(alerts=alerts, sensitivity=sens)
+    bad = {k: v for k, v in summary["validation"].items() if not v["ok"]}
+    print(f"report written to {path}")
+    if bad:
+        print("VALIDATION FAILURES:", json.dumps(bad, indent=2))
+        return 2
+    return 0
+
+
+def _run_sensitivity(n: int) -> dict:
+    from elitefpl.data.ingest import fetch_snapshot
+    from elitefpl.data.myteam import load_squad_state
+    from elitefpl.models.learned import apply_ensemble
+    from elitefpl.models.xp import project
+    from elitefpl.optimise.sensitivity import run_sensitivity
+
+    snap = fetch_snapshot()
+    state = load_squad_state(config.MANAGER_ID, bootstrap=snap.bootstrap)
+    proj = apply_ensemble(project(snap, horizon=11), snap)
+    r = run_sensitivity(proj, state, snap.bootstrap, horizon=5, n=n)
+    out = {"n": r.n, "in_freq": r.in_freq.to_dict(), "out_freq": r.out_freq.to_dict(),
+           "captain_freq": r.captain_freq.to_dict(), "moves": r.move_freq.to_dict(orient="records")}
+    (config.PROCESSED_DIR / "latest" / "sensitivity.json").write_text(json.dumps(out, indent=2))
+    return out
+
+
+def cmd_report(args) -> int:
+    from elitefpl.reports.report import write_report
+
+    sens_path = config.PROCESSED_DIR / "latest" / "sensitivity.json"
+    sens = json.loads(sens_path.read_text()) if sens_path.exists() else None
+    print(write_report(sensitivity=sens))
+    return 0
+
+
+def cmd_alerts(args) -> int:
+    from elitefpl.alerts import detect_changes
+
+    for a in detect_changes():
+        print("-", a)
+    return 0
+
+
+def cmd_backtest(args) -> int:
+    from elitefpl.backtest.engine import main as bt_main
+
+    return bt_main(seasons=args.seasons, quick=args.quick)
+
+
+def cmd_dashboard(args) -> int:
+    app = config.PROJECT_ROOT / "src" / "elitefpl" / "app" / "dashboard.py"
+    return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port)])
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(prog="elitefpl")
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="refresh + project + optimise + report")
+    r.add_argument("--entry", type=int, default=config.MANAGER_ID)
+    r.add_argument("--horizon", type=int, default=11)
+    r.add_argument("--force", action="store_true", help="bypass HTTP cache")
+    r.add_argument("--serial", action="store_true", help="solve sequentially")
+    r.add_argument("--sensitivity", type=int, default=0, help="number of perturbed re-solves (0 = skip)")
+    r.set_defaults(func=cmd_run)
+    sub.add_parser("report").set_defaults(func=cmd_report)
+    sub.add_parser("alerts").set_defaults(func=cmd_alerts)
+    b = sub.add_parser("backtest")
+    b.add_argument("--seasons", nargs="*", default=None)
+    b.add_argument("--quick", action="store_true")
+    b.set_defaults(func=cmd_backtest)
+    d = sub.add_parser("dashboard")
+    d.add_argument("--port", type=int, default=8501)
+    d.set_defaults(func=cmd_dashboard)
+    args = p.parse_args(argv)
+    _setup_logging(args.verbose)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

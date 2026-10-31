@@ -1,0 +1,14 @@
+Elite FPL
+Copyright 2026 Hamzah Adem
+
+This product includes software developed by the open-fpl-solver project
+(https://github.com/solioanalytics/open-fpl-solver), Copyright Sertalp B. Cay,
+Chris Musson and contributors, licensed under the Apache License, Version 2.0.
+The vendored file src/elitefpl/optimise/vendor/open_fpl_solver/solver.py carries
+a notice describing the modifications made (import shims only).
+
+Historical FPL data is downloaded at runtime from vaastav/Fantasy-Premier-League
+(MIT License, Copyright (c) 2017-19 Vaastav Anand). It is not redistributed here.
+
+Live data comes from the official Fantasy Premier League API. This is an
+unofficial, personal tool and is not affiliated with the Premier League.

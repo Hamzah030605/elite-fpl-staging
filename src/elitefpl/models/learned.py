@@ -1,0 +1,106 @@
+"""Learned form model (ridge) and the production ensemble.
+
+Back-test evidence (2023/24-2025/26 walk-forward, 38,556 player-GWs): a 50/50
+blend of the structural engine and a ridge regression on rolling form features
+beats either component alone in every season on RMSE, Spearman and the realised
+points of the model's top-20 picks. The structural half carries fixtures,
+availability and rule mechanics (e.g. defensive contributions); the ridge half
+carries persistent outcome signal (finishing, bonus, set-piece roles).
+"""
+
+from __future__ import annotations
+
+import logging
+import pickle
+
+import numpy as np
+import pandas as pd
+
+from elitefpl import config
+from elitefpl.models.xp import SEASON_PREV, Projection
+
+log = logging.getLogger(__name__)
+MODEL_DIR = config.PROCESSED_DIR / "models"
+RIDGE_PATH = MODEL_DIR / "ridge_form.pkl"
+RIDGE_FEATURES = ["f_last5_pts", "f_last5_min", "f_last3_min", "f_last5_xgi", "f_last5_bonus", "f_season_ppm",
+                  "f_season_min", "f_ppg_shrunk", "price", "nfix"]
+BLEND_WEIGHT_STRUCTURAL = 0.5
+
+
+def form_features(player_gw: pd.DataFrame, past: pd.DataFrame, prev_season: str = SEASON_PREV) -> pd.DataFrame:
+    """Identical definition to ``backtest.engine.rolling_features`` but from any snapshot."""
+    g = player_gw.sort_values(["player_id", "kickoff_time"])
+    grp = g.groupby("player_id")
+    last5 = grp.tail(5).groupby("player_id")
+    last3 = grp.tail(3).groupby("player_id")
+    f = pd.DataFrame({
+        "f_last5_pts": last5["total_points"].mean(),
+        "f_last5_min": last5["minutes"].mean(),
+        "f_last3_min": last3["minutes"].sum(),
+        "f_last5_xgi": last5["expected_goals"].mean() + last5["expected_assists"].mean(),
+        "f_last5_bonus": last5["bonus"].mean(),
+        "f_season_ppm": grp["total_points"].mean(),
+        "f_season_min": grp["minutes"].mean(),
+        "f_n_matches": grp.size(),
+    })
+    prev = past[past["season_name"] == prev_season].set_index("player_id") if not past.empty else pd.DataFrame()
+    prev_ppm = (prev["total_points"] / 38).reindex(f.index) if "total_points" in prev else pd.Series(np.nan, f.index)
+    n = f["f_n_matches"]
+    prior = prev_ppm.fillna(f["f_season_ppm"].median())
+    f["f_ppg_shrunk"] = (f["f_season_ppm"] * n + prior * 4) / (n + 4)
+    return f
+
+
+def train_ridge(backtest_frame: pd.DataFrame, alpha: float = 10.0):
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X = backtest_frame[RIDGE_FEATURES].fillna(0)
+    model = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(X, backtest_frame["actual"])
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    meta = {"model": model, "features": RIDGE_FEATURES, "n_rows": int(len(X)),
+            "seasons": sorted(backtest_frame["season"].unique().tolist())}
+    RIDGE_PATH.write_bytes(pickle.dumps(meta))
+    log.info("ridge trained on %d rows (%s)", len(X), meta["seasons"])
+    return meta
+
+
+def load_ridge():
+    if not RIDGE_PATH.exists():
+        bt = config.PROCESSED_DIR / "backtest" / "forecasts_all.parquet"
+        if not bt.exists():
+            return None
+        return train_ridge(pd.read_parquet(bt))
+    return pickle.loads(RIDGE_PATH.read_bytes())
+
+
+def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_STRUCTURAL) -> Projection:
+    """Blend structural xP with ridge form xP for every GW. Ridge output is scaled by the structural
+    model's availability for that GW (it has no injury knowledge) and set to 0 for blank GWs."""
+    meta = load_ridge()
+    if meta is None:
+        log.warning("no ridge model available - using structural projections only")
+        proj.players["model"] = "structural"
+        return proj
+    model = meta["model"]
+    w = proj.players
+    feats = form_features(snapshot.player_gw, snapshot.player_past, getattr(snapshot, "prev_season", SEASON_PREV))
+    feats = feats.reindex(w.index)
+    avail = proj.detail.groupby(["player_id", "event"])["avail"].mean()
+    for g in proj.gws:
+        X = feats.copy()
+        X["price"] = w["price"]
+        X["nfix"] = w[f"{g}_nfix"]
+        pred = np.clip(model.predict(X[RIDGE_FEATURES].fillna(0)), 0, None)
+        av = avail.xs(g, level="event").reindex(w.index).fillna(0.0) if g in avail.index.get_level_values(1) else 0.0
+        ridge = pd.Series(pred, index=w.index) * av * (w[f"{g}_nfix"] > 0)
+        # Players with no history this season: rely on the structural prior only.
+        ridge = ridge.where(feats["f_n_matches"].notna(), w[f"{g}_Pts"])
+        w[f"{g}_Pts_struct"] = w[f"{g}_Pts"]
+        w[f"{g}_Pts_ridge"] = ridge
+        w[f"{g}_Pts"] = w_struct * w[f"{g}_Pts"] + (1 - w_struct) * ridge
+    w["total_Pts"] = w[[f"{g}_Pts" for g in proj.gws]].sum(axis=1)
+    w["model"] = f"ensemble({w_struct:.2f} structural + {1 - w_struct:.2f} ridge)"
+    proj.players = w
+    return proj

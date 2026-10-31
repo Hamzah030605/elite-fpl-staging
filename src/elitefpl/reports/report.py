@@ -1,0 +1,132 @@
+"""Pre-deadline recommendation report (Markdown) built from a pipeline summary."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from elitefpl import config
+
+POS = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
+
+
+def pair_transfers(outs: list[int], ins: list[int], proj: pd.DataFrame) -> list[tuple[int, int]]:
+    """Pair sells with buys for display: same position first, preferring the same club, then by price."""
+    outs, ins = list(outs), list(ins)
+    pairs = []
+    for o in sorted(outs, key=lambda x: (proj.at[x, "element_type"], -proj.at[x, "price"])):
+        same = [i for i in ins if proj.at[i, "element_type"] == proj.at[o, "element_type"]] or ins
+        club = [i for i in same if proj.at[i, "team"] == proj.at[o, "team"]]
+        pick = (club or sorted(same, key=lambda i: -proj.at[i, "price"]))[0]
+        pairs.append((o, pick))
+        ins.remove(pick)
+    return pairs
+
+
+def _name_map(players: pd.DataFrame) -> dict[int, str]:
+    return players.set_index("player_id")["web_name"].to_dict()
+
+
+def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | None = None,
+                 sensitivity: dict | None = None) -> str:
+    names = _name_map(projections)
+    proj = projections.set_index("player_id")
+    nxt = summary["next_event"]
+    gw = nxt["id"]
+    st = summary["squad_state"]
+    deadline = pd.Timestamp(nxt["deadline"])
+    now = datetime.now(UTC)
+    hours = (deadline - pd.Timestamp(now)).total_seconds() / 3600
+    lines = [
+        f"# Elite FPL - {nxt['name']} recommendation",
+        "",
+        f"*Generated {summary['generated_at'][:16].replace('T', ' ')} UTC for entry {st['entry_id']} "
+        f"({st['team_name']}).*",
+        "",
+        f"**Deadline:** {deadline.strftime('%a %d %b %Y %H:%M')} UTC ({hours:.1f} h from report time)",
+        "",
+        f"**Status:** {st['overall_points']} pts, overall rank {st['overall_rank']:,} | bank £{st['bank'] / 10:.1f}m | "
+        f"free transfers {st['free_transfers']} (derived) | chips available: "
+        + ", ".join(sorted({c['label'] for c in st['chips'] if c['available_now']})),
+        "",
+    ]
+    if alerts:
+        lines += ["## Alerts", ""] + [f"- {a}" for a in alerts] + [""]
+    main = summary["plans"].get("recommended") or summary["plans"].get("h8") or next(iter(summary["plans"].values()))
+    gp = main["gw_plans"][0]
+    base = summary["baseline_no_transfer"][str(gw)]
+    lines += [
+        f"## Recommended action ({main['horizon']}-GW plan)",
+        "",
+        "| Out | In |",
+        "|---|---|",
+    ]
+    for o, i in pair_transfers(gp["transfers_out"], gp["transfers_in"], proj):
+        lines.append(f"| {names[o]} (£{proj.at[o, 'price']:.1f}m) | {names[i]} (£{proj.at[i, 'price']:.1f}m) |")
+    if not gp["transfers_in"]:
+        lines.append("| - (roll the transfer) | - |")
+    lines += [
+        "",
+        f"- **Captain:** {gp['captain_name']} | **Vice:** {gp['vice_captain_name']}",
+        f"- **Chip:** {gp['chip'] or 'none'} | hits: {gp['hits']} | bank after: £{gp['itb_after']:.1f}m",
+        f"- **Expected points GW{gw}:** {gp['xp_lineup']:.1f} with transfers vs {base['xp']:.1f} without "
+        f"({gp['xp_lineup'] - base['xp']:+.1f})",
+        "",
+        "### Starting XI",
+        "",
+        "| Pos | Player | Club | xP |",
+        "|---|---|---|---|",
+    ]
+    for pid in sorted(gp["lineup"], key=lambda p: (proj.at[p, "element_type"], -proj.at[p, f"{gw}_Pts"])):
+        tag = " (C)" if pid == gp["captain"] else " (V)" if pid == gp["vice_captain"] else ""
+        lines.append(f"| {POS[int(proj.at[pid, 'element_type'])]} | {names[pid]}{tag} | {proj.at[pid, 'team_short'] if 'team_short' in proj else ''} | {proj.at[pid, f'{gw}_Pts']:.2f} |")
+    lines += ["", "**Bench (in order):** " + ", ".join(f"{names[p]} ({proj.at[p, f'{gw}_Pts']:.1f})" for p in gp["bench"]), ""]
+
+    lines += ["## Strategy by horizon", "", f"| Horizon | GW{gw} transfers | Captain | Objective |", "|---|---|---|---|"]
+    for lbl, p in summary["plans"].items():
+        g0 = p["gw_plans"][0]
+        mv = ", ".join(f"{a}->{b}" for a, b in zip(g0["transfers_out_names"], g0["transfers_in_names"], strict=False)) or "roll"
+        chips = [f"{x['chip']} GW{x['gw']}" for x in p["gw_plans"] if x["chip"]]
+        lines.append(f"| {lbl} ({p['horizon']} GW){' chips: ' + ', '.join(chips) if chips else ''} | {mv} | {g0['captain_name']} | {p['objective']:.1f} |")
+    lines.append("")
+    if sensitivity:
+        lines += ["## Robustness (perturbed re-solves)", "",
+                  f"{sensitivity['n']} re-solves with projection noise; share of solves containing each move:", ""]
+        for k, v in list(sensitivity["in_freq"].items())[:8]:
+            lines.append(f"- buy {k}: {v:.0%}")
+        for k, v in list(sensitivity["out_freq"].items())[:6]:
+            lines.append(f"- sell {k}: {v:.0%}")
+        lines.append("")
+    rb = summary.get("robustness") or {}
+    if rb.get("kept_undated_injuries"):
+        lines += ["## Robustness tie-break", "",
+                  f"The {rb['base']} optimum kept player(s) ruled out with no return date ("
+                  + ", ".join(names.get(p, str(p)) for p in rb["kept_undated_injuries"]) + "). "
+                  f"Selling them costs {rb.get('objective_cost', 0):.2f} objective points (tolerance {rb['tolerance']:.1f}); "
+                  f"chosen plan: **{rb['chosen']}**.", ""]
+    v = summary["validation"]
+    lines += ["## Checks", "",
+              "- Legality (independent checker): " + ", ".join(f"{k}: {'PASS' if x['ok'] else 'FAIL'}" for k, x in v.items()),
+              "- Transfers are never executed automatically; apply them yourself in the FPL app.", ""]
+    dq = summary["data_quality"]
+    lines += ["## Data quality & limitations", "", f"- Data fetched {dq['fetched_at'][:16]} UTC; "
+              f"{dq['n_players']} players, {dq['n_player_gw_rows']} player-match rows; {dq['flagged_players']} flagged."]
+    lines += [f"- {x}" for x in dq["limitations"] + dq["warnings"]]
+    return "\n".join(lines) + "\n"
+
+
+def write_report(summary_path: Path | None = None, alerts=None, sensitivity=None) -> Path:
+    latest = config.PROCESSED_DIR / "latest"
+    summary = json.loads((summary_path or latest / "summary.json").read_text())
+    projections = pd.read_parquet(latest / "projections.parquet")
+    players = pd.read_parquet(latest / "players.parquet")[["id", "team_short"]].rename(columns={"id": "player_id"})
+    projections = projections.merge(players, on="player_id", how="left")
+    md = build_report(summary, projections, alerts, sensitivity)
+    gw = summary["next_event"]["id"]
+    out = config.REPORTS_DIR / f"gw{gw}_report.md"
+    out.write_text(md)
+    (config.REPORTS_DIR / "latest_report.md").write_text(md)
+    return out

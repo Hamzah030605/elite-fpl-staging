@@ -1,0 +1,127 @@
+# Elite FPL
+
+Data-driven Fantasy Premier League forecasting, optimisation and backtesting for entry **5804101
+("Trust the process")**, season 2026/27. It is read-only: it never logs in, never executes transfers
+and never activates chips.
+
+## Quick start
+
+```bash
+cd ~/elite-fpl
+python3.13 -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Python 3.12+ works too
+
+.venv/bin/elitefpl run --sensitivity 24   # refresh data, project, optimise, validate, write report (~6 min)
+.venv/bin/elitefpl dashboard              # open http://localhost:8501
+```
+
+| Command | What it does |
+|---|---|
+| `elitefpl run [--force] [--sensitivity N]` | Fetch live FPL data, rebuild projections, solve 1/3/5/8-GW and chip plans, validate legality, write `data/reports/latest_report.md` |
+| `elitefpl dashboard` | Streamlit app (also has a **Refresh** button that re-runs the pipeline) |
+| `elitefpl report` | Rebuild the Markdown report from the latest run |
+| `elitefpl alerts` | Injuries/suspensions/price moves/fixture changes since the previous run |
+| `elitefpl backtest` | Multi-season walk-forward backtest (writes `data/processed/backtest/`) |
+| `pytest -q` | Unit, data, leakage, constraint, end-to-end and dashboard-startup tests |
+
+The manager ID defaults to 5804101 (override with `FPL_MANAGER_ID`).
+
+## Architecture
+
+```
+src/elitefpl/
+  data/        fpl_client (cached, retrying, polite HTTP) · ingest (tidy tables + SQLite) · myteam (squad state)
+  features/    team_strength (ridge-penalised Poisson attack/defence model on xG+goals)
+  models/      xp (structural expected points) · learned (ridge form model + production ensemble) · simulate (Monte Carlo)
+  optimise/    vendor/open_fpl_solver (MILP, Apache-2.0) · solver_adapter · validate (independent legality checker) · sensitivity
+  backtest/    history (point-in-time historical snapshots) · engine (walk-forward evaluation)
+  reports/     pre-deadline Markdown report
+  app/         Streamlit dashboard
+  pipeline.py  end-to-end run -> data/processed/latest/*  ·  alerts.py  change detection  ·  cli.py
+```
+
+## How decisions are made
+
+1. **Squad state (public endpoints only).** Picks of the latest locked GW; purchase prices from the transfer
+   feed (season-start price for original picks); selling prices with the official 50% sell-on rule; bank
+   cross-checked against `last_deadline_bank`; free transfers replayed from history with the 2024-25+ rules
+   (WC/FH weeks preserve the bank, cap 5); chip availability per half-season window.
+2. **Projections, per player per fixture** (so blank/double GWs are handled naturally):
+   * *Minutes:* recency-weighted P(start), P(60+ | start), sub probability. A regular starter's sudden 0-minute
+     matches are treated as unavailability, not selection. Availability comes from FPL status/news (dated
+     returns parsed; doubts recover geometrically; unknown-return injuries use a 25%/GW return hazard).
+   * *Team model:* ridge-penalised Poisson GLM (attack, defence, home advantage) on time-decayed match xG blended
+     with goals -> per-fixture expected goals for/against, clean-sheet probability.
+   * *Player rates:* xG, xA, bonus, saves, cards and defensive-contribution counts per 90, empirical-Bayes shrunk
+     (this season + half-weighted last season + price/position prior) and scaled by fixture multipliers.
+   * *Scoring:* every component uses the live `game_config.scoring`; the 2026/27 defensive-contribution
+     thresholds (DEF CBIT >= 10, MID/FWD CBIRT >= 12) were verified by reconstructing every player-match total.
+   * *Production model:* 50/50 ensemble of this structural engine and a ridge regression on rolling form
+     features, chosen on backtest evidence (below).
+3. **Optimisation:** open-fpl-solver's multi-period MILP (HiGHS): squad, legal formation, captain/vice, bench
+   order, transfers, hits, free-transfer banking value, selling prices, WC/FH/BB/TC. Plans are solved for 1, 3,
+   5 and 8 GWs, plus an 11-GW chip-enabled plan (to GW19, when first-half chips expire).
+4. **Uncertainty:** perturbed re-solves (persistent per-player projection error) report how often each move
+   recurs. A Monte Carlo of the model's own distributions gives captaincy upside (P(10+), P(<=2)). Competing
+   move sets are cross-evaluated under each other's horizon objective.
+5. **Every plan** passes an independent legality checker (squad composition, 3-per-club, formation,
+   captaincy, budget, transfer consistency) before it is shown.
+
+## Phase 1 - foundation selection (evidence, inspected 2026-10-31)
+
+| Repository | Licence | Activity | What it offers | Verdict |
+|---|---|---|---|---|
+| solioanalytics/open-fpl-solver | Apache-2.0 | 453 commits, ~10 contributors, 192 stars / 64 forks, updated Sep 2026 for 26/27 | Mature multi-period MILP (HiGHS): FT banking, hits, WC/FH/BB/TC, sell prices, bench weights, decay; widely used successor of Sertalp Bilal's tools. No projections; tests cover option parsing only | **Chosen optimiser** (vendored, unmodified formulation) |
+| bjarkiSigur7/fpl-ai-assistant (PITCHSIDE) | MIT | 24 commits, single author, very active (Oct 2026), 2026/27-aware | Best-documented full stack (minutes x rates x team model x bonus; MILP; Monte Carlo chips; 900 tests) | Design reference. Not adopted: Python <3.13 pin, 10-season backfill and Next.js stack too heavy to stand up before the GW9 deadline |
+| rishabhchitlangia/fpl-optimizer | **none** | 16 commits, Oct 2026 | Dixon-Coles + PuLP, 2026/27 rules notes | Rejected: no licence = all rights reserved |
+| jotohow/lionel | MIT | last substantive change Jan 2025 | PyMC hierarchical model + PuLP selectors | Rejected: 2023-25 data, not current-rules aware |
+| jaksticks/fpl-optimization | Apache-2.0 | personal fork, last change Jan 2025 | Sertalp tutorials (sasoptpy + CBC) | Rejected: stale fork superseded by open-fpl-solver |
+
+## Backtest evidence (walk-forward, 2023/24-2025/26)
+
+See the dashboard's *Backtesting* tab or `data/processed/backtest/metrics.json`. Each forecast uses only data
+before that GW's deadline; learned models are retrained every 5 GWs on outcomes already known; all models are
+scored on the same player pool (38,556 player-GWs where every model is defined).
+
+| 1-GW horizon | MAE | RMSE | Spearman | Top-20 picks' actual pts |
+|---|---|---|---|---|
+| **Ensemble (deployed)** | **1.805** | **2.707** | 0.457 | **4.89** |
+| Structural engine | 1.822 | 2.727 | 0.433 | 4.72 |
+| Ridge form model | 1.810 | 2.720 | **0.461** | 4.73 |
+| LightGBM residual hybrid | 1.840 | 2.717 | 0.459 | 4.76 |
+| Shrunk PPG | 1.807 | 2.771 | 0.415 | 4.50 |
+| Last-5 average | 1.957 | 2.912 | 0.408 | 4.28 |
+
+**Decision outcomes: season policy simulation.** The real MILP manages a £100m squad week by week with each
+model's point-in-time projections (3-GW horizon, no chips; realised points with auto-subs, vice-captain fallback
+and hits). There are 8 paths (2024/25 and 2025/26, starting at GW3/10/17/24):
+
+| Ensemble vs ... | Mean points/GW difference | Paths where ensemble scored more |
+|---|---|---|
+| Set-and-forget (no transfers) | +6.95 | 7 / 8 |
+| Structural engine alone | +3.20 | 6 / 8 |
+| Shrunk PPG projections | +0.19 | 5 / 8 |
+
+Honest caveats:
+* The ensemble is the best *forecaster*. In realised points it clearly beats the structural engine and passive
+  management, but it **ties** a naive PPG policy: single seasons swing either way (PPG +226 pts in 2025/26 from
+  GW3; ensemble +130 in 2024/25).
+* For captaincy, a simple PPG rule scored 7.21 pts/GW against the ensemble's 6.88 over 103 GWs (about one
+  standard error).
+* Historical injury news is not archived, so backtests run without it (the live model uses it).
+* The archive's own `xP` column was excluded as a baseline because it shows signs of post-kick-off capture.
+
+## Limitations
+
+* Free transfers are derived (the authoritative value needs the authenticated `/my-team/` endpoint, which is
+  never called). Check the number in the app.
+* No bookmaker odds, confirmed line-ups or penalty-order changes until they show up in FPL data.
+* Chip timing uses projections only up to GW19; chip-solve gains below the solver's optimality gap are reported
+  but not recommended.
+
+## Attribution
+
+* MILP solver: [open-fpl-solver](https://github.com/solioanalytics/open-fpl-solver), Apache-2.0
+  (Sertalp B. Cay, Chris Musson and contributors). Vendored in `src/elitefpl/optimise/vendor/open_fpl_solver/`
+  with its licence. Its notice states it is free for personal, educational and non-commercial use.
+* Historical data: [vaastav/Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League), MIT.
+* Live data: the official Fantasy Premier League API. This is an unofficial personal tool.

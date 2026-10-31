@@ -1,0 +1,224 @@
+"""End-to-end run: fetch -> squad state -> projections -> optimisation -> validation -> artefacts.
+
+Artefacts are written to ``data/processed/latest/`` (and a timestamped copy) so
+the dashboard and the pre-deadline report read one consistent run.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import shutil
+import time
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from elitefpl import config
+from elitefpl.data.fpl_client import FPLClient
+from elitefpl.data.ingest import Snapshot, fetch_snapshot, save_snapshot
+from elitefpl.data.myteam import SquadState, load_squad_state
+from elitefpl.models.learned import apply_ensemble
+from elitefpl.models.xp import Projection, project
+from elitefpl.optimise.solver_adapter import PlanResult, best_xi_for_squad, run_solver
+from elitefpl.optimise.validate import check_plan
+
+log = logging.getLogger(__name__)
+
+# (label, horizon, time limit s, mip gap, chips allowed)
+SOLVE_SPECS = [
+    ("h1", 1, 30, 0.0, ()),
+    ("h3", 3, 60, 0.002, ()),
+    ("h5", 5, 90, 0.005, ()),
+    ("h8", 8, 150, 0.005, ()),
+    ("chips", 11, 240, 0.01, ("bb", "wc", "fh", "tc")),
+]
+
+
+def _solve_job(args):
+    proj, state, bootstrap, label, horizon, secs, gap, chips = args
+    overrides = {"secs": secs, "gap": gap}
+    if chips:
+        overrides["chip_limits"] = {c: (1 if c in chips else 0) for c in ("bb", "wc", "fh", "tc")}
+    horizon = min(horizon, len(proj.gws))
+    return run_solver(proj, state, bootstrap, horizon=horizon, label=label, overrides=overrides)
+
+
+def plan_to_dict(plan: PlanResult, proj: Projection, bootstrap: dict) -> dict:
+    el = {e["id"]: e for e in bootstrap["elements"]}
+    out = {"label": plan.label, "horizon": plan.horizon, "gws": plan.gws, "objective": plan.objective,
+           "total_xp": plan.total_xp, "solve_seconds": plan.solve_seconds, "gw_plans": []}
+    for gp in plan.plans:
+        d = asdict(gp)
+        d["transfers_in_names"] = [el[i]["web_name"] for i in gp.transfers_in]
+        d["transfers_out_names"] = [el[i]["web_name"] for i in gp.transfers_out]
+        d["captain_name"] = el[gp.captain]["web_name"]
+        d["vice_captain_name"] = el[gp.vice_captain]["web_name"]
+        out["gw_plans"].append(d)
+    return out
+
+
+ROBUST_TOLERANCE = 1.0  # objective points we will give up to avoid betting on an undated injury return
+
+
+def undated_injuries(state: SquadState, snap: Snapshot) -> list[int]:
+    """Squad players ruled out (0%) with no parseable return date, or who have left the league."""
+    from elitefpl.models.xp import _parse_return_date
+
+    el = snap.players.set_index("id")
+    out = []
+    for p in state.picks:
+        r = el.loc[p.element]
+        chance = r["chance_of_playing_next_round"]
+        if r["status"] == "u" or (r["status"] == "i" and (pd.isna(chance) or chance == 0)
+                                   and _parse_return_date(r["news"] or "", datetime.now(UTC)) is None):
+            out.append(p.element)
+    return out
+
+
+def robust_recommendation(proj: Projection, state: SquadState, snap: Snapshot, base: PlanResult,
+                          tolerance: float = ROBUST_TOLERANCE) -> tuple[PlanResult, dict]:
+    """Injury-averse tie-break on top of the optimal plan (see README, 'How decisions are made')."""
+    kept = [p for p in undated_injuries(state, snap) if p in base.first.lineup + base.first.bench]
+    info = {"base": base.label, "kept_undated_injuries": kept, "tolerance": tolerance, "chosen": base.label}
+    if not kept:
+        return base, info
+    overrides = {"secs": 150, "gap": 0.003, "banned_next_gw": kept}
+    alt = run_solver(proj, state, snap.bootstrap, horizon=base.horizon, label="robust", overrides=overrides)
+    info.update({"base_objective": base.objective, "robust_objective": alt.objective,
+                 "objective_cost": base.objective - alt.objective})
+    if base.objective - alt.objective <= tolerance:
+        info["chosen"] = "robust"
+        return alt, info
+    return base, info
+
+
+def captaincy_frame(proj: Projection, plan: PlanResult, snap: Snapshot, n_lineup: int = 8, n_other: int = 4) -> pd.DataFrame:
+    """Monte Carlo captaincy table: the recommended XI's best options plus the top non-owned players."""
+    from elitefpl.models.simulate import captaincy_table
+
+    gw = plan.gws[0]
+    pts = proj.players[f"{gw}_Pts"]
+    lineup = sorted(plan.first.lineup, key=lambda p: -pts.get(p, 0))[:n_lineup]
+    others = [p for p in pts.sort_values(ascending=False).index if p not in plan.first.lineup][:n_other]
+    tbl = captaincy_table(proj, lineup + others, gw, snap.scoring)
+    tbl["in_recommended_xi"] = tbl["player_id"].isin(plan.first.lineup)
+    return tbl
+
+
+def current_squad_baseline(proj: Projection, state: SquadState, gws: list[int]) -> dict:
+    """Expected points if no transfers are made (best XI each GW from the current 15)."""
+    per_gw = {}
+    for g in gws:
+        xi, bench, cap, vc, total = best_xi_for_squad(proj, state.element_ids, g)
+        per_gw[g] = {"lineup": xi, "bench": bench, "captain": cap, "vice_captain": vc, "xp": total}
+    return per_gw
+
+
+def data_quality(snap: Snapshot, proj: Projection, state: SquadState | None) -> dict:
+    players = snap.players
+    q = {
+        "fetched_at": snap.fetched_at.isoformat(),
+        "sources": snap.source_status,
+        "n_players": int(len(players)),
+        "n_player_gw_rows": int(len(snap.player_gw)),
+        "flagged_players": int((players["status"] != "a").sum()),
+        "players_without_history": int((~players["id"].isin(snap.player_gw["player_id"])).sum()),
+        "unavailable_left_league": int((players["status"] == "u").sum()),
+        "latest_finished_event": int(snap.events[snap.events["finished"]]["id"].max()),
+        "data_checked_latest": bool(snap.events[snap.events["finished"]].iloc[-1]["data_checked"]),
+        "team_model_matches": int(sum(proj.team_model.n_matches.values()) // 2),
+        "warnings": list(state.warnings) if state else [],
+        "limitations": [
+            "Free transfers are derived from the public transfer history (the authoritative number requires "
+            "the authenticated /my-team/ endpoint, which this tool never calls).",
+            "Injury return dates come only from FPL news text; 'unknown return' injuries use a 25%/GW return hazard.",
+            "Penalty-taker changes and confirmed line-ups are not modelled before they are reflected in the data.",
+            "Team strengths use this season's xG/goals only (no bookmaker odds), shrunk towards league average.",
+        ],
+    }
+    return q
+
+
+def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, parallel: bool = True,
+        out_dir: Path | None = None, specs=None, ensemble: bool = True) -> dict:
+    t0 = time.time()
+    entry_id = entry_id or config.MANAGER_ID
+    client = FPLClient()
+    snap = fetch_snapshot(client, force=force)
+    save_snapshot(snap)
+    state = load_squad_state(entry_id, client, snap.bootstrap, force=force)
+    proj = project(snap, horizon=horizon)
+    if ensemble:
+        proj = apply_ensemble(proj, snap)
+    specs = specs or SOLVE_SPECS
+    jobs = [(proj, state, snap.bootstrap, *s) for s in specs]
+    if parallel:
+        with ProcessPoolExecutor(max_workers=min(len(jobs), 5)) as ex:
+            plans = list(ex.map(_solve_job, jobs))
+    else:
+        plans = [_solve_job(j) for j in jobs]
+    base = next((p for p in plans if p.label == "h8"), plans[0])
+    recommended, robust_info = robust_recommendation(proj, state, snap, base)
+    recommended.label = "recommended"
+    plans = [recommended, *plans]
+    validations = {p.label: check_plan(p, state, snap.bootstrap) for p in plans}
+    for lbl, v in validations.items():
+        if not v.ok:
+            log.error("plan %s failed validation: %s", lbl, v.errors)
+
+    baseline = current_squad_baseline(proj, state, proj.gws)
+    out_dir = Path(out_dir or config.PROCESSED_DIR / "latest")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    main = recommended
+    captaincy_frame(proj, main, snap).to_parquet(out_dir / "captaincy.parquet")
+    proj.players.reset_index().to_parquet(out_dir / "projections.parquet")
+    detail_cols = ["player_id", "web_name", "element_type", "team", "opp", "is_home", "event", "fixture", "kickoff_time",
+                   "lam_for", "lam_against", "p_start_fx", "avail", "p60", "xmins", "xg", "xa", "p_cs", "p_dc",
+                   "pts_app", "pts_goals", "pts_assists", "pts_cs", "pts_gc", "pts_saves", "pts_bonus", "pts_dc",
+                   "pts_cards", "xp", "xp_var"]
+    proj.detail[detail_cols].to_parquet(out_dir / "projection_detail.parquet")
+    proj.team_model.table().to_parquet(out_dir / "team_model.parquet")
+    snap.fixtures.to_parquet(out_dir / "fixtures.parquet")
+    snap.players.drop(columns=[c for c in snap.players.columns
+                               if snap.players[c].map(lambda v: isinstance(v, (list, dict))).any()]).to_parquet(
+        out_dir / "players.parquet")
+    nxt = snap.next_event
+    summary = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "runtime_seconds": round(time.time() - t0, 1),
+        "entry_id": entry_id,
+        "next_event": {"id": int(nxt["id"]), "name": nxt["name"], "deadline": pd.Timestamp(nxt["deadline_time"]).isoformat()},
+        "squad_state": state.to_dict(),
+        "gws": proj.gws,
+        "plans": {p.label: plan_to_dict(p, proj, snap.bootstrap) for p in plans},
+        "validation": {k: {"ok": v.ok, "errors": v.errors} for k, v in validations.items()},
+        "robustness": robust_info,
+        "baseline_no_transfer": {str(k): v for k, v in baseline.items()},
+        "data_quality": data_quality(snap, proj, state),
+        "team_model": {"intercept": proj.team_model.intercept, "home": proj.team_model.home},
+        "model_params": asdict(proj.params),
+        "model": str(proj.players["model"].iloc[0]) if "model" in proj.players else "structural",
+    }
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, default=_json_default))
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    archive = config.PROCESSED_DIR / "runs" / stamp
+    archive.mkdir(parents=True, exist_ok=True)
+    for f in out_dir.iterdir():
+        shutil.copy2(f, archive / f.name)
+    log.info("pipeline finished in %.1fs", time.time() - t0)
+    return summary
+
+
+def _json_default(o):
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return float(o)
+    if isinstance(o, (pd.Timestamp, datetime)):
+        return o.isoformat()
+    raise TypeError(f"not serialisable: {type(o)}")

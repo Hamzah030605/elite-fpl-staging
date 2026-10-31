@@ -1,0 +1,54 @@
+name: refresh-and-report
+
+# Scheduled data refresh + pre-deadline recommendation report.
+# Read-only: uses only public FPL endpoints, never logs in, never executes
+# transfers or activates chips.
+
+on:
+  schedule:
+    - cron: "15 6 * * *"     # daily 06:15 UTC (after overnight price changes)
+    - cron: "0 */3 * * 5,6"  # every 3 hours on Fridays/Saturdays (typical deadline days)
+  workflow_dispatch:
+    inputs:
+      sensitivity:
+        description: "number of perturbed re-solves for the robustness check (0 = skip)"
+        default: "16"
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FPL_MANAGER_ID: "5804101"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: data/processed/runs
+          key: runs-${{ github.run_id }}
+          restore-keys: runs-
+      - name: Offline tests
+        run: pytest -q -m "not live"
+      - name: Refresh, project, optimise, validate
+        run: elitefpl -v run --force --sensitivity "${{ github.event.inputs.sensitivity || '0' }}"
+      - name: Alerts (injuries, price changes, fixture moves)
+        run: elitefpl alerts | tee data/reports/alerts.txt
+      - name: Job summary
+        run: cat data/reports/latest_report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fpl-report-${{ github.run_id }}
+          path: |
+            data/reports/
+            data/processed/latest/
+          retention-days: 14
