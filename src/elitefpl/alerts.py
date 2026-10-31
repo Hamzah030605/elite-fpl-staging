@@ -15,6 +15,36 @@ import pandas as pd
 from elitefpl import config
 
 
+SET_PIECE_DUTIES = {"penalties_order": "penalties", "direct_freekicks_order": "direct free kicks",
+                    "corners_and_indirect_freekicks_order": "corners/indirect FKs"}
+# Approximate value of becoming a club's first-choice penalty taker: ~0.1 penalty goals per team-match in the
+# Premier League x goal points by position. The model only learns a duty change through later xG, so these
+# alerts flag the lag; they never alter projections (no point-in-time history exists to validate an adjustment).
+PENALTY_XP_PER_GW = {1: 1.0, 2: 0.6, 3: 0.5, 4: 0.4}
+
+
+def set_piece_changes(prev: pd.DataFrame, cur: pd.DataFrame, squad: set[int], ids) -> list[str]:
+    """Set-piece duty changes for squad players, plus any change involving a club's first-choice taker."""
+    out = []
+    for col, label in SET_PIECE_DUTIES.items():
+        if col not in cur or col not in prev:
+            continue
+        for i in ids:
+            before, after = prev.at[i, col], cur.at[i, col]
+            if (pd.isna(before) and pd.isna(after)) or before == after:
+                continue
+            if i not in squad and 1 not in (before, after):
+                continue
+            fmt = lambda v: "none" if pd.isna(v) else f"#{int(v)}"  # noqa: E731
+            note = ""
+            if col == "penalties_order" and 1 in (before, after):
+                sign = "+" if after == 1 else "-"
+                note = f" (approx. {sign}{PENALTY_XP_PER_GW[int(cur.at[i, 'element_type'])]:.1f} xP/GW, not yet in projections)"
+            tag = "SQUAD " if i in squad else ""
+            out.append(f"{tag}SET-PIECE: {cur.at[i, 'web_name']} {label} {fmt(before)} -> {fmt(after)}{note}")
+    return out
+
+
 def _runs() -> list[Path]:
     root = config.PROCESSED_DIR / "runs"
     return sorted([p for p in root.iterdir() if p.is_dir()]) if root.exists() else []
@@ -52,6 +82,7 @@ def detect_changes(prev_dir: Path | None = None, cur_dir: Path | None = None, to
     new_players = cur.index.difference(prev.index)
     for i in new_players:
         alerts.append(f"NEW PLAYER: {cur.at[i, 'web_name']} added to the game")
+    alerts += set_piece_changes(prev, cur, squad, common)
     try:
         fc = pd.read_parquet(cur_dir / "fixtures.parquet").set_index("id")
         fp = pd.read_parquet(prev_dir / "fixtures.parquet").set_index("id")
