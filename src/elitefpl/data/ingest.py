@@ -89,7 +89,7 @@ def events_frame(bootstrap: dict) -> pd.DataFrame:
 def fixtures_frame(fixtures: list[dict]) -> pd.DataFrame:
     fx = pd.DataFrame(fixtures)
     fx["kickoff_time"] = pd.to_datetime(fx["kickoff_time"], utc=True, errors="coerce")
-    keep = ["id", "code", "event", "finished", "started", "kickoff_time", "team_h", "team_a",
+    keep = ["id", "code", "event", "finished", "finished_provisional", "started", "kickoff_time", "team_h", "team_a",
             "team_h_score", "team_a_score", "team_h_difficulty", "team_a_difficulty", "provisional_start_time"]
     return fx[[c for c in keep if c in fx.columns]].copy()
 
@@ -139,14 +139,24 @@ def fetch_snapshot(client: FPLClient | None = None, force: bool = False, with_su
         ids = players["id"].astype(int).tolist()
         summaries = client.element_summaries(ids, force=force)
         status["element-summary"] = {"ok": len(summaries) == len(ids), "fetched": len(summaries), "expected": len(ids)}
+    fx = fixtures_frame(fixtures)
+    pg = player_gw_frame(summaries)
+    if not pg.empty:
+        # During a live gameweek FPL lists not-yet-played (or in-progress) fixtures in each player's history
+        # with zero minutes. Only completed matches are evidence; the rest would read as missed games.
+        done_col = "finished_provisional" if "finished_provisional" in fx else "finished"
+        done = set(fx.loc[fx[done_col].fillna(False).astype(bool), "id"])
+        dropped = int((~pg["fixture"].isin(done)).sum())
+        pg = pg[pg["fixture"].isin(done)].reset_index(drop=True)
+        status["unfinished_fixture_rows_excluded"] = dropped
     snap = Snapshot(
         fetched_at=datetime.now(UTC),
         bootstrap=bootstrap,
         players=players,
         teams=teams_frame(bootstrap),
         events=events_frame(bootstrap),
-        fixtures=fixtures_frame(fixtures),
-        player_gw=player_gw_frame(summaries),
+        fixtures=fx,
+        player_gw=pg,
         player_past=player_past_frame(summaries),
         source_status=status,
     )
