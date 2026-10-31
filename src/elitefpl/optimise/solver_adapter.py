@@ -51,6 +51,10 @@ DEFAULT_OPTIONS: dict = {
 }
 
 
+class SolverError(RuntimeError):
+    """The MILP returned no feasible solution (e.g. time limit reached before an incumbent was found)."""
+
+
 @dataclass
 class GWPlan:
     gw: int
@@ -166,6 +170,8 @@ def run_solver(proj: Projection, squad: SquadState, bootstrap: dict, horizon: in
     with contextlib.redirect_stdout(buf):
         solutions = solve_multi_period_fpl(data, options)
     secs = time.time() - t0
+    if not solutions or solutions[0]["picks"] is None or len(solutions[0]["picks"]) == 0:
+        raise SolverError(f"{label or 'solve'}: no feasible solution within {options.get('secs')}s")
     sol = solutions[0]
     picks = sol["picks"]
     plans = []

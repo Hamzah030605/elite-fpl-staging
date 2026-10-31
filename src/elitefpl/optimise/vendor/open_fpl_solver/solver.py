@@ -6,6 +6,7 @@
 #
 # MODIFICATIONS by elite-fpl (Apache-2.0 s.4(b) notice):
 #   * replaced repo-local imports (dev.data_parser, utils) with local shims;
+#   * return an empty-solution marker instead of raising when no incumbent exists;
 #   * removed nothing from the MILP formulation in solve_multi_period_fpl().
 # The upstream licence notice states the solver is free for personal,
 # educational and non-commercial use; commercial users need a licence from
@@ -992,6 +993,10 @@ def solve_multi_period_fpl(data, options):
                         }
                     )
 
+        if not picks:  # elite-fpl: no incumbent (time limit / infeasible) - report instead of crashing
+            solutions.append({"iter": iteration, "picks": None, "total_xp": 0.0, "summary": "", "statistics": {},
+                              "buy": "-", "sell": "-", "chip": "-", "score": float("nan"), "decay_metrics": {}})
+            return solutions
         picks_df = pd.DataFrame(picks).sort_values(by=["week", "lineup", "type", "xP"], ascending=[True, False, True, True])
         total_xp = val(sum_((lineup[p, w] + captain[p, w]) * points_player_week[p, w] for p in players for w in gws))
 

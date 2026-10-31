@@ -256,7 +256,7 @@ with tabs[2]:
     st.dataframe(pd.DataFrame(rows).style.format({f"GW{gw} xP": "{:.1f}", "Horizon xP": "{:.1f}", "Objective": "{:.1f}",
                                                   "Solve s": "{:.0f}"}), hide_index=True, use_container_width=True)
     st.caption("Objective = decayed expected points (decay 0.9/GW) minus hits plus the value of banked free transfers "
-               "and money in the bank (open-fpl-solver formulation). The 'chips' plan may use WC/FH/BB/TC up to GW19; "
+               "and money in the bank (open-fpl-solver formulation). The chips_* plans may use WC/FH/BB/TC up to GW19 (undiscounted); "
                "its edge is shown for information - compare it with the no-chip plans before activating any chip.")
     if sens:
         st.subheader("Robustness: how often each move appears when projections are perturbed")
@@ -374,21 +374,23 @@ with tabs[5]:
             st.dataframe(plan_rows(plans["h5"]), hide_index=True, use_container_width=True)
             st.caption(f"Objective {plans['h5']['objective']:.1f} under a 5-GW horizon. Differences from the recommended "
                        "path are near-ties between equivalent players; see the Transfers tab robustness charts.")
-    if "chips" in plans:
+    chip_plans = {k: v for k, v in plans.items() if k.startswith("chips")}
+    if chip_plans:
         st.subheader("Chip opportunities (first-half chips expire after GW19)")
-        cprow = [{"GW": x["gw"], "Chip": x["chip"], "Captain": x["captain_name"], "Lineup xP": round(x["xp_lineup"], 1)}
-                 for x in plans["chips"]["gw_plans"] if x["chip"]]
-        if "nochip11" in plans:
-            gain = plans["chips"]["objective"] - plans["nochip11"]["objective"]
-            st.write(f"Over the same {plans['chips']['horizon']} GWs, the chip-enabled plan scores "
-                     f"**{plans['chips']['objective']:.1f}** vs **{plans['nochip11']['objective']:.1f}** without chips "
-                     f"(**{gain:+.1f}** objective points). First-half chips expire after GW19, so they should all be used "
-                     "by then; gains smaller than ~5 points are within model and solver noise - treat timings as indicative.")
-        else:
-            st.write(f"Chip-enabled {plans['chips']['horizon']}-GW solve objective **{plans['chips']['objective']:.1f}** "
-                     "(no like-for-like no-chip solve in this run; treat chip timings as indicative only).")
-        if cprow:
-            st.dataframe(pd.DataFrame(cprow), hide_index=True, use_container_width=True)
+        base_obj = plans["nochip11"]["objective"] if "nochip11" in plans else None
+        rows = []
+        for k, cp in chip_plans.items():
+            used = [f"{x['chip']} GW{x['gw']}" for x in cp["gw_plans"] if x["chip"]]
+            gain = (cp["objective"] - base_obj) if base_obj is not None else np.nan
+            # Not using a chip is always feasible, so a negative gain proves the solve stopped before optimality.
+            converged = not (base_obj is not None and gain < -0.5)
+            rows.append({"Chip solve": k.replace("chips_", "").upper(),
+                         "Best timing": (", ".join(used) or "not worth using") if converged else "not converged - rerun",
+                         "Objective": cp["objective"], "Gain vs no chips": gain if converged else np.nan})
+        st.dataframe(pd.DataFrame(rows).style.format({"Objective": "{:.1f}", "Gain vs no chips": "{:+.1f}"}),
+                     hide_index=True, use_container_width=True)
+        st.caption("Undiscounted 11-GW solves to GW19, each compared with the same-horizon no-chip plan. Gains under "
+                   "~5 points are within model and solver noise. Chips are never activated automatically.")
         rec_bench = {x["gw"]: x["bench"] for x in main["gw_plans"]}
         rec_cap = {x["gw"]: x["captain"] for x in main["gw_plans"]}
         bb = []
@@ -481,6 +483,8 @@ with tabs[7]:
     st.subheader("Sources")
     st.dataframe(pd.DataFrame([{"Source": k, **v} for k, v in dq["sources"].items()]), hide_index=True,
                  use_container_width=True)
+    if summary.get("solve_failures"):
+        st.error("Some optimisation runs did not finish and are omitted: " + "; ".join(summary["solve_failures"]))
     st.subheader("Plan validation (independent legality checker)")
     st.dataframe(pd.DataFrame([{"Plan": k, "Legal": "✅" if v["ok"] else "❌", "Errors": "; ".join(v["errors"]) or "-"}
                                for k, v in summary["validation"].items()]), hide_index=True, use_container_width=True)

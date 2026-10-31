@@ -29,24 +29,34 @@ from elitefpl.optimise.validate import check_plan
 
 log = logging.getLogger(__name__)
 
-# (label, horizon, time limit s, mip gap, chips allowed)
+# (label, horizon, time limit s, mip gap, chips allowed, extra solver options)
+# Chip timing uses the undiscounted objective: every first-half chip must be used by GW19 anyway, and the
+# default 0.9/GW decay would push all chips to the earliest week (verified: TC moved GW9 -> GW17 without decay).
+UNDISCOUNTED = {"objective": "regular"}
 SOLVE_SPECS = [
-    ("h1", 1, 30, 0.0, ()),
-    ("h3", 3, 60, 0.002, ()),
-    ("h5", 5, 90, 0.005, ()),
-    ("h8", 8, 150, 0.005, ()),
-    ("nochip11", 11, 240, 0.005, ()),  # same horizon as the chip solve, so chip value is like-for-like
-    ("chips", 11, 240, 0.01, ("bb", "wc", "fh", "tc")),
+    ("h1", 1, 30, 0.0, (), {}),
+    ("h3", 3, 60, 0.002, (), {}),
+    ("h5", 5, 90, 0.005, (), {}),
+    ("h8", 8, 150, 0.005, (), {}),
+    ("nochip11", 11, 240, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the chip solves
+    # One solve per chip family: the joint 4-chip undiscounted MILP can fail to find an incumbent in 240 s.
+    ("chips_bbtc", 11, 240, 0.01, ("bb", "tc"), UNDISCOUNTED),
+    ("chips_wc", 11, 240, 0.01, ("wc",), UNDISCOUNTED),
+    ("chips_fh", 11, 240, 0.01, ("fh",), UNDISCOUNTED),
 ]
 
 
 def _solve_job(args):
-    proj, state, bootstrap, label, horizon, secs, gap, chips = args
-    overrides = {"secs": secs, "gap": gap}
+    """Run one solve; failures are returned (not raised) so one plan cannot sink the whole refresh."""
+    proj, state, bootstrap, label, horizon, secs, gap, chips, extra = args
+    overrides = {"secs": secs, "gap": gap, **extra}
     if chips:
         overrides["chip_limits"] = {c: (1 if c in chips else 0) for c in ("bb", "wc", "fh", "tc")}
     horizon = min(horizon, len(proj.gws))
-    return run_solver(proj, state, bootstrap, horizon=horizon, label=label, overrides=overrides)
+    try:
+        return run_solver(proj, state, bootstrap, horizon=horizon, label=label, overrides=overrides)
+    except Exception as err:  # noqa: BLE001 - reported in the run summary
+        return f"{label}: {type(err).__name__}: {err}"
 
 
 def plan_to_dict(plan: PlanResult, proj: Projection, bootstrap: dict) -> dict:
@@ -156,13 +166,21 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
     proj = project(snap, horizon=horizon)
     if ensemble:
         proj = apply_ensemble(proj, snap)
-    specs = specs or SOLVE_SPECS
+    specs = sorted(specs or SOLVE_SPECS, key=lambda s: -s[2])  # longest solves first
     jobs = [(proj, state, snap.bootstrap, *s) for s in specs]
     if parallel:
-        with ProcessPoolExecutor(max_workers=min(len(jobs), 6)) as ex:
-            plans = list(ex.map(_solve_job, jobs))
+        with ProcessPoolExecutor(max_workers=min(len(jobs), 4)) as ex:
+            results = list(ex.map(_solve_job, jobs))
     else:
-        plans = [_solve_job(j) for j in jobs]
+        results = [_solve_job(j) for j in jobs]
+    failures = [r for r in results if isinstance(r, str)]
+    for f in failures:
+        log.error("solve failed: %s", f)
+    plans = [r for r in results if not isinstance(r, str)]
+    order = {s[0]: i for i, s in enumerate(SOLVE_SPECS)}
+    plans.sort(key=lambda p: order.get(p.label, 99))
+    if not plans:
+        raise RuntimeError(f"every solve failed: {failures}")
     base = next((p for p in plans if p.label == "h8"), plans[0])
     recommended, robust_info = robust_recommendation(proj, state, snap, base)
     recommended.label = "recommended"
@@ -199,6 +217,7 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
         "plans": {p.label: plan_to_dict(p, proj, snap.bootstrap) for p in plans},
         "validation": {k: {"ok": v.ok, "errors": v.errors} for k, v in validations.items()},
         "robustness": robust_info,
+        "solve_failures": failures,
         "baseline_no_transfer": {str(k): v for k, v in baseline.items()},
         "data_quality": data_quality(snap, proj, state),
         "team_model": {"intercept": proj.team_model.intercept, "home": proj.team_model.home},

@@ -64,7 +64,14 @@ src/elitefpl/
 4. **Uncertainty:** perturbed re-solves (persistent per-player projection error) report how often each move
    recurs. A Monte Carlo of the model's own distributions gives captaincy upside (P(10+), P(<=2)). Competing
    move sets are cross-evaluated under each other's horizon objective.
-5. **Every plan** passes an independent legality checker (squad composition, 3-per-club, formation,
+   *Robustness tie-break:* if the optimal plan keeps a player ruled out with no return date, the plan is
+   re-solved with him sold. The re-solve is accepted when it costs <= 1.0 objective point, because the
+   "unknown return" hazard is an uncalibrated assumption.
+5. **Chip timing** uses an *undiscounted* 11-GW solve to GW19 (when first-half chips expire), compared with
+   an undiscounted no-chip solve over the same weeks. The usual 0.9/GW decay is right for transfers, but it
+   pushes every chip to the earliest week: on 2026-10-31 it put Triple Captain in GW9; without decay it moved
+   to GW17 (Bench Boost GW12).
+6. **Every plan** passes an independent legality checker (squad composition, 3-per-club, formation,
    captaincy, budget, transfer consistency) before it is shown.
 
 ## Phase 1 - foundation selection (evidence, inspected 2026-10-31)
@@ -116,8 +123,18 @@ Honest caveats:
 * Free transfers are derived (the authoritative value needs the authenticated `/my-team/` endpoint, which is
   never called). Check the number in the app.
 * No bookmaker odds, confirmed line-ups or penalty-order changes until they show up in FPL data.
+* **Not implemented:**
+  * Explicit penalty / set-piece role modelling. Penalty xG is inside each taker's xG, so a change of taker is
+    only picked up as data accrues.
+  * European-competition rotation. Fixture congestion is modelled only for double gameweeks.
+  * An effective-ownership / rank-risk term (the objective is expected points).
+  * Second-half chip planning (GW20-38).
 * Chip timing uses projections only up to GW19; chip-solve gains below the solver's optimality gap are reported
   but not recommended.
+* The LightGBM residual model was built and backtested but is **not deployed**: it did not beat the simpler
+  ensemble out of sample.
+* The GitHub Actions schedule only runs once this repository is pushed to GitHub (no remote is configured).
+  `scripts/schedule_local.sh install` is the local alternative.
 
 ## Attribution
 
