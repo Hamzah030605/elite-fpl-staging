@@ -8,7 +8,8 @@ and never activates chips.
 
 ```bash
 cd ~/elite-fpl
-python3.13 -m venv .venv && .venv/bin/pip install -e ".[dev]"   # Python 3.12+ works too
+python3.13 -m venv .venv && .venv/bin/pip install -r requirements-lock.txt && .venv/bin/pip install -e ".[dev]"
+# requirements-lock.txt pins the exact versions all tests passed with (Python 3.13.0, macOS arm64); 3.12+ works too
 
 .venv/bin/elitefpl run --sensitivity 24   # refresh data, project, optimise, validate, write report (~6 min)
 .venv/bin/elitefpl dashboard              # open http://localhost:8501
