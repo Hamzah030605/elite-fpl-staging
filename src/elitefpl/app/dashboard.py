@@ -481,7 +481,8 @@ with tabs[7]:
     d.metric("Latest finished GW", dq["latest_finished_event"])
     d.caption("data checked" if dq["data_checked_latest"] else "provisional data")
     st.subheader("Sources")
-    st.dataframe(pd.DataFrame([{"Source": k, **v} for k, v in dq["sources"].items()]), hide_index=True,
+    st.dataframe(pd.DataFrame([{"Source": k, **(v if isinstance(v, dict) else {"value": v})}
+                               for k, v in dq["sources"].items()]).astype(str), hide_index=True,
                  use_container_width=True)
     if summary.get("solve_failures"):
         st.error("Some optimisation runs did not finish and are omitted: " + "; ".join(summary["solve_failures"]))

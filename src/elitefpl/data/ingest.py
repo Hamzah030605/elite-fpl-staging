@@ -148,7 +148,7 @@ def fetch_snapshot(client: FPLClient | None = None, force: bool = False, with_su
         done = set(fx.loc[fx[done_col].fillna(False).astype(bool), "id"])
         dropped = int((~pg["fixture"].isin(done)).sum())
         pg = pg[pg["fixture"].isin(done)].reset_index(drop=True)
-        status["unfinished_fixture_rows_excluded"] = dropped
+        status["player-history"] = {"ok": True, "unfinished_fixture_rows_excluded": dropped}
     snap = Snapshot(
         fetched_at=datetime.now(UTC),
         bootstrap=bootstrap,

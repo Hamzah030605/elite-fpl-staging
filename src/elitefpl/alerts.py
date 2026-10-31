@@ -14,7 +14,6 @@ import pandas as pd
 
 from elitefpl import config
 
-
 SET_PIECE_DUTIES = {"penalties_order": "penalties", "direct_freekicks_order": "direct free kicks",
                     "corners_and_indirect_freekicks_order": "corners/indirect FKs"}
 # Approximate value of becoming a club's first-choice penalty taker: ~0.1 penalty goals per team-match in the
