@@ -49,6 +49,7 @@ class ModelParams:
     unknown_injury_return_rate: float = 0.25  # per-GW hazard of returning when no date given
     doubt_recovery: float = 0.5  # remaining doubt halves each GW
     xg_weight_team: float = 0.7
+    team_half_life: float = 20.0  # matches; weight of team form in the attack/defence model
     team_alpha: float = 0.02
     max_fixture_mult: float = 2.2
     p_start_cap: float = 0.95  # empirical P(start | started previous 3) = 0.86 before news is applied
@@ -295,7 +296,8 @@ def project(snapshot, gws: list[int] | None = None, horizon: int = 8, params: Mo
 
     teams = sorted(snapshot.teams["id"].astype(int).tolist())
     matches = match_table(player_gw, fixtures)
-    tm = fit_team_model(matches, teams, xg_weight=params.xg_weight_team, alpha=params.team_alpha, as_of_event=as_of_event)
+    tm = fit_team_model(matches, teams, xg_weight=params.xg_weight_team, alpha=params.team_alpha,
+                        half_life_matches=params.team_half_life, as_of_event=as_of_event)
 
     # Baseline environment each team's players were measured in (avg modelled rate over played matches).
     base_for, base_against = {}, {}
