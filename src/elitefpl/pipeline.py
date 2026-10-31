@@ -130,6 +130,21 @@ def current_squad_baseline(proj: Projection, state: SquadState, gws: list[int]) 
     return per_gw
 
 
+def live_market(snap: Snapshot) -> tuple[pd.DataFrame | None, dict]:
+    """Pre-match odds for upcoming fixtures (football-data.co.uk); the run continues without them on failure."""
+    try:
+        from elitefpl.data import odds as odds_mod
+
+        nxt = int(snap.next_event["id"])
+        m = odds_mod.fixture_odds(odds_mod.load_upcoming(refresh=True), snap.teams, snap.fixtures)
+        m = m[m["event"] >= nxt]
+        return (m if len(m) else None), {"ok": True, "fixtures_with_odds": int(len(m)),
+                                          "events": sorted(int(e) for e in m["event"].unique())}
+    except Exception as err:  # noqa: BLE001
+        log.warning("odds unavailable: %s", err)
+        return None, {"ok": False, "error": str(err)}
+
+
 def data_quality(snap: Snapshot, proj: Projection, state: SquadState | None) -> dict:
     players = snap.players
     q = {
@@ -163,7 +178,8 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
     snap = fetch_snapshot(client, force=force)
     save_snapshot(snap)
     state = load_squad_state(entry_id, client, snap.bootstrap, force=force)
-    proj = project(snap, horizon=horizon)
+    market, odds_status = live_market(snap)
+    proj = project(snap, horizon=horizon, market=market)
     if ensemble:
         proj = apply_ensemble(proj, snap)
     specs = sorted(specs or SOLVE_SPECS, key=lambda s: -s[2])  # longest solves first
@@ -219,7 +235,7 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
         "robustness": robust_info,
         "solve_failures": failures,
         "baseline_no_transfer": {str(k): v for k, v in baseline.items()},
-        "data_quality": data_quality(snap, proj, state),
+        "data_quality": {**data_quality(snap, proj, state), "odds": odds_status},
         "team_model": {"intercept": proj.team_model.intercept, "home": proj.team_model.home},
         "model_params": asdict(proj.params),
         "model": str(proj.players["model"].iloc[0]) if "model" in proj.players else "structural",

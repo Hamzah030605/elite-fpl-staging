@@ -118,6 +118,28 @@ Honest caveats:
 * Historical injury news is not archived, so backtests run without it (the live model uses it).
 * The archive's own `xP` column was excluded as a baseline because it shows signs of post-kick-off capture.
 
+## Experiment: bookmaker odds and explicit team form (2026-10-31, not deployed)
+
+**What was tested:**
+* *Odds:* pre-match market-average odds from football-data.co.uk, turned into implied expected goals by
+  fitting a Poisson model to margin-free 1X2 and over/under 2.5 prices. Closing odds were excluded as leakage.
+* *Team form:* last-5 xG for/against, goals for/against and points, plus league position, for the player's
+  club and the opponent. These were added to the form model.
+
+| Evidence | Result |
+|---|---|
+| Team goals, 1,081 fixtures | Market beats the model in every season (+0.010 to +0.017 log-lik per team-match); best blend is 75% market |
+| Player points, 38,556 player-GWs | Odds + form: 1-GW RMSE 2.701 vs 2.707, better in 3/3 seasons; bootstrap MSE CI [-0.047, -0.015]. Top-20 picks and captaincy: no significant change |
+| Season policy simulation, 8 paths | Odds only +0.32 pts/GW (2/8 paths better); form only +0.23 (3/8); both -1.49 (1/8) |
+| Form-weighting half-lives (4/6 to 16/40 matches) | No difference (RMSE 2.724-2.728); results-based team strength is worse than xG-based |
+
+**Conclusion:** the gains in forecast accuracy did not turn into better decisions, so production keeps the
+validated ensemble. The code stays available for re-testing as more seasons accumulate:
+`ModelParams.market_weight` and `learned.FORM_FEATURES`.
+
+**Learned form weights**, for reference: the opponent's league position is the strongest form signal. Recent
+xG conceded (own club) and xG created (opponent) matter. A club's recent *results* add nothing beyond xG.
+
 ## Limitations
 
 * Free transfers are derived (the authoritative value needs the authenticated `/my-team/` endpoint, which is

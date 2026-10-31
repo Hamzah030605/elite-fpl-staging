@@ -17,6 +17,8 @@ import numpy as np
 import pandas as pd
 
 from elitefpl import config
+from elitefpl.features.team_form import player_fixture_form, team_form
+from elitefpl.features.team_strength import match_table
 from elitefpl.models.xp import SEASON_PREV, Projection
 
 log = logging.getLogger(__name__)
@@ -24,6 +26,11 @@ MODEL_DIR = config.PROCESSED_DIR / "models"
 RIDGE_PATH = MODEL_DIR / "ridge_form.pkl"
 RIDGE_FEATURES = ["f_last5_pts", "f_last5_min", "f_last3_min", "f_last5_xgi", "f_last5_bonus", "f_season_ppm",
                   "f_season_min", "f_ppg_shrunk", "price", "nfix"]
+# Team form (own club and opponent): last-5 xG for/against, goals for/against, points, league position.
+FORM_FEATURES = [f"{p}_{c}" for p in ("tf", "of") for c in ("xgf5", "xga5", "gf5", "ga5", "pts5", "position")]
+# Team-form features improved accuracy slightly but not decisions in the policy simulation (2/8 and 3/8 paths
+# better) -> kept available for experiments, not deployed.
+DEPLOYED_FEATURES = RIDGE_FEATURES
 BLEND_WEIGHT_STRUCTURAL = 0.5
 
 
@@ -51,15 +58,17 @@ def form_features(player_gw: pd.DataFrame, past: pd.DataFrame, prev_season: str 
     return f
 
 
-def train_ridge(backtest_frame: pd.DataFrame, alpha: float = 10.0):
+def train_ridge(backtest_frame: pd.DataFrame, alpha: float = 10.0, features: list[str] | None = None):
     from sklearn.linear_model import Ridge
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
 
-    X = backtest_frame[RIDGE_FEATURES].fillna(0)
+    features = features or [f for f in DEPLOYED_FEATURES if f in backtest_frame.columns]
+    medians = backtest_frame[features].median()
+    X = backtest_frame[features].fillna(medians)
     model = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(X, backtest_frame["actual"])
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    meta = {"model": model, "features": RIDGE_FEATURES, "n_rows": int(len(X)),
+    meta = {"model": model, "features": features, "medians": medians.to_dict(), "n_rows": int(len(X)),
             "seasons": sorted(backtest_frame["season"].unique().tolist())}
     RIDGE_PATH.write_bytes(pickle.dumps(meta))
     log.info("ridge trained on %d rows (%s)", len(X), meta["seasons"])
@@ -91,15 +100,26 @@ def apply_ensemble(proj: Projection, snapshot, w_struct: float = BLEND_WEIGHT_ST
         proj.players["model"] = "structural"
         return proj
     model = meta["model"]
+    features = meta.get("features", RIDGE_FEATURES)
+    medians = pd.Series(meta.get("medians", {}), dtype=float)
     w = proj.players
     feats = form_features(snapshot.player_gw, snapshot.player_past, getattr(snapshot, "prev_season", SEASON_PREV))
     feats = feats.reindex(w.index)
     avail = proj.detail.groupby(["player_id", "event"])["avail"].mean()
+    tform = player_fixture_form(proj.detail, team_form(match_table(snapshot.player_gw, snapshot.fixtures), proj.gws[0]))
     for g in proj.gws:
         X = feats.copy()
         X["price"] = w["price"]
         X["nfix"] = w[f"{g}_nfix"]
-        pred = np.clip(model.predict(X[RIDGE_FEATURES].fillna(0)), 0, None)
+        if g in tform.index.get_level_values(1):
+            fg = tform.xs(g, level="event").reindex(w.index)
+            for c in fg.columns:
+                X[c] = fg[c]
+        for c in features:
+            if c not in X:
+                X[c] = np.nan
+        Xf = X[features].fillna(medians.reindex(features)).fillna(0)
+        pred = np.clip(model.predict(Xf), 0, None)
         av = avail.xs(g, level="event").reindex(w.index).fillna(0.0) if g in avail.index.get_level_values(1) else 0.0
         ridge = pd.Series(pred, index=w.index) * av * (w[f"{g}_nfix"] > 0)
         # Players with no history this season: rely on the structural prior only.

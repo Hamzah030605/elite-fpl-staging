@@ -50,6 +50,9 @@ class ModelParams:
     doubt_recovery: float = 0.5  # remaining doubt halves each GW
     xg_weight_team: float = 0.7
     team_half_life: float = 20.0  # matches; weight of team form in the attack/defence model
+    # Bookmaker-implied goals weight where odds exist. 0.75 is the best team-level weight (2023/24-2025/26) and gives a
+    # small, significant MSE gain, but season policy simulations did not improve (see README) -> off in production.
+    market_weight: float = 0.0
     team_alpha: float = 0.02
     max_fixture_mult: float = 2.2
     p_start_cap: float = 0.95  # empirical P(start | started previous 3) = 0.86 before news is applied
@@ -273,7 +276,7 @@ def player_rates(player_gw: pd.DataFrame, players: pd.DataFrame, past: pd.DataFr
 # ----------------------------------------------------------------------------- main projection
 
 def project(snapshot, gws: list[int] | None = None, horizon: int = 8, params: ModelParams | None = None,
-            as_of_event: int | None = None, now: datetime | None = None) -> Projection:
+            as_of_event: int | None = None, now: datetime | None = None, market: pd.DataFrame | None = None) -> Projection:
     """Project expected points for every player for each GW in ``gws``.
 
     ``as_of_event`` restricts every input to information available before that
@@ -329,6 +332,17 @@ def project(snapshot, gws: list[int] | None = None, horizon: int = 8, params: Mo
     tf = pd.DataFrame(rows)
     tf["lam_for"] = [tm.rate(t, o, h) for t, o, h in zip(tf["team"], tf["opp"], tf["is_home"], strict=True)]
     tf["lam_against"] = [tm.rate(o, t, 1 - h) for t, o, h in zip(tf["team"], tf["opp"], tf["is_home"], strict=True)]
+    tf["market"] = False
+    if market is not None and len(market) and params.market_weight > 0:
+        mk = market.drop_duplicates("fixture").set_index("fixture")
+        has = tf["fixture"].isin(mk.index)
+        home = tf.loc[has, "is_home"] == 1
+        lam_h = tf.loc[has, "fixture"].map(mk["lam_home"])
+        lam_a = tf.loc[has, "fixture"].map(mk["lam_away"])
+        w = params.market_weight
+        tf.loc[has, "lam_for"] = w * np.where(home, lam_h, lam_a) + (1 - w) * tf.loc[has, "lam_for"]
+        tf.loc[has, "lam_against"] = w * np.where(home, lam_a, lam_h) + (1 - w) * tf.loc[has, "lam_against"]
+        tf.loc[has, "market"] = True
     tf["att_mult"] = np.clip(tf["lam_for"] / tf["team"].map(base_for), 0.3, params.max_fixture_mult)
     tf["def_mult"] = np.clip(tf["lam_against"] / tf["team"].map(base_against), 0.3, params.max_fixture_mult)
 

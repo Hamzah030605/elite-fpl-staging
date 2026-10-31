@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -26,6 +27,8 @@ from scipy.stats import spearmanr
 
 from elitefpl import config
 from elitefpl.backtest.history import SeasonData, ensure_season, prev_season
+from elitefpl.features.team_form import player_fixture_form, team_form
+from elitefpl.features.team_strength import match_table
 from elitefpl.models.xp import ModelParams, project
 
 log = logging.getLogger(__name__)
@@ -65,16 +68,38 @@ def rolling_features(sd: SeasonData, k: int) -> pd.DataFrame:
     return f
 
 
-def forecast_season(season: str, start_gw: int = 3, end_gw: int = 38, params: ModelParams | None = None) -> pd.DataFrame:
-    """One row per (player, forecast GW k, target GW t) with predictions from every model + realised points."""
+def season_market(season: str) -> pd.DataFrame | None:
+    """Market-implied goals per fixture (pre-match average odds), or None if unavailable."""
+    try:
+        from elitefpl.data import odds as odds_mod
+
+        sd = SeasonData(season)
+        return odds_mod.fixture_odds(odds_mod.load_season(season), sd.teams, sd.fixtures)
+    except Exception as err:  # noqa: BLE001 - backtest still runs without odds
+        log.warning("no odds for %s: %s", season, err)
+        return None
+
+
+def forecast_season(season: str, start_gw: int = 3, end_gw: int = 38, params: ModelParams | None = None,
+                    market_weight: float = 0.75) -> pd.DataFrame:  # candidate weight evaluated as structural_mkt
+    """One row per (player, forecast GW k, target GW t) with predictions from every model + realised points.
+
+    ``structural_mkt`` blends bookmaker-implied goals into the team model for the *next* GW only (t == k):
+    pre-match odds for later gameweeks do not exist at the deadline.
+    """
     sd = SeasonData(season)
     act = sd.actual_points()
     act_pts = act.set_index(["player_id", "event"])["points"]
+    market = season_market(season)
+    mparams = replace(params or ModelParams(), market_weight=market_weight)
     rows = []
     for k in range(start_gw, end_gw + 1):
         snap = sd.snapshot(k)
         gws = [g for g in range(k, min(k + max(HORIZONS), 39))]
         pr = project(snap, gws=gws, as_of_event=k, params=params)
+        mk = market[market["event"] == k] if market is not None else None
+        pr_mkt = project(snap, gws=gws, as_of_event=k, params=mparams, market=mk) if mk is not None and len(mk) else pr
+        form = player_fixture_form(pr.detail, team_form(match_table(snap.player_gw, snap.fixtures), k))
         feats = rolling_features(sd, k)
         pool = feats.index[feats["last3_min"] > 0]
         det = pr.detail
@@ -86,6 +111,11 @@ def forecast_season(season: str, start_gw: int = 3, end_gw: int = 38, params: Mo
             w = pr.players
             sub = pd.DataFrame(index=pool.intersection(w.index))
             sub["structural"] = w.loc[sub.index, f"{t}_Pts"]
+            sub["structural_mkt"] = pr_mkt.players.loc[sub.index, f"{t}_Pts"]
+            if t in form.index.get_level_values(1):
+                fm = form.xs(t, level="event").reindex(sub.index)
+                for c in fm.columns:
+                    sub[c] = fm[c]
             nf = nfix.xs(t, level="event").reindex(sub.index).fillna(0) if t in nfix.index.get_level_values(1) else 0
             sub["nfix"] = nf
             sub["last5"] = feats.loc[sub.index, "last5_pts"] * sub["nfix"]
@@ -114,6 +144,7 @@ ML_FEATURES = ["structural", "nfix", "price", "element_type", "f_last5_pts", "f_
                "lead"]
 RIDGE_FEATURES = ["f_last5_pts", "f_last5_min", "f_last3_min", "f_last5_xgi", "f_last5_bonus", "f_season_ppm",
                   "f_season_min", "f_ppg_shrunk", "price", "nfix"]
+FORM_FEATURES = [f"{p}_{c}" for p in ("tf", "of") for c in ("xgf5", "xga5", "gf5", "ga5", "pts5", "position")]
 
 
 def add_learned_models(df: pd.DataFrame, block: int = 5) -> pd.DataFrame:
@@ -131,6 +162,7 @@ def add_learned_models(df: pd.DataFrame, block: int = 5) -> pd.DataFrame:
     df["lead"] = df["t"] - df["k"]
     df["season_idx"] = df["season"].map({s: i for i, s in enumerate(sorted(df["season"].unique()))})
     df["ridge"] = np.nan
+    df["ridge_plus"] = np.nan
     df["hybrid"] = np.nan
     df["time"] = df["season_idx"] * 100 + df["k"]
     df["target_time"] = df["season_idx"] * 100 + df["t"]
@@ -145,6 +177,10 @@ def add_learned_models(df: pd.DataFrame, block: int = 5) -> pd.DataFrame:
         Xtr = train[RIDGE_FEATURES].fillna(0)
         rid = make_pipeline(StandardScaler(), Ridge(alpha=10.0)).fit(Xtr, train["actual"])
         df.loc[test_idx, "ridge"] = rid.predict(df.loc[test_idx, RIDGE_FEATURES].fillna(0))
+        if set(FORM_FEATURES) <= set(df.columns):
+            plus = RIDGE_FEATURES + FORM_FEATURES
+            rp = make_pipeline(StandardScaler(), Ridge(alpha=10.0)).fit(train[plus].fillna(train[plus].median()), train["actual"])
+            df.loc[test_idx, "ridge_plus"] = rp.predict(df.loc[test_idx, plus].fillna(train[plus].median()))
         resid = train["actual"] - train["structural"]
         gbm = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=200,
                                 subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=5.0, verbose=-1)
@@ -195,28 +231,43 @@ def captaincy(df: pd.DataFrame, models: list[str], pool_size: int = 20) -> pd.Da
     return pd.DataFrame(summary)
 
 
+def _forecast_job(args):
+    season, end_gw = args
+    return forecast_season(season, end_gw=end_gw)
+
+
 def main(seasons=None, quick: bool = False) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     seasons = seasons or list(SEASONS)
     BT_DIR.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    frames = []
+    frames, todo = [], []
     for s in seasons:
         ensure_season(s)
         ensure_season(prev_season(s))  # previous season provides the priors
         cache = BT_DIR / f"forecasts_{s}.parquet"
-        if cache.exists() and not quick:
+        if cache.exists() and not quick and "structural_mkt" in pd.read_parquet(cache, columns=None).columns:
             frames.append(pd.read_parquet(cache))
-            continue
-        f = forecast_season(s, end_gw=12 if quick else 38)
-        f.to_parquet(cache)
-        frames.append(f)
+        else:
+            todo.append(s)
+    if todo:
+        from concurrent.futures import ProcessPoolExecutor
+
+        with ProcessPoolExecutor(max_workers=len(todo)) as ex:
+            for s, f in zip(todo, ex.map(_forecast_job, [(s, 12 if quick else 38) for s in todo]), strict=True):
+                f.to_parquet(BT_DIR / f"forecasts_{s}.parquet")
+                frames.append(f)
     df = pd.concat(frames, ignore_index=True)
     df = add_learned_models(df)
     # Deployed production model: 50/50 structural + ridge (see models/learned.py for the evidence).
     df["ensemble"] = 0.5 * df["structural"] + 0.5 * df["ridge"]
+    # Candidate upgrades (deployed only if they beat "ensemble" out of sample):
+    df["ensemble_mkt"] = 0.5 * df["structural_mkt"] + 0.5 * df["ridge"]
+    df["ensemble_plus"] = 0.5 * df["structural"] + 0.5 * df["ridge_plus"]
+    df["ensemble_mkt_plus"] = 0.5 * df["structural_mkt"] + 0.5 * df["ridge_plus"]
     df.to_parquet(BT_DIR / "forecasts_all.parquet")
-    models = ["ensemble", "structural", "hybrid", "ridge", "ppg", "last5"]
+    models = ["ensemble", "ensemble_mkt", "ensemble_plus", "ensemble_mkt_plus", "structural", "structural_mkt",
+              "hybrid", "ridge", "ridge_plus", "ppg", "last5"]
     evaluable = df.dropna(subset=models)
     m_all = metrics(evaluable, models)
     m_struct_full = metrics(df, ["structural", "ppg", "last5"])
