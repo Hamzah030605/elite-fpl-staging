@@ -24,6 +24,7 @@ from elitefpl.data.ingest import Snapshot, fetch_snapshot, save_snapshot
 from elitefpl.data.myteam import SquadState, load_squad_state
 from elitefpl.models.learned import apply_ensemble
 from elitefpl.models.xp import Projection, project
+from elitefpl.optimise.chips import chip_schedule_search, free_hit_scan
 from elitefpl.optimise.solver_adapter import PlanResult, best_xi_for_squad, run_solver
 from elitefpl.optimise.validate import check_plan
 
@@ -42,17 +43,40 @@ SOLVE_SPECS = [
     # One solve per chip family: the joint 4-chip undiscounted MILP can fail to find an incumbent in 240 s.
     ("chips_bbtc", 11, 240, 0.01, ("bb", "tc"), UNDISCOUNTED),
     ("chips_wc", 11, 240, 0.01, ("wc",), UNDISCOUNTED),
-    ("chips_fh", 11, 240, 0.01, ("fh",), UNDISCOUNTED),
+    # No joint Free Hit solve: its second full squad matrix never found an incumbent in 240 s (failed on every run).
+    # A Free Hit week is independent of the others, so it is scored exactly, one single-period solve per GW
+    # (optimise/chips.py::free_hit_scan; seconds in total).
 ]
+
+
+_CHIP_NAMES = {"bb": "bboost", "wc": "wildcard", "fh": "freehit", "tc": "3xc"}
+
+
+def chip_allowed_gws(state: SquadState, chips, gws: list[int]) -> dict[str, list[int]]:
+    """Gameweeks in which each requested chip can actually be played from the chip set that is available now.
+
+    The chip solves look 11 GWs ahead (GW11-21) but the first-half chips expire at the GW19 deadline: without this
+    restriction a "first-half" Bench Boost could be placed in GW20, i.e. in a week where only the *second-half*
+    chip exists (seen in the 2026-11-21 report: 'BB GW20').
+    """
+    allowed: dict[str, list[int]] = {c: [] for c in _CHIP_NAMES}
+    for c in chips:
+        for st in state.chips:
+            if st.name == _CHIP_NAMES[c] and st.available_now:
+                allowed[c] = [g for g in gws if st.start_event <= g <= st.stop_event]
+        if not allowed[c]:  # chip not available now (already used / not yet open): never allow it
+            allowed[c] = [-1]
+    return allowed
 
 
 def _solve_job(args):
     """Run one solve; failures are returned (not raised) so one plan cannot sink the whole refresh."""
     proj, state, bootstrap, label, horizon, secs, gap, chips, extra = args
     overrides = {"secs": secs, "gap": gap, **extra}
+    horizon = min(horizon, len(proj.gws))
     if chips:
         overrides["chip_limits"] = {c: (1 if c in chips else 0) for c in ("bb", "wc", "fh", "tc")}
-    horizon = min(horizon, len(proj.gws))
+        overrides["allowed_chip_gws"] = chip_allowed_gws(state, chips, proj.gws[:horizon])
     try:
         return run_solver(proj, state, bootstrap, horizon=horizon, label=label, overrides=overrides)
     except Exception as err:  # noqa: BLE001 - reported in the run summary
@@ -171,7 +195,7 @@ def data_quality(snap: Snapshot, proj: Projection, state: SquadState | None) -> 
 
 
 def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, parallel: bool = True,
-        out_dir: Path | None = None, specs=None, ensemble: bool = True) -> dict:
+        out_dir: Path | None = None, specs=None, ensemble: bool = True, chip_search: bool = False) -> dict:
     t0 = time.time()
     entry_id = entry_id or config.MANAGER_ID
     client = FPLClient()
@@ -207,6 +231,17 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
             log.error("plan %s failed validation: %s", lbl, v.errors)
 
     baseline = current_squad_baseline(proj, state, proj.gws)
+    fh = next((c for c in state.chips if c.name == "freehit" and c.available_now), None)
+    fh_weeks, fh_failures = ([], [])
+    if fh is not None:
+        fh_weeks, fh_failures = free_hit_scan(proj, state, snap.bootstrap, gws=[g for g in proj.gws if g <= fh.stop_event])
+    chip_schedule = None
+    if chip_search:
+        try:  # fixed-week, all-chips-used schedule search (about 5 minutes): never allowed to sink the run
+            chip_schedule = chip_schedule_search(proj, state, snap.bootstrap, extra_wc_weeks=(12, 13, 14, 16))
+        except Exception as err:  # noqa: BLE001
+            log.error("chip schedule search failed: %s", err)
+            chip_schedule = {"failures": [f"{type(err).__name__}: {err}"], "chips": []}
     out_dir = Path(out_dir or config.PROCESSED_DIR / "latest")
     out_dir.mkdir(parents=True, exist_ok=True)
     main = recommended
@@ -233,7 +268,9 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
         "plans": {p.label: plan_to_dict(p, proj, snap.bootstrap) for p in plans},
         "validation": {k: {"ok": v.ok, "errors": v.errors} for k, v in validations.items()},
         "robustness": robust_info,
-        "solve_failures": failures,
+        "solve_failures": failures + fh_failures,
+        "free_hit_scan": [asdict(w) for w in fh_weeks],
+        "chip_schedule": chip_schedule,
         "baseline_no_transfer": {str(k): v for k, v in baseline.items()},
         "data_quality": {**data_quality(snap, proj, state), "odds": odds_status},
         "team_model": {"intercept": proj.team_model.intercept, "home": proj.team_model.home},

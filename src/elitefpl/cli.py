@@ -28,12 +28,18 @@ def cmd_run(args) -> int:
     from elitefpl.pipeline import run
     from elitefpl.reports.report import write_report
 
-    summary = run(entry_id=args.entry, horizon=args.horizon, force=args.force, parallel=not args.serial)
+    summary = run(entry_id=args.entry, horizon=args.horizon, force=args.force, parallel=not args.serial,
+                  chip_search=not args.no_chip_schedule)
     alerts = detect_changes()
     sens = None
     stale = config.PROCESSED_DIR / "latest" / "sensitivity.json"
     if args.sensitivity:
-        sens = _run_sensitivity(args.sensitivity)
+        try:
+            sens = _run_sensitivity(args.sensitivity)
+        except Exception as err:  # noqa: BLE001 - the report must still be written next to the new summary
+            print(f"robustness analysis failed ({type(err).__name__}: {err}); report written without it")
+            if stale.exists():
+                stale.unlink()
     elif stale.exists():
         stale.unlink()  # never show robustness results from an earlier run next to new plans
     path = write_report(alerts=alerts, sensitivity=sens)
@@ -56,7 +62,8 @@ def _run_sensitivity(n: int) -> dict:
     state = load_squad_state(config.MANAGER_ID, bootstrap=snap.bootstrap)
     proj = apply_ensemble(project(snap, horizon=11), snap)
     r = run_sensitivity(proj, state, snap.bootstrap, horizon=5, n=n)
-    out = {"n": r.n, "in_freq": r.in_freq.to_dict(), "out_freq": r.out_freq.to_dict(),
+    out = {"n": r.n, "n_requested": r.n_requested, "n_failed": r.n_failed, "failures": r.failures or [],
+           "in_freq": r.in_freq.to_dict(), "out_freq": r.out_freq.to_dict(),
            "captain_freq": r.captain_freq.to_dict(), "moves": r.move_freq.to_dict(orient="records")}
     (config.PROCESSED_DIR / "latest" / "sensitivity.json").write_text(json.dumps(out, indent=2))
     return out
@@ -100,6 +107,7 @@ def main(argv=None) -> int:
     r.add_argument("--force", action="store_true", help="bypass HTTP cache")
     r.add_argument("--serial", action="store_true", help="solve sequentially")
     r.add_argument("--sensitivity", type=int, default=0, help="number of perturbed re-solves (0 = skip)")
+    r.add_argument("--no-chip-schedule", action="store_true", help="skip the fixed-week chip schedule search (~5 min)")
     r.set_defaults(func=cmd_run)
     sub.add_parser("report").set_defaults(func=cmd_report)
     sub.add_parser("alerts").set_defaults(func=cmd_alerts)

@@ -103,12 +103,33 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
                     chip_lines.append(f"- {k.replace('chips_', '').upper()}: solve did not converge in the time limit - indicative only")
                 else:
                     chip_lines.append(f"- {k.replace('chips_', '').upper()}: best timing {used} ({gain:+.1f} vs no chips)")
+        fh_weeks = summary.get("free_hit_scan") or []
+        if fh_weeks:
+            best = max(fh_weeks, key=lambda w: w["gain"])
+            chip_lines.append(f"- FH: best week GW{best['gw']} ({best['gain']:+.1f} vs keeping the squad; single-week solves, "
+                              f"range {min(w['gain'] for w in fh_weeks):+.1f} to {best['gain']:+.1f})")
         if chip_lines:
             lines += ["**Chip timing (undiscounted, to GW19 when first-half chips expire; solver gap up to 1%, so "
                       "differences under ~6 points are not significant):**", ""] + chip_lines + [""]
+    cs = summary.get("chip_schedule") or {}
+    if cs.get("schedules"):
+        lines += ["## Coordinated chip schedule (all first-half chips used by their expiry)", "",
+                  f"Each chip is pinned to one gameweek per solve, which makes the joint problem solvable "
+                  f"({cs['n_solved']} schedules solved, {cs['n_failed']} failed). Objective gain vs no chips, undiscounted; "
+                  "differences under ~3 points are within solver tolerance and model noise.", "",
+                  "| Schedule | Gain vs no chips | Total xP |", "|---|---|---|"]
+        for s_ in cs["schedules"][:6]:
+            lines.append("| " + " ".join(f"{c.upper()} GW{w}" for c, w in s_["weeks_by_chip"].items()) +
+                         f" | {s_['gain']:+.1f} | {s_['total_xp']:.1f} |")
+        wc_lines = [f"WC GW{w}: {v['gain']:+.1f}" for w, v in sorted(cs.get("best_by_wildcard_week", {}).items(), key=lambda kv: int(kv[0]))]
+        if wc_lines:
+            lines += ["", "Best schedule for each Wildcard week: " + "; ".join(wc_lines)]
+        lines.append("")
     if sensitivity:
-        lines += ["## Robustness (perturbed re-solves)", "",
-                  f"{sensitivity['n']} re-solves with projection noise; share of solves containing each move:", ""]
+        failed = sensitivity.get("n_failed", 0)
+        note = f" ({failed} of {sensitivity.get('n_requested', sensitivity['n'] + failed)} timed out and are excluded)" if failed else ""
+        lines += ["## Robustness (perturbed re-solves of the 5-GW plan)", "",
+                  f"{sensitivity['n']} re-solves with projection noise{note}; share of solves containing each move:", ""]
         for k, v in list(sensitivity["in_freq"].items())[:8]:
             lines.append(f"- buy {k}: {v:.0%}")
         for k, v in list(sensitivity["out_freq"].items())[:6]:

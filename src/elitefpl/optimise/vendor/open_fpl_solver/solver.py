@@ -496,7 +496,10 @@ def solve_multi_period_fpl(data, options):
     ## Free transfer constraints
     # Next week's FTs before clamping: what's left after this week's transfers, plus the 1 earned.
     # A wildcard or free hit cancels that gain out, so the FT count carries over unchanged.
-    raw_gw_ft = {w: fts[w] - transfer_count[w] + 1 - use_wc[w] - use_fh[w] for w in gws}
+    # elite-fpl option ``wc_gains_ft``: if True a Wildcard week still earns the usual +1 (only Free Hit cancels it). The default
+    # (upstream) reading is that both chips leave the banked count unchanged; the official pages do not state which applies.
+    wc_cancel = 0 if options.get("wc_gains_ft") else 1
+    raw_gw_ft = {w: fts[w] - transfer_count[w] + 1 - wc_cancel * use_wc[w] - use_fh[w] for w in gws}
     # Big-M only has to dominate the FT range, which is 0-5 plus transfers already made in current gw.
     big_m = 20
 
