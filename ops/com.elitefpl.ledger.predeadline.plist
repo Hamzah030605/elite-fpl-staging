@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- OPT-IN, NOT INSTALLED. Heavy job (20-40 min of CPU per gameweek). Install with:
+     cp ops/com.elitefpl.ledger.predeadline.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.elitefpl.ledger.predeadline.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.ledger.predeadline</string>
+  <key>ProgramArguments</key><array><string>/Users/malikyousufadem/elite-fpl-staging-2/.venv/bin/python</string><string>-m</string><string>elitefpl.cli</string><string>predeadline</string></array>
+  <key>WorkingDirectory</key><string>/Users/malikyousufadem/elite-fpl-staging-2</string>
+  <key>EnvironmentVariables</key><dict><key>ELITEFPL_LEDGER_DIR</key><string>/Users/malikyousufadem/elite-fpl-ledger</string><key>PYTHONWARNINGS</key><string>ignore</string></dict>
+  <key>StartCalendarInterval</key><array><dict><key>Minute</key><integer>20</integer></dict></array>
+  <key>RunAtLoad</key><false/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-predeadline.out</string>
+  <key>StandardErrorPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-predeadline.err</string>
+</dict></plist>

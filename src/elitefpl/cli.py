@@ -97,6 +97,66 @@ def cmd_dashboard(args) -> int:
     return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port)])
 
 
+def cmd_snapshot(args) -> int:
+    """Idempotent scheduled snapshot: news, availability, prices, fixtures, squad state; deadline-time snapshots near a deadline."""
+    from elitefpl.forward.ledger import snapshot_job
+
+    res = snapshot_job(watch_only=args.deadline_watch)
+    print(json.dumps(res, default=str))
+    return 1 if "error" in res else 0
+
+
+def cmd_shadow(args) -> int:
+    from elitefpl.forward import shadow
+
+    if args.action == "run":
+        res = shadow.run_shadow(only=tuple(args.only.split(",")))
+        print(json.dumps({k: v for k, v in res.items() if k != "staging_provenance"}, indent=2, default=str))
+        return 0 if all(s["returncode"] == 0 for s in res["sides"].values()) else 1
+    if args.action == "score":
+        print(json.dumps(shadow.score_shadow(args.event), indent=2, default=str))
+        print(json.dumps(shadow.cumulative(), indent=2, default=str))
+        return 0
+    print(json.dumps(shadow.cumulative(), indent=2, default=str))
+    return 0
+
+
+def cmd_candidates(args) -> int:
+    from elitefpl.forward import candidates
+
+    if args.action == "run":
+        print(json.dumps(candidates.run_candidates(), indent=2, default=str))
+    elif args.action == "score":
+        print(json.dumps(candidates.score_candidates(args.event), indent=2, default=str))
+        print(json.dumps(candidates.cumulative_candidates(), indent=2, default=str))
+    else:
+        print(json.dumps(candidates.cumulative_candidates(), indent=2, default=str))
+    return 0
+
+
+def cmd_predeadline(args) -> int:
+    from elitefpl.forward.predeadline import run_if_due
+
+    res = run_if_due()
+    print(json.dumps(res, default=str))
+    return 1 if "error" in res else 0
+
+
+def cmd_ledger(args) -> int:
+    from elitefpl.forward.ledger import list_runs, read_health, score_event, storage_report, verify_ledger
+
+    if args.verify:
+        print(json.dumps(verify_ledger(), indent=2))
+    elif args.health:
+        print(json.dumps({**read_health(), "storage": storage_report()}, indent=2, default=str))
+    elif args.event:
+        print(json.dumps(score_event(args.event), indent=2))
+    else:
+        for r in list_runs():
+            print(r)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="elitefpl")
     p.add_argument("-v", "--verbose", action="store_true")
@@ -115,6 +175,24 @@ def main(argv=None) -> int:
     b.add_argument("--seasons", nargs="*", default=None)
     b.add_argument("--quick", action="store_true")
     b.set_defaults(func=cmd_backtest)
+    sh = sub.add_parser("shadow", help="run production and staging side by side from one frozen information set; score and compare")
+    sh.add_argument("action", choices=["run", "score", "report"])
+    sh.add_argument("--event", type=int, default=0)
+    sh.add_argument("--only", default="production,staging")
+    sh.set_defaults(func=cmd_shadow)
+    sub.add_parser("predeadline", help="opt-in: shadow run + candidate archive when the next deadline is 3-8 hours away (idempotent)").set_defaults(func=cmd_predeadline)
+    cd = sub.add_parser("candidates", help="archive the Stage 2 candidate forecasts for the next gameweek (forecasts only); score them later")
+    cd.add_argument("action", choices=["run", "score", "report"])
+    cd.add_argument("--event", type=int, default=0)
+    cd.set_defaults(func=cmd_candidates)
+    sn = sub.add_parser("snapshot", help="archive news/prices/fixtures/squad state to the forward-test ledger (schedulable)")
+    sn.add_argument("--deadline-watch", action="store_true", help="cheap 5-minute check; captures only within 20 minutes of a deadline")
+    sn.set_defaults(func=cmd_snapshot)
+    lg = sub.add_parser("ledger", help="list archived runs, or score one finished gameweek")
+    lg.add_argument("--event", type=int, default=0)
+    lg.add_argument("--verify", action="store_true", help="re-hash all archives against their manifests")
+    lg.add_argument("--health", action="store_true", help="last success/failure and storage report")
+    lg.set_defaults(func=cmd_ledger)
     d = sub.add_parser("dashboard")
     d.add_argument("--port", type=int, default=8501)
     d.set_defaults(func=cmd_dashboard)

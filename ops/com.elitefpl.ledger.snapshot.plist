@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.ledger.snapshot</string>
+  <key>ProgramArguments</key><array><string>/Users/malikyousufadem/elite-fpl-staging-2/.venv/bin/python</string><string>-m</string><string>elitefpl.cli</string><string>snapshot</string></array>
+  <key>WorkingDirectory</key><string>/Users/malikyousufadem/elite-fpl-staging-2</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>ELITEFPL_LEDGER_DIR</key><string>/Users/malikyousufadem/elite-fpl-ledger</string>
+    <key>PYTHONWARNINGS</key><string>ignore</string>
+  </dict>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Minute</key><integer>5</integer></dict>
+  </array>
+  <key>RunAtLoad</key><false/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-snapshot.out</string>
+  <key>StandardErrorPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-snapshot.err</string>
+</dict></plist>
