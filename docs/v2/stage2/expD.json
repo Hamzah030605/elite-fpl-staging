@@ -1,0 +1,2147 @@
+{
+  "split": "both",
+  "rows": 205908,
+  "models": [
+    "ensemble",
+    "ridge",
+    "structural",
+    "A3_ref",
+    "D4_stacked",
+    "ens_A3_ref",
+    "ens_D4_stacked"
+  ],
+  "control": "ensemble",
+  "classification": {
+    "dev": {
+      "rows": 143698,
+      "gameweeks": 84,
+      "models": [
+        {
+          "model": "D0_structural",
+          "n": 143698,
+          "logloss": 1.0804125746847306,
+          "brier": 0.5510627592018336,
+          "rps": 0.19819682610526854,
+          "mae_min": 27.14379580731459,
+          "ece_p60": 0.10168076959834006,
+          "ece_absent": 0.09038083165117804
+        },
+        {
+          "model": "D1_logit",
+          "n": 143698,
+          "logloss": 0.8553250119839446,
+          "logloss_minus_structural": -0.225087562700786,
+          "logloss_ci95": [
+            -0.2439725907369584,
+            -0.20711016202319768
+          ],
+          "brier": 0.5005849481913279,
+          "brier_minus_structural": -0.050477811010505635,
+          "brier_ci95": [
+            -0.054365417815229126,
+            -0.04660613410556744
+          ],
+          "rps": 0.17641728672109444,
+          "rps_minus_structural": -0.021779539384174096,
+          "rps_ci95": [
+            -0.023659114388618757,
+            -0.019907813084670736
+          ],
+          "mae_min": 28.335152385280967,
+          "mae_min_minus_structural": 1.1913565779663777,
+          "mae_min_ci95": [
+            1.0125993880272957,
+            1.3667915841708873
+          ],
+          "ece_p60": 0.013740919625294888,
+          "ece_absent": 0.010814026835776773
+        },
+        {
+          "model": "D2_boosted",
+          "n": 143698,
+          "logloss": 0.856383370114897,
+          "logloss_minus_structural": -0.22402920456983366,
+          "logloss_ci95": [
+            -0.2429280706630927,
+            -0.20649789093635293
+          ],
+          "brier": 0.5019464733038376,
+          "brier_minus_structural": -0.04911628589799599,
+          "brier_ci95": [
+            -0.05377856312278275,
+            -0.04458510306359272
+          ],
+          "rps": 0.17700403740101195,
+          "rps_minus_structural": -0.021192788704256588,
+          "rps_ci95": [
+            -0.0233384058472489,
+            -0.01914257789426982
+          ],
+          "mae_min": 28.213501257465186,
+          "mae_min_minus_structural": 1.0697054501505967,
+          "mae_min_ci95": [
+            0.8645410044184125,
+            1.2747859265717487
+          ],
+          "ece_p60": 0.014067329298186203,
+          "ece_absent": 0.01615701652719753
+        },
+        {
+          "model": "D3_boosted_susp",
+          "n": 143698,
+          "logloss": 0.8568583756561063,
+          "logloss_minus_structural": -0.22355419902862428,
+          "logloss_ci95": [
+            -0.24287809634052382,
+            -0.20560706821972807
+          ],
+          "brier": 0.5022519851071802,
+          "brier_minus_structural": -0.0488107740946534,
+          "brier_ci95": [
+            -0.05374344115899139,
+            -0.04412302899419264
+          ],
+          "rps": 0.1770511348349569,
+          "rps_minus_structural": -0.02114569127031163,
+          "rps_ci95": [
+            -0.023383457446794105,
+            -0.019027551971499745
+          ],
+          "mae_min": 28.217278465196692,
+          "mae_min_minus_structural": 1.0734826578821028,
+          "mae_min_ci95": [
+            0.8616070226177326,
+            1.2853022930215419
+          ],
+          "ece_p60": 0.014629966162307105,
+          "ece_absent": 0.017507705096671298
+        }
+      ],
+      "suspension_diagnostics": {
+        "susp_red": {
+          "flagged_rows": 618,
+          "share_actually_absent": 0.4935275080906149,
+          "share_absent_unflagged": 0.27573385518591,
+          "structural_mean_p_absent_on_flagged": 0.1570667091197002
+        },
+        "susp_yellow": {
+          "flagged_rows": 113,
+          "share_actually_absent": 0.9911504424778761,
+          "share_absent_unflagged": 0.2761082285754083,
+          "structural_mean_p_absent_on_flagged": 0.07632072963106938
+        }
+      }
+    },
+    "holdout": {
+      "rows": 44772,
+      "gameweeks": 29,
+      "models": [
+        {
+          "model": "D0_structural",
+          "n": 44772,
+          "logloss": 1.0501838167059765,
+          "brier": 0.5450067649023043,
+          "rps": 0.19358882110468648,
+          "mae_min": 26.783709069258112,
+          "ece_p60": 0.09487698028965802,
+          "ece_absent": 0.0854826499234962
+        },
+        {
+          "model": "D1_logit",
+          "n": 44772,
+          "logloss": 0.8470773172084175,
+          "logloss_minus_structural": -0.203106499497559,
+          "logloss_ci95": [
+            -0.24154710952541444,
+            -0.16669448346832932
+          ],
+          "brier": 0.4948509156789973,
+          "brier_minus_structural": -0.05015584922330696,
+          "brier_ci95": [
+            -0.05655667584165578,
+            -0.04403783591258268
+          ],
+          "rps": 0.1724172025848562,
+          "rps_minus_structural": -0.021171618519830265,
+          "rps_ci95": [
+            -0.024812448525157255,
+            -0.01804058746372341
+          ],
+          "mae_min": 27.95393297200993,
+          "mae_min_minus_structural": 1.1702239027518182,
+          "mae_min_ci95": [
+            0.7863081367137882,
+            1.5179806748521156
+          ],
+          "ece_p60": 0.01022968469633748,
+          "ece_absent": 0.005073874573449284
+        },
+        {
+          "model": "D2_boosted",
+          "n": 44772,
+          "logloss": 0.8341923602659094,
+          "logloss_minus_structural": -0.21599145644006712,
+          "logloss_ci95": [
+            -0.25548753956795517,
+            -0.17819002330704284
+          ],
+          "brier": 0.48813278185261044,
+          "brier_minus_structural": -0.05687398304969382,
+          "brier_ci95": [
+            -0.06326019971508891,
+            -0.050452574516083835
+          ],
+          "rps": 0.1693941004290565,
+          "rps_minus_structural": -0.02419472067562997,
+          "rps_ci95": [
+            -0.027583777191221483,
+            -0.02107064500215882
+          ],
+          "mae_min": 27.426670646063826,
+          "mae_min_minus_structural": 0.642961576805714,
+          "mae_min_ci95": [
+            0.25502051868518183,
+            1.0082988428857749
+          ],
+          "ece_p60": 0.00966774184566932,
+          "ece_absent": 0.008486047864252772
+        },
+        {
+          "model": "D3_boosted_susp",
+          "n": 44772,
+          "logloss": 0.8316707418992556,
+          "logloss_minus_structural": -0.2185130748067209,
+          "logloss_ci95": [
+            -0.25787643007591116,
+            -0.1807632080756135
+          ],
+          "brier": 0.48641103423427823,
+          "brier_minus_structural": -0.058595730668026036,
+          "brier_ci95": [
+            -0.06488917435677112,
+            -0.0523797370477352
+          ],
+          "rps": 0.1687177222702003,
+          "rps_minus_structural": -0.024871098834486183,
+          "rps_ci95": [
+            -0.028250063378749354,
+            -0.021680996381861033
+          ],
+          "mae_min": 27.35429028406819,
+          "mae_min_minus_structural": 0.5705812148100762,
+          "mae_min_ci95": [
+            0.18075710145455934,
+            0.9348645920290757
+          ],
+          "ece_p60": 0.01274407061777556,
+          "ece_absent": 0.009162741640340874
+        }
+      ],
+      "suspension_diagnostics": {
+        "susp_red": {
+          "flagged_rows": 234,
+          "share_actually_absent": 0.5256410256410257,
+          "share_absent_unflagged": 0.2719924558803718,
+          "structural_mean_p_absent_on_flagged": 0.1493504498049411
+        },
+        "susp_yellow": {
+          "flagged_rows": 10,
+          "share_actually_absent": 0.8,
+          "share_absent_unflagged": 0.2732004825521648,
+          "structural_mean_p_absent_on_flagged": 0.09461347306908854
+        }
+      }
+    }
+  },
+  "downstream_dev": {
+    "accuracy_1gw": [
+      {
+        "model": "ensemble",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.705334,
+        "mae": 1.792225,
+        "bias": 0.076238,
+        "spearman": 0.458954,
+        "rmse_minus_control": null,
+        "rmse_diff_ci95": null
+      },
+      {
+        "model": "ridge",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.720755,
+        "mae": 1.795948,
+        "bias": 0.100732,
+        "spearman": 0.461015,
+        "rmse_minus_control": 0.015421,
+        "rmse_diff_ci95": [
+          0.009399,
+          0.021378
+        ]
+      },
+      {
+        "model": "structural",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.723171,
+        "mae": 1.810375,
+        "bias": 0.051745,
+        "spearman": 0.436107,
+        "rmse_minus_control": 0.017838,
+        "rmse_diff_ci95": [
+          0.012858,
+          0.02283
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.71119,
+        "mae": 1.794189,
+        "bias": 0.102311,
+        "spearman": 0.451038,
+        "rmse_minus_control": 0.005856,
+        "rmse_diff_ci95": [
+          -0.00183,
+          0.014429
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.697401,
+        "mae": 1.788655,
+        "bias": 0.075025,
+        "spearman": 0.472304,
+        "rmse_minus_control": -0.007933,
+        "rmse_diff_ci95": [
+          -0.016912,
+          0.001576
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.706017,
+        "mae": 1.792961,
+        "bias": 0.077028,
+        "spearman": 0.450509,
+        "rmse_minus_control": 0.000683,
+        "rmse_diff_ci95": [
+          -0.003662,
+          0.005473
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "n": 31522,
+        "gameweeks": 84,
+        "rmse": 2.697607,
+        "mae": 1.788363,
+        "bias": 0.063385,
+        "spearman": 0.462547,
+        "rmse_minus_control": -0.007727,
+        "rmse_diff_ci95": [
+          -0.012275,
+          -0.002886
+        ]
+      }
+    ],
+    "accuracy_3gw_sum": [
+      {
+        "model": "ensemble",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.326953,
+        "mae": 3.942025,
+        "bias": 0.095332,
+        "spearman": 0.509424,
+        "rmse_minus_control": null,
+        "rmse_diff_ci95": null
+      },
+      {
+        "model": "ridge",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.338591,
+        "mae": 3.954843,
+        "bias": 0.170536,
+        "spearman": 0.517656,
+        "rmse_minus_control": 0.011638,
+        "rmse_diff_ci95": [
+          -0.000727,
+          0.023692
+        ]
+      },
+      {
+        "model": "structural",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.426963,
+        "mae": 4.0095,
+        "bias": 0.020128,
+        "spearman": 0.481612,
+        "rmse_minus_control": 0.10001,
+        "rmse_diff_ci95": [
+          0.089336,
+          0.11065
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.348662,
+        "mae": 3.958205,
+        "bias": 0.17273,
+        "spearman": 0.50479,
+        "rmse_minus_control": 0.021709,
+        "rmse_diff_ci95": [
+          0.002948,
+          0.043096
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.311694,
+        "mae": 3.925851,
+        "bias": 0.151761,
+        "spearman": 0.52007,
+        "rmse_minus_control": -0.015259,
+        "rmse_diff_ci95": [
+          -0.039759,
+          0.010484
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.344932,
+        "mae": 3.951175,
+        "bias": 0.096429,
+        "spearman": 0.500958,
+        "rmse_minus_control": 0.017979,
+        "rmse_diff_ci95": [
+          0.008813,
+          0.027913
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "n": 30027,
+        "gameweeks": 80,
+        "rmse": 5.320133,
+        "mae": 3.931142,
+        "bias": 0.085945,
+        "spearman": 0.510228,
+        "rmse_minus_control": -0.00682,
+        "rmse_diff_ci95": [
+          -0.018062,
+          0.004756
+        ]
+      }
+    ],
+    "topn_calibration": [
+      {
+        "model": "ensemble",
+        "group": "top5",
+        "forecast": 5.761722,
+        "actual": 6.302381,
+        "bias_actual_minus_forecast": 0.540659,
+        "ci95": [
+          0.048519,
+          1.016522
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ensemble",
+        "group": "top10",
+        "forecast": 5.163507,
+        "actual": 5.5,
+        "bias_actual_minus_forecast": 0.336493,
+        "ci95": [
+          -0.003092,
+          0.673881
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ensemble",
+        "group": "top20",
+        "forecast": 4.621498,
+        "actual": 4.932738,
+        "bias_actual_minus_forecast": 0.31124,
+        "ci95": [
+          0.078278,
+          0.548745
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ensemble",
+        "group": "top50",
+        "forecast": 3.955938,
+        "actual": 4.186905,
+        "bias_actual_minus_forecast": 0.230966,
+        "ci95": [
+          0.095862,
+          0.35745
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ensemble",
+        "group": "price>=10",
+        "forecast": 5.56451,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.065503,
+        "ci95": [
+          -0.714807,
+          0.606102
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ridge",
+        "group": "top5",
+        "forecast": 5.824828,
+        "actual": 5.666667,
+        "bias_actual_minus_forecast": -0.158161,
+        "ci95": [
+          -0.656055,
+          0.322004
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ridge",
+        "group": "top10",
+        "forecast": 5.175829,
+        "actual": 5.310714,
+        "bias_actual_minus_forecast": 0.134885,
+        "ci95": [
+          -0.196674,
+          0.462297
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ridge",
+        "group": "top20",
+        "forecast": 4.591876,
+        "actual": 4.738095,
+        "bias_actual_minus_forecast": 0.146219,
+        "ci95": [
+          -0.084038,
+          0.383825
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ridge",
+        "group": "top50",
+        "forecast": 3.896983,
+        "actual": 4.076667,
+        "bias_actual_minus_forecast": 0.179683,
+        "ci95": [
+          0.046261,
+          0.309823
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ridge",
+        "group": "price>=10",
+        "forecast": 5.887877,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.38887,
+        "ci95": [
+          -1.05422,
+          0.296331
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "structural",
+        "group": "top5",
+        "forecast": 5.91361,
+        "actual": 6.135714,
+        "bias_actual_minus_forecast": 0.222104,
+        "ci95": [
+          -0.26912,
+          0.709146
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "structural",
+        "group": "top10",
+        "forecast": 5.356649,
+        "actual": 5.54881,
+        "bias_actual_minus_forecast": 0.19216,
+        "ci95": [
+          -0.18602,
+          0.575614
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "structural",
+        "group": "top20",
+        "forecast": 4.826857,
+        "actual": 4.757143,
+        "bias_actual_minus_forecast": -0.069714,
+        "ci95": [
+          -0.316786,
+          0.180535
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "structural",
+        "group": "top50",
+        "forecast": 4.150849,
+        "actual": 4.095238,
+        "bias_actual_minus_forecast": -0.055611,
+        "ci95": [
+          -0.19413,
+          0.078298
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "structural",
+        "group": "price>=10",
+        "forecast": 5.241143,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": 0.257865,
+        "ci95": [
+          -0.394833,
+          0.934541
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "A3_ref",
+        "group": "top5",
+        "forecast": 6.185244,
+        "actual": 6.095238,
+        "bias_actual_minus_forecast": -0.090006,
+        "ci95": [
+          -0.560113,
+          0.364588
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "A3_ref",
+        "group": "top10",
+        "forecast": 5.522207,
+        "actual": 5.461905,
+        "bias_actual_minus_forecast": -0.060302,
+        "ci95": [
+          -0.383412,
+          0.246285
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "A3_ref",
+        "group": "top20",
+        "forecast": 4.897821,
+        "actual": 4.914881,
+        "bias_actual_minus_forecast": 0.01706,
+        "ci95": [
+          -0.221349,
+          0.249628
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "A3_ref",
+        "group": "top50",
+        "forecast": 4.119015,
+        "actual": 4.186667,
+        "bias_actual_minus_forecast": 0.067652,
+        "ci95": [
+          -0.075857,
+          0.203349
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "A3_ref",
+        "group": "price>=10",
+        "forecast": 5.962576,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.463568,
+        "ci95": [
+          -1.128109,
+          0.210407
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top5",
+        "forecast": 6.143325,
+        "actual": 6.114286,
+        "bias_actual_minus_forecast": -0.029039,
+        "ci95": [
+          -0.471801,
+          0.424177
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top10",
+        "forecast": 5.509711,
+        "actual": 5.464286,
+        "bias_actual_minus_forecast": -0.045426,
+        "ci95": [
+          -0.362464,
+          0.257966
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top20",
+        "forecast": 4.903142,
+        "actual": 4.960119,
+        "bias_actual_minus_forecast": 0.056977,
+        "ci95": [
+          -0.177704,
+          0.290236
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top50",
+        "forecast": 4.140052,
+        "actual": 4.215952,
+        "bias_actual_minus_forecast": 0.0759,
+        "ci95": [
+          -0.065678,
+          0.214674
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "D4_stacked",
+        "group": "price>=10",
+        "forecast": 5.93079,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.431782,
+        "ci95": [
+          -1.094921,
+          0.245689
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top5",
+        "forecast": 5.996642,
+        "actual": 6.257143,
+        "bias_actual_minus_forecast": 0.260501,
+        "ci95": [
+          -0.201494,
+          0.711727
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top10",
+        "forecast": 5.387551,
+        "actual": 5.37381,
+        "bias_actual_minus_forecast": -0.013741,
+        "ci95": [
+          -0.357865,
+          0.32244
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top20",
+        "forecast": 4.818202,
+        "actual": 4.864286,
+        "bias_actual_minus_forecast": 0.046083,
+        "ci95": [
+          -0.217659,
+          0.302366
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top50",
+        "forecast": 4.099154,
+        "actual": 4.185,
+        "bias_actual_minus_forecast": 0.085846,
+        "ci95": [
+          -0.061291,
+          0.226262
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "price>=10",
+        "forecast": 5.60186,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.102852,
+        "ci95": [
+          -0.75502,
+          0.57069
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top5",
+        "forecast": 5.970383,
+        "actual": 6.190476,
+        "bias_actual_minus_forecast": 0.220093,
+        "ci95": [
+          -0.24126,
+          0.675744
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top10",
+        "forecast": 5.376111,
+        "actual": 5.407143,
+        "bias_actual_minus_forecast": 0.031032,
+        "ci95": [
+          -0.307002,
+          0.35821
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top20",
+        "forecast": 4.814932,
+        "actual": 4.917857,
+        "bias_actual_minus_forecast": 0.102925,
+        "ci95": [
+          -0.153929,
+          0.356078
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top50",
+        "forecast": 4.105111,
+        "actual": 4.220238,
+        "bias_actual_minus_forecast": 0.115127,
+        "ci95": [
+          -0.032548,
+          0.25318
+        ],
+        "gameweeks": 84
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "price>=10",
+        "forecast": 5.585967,
+        "actual": 5.499008,
+        "bias_actual_minus_forecast": -0.086959,
+        "ci95": [
+          -0.739559,
+          0.588472
+        ],
+        "gameweeks": 84
+      }
+    ],
+    "captaincy_selected20": [
+      {
+        "model": "ensemble",
+        "gameweeks": 84,
+        "mean_pts": 7.130952,
+        "regret_vs_pool_oracle": 7.535714,
+        "hit1": 0.214286,
+        "hit3": 0.357143,
+        "mean_rank_corr": 0.313853,
+        "hauls_ge10": 23,
+        "blanks_le2": 26,
+        "minus_control": null,
+        "ci95": null,
+        "power_effective_n": null,
+        "power_mde_80pct_power": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 84,
+        "mean_pts": 7.035714,
+        "regret_vs_pool_oracle": 7.630952,
+        "hit1": 0.22619,
+        "hit3": 0.321429,
+        "mean_rank_corr": 0.274806,
+        "hauls_ge10": 22,
+        "blanks_le2": 31,
+        "minus_control": -0.095238,
+        "ci95": [
+          -1.083333,
+          0.797619
+        ],
+        "power_effective_n": 47.452013,
+        "power_mde_80pct_power": 1.549794
+      },
+      {
+        "model": "structural",
+        "gameweeks": 84,
+        "mean_pts": 7.047619,
+        "regret_vs_pool_oracle": 7.619048,
+        "hit1": 0.178571,
+        "hit3": 0.357143,
+        "mean_rank_corr": 0.31093,
+        "hauls_ge10": 23,
+        "blanks_le2": 24,
+        "minus_control": -0.083333,
+        "ci95": [
+          -0.761905,
+          0.547619
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.942113
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 7.238095,
+        "regret_vs_pool_oracle": 7.428571,
+        "hit1": 0.214286,
+        "hit3": 0.380952,
+        "mean_rank_corr": 0.307344,
+        "hauls_ge10": 26,
+        "blanks_le2": 26,
+        "minus_control": 0.107143,
+        "ci95": [
+          -0.547619,
+          0.797619
+        ],
+        "power_effective_n": 53.921653,
+        "power_mde_80pct_power": 1.139225
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 7.25,
+        "regret_vs_pool_oracle": 7.416667,
+        "hit1": 0.202381,
+        "hit3": 0.380952,
+        "mean_rank_corr": 0.316731,
+        "hauls_ge10": 26,
+        "blanks_le2": 26,
+        "minus_control": 0.119048,
+        "ci95": [
+          -0.535714,
+          0.809524
+        ],
+        "power_effective_n": 55.095727,
+        "power_mde_80pct_power": 1.12761
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 7.5,
+        "regret_vs_pool_oracle": 7.166667,
+        "hit1": 0.202381,
+        "hit3": 0.416667,
+        "mean_rank_corr": 0.32094,
+        "hauls_ge10": 27,
+        "blanks_le2": 22,
+        "minus_control": 0.369048,
+        "ci95": [
+          -0.107143,
+          0.928571
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.785129
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 7.511905,
+        "regret_vs_pool_oracle": 7.154762,
+        "hit1": 0.214286,
+        "hit3": 0.416667,
+        "mean_rank_corr": 0.324542,
+        "hauls_ge10": 27,
+        "blanks_le2": 22,
+        "minus_control": 0.380952,
+        "ci95": [
+          -0.095238,
+          0.928869
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.783873
+      }
+    ],
+    "captaincy_union": [
+      {
+        "model": "ensemble",
+        "gameweeks": 84,
+        "mean_pts": 7.130952,
+        "regret_vs_pool_oracle": 7.285714,
+        "hit1": 0.202381,
+        "hit3": 0.428571,
+        "mean_rank_corr": 0.271603,
+        "hauls_ge10": 23,
+        "blanks_le2": 26,
+        "minus_control": null,
+        "ci95": null,
+        "power_effective_n": null,
+        "power_mde_80pct_power": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 84,
+        "mean_pts": 7.035714,
+        "regret_vs_pool_oracle": 7.380952,
+        "hit1": 0.22619,
+        "hit3": 0.392857,
+        "mean_rank_corr": 0.222535,
+        "hauls_ge10": 22,
+        "blanks_le2": 31,
+        "minus_control": -0.095238,
+        "ci95": [
+          -1.083333,
+          0.797619
+        ],
+        "power_effective_n": 47.452013,
+        "power_mde_80pct_power": 1.549794
+      },
+      {
+        "model": "structural",
+        "gameweeks": 84,
+        "mean_pts": 7.0,
+        "regret_vs_pool_oracle": 7.416667,
+        "hit1": 0.166667,
+        "hit3": 0.440476,
+        "mean_rank_corr": 0.264604,
+        "hauls_ge10": 23,
+        "blanks_le2": 25,
+        "minus_control": -0.130952,
+        "ci95": [
+          -0.797619,
+          0.5
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.941601
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 7.238095,
+        "regret_vs_pool_oracle": 7.178571,
+        "hit1": 0.202381,
+        "hit3": 0.440476,
+        "mean_rank_corr": 0.258286,
+        "hauls_ge10": 26,
+        "blanks_le2": 26,
+        "minus_control": 0.107143,
+        "ci95": [
+          -0.547619,
+          0.797619
+        ],
+        "power_effective_n": 53.921653,
+        "power_mde_80pct_power": 1.139225
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 7.25,
+        "regret_vs_pool_oracle": 7.166667,
+        "hit1": 0.190476,
+        "hit3": 0.440476,
+        "mean_rank_corr": 0.265839,
+        "hauls_ge10": 26,
+        "blanks_le2": 26,
+        "minus_control": 0.119048,
+        "ci95": [
+          -0.535714,
+          0.809524
+        ],
+        "power_effective_n": 55.095727,
+        "power_mde_80pct_power": 1.12761
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 7.428571,
+        "regret_vs_pool_oracle": 6.988095,
+        "hit1": 0.190476,
+        "hit3": 0.464286,
+        "mean_rank_corr": 0.272506,
+        "hauls_ge10": 27,
+        "blanks_le2": 23,
+        "minus_control": 0.297619,
+        "ci95": [
+          -0.178571,
+          0.845536
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.779372
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 7.511905,
+        "regret_vs_pool_oracle": 6.904762,
+        "hit1": 0.214286,
+        "hit3": 0.47619,
+        "mean_rank_corr": 0.272718,
+        "hauls_ge10": 27,
+        "blanks_le2": 22,
+        "minus_control": 0.380952,
+        "ci95": [
+          -0.095238,
+          0.928869
+        ],
+        "power_effective_n": 84.0,
+        "power_mde_80pct_power": 0.783873
+      }
+    ],
+    "lineup_template_squad": [
+      {
+        "model": "ensemble",
+        "gameweeks": 84,
+        "mean_pts": 61.988095,
+        "regret_vs_hindsight": 12.797619,
+        "minus_control": null,
+        "ci95": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 84,
+        "mean_pts": 61.571429,
+        "regret_vs_hindsight": 13.214286,
+        "minus_control": -0.416667,
+        "ci95": [
+          -1.690476,
+          0.809524
+        ]
+      },
+      {
+        "model": "structural",
+        "gameweeks": 84,
+        "mean_pts": 61.952381,
+        "regret_vs_hindsight": 12.833333,
+        "minus_control": -0.035714,
+        "ci95": [
+          -0.916964,
+          0.797619
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 61.857143,
+        "regret_vs_hindsight": 12.928571,
+        "minus_control": -0.130952,
+        "ci95": [
+          -1.024107,
+          0.702679
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 61.869048,
+        "regret_vs_hindsight": 12.916667,
+        "minus_control": -0.119048,
+        "ci95": [
+          -1.154762,
+          0.880952
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 84,
+        "mean_pts": 62.547619,
+        "regret_vs_hindsight": 12.238095,
+        "minus_control": 0.559524,
+        "ci95": [
+          -0.142857,
+          1.261905
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 84,
+        "mean_pts": 62.47619,
+        "regret_vs_hindsight": 12.309524,
+        "minus_control": 0.488095,
+        "ci95": [
+          -0.261905,
+          1.22619
+        ]
+      }
+    ],
+    "seconds": 2.9
+  },
+  "downstream_holdout": {
+    "accuracy_1gw": [
+      {
+        "model": "ensemble",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.716564,
+        "mae": 1.866686,
+        "bias": 0.121855,
+        "spearman": 0.450992,
+        "rmse_minus_control": null,
+        "rmse_diff_ci95": null
+      },
+      {
+        "model": "ridge",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.72443,
+        "mae": 1.871296,
+        "bias": 0.140867,
+        "spearman": 0.458124,
+        "rmse_minus_control": 0.007867,
+        "rmse_diff_ci95": [
+          -0.001918,
+          0.017655
+        ]
+      },
+      {
+        "model": "structural",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.738721,
+        "mae": 1.883712,
+        "bias": 0.102844,
+        "spearman": 0.425093,
+        "rmse_minus_control": 0.022157,
+        "rmse_diff_ci95": [
+          0.014126,
+          0.030365
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.710897,
+        "mae": 1.872335,
+        "bias": 0.119103,
+        "spearman": 0.453992,
+        "rmse_minus_control": -0.005666,
+        "rmse_diff_ci95": [
+          -0.01477,
+          0.005426
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.67589,
+        "mae": 1.851281,
+        "bias": 0.06443,
+        "spearman": 0.502166,
+        "rmse_minus_control": -0.040674,
+        "rmse_diff_ci95": [
+          -0.049754,
+          -0.03044
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.716494,
+        "mae": 1.870891,
+        "bias": 0.110974,
+        "spearman": 0.444174,
+        "rmse_minus_control": -7e-05,
+        "rmse_diff_ci95": [
+          -0.004756,
+          0.004929
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "n": 10830,
+        "gameweeks": 29,
+        "rmse": 2.695747,
+        "mae": 1.856919,
+        "bias": 0.083637,
+        "spearman": 0.471885,
+        "rmse_minus_control": -0.020816,
+        "rmse_diff_ci95": [
+          -0.025509,
+          -0.016015
+        ]
+      }
+    ],
+    "accuracy_3gw_sum": [
+      {
+        "model": "ensemble",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.322167,
+        "mae": 4.048058,
+        "bias": 0.197315,
+        "spearman": 0.518911,
+        "rmse_minus_control": null,
+        "rmse_diff_ci95": null
+      },
+      {
+        "model": "ridge",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.318264,
+        "mae": 4.063549,
+        "bias": 0.248818,
+        "spearman": 0.528166,
+        "rmse_minus_control": -0.003903,
+        "rmse_diff_ci95": [
+          -0.030508,
+          0.026803
+        ]
+      },
+      {
+        "model": "structural",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.427357,
+        "mae": 4.111425,
+        "bias": 0.145812,
+        "spearman": 0.490672,
+        "rmse_minus_control": 0.10519,
+        "rmse_diff_ci95": [
+          0.081027,
+          0.128831
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.315131,
+        "mae": 4.067219,
+        "bias": 0.183981,
+        "spearman": 0.52298,
+        "rmse_minus_control": -0.007036,
+        "rmse_diff_ci95": [
+          -0.033039,
+          0.026078
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.230071,
+        "mae": 3.997092,
+        "bias": 0.113279,
+        "spearman": 0.552558,
+        "rmse_minus_control": -0.092096,
+        "rmse_diff_ci95": [
+          -0.118241,
+          -0.062185
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.338841,
+        "mae": 4.063724,
+        "bias": 0.164897,
+        "spearman": 0.512453,
+        "rmse_minus_control": 0.016674,
+        "rmse_diff_ci95": [
+          0.007873,
+          0.025794
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "n": 9320,
+        "gameweeks": 25,
+        "rmse": 5.285042,
+        "mae": 4.021034,
+        "bias": 0.129546,
+        "spearman": 0.530675,
+        "rmse_minus_control": -0.037125,
+        "rmse_diff_ci95": [
+          -0.044922,
+          -0.029235
+        ]
+      }
+    ],
+    "topn_calibration": [
+      {
+        "model": "ensemble",
+        "group": "top5",
+        "forecast": 5.259852,
+        "actual": 4.737931,
+        "bias_actual_minus_forecast": -0.521921,
+        "ci95": [
+          -0.988924,
+          -0.043243
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ensemble",
+        "group": "top10",
+        "forecast": 4.877072,
+        "actual": 4.413793,
+        "bias_actual_minus_forecast": -0.463279,
+        "ci95": [
+          -0.831449,
+          -0.09313
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ensemble",
+        "group": "top20",
+        "forecast": 4.500341,
+        "actual": 4.606897,
+        "bias_actual_minus_forecast": 0.106556,
+        "ci95": [
+          -0.157725,
+          0.372408
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ensemble",
+        "group": "top50",
+        "forecast": 3.965772,
+        "actual": 4.229655,
+        "bias_actual_minus_forecast": 0.263884,
+        "ci95": [
+          0.079714,
+          0.440682
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ensemble",
+        "group": "price>=10",
+        "forecast": 5.087394,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.706934,
+        "ci95": [
+          -1.449455,
+          0.100092
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ridge",
+        "group": "top5",
+        "forecast": 5.180705,
+        "actual": 4.386207,
+        "bias_actual_minus_forecast": -0.794498,
+        "ci95": [
+          -1.406093,
+          -0.169709
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ridge",
+        "group": "top10",
+        "forecast": 4.791009,
+        "actual": 4.617241,
+        "bias_actual_minus_forecast": -0.173768,
+        "ci95": [
+          -0.578765,
+          0.249253
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ridge",
+        "group": "top20",
+        "forecast": 4.405271,
+        "actual": 4.593103,
+        "bias_actual_minus_forecast": 0.187832,
+        "ci95": [
+          -0.154888,
+          0.527805
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ridge",
+        "group": "top50",
+        "forecast": 3.87641,
+        "actual": 4.124138,
+        "bias_actual_minus_forecast": 0.247728,
+        "ci95": [
+          0.047326,
+          0.460029
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ridge",
+        "group": "price>=10",
+        "forecast": 5.107529,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.727069,
+        "ci95": [
+          -1.470016,
+          0.08652
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "structural",
+        "group": "top5",
+        "forecast": 5.551587,
+        "actual": 4.675862,
+        "bias_actual_minus_forecast": -0.875725,
+        "ci95": [
+          -1.405391,
+          -0.350655
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "structural",
+        "group": "top10",
+        "forecast": 5.162292,
+        "actual": 4.637931,
+        "bias_actual_minus_forecast": -0.524361,
+        "ci95": [
+          -0.910421,
+          -0.086407
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "structural",
+        "group": "top20",
+        "forecast": 4.756665,
+        "actual": 4.543103,
+        "bias_actual_minus_forecast": -0.213562,
+        "ci95": [
+          -0.446118,
+          0.023794
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "structural",
+        "group": "top50",
+        "forecast": 4.186655,
+        "actual": 4.129655,
+        "bias_actual_minus_forecast": -0.056999,
+        "ci95": [
+          -0.212231,
+          0.109188
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "structural",
+        "group": "price>=10",
+        "forecast": 5.067258,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.686798,
+        "ci95": [
+          -1.447572,
+          0.110536
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "A3_ref",
+        "group": "top5",
+        "forecast": 5.282606,
+        "actual": 4.827586,
+        "bias_actual_minus_forecast": -0.45502,
+        "ci95": [
+          -1.051409,
+          0.156869
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "A3_ref",
+        "group": "top10",
+        "forecast": 4.930135,
+        "actual": 4.62069,
+        "bias_actual_minus_forecast": -0.309445,
+        "ci95": [
+          -0.716255,
+          0.10356
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "A3_ref",
+        "group": "top20",
+        "forecast": 4.557073,
+        "actual": 4.672414,
+        "bias_actual_minus_forecast": 0.11534,
+        "ci95": [
+          -0.167909,
+          0.381382
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "A3_ref",
+        "group": "top50",
+        "forecast": 4.000124,
+        "actual": 4.208276,
+        "bias_actual_minus_forecast": 0.208151,
+        "ci95": [
+          0.028919,
+          0.37316
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "A3_ref",
+        "group": "price>=10",
+        "forecast": 4.915436,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.534976,
+        "ci95": [
+          -1.28615,
+          0.284839
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top5",
+        "forecast": 5.314493,
+        "actual": 5.089655,
+        "bias_actual_minus_forecast": -0.224837,
+        "ci95": [
+          -0.966404,
+          0.540118
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top10",
+        "forecast": 4.967956,
+        "actual": 4.848276,
+        "bias_actual_minus_forecast": -0.11968,
+        "ci95": [
+          -0.543741,
+          0.280814
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top20",
+        "forecast": 4.602373,
+        "actual": 4.737931,
+        "bias_actual_minus_forecast": 0.135558,
+        "ci95": [
+          -0.138358,
+          0.401284
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "D4_stacked",
+        "group": "top50",
+        "forecast": 4.068224,
+        "actual": 4.227586,
+        "bias_actual_minus_forecast": 0.159362,
+        "ci95": [
+          -0.010024,
+          0.322359
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "D4_stacked",
+        "group": "price>=10",
+        "forecast": 4.940375,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.559915,
+        "ci95": [
+          -1.317141,
+          0.2352
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top5",
+        "forecast": 5.368456,
+        "actual": 4.703448,
+        "bias_actual_minus_forecast": -0.665008,
+        "ci95": [
+          -1.236827,
+          -0.08303
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top10",
+        "forecast": 4.997802,
+        "actual": 4.524138,
+        "bias_actual_minus_forecast": -0.473664,
+        "ci95": [
+          -0.855837,
+          -0.086942
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top20",
+        "forecast": 4.614387,
+        "actual": 4.698276,
+        "bias_actual_minus_forecast": 0.083889,
+        "ci95": [
+          -0.175869,
+          0.335309
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "top50",
+        "forecast": 4.064508,
+        "actual": 4.22069,
+        "bias_actual_minus_forecast": 0.156182,
+        "ci95": [
+          0.013095,
+          0.303896
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_A3_ref",
+        "group": "price>=10",
+        "forecast": 4.991347,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.610887,
+        "ci95": [
+          -1.361211,
+          0.202244
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top5",
+        "forecast": 5.362826,
+        "actual": 4.682759,
+        "bias_actual_minus_forecast": -0.680067,
+        "ci95": [
+          -1.222295,
+          -0.127519
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top10",
+        "forecast": 4.996896,
+        "actual": 4.651724,
+        "bias_actual_minus_forecast": -0.345172,
+        "ci95": [
+          -0.729828,
+          0.061286
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top20",
+        "forecast": 4.631249,
+        "actual": 4.715517,
+        "bias_actual_minus_forecast": 0.084268,
+        "ci95": [
+          -0.185943,
+          0.350215
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "top50",
+        "forecast": 4.093046,
+        "actual": 4.251724,
+        "bias_actual_minus_forecast": 0.158679,
+        "ci95": [
+          0.010274,
+          0.317847
+        ],
+        "gameweeks": 29
+      },
+      {
+        "model": "ens_D4_stacked",
+        "group": "price>=10",
+        "forecast": 5.003817,
+        "actual": 4.38046,
+        "bias_actual_minus_forecast": -0.623357,
+        "ci95": [
+          -1.378363,
+          0.179142
+        ],
+        "gameweeks": 29
+      }
+    ],
+    "captaincy_selected20": [
+      {
+        "model": "ensemble",
+        "gameweeks": 29,
+        "mean_pts": 5.586207,
+        "regret_vs_pool_oracle": 7.344828,
+        "hit1": 0.172414,
+        "hit3": 0.344828,
+        "mean_rank_corr": 0.164204,
+        "hauls_ge10": 6,
+        "blanks_le2": 12,
+        "minus_control": null,
+        "ci95": null,
+        "power_effective_n": null,
+        "power_mde_80pct_power": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 29,
+        "mean_pts": 5.551724,
+        "regret_vs_pool_oracle": 7.37931,
+        "hit1": 0.103448,
+        "hit3": 0.310345,
+        "mean_rank_corr": 0.17907,
+        "hauls_ge10": 5,
+        "blanks_le2": 12,
+        "minus_control": -0.034483,
+        "ci95": [
+          -1.10431,
+          0.896552
+        ],
+        "power_effective_n": 29.0,
+        "power_mde_80pct_power": 1.538786
+      },
+      {
+        "model": "structural",
+        "gameweeks": 29,
+        "mean_pts": 5.137931,
+        "regret_vs_pool_oracle": 7.793103,
+        "hit1": 0.137931,
+        "hit3": 0.310345,
+        "mean_rank_corr": 0.152957,
+        "hauls_ge10": 7,
+        "blanks_le2": 13,
+        "minus_control": -0.448276,
+        "ci95": [
+          -1.62069,
+          0.655172
+        ],
+        "power_effective_n": 29.0,
+        "power_mde_80pct_power": 1.642714
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 5.448276,
+        "regret_vs_pool_oracle": 7.482759,
+        "hit1": 0.137931,
+        "hit3": 0.344828,
+        "mean_rank_corr": 0.211553,
+        "hauls_ge10": 8,
+        "blanks_le2": 13,
+        "minus_control": -0.137931,
+        "ci95": [
+          -1.275862,
+          0.827586
+        ],
+        "power_effective_n": 15.528082,
+        "power_mde_80pct_power": 1.859052
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 5.862069,
+        "regret_vs_pool_oracle": 7.068966,
+        "hit1": 0.137931,
+        "hit3": 0.344828,
+        "mean_rank_corr": 0.22144,
+        "hauls_ge10": 8,
+        "blanks_le2": 11,
+        "minus_control": 0.275862,
+        "ci95": [
+          -0.62069,
+          1.275862
+        ],
+        "power_effective_n": 16.517815,
+        "power_mde_80pct_power": 1.677381
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 6.0,
+        "regret_vs_pool_oracle": 6.931034,
+        "hit1": 0.172414,
+        "hit3": 0.37931,
+        "mean_rank_corr": 0.182514,
+        "hauls_ge10": 8,
+        "blanks_le2": 11,
+        "minus_control": 0.413793,
+        "ci95": [
+          -0.344828,
+          1.172414
+        ],
+        "power_effective_n": 29.0,
+        "power_mde_80pct_power": 1.167585
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 5.724138,
+        "regret_vs_pool_oracle": 7.206897,
+        "hit1": 0.137931,
+        "hit3": 0.344828,
+        "mean_rank_corr": 0.18596,
+        "hauls_ge10": 7,
+        "blanks_le2": 12,
+        "minus_control": 0.137931,
+        "ci95": [
+          -0.482759,
+          0.758621
+        ],
+        "power_effective_n": 25.7098,
+        "power_mde_80pct_power": 0.942359
+      }
+    ],
+    "captaincy_union": [
+      {
+        "model": "ensemble",
+        "gameweeks": 29,
+        "mean_pts": 5.62069,
+        "regret_vs_pool_oracle": 6.241379,
+        "hit1": 0.206897,
+        "hit3": 0.413793,
+        "mean_rank_corr": 0.06976,
+        "hauls_ge10": 6,
+        "blanks_le2": 12,
+        "minus_control": null,
+        "ci95": null,
+        "power_effective_n": null,
+        "power_mde_80pct_power": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 29,
+        "mean_pts": 5.551724,
+        "regret_vs_pool_oracle": 6.310345,
+        "hit1": 0.137931,
+        "hit3": 0.413793,
+        "mean_rank_corr": 0.071263,
+        "hauls_ge10": 5,
+        "blanks_le2": 12,
+        "minus_control": -0.068966,
+        "ci95": [
+          -1.103448,
+          0.862069
+        ],
+        "power_effective_n": 29.0,
+        "power_mde_80pct_power": 1.554089
+      },
+      {
+        "model": "structural",
+        "gameweeks": 29,
+        "mean_pts": 5.034483,
+        "regret_vs_pool_oracle": 6.827586,
+        "hit1": 0.206897,
+        "hit3": 0.37931,
+        "mean_rank_corr": 0.050987,
+        "hauls_ge10": 7,
+        "blanks_le2": 14,
+        "minus_control": -0.586207,
+        "ci95": [
+          -2.034483,
+          0.827586
+        ],
+        "power_effective_n": 20.203006,
+        "power_mde_80pct_power": 2.244351
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 5.206897,
+        "regret_vs_pool_oracle": 6.655172,
+        "hit1": 0.137931,
+        "hit3": 0.344828,
+        "mean_rank_corr": 0.109708,
+        "hauls_ge10": 7,
+        "blanks_le2": 14,
+        "minus_control": -0.413793,
+        "ci95": [
+          -1.448276,
+          0.310345
+        ],
+        "power_effective_n": 18.21469,
+        "power_mde_80pct_power": 1.376028
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 5.689655,
+        "regret_vs_pool_oracle": 6.172414,
+        "hit1": 0.137931,
+        "hit3": 0.413793,
+        "mean_rank_corr": 0.130994,
+        "hauls_ge10": 7,
+        "blanks_le2": 12,
+        "minus_control": 0.068966,
+        "ci95": [
+          -0.689655,
+          0.793103
+        ],
+        "power_effective_n": 29.0,
+        "power_mde_80pct_power": 1.111723
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 5.758621,
+        "regret_vs_pool_oracle": 6.103448,
+        "hit1": 0.172414,
+        "hit3": 0.413793,
+        "mean_rank_corr": 0.074632,
+        "hauls_ge10": 7,
+        "blanks_le2": 12,
+        "minus_control": 0.137931,
+        "ci95": [
+          -0.482759,
+          0.758621
+        ],
+        "power_effective_n": 25.7098,
+        "power_mde_80pct_power": 0.942359
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 5.758621,
+        "regret_vs_pool_oracle": 6.103448,
+        "hit1": 0.172414,
+        "hit3": 0.413793,
+        "mean_rank_corr": 0.092262,
+        "hauls_ge10": 7,
+        "blanks_le2": 12,
+        "minus_control": 0.137931,
+        "ci95": [
+          -0.896552,
+          1.035345
+        ],
+        "power_effective_n": 20.491067,
+        "power_mde_80pct_power": 1.566795
+      }
+    ],
+    "lineup_template_squad": [
+      {
+        "model": "ensemble",
+        "gameweeks": 29,
+        "mean_pts": 60.137931,
+        "regret_vs_hindsight": 12.344828,
+        "minus_control": null,
+        "ci95": null
+      },
+      {
+        "model": "ridge",
+        "gameweeks": 29,
+        "mean_pts": 59.517241,
+        "regret_vs_hindsight": 12.965517,
+        "minus_control": -0.62069,
+        "ci95": [
+          -2.482759,
+          1.310345
+        ]
+      },
+      {
+        "model": "structural",
+        "gameweeks": 29,
+        "mean_pts": 60.827586,
+        "regret_vs_hindsight": 11.655172,
+        "minus_control": 0.689655,
+        "ci95": [
+          -0.758621,
+          2.172414
+        ]
+      },
+      {
+        "model": "A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 60.62069,
+        "regret_vs_hindsight": 11.862069,
+        "minus_control": 0.482759,
+        "ci95": [
+          -1.689655,
+          2.896552
+        ]
+      },
+      {
+        "model": "D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 61.517241,
+        "regret_vs_hindsight": 10.965517,
+        "minus_control": 1.37931,
+        "ci95": [
+          -0.931034,
+          3.931034
+        ]
+      },
+      {
+        "model": "ens_A3_ref",
+        "gameweeks": 29,
+        "mean_pts": 61.482759,
+        "regret_vs_hindsight": 11.0,
+        "minus_control": 1.344828,
+        "ci95": [
+          -0.310345,
+          3.10431
+        ]
+      },
+      {
+        "model": "ens_D4_stacked",
+        "gameweeks": 29,
+        "mean_pts": 61.206897,
+        "regret_vs_hindsight": 11.275862,
+        "minus_control": 1.068966,
+        "ci95": [
+          -0.586207,
+          2.896552
+        ]
+      }
+    ],
+    "seconds": 1.0
+  },
+  "seconds": 127
+}

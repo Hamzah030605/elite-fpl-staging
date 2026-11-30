@@ -1,0 +1,54 @@
+{
+  "rows_matched": 190685,
+  "rows_new_frame": 205908,
+  "rows_stage1": 190685,
+  "actual": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 190685
+  },
+  "structural": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 190685
+  },
+  "ridge": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 181485
+  },
+  "ensemble": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 181485
+  },
+  "naive_ppg": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 190685
+  },
+  "shrunk_ppg": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 190685
+  },
+  "recent_ppg": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 190685
+  },
+  "fixture_ppg": {
+    "max_abs_diff": 0.0,
+    "nan_mismatch_rows": 0,
+    "compared": 181485
+  },
+  "seconds": 6.0,
+  "rows_by_split": {
+    "dev": 159306,
+    "holdout": 46602
+  },
+  "gameweeks_by_split": {
+    "dev": 89,
+    "holdout": 29
+  }
+}

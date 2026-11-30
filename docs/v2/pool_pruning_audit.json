@@ -1,0 +1,82 @@
+{
+  "seconds": 154,
+  "rows": [
+    {
+      "problem": "live 1",
+      "pool_pruned": 161,
+      "pool_full": 675,
+      "obj_pruned": 57.879,
+      "obj_full": 57.879,
+      "gap_full_minus_pruned": 0.0,
+      "same_first_decision": true,
+      "solve_s_pruned": 0.1,
+      "solve_s_full": 0.4
+    },
+    {
+      "problem": "live 3",
+      "pool_pruned": 165,
+      "pool_full": 675,
+      "obj_pruned": 155.218,
+      "obj_full": 155.218,
+      "gap_full_minus_pruned": 0.0,
+      "same_first_decision": true,
+      "solve_s_pruned": 0.5,
+      "solve_s_full": 3.0
+    },
+    {
+      "problem": "live 5",
+      "pool_pruned": 166,
+      "pool_full": 675,
+      "obj_pruned": 235.573,
+      "obj_full": 235.573,
+      "gap_full_minus_pruned": 0.0,
+      "same_first_decision": true,
+      "solve_s_pruned": 10.7,
+      "solve_s_full": 28.9
+    },
+    {
+      "problem": "live 8",
+      "pool_pruned": 168,
+      "pool_full": 675,
+      "obj_pruned": 326.377,
+      "obj_full": 326.377,
+      "gap_full_minus_pruned": -0.0,
+      "same_first_decision": true,
+      "solve_s_pruned": 40.2,
+      "solve_s_full": 149.3
+    },
+    {
+      "problem": "hist ('2025-26', 5)",
+      "pool_pruned": 391,
+      "pool_full": 391,
+      "obj_pruned": 161.45,
+      "obj_full": 162.216,
+      "gap_full_minus_pruned": 0.767,
+      "same_first_decision": false,
+      "solve_s_pruned": 7.7,
+      "solve_s_full": 18.0
+    },
+    {
+      "problem": "hist ('2025-26', 15)",
+      "pool_pruned": 365,
+      "pool_full": 365,
+      "obj_pruned": 155.387,
+      "obj_full": 155.606,
+      "gap_full_minus_pruned": 0.218,
+      "same_first_decision": false,
+      "solve_s_pruned": 1.1,
+      "solve_s_full": 2.7
+    },
+    {
+      "problem": "hist ('2025-26', 25)",
+      "pool_pruned": 376,
+      "pool_full": 376,
+      "obj_pruned": 159.443,
+      "obj_full": 159.443,
+      "gap_full_minus_pruned": 0.0,
+      "same_first_decision": true,
+      "solve_s_pruned": 2.9,
+      "solve_s_full": 5.0
+    }
+  ]
+}

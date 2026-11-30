@@ -1,0 +1,77 @@
+{
+  "split": "dev",
+  "skipped_double_fixture_gameweeks": 9,
+  "dev": {
+    "gameweeks": 56,
+    "mean_realised": {
+      "F0_deterministic": 59.75,
+      "F1_bench_aware": 60.267857142857146,
+      "F2_bench_aware_independent": 60.267857142857146
+    },
+    "model_implied_ev": {
+      "F0_deterministic": 60.48970535714285,
+      "F1_bench_aware": 60.786602678571434,
+      "F2_bench_aware_independent": 60.78746875
+    },
+    "F1_bench_aware_minus_F0": {
+      "mean": 0.5178571428571429,
+      "se": 0.596842542666564,
+      "ci95": [
+        -0.625,
+        1.7142857142857142
+      ],
+      "n": 56,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 56,
+        "sd_per_period": 4.177824886136419,
+        "effective_n": 43.03493118269579,
+        "se": 0.6368536997141887,
+        "mde_80pct_power": 1.784199911219826,
+        "power_to_detect_effect_of_interest": 0.12305136943095307,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 547.9843190115229
+      },
+      "gameweeks_better": 10,
+      "gameweeks_worse": 12,
+      "gameweeks_equal": 34
+    },
+    "F1_bench_aware_model_implied_gain": 0.29689732142857145,
+    "F2_bench_aware_independent_minus_F0": {
+      "mean": 0.5178571428571429,
+      "se": 0.596842542666564,
+      "ci95": [
+        -0.625,
+        1.7142857142857142
+      ],
+      "n": 56,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 56,
+        "sd_per_period": 4.177824886136419,
+        "effective_n": 43.03493118269579,
+        "se": 0.6368536997141887,
+        "mde_80pct_power": 1.784199911219826,
+        "power_to_detect_effect_of_interest": 0.12305136943095307,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 547.9843190115229
+      },
+      "gameweeks_better": 10,
+      "gameweeks_worse": 12,
+      "gameweeks_equal": 34
+    },
+    "F2_bench_aware_independent_model_implied_gain": 0.2977633928571429,
+    "decision_differs_share": {
+      "any": 0.8392857142857143,
+      "bench_order": 0.8392857142857143,
+      "xi": 0.6785714285714286,
+      "captain": 0.07142857142857142
+    },
+    "seconds_per_squad": {
+      "F0_deterministic": 0.001136826617377145,
+      "F1_bench_aware": 1.0870164121900285,
+      "F2_bench_aware_independent": 1.0845562091895513
+    }
+  },
+  "seconds": 48
+}

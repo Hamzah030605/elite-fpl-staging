@@ -1,0 +1,173 @@
+{
+  "rows": 31730,
+  "by_season_position": {
+    "2023-24": {
+      "GK": {
+        "n": 764,
+        "pred_mean": 0.31391723690402806,
+        "actual_mean": 0.2486910994764398,
+        "bias_actual_minus_pred": -0.06522613742758826,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.11006113543506896,
+          -0.020250342104807174
+        ]
+      },
+      "DEF": {
+        "n": 3531,
+        "pred_mean": 0.1935653763408328,
+        "actual_mean": 0.16199376947040497,
+        "bias_actual_minus_pred": -0.031571606870427815,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.047893284400716406,
+          -0.012723114481704557
+        ]
+      },
+      "MID": {
+        "n": 4180,
+        "pred_mean": 0.21574092033633785,
+        "actual_mean": 0.21722488038277513,
+        "bias_actual_minus_pred": 0.001483960046437277,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.01416385273613537,
+          0.015514942975978573
+        ]
+      },
+      "FWD": {
+        "n": 1064,
+        "pred_mean": 0.3868533443220041,
+        "actual_mean": 0.3468045112781955,
+        "bias_actual_minus_pred": -0.040048833043808574,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.0890809833167838,
+          0.006138470559740568
+        ]
+      }
+    },
+    "2024-25": {
+      "GK": {
+        "n": 771,
+        "pred_mean": 0.24360681315228186,
+        "actual_mean": 0.17250324254215305,
+        "bias_actual_minus_pred": -0.07110357061012881,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.11520333319294755,
+          -0.02345022420376731
+        ]
+      },
+      "DEF": {
+        "n": 3480,
+        "pred_mean": 0.17317222272029914,
+        "actual_mean": 0.1413793103448276,
+        "bias_actual_minus_pred": -0.03179291237547155,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.04784163135099072,
+          -0.014981336712906138
+        ]
+      },
+      "MID": {
+        "n": 4587,
+        "pred_mean": 0.21110035342565783,
+        "actual_mean": 0.20340091563113147,
+        "bias_actual_minus_pred": -0.007699437794526365,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.023169085117340796,
+          0.007034651968950822
+        ]
+      },
+      "FWD": {
+        "n": 887,
+        "pred_mean": 0.49584384319582253,
+        "actual_mean": 0.5332581736189402,
+        "bias_actual_minus_pred": 0.0374143304231177,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.020964701111895166,
+          0.09870302936869205
+        ]
+      }
+    },
+    "2025-26": {
+      "GK": {
+        "n": 215,
+        "pred_mean": 0.1688195584609825,
+        "actual_mean": 0.10697674418604651,
+        "bias_actual_minus_pred": -0.061842814274936,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.10976365480887194,
+          -0.002949326896959976
+        ]
+      },
+      "DEF": {
+        "n": 987,
+        "pred_mean": 0.1655291000416978,
+        "actual_mean": 0.1651469098277609,
+        "bias_actual_minus_pred": -0.00038219021393690045,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.038705259153141124,
+          0.04204555246952537
+        ]
+      },
+      "MID": {
+        "n": 1251,
+        "pred_mean": 0.2226020361408776,
+        "actual_mean": 0.2278177458033573,
+        "bias_actual_minus_pred": 0.005215709662479723,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.03541598616579074,
+          0.0391375782699914
+        ]
+      },
+      "FWD": {
+        "n": 247,
+        "pred_mean": 0.5377267129509842,
+        "actual_mean": 0.4008097165991903,
+        "bias_actual_minus_pred": -0.13691699635179388,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.25611234988072057,
+          -0.009578530532218044
+        ]
+      }
+    },
+    "2026-27": {
+      "GK": {
+        "n": 209,
+        "pred_mean": 0.2239662979879712,
+        "actual_mean": 0.2727272727272727,
+        "bias_actual_minus_pred": 0.048760974739301494,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.010897508559852862,
+          0.12173568738350912
+        ]
+      },
+      "DEF": {
+        "n": 1006,
+        "pred_mean": 0.1883496729516814,
+        "actual_mean": 0.15109343936381708,
+        "bias_actual_minus_pred": -0.03725623358786431,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.07010932332596248,
+          -0.0038253682070952593
+        ]
+      },
+      "MID": {
+        "n": 1192,
+        "pred_mean": 0.22500520570785595,
+        "actual_mean": 0.20721476510067113,
+        "bias_actual_minus_pred": -0.01779044060718482,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.05090857661905361,
+          0.015069952307958625
+        ]
+      },
+      "FWD": {
+        "n": 238,
+        "pred_mean": 0.44374954327018185,
+        "actual_mean": 0.4957983193277311,
+        "bias_actual_minus_pred": 0.05204877605754926,
+        "ci95_bias_by_gameweek_resampling": [
+          -0.06938069799814643,
+          0.18725126219901797
+        ]
+      }
+    }
+  }
+}

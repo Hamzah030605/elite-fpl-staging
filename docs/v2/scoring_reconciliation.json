@@ -1,0 +1,38 @@
+{
+  "entries": 50,
+  "events": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "counts": {
+    "weeks": 600,
+    "weeks_with_official_subs": 123,
+    "subs_match": 599,
+    "no_sub_weeks": 477,
+    "false_positive_sub_weeks": 0,
+    "score_exact": 600,
+    "score_within_1": 600,
+    "chip_None": 418,
+    "bb_weeks_with_official_subs": 1,
+    "chip_bboost": 49,
+    "bb_exact": 49,
+    "chip_freehit": 37,
+    "sub_weeks_pairs_match": 122,
+    "sub_weeks_count_match": 122,
+    "sub_weeks_score_exact": 123,
+    "chip_3xc": 47,
+    "tc_exact": 47,
+    "chip_wildcard": 49
+  },
+  "first_mismatches": []
+}

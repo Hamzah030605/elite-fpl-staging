@@ -1,0 +1,149 @@
+{
+  "split": "both",
+  "skipped_double_fixture_gameweeks": 12,
+  "dev": {
+    "gameweeks": 56,
+    "mean_realised": {
+      "F0_deterministic": 59.839285714285715,
+      "F1_bench_aware": 60.107142857142854,
+      "F2_bench_aware_independent": 60.214285714285715
+    },
+    "model_implied_ev": {
+      "F0_deterministic": 60.222825892857145,
+      "F1_bench_aware": 60.53301785714285,
+      "F2_bench_aware_independent": 60.53141517857142
+    },
+    "F1_bench_aware_minus_F0": {
+      "mean": 0.26785714285714285,
+      "se": 0.5244459981258178,
+      "ci95": [
+        -0.7678571428571429,
+        1.3218750000000017
+      ],
+      "n": 56,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 56,
+        "sd_per_period": 3.849396984315484,
+        "effective_n": 50.90909815242576,
+        "se": 0.539504411110548,
+        "mde_80pct_power": 1.511467583274053,
+        "power_to_detect_effect_of_interest": 0.1527043559164621,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 465.214314540205
+      },
+      "gameweeks_better": 8,
+      "gameweeks_worse": 11,
+      "gameweeks_equal": 37
+    },
+    "F1_bench_aware_model_implied_gain": 0.31019196428571366,
+    "F2_bench_aware_independent_minus_F0": {
+      "mean": 0.375,
+      "se": 0.5139822083914092,
+      "ci95": [
+        -0.6254464285714268,
+        1.4107142857142858
+      ],
+      "n": 56,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 56,
+        "sd_per_period": 3.754088680116896,
+        "effective_n": 52.37449568266656,
+        "se": 0.5187338637765723,
+        "mde_80pct_power": 1.4532771248910707,
+        "power_to_detect_effect_of_interest": 0.16133464307795964,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 442.4627566608971
+      },
+      "gameweeks_better": 8,
+      "gameweeks_worse": 10,
+      "gameweeks_equal": 38
+    },
+    "F2_bench_aware_independent_model_implied_gain": 0.3085892857142852,
+    "decision_differs_share": {
+      "any": 0.75,
+      "bench_order": 0.7321428571428571,
+      "xi": 0.6071428571428571,
+      "captain": 0.07142857142857142
+    },
+    "seconds_per_squad": {
+      "F0_deterministic": 0.0013789875166756766,
+      "F1_bench_aware": 1.1894129301820482,
+      "F2_bench_aware_independent": 1.1991776483399528
+    }
+  },
+  "holdout": {
+    "gameweeks": 26,
+    "mean_realised": {
+      "F0_deterministic": 58.34615384615385,
+      "F1_bench_aware": 57.92307692307692,
+      "F2_bench_aware_independent": 57.92307692307692
+    },
+    "model_implied_ev": {
+      "F0_deterministic": 55.43171153846154,
+      "F1_bench_aware": 55.82366346153847,
+      "F2_bench_aware_independent": 55.8235
+    },
+    "F1_bench_aware_minus_F0": {
+      "mean": -0.4230769230769231,
+      "se": 0.5297459632338078,
+      "ci95": [
+        -1.4615384615384615,
+        0.6153846153846154
+      ],
+      "n": 26,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 26,
+        "sd_per_period": 4.4736837342224085,
+        "effective_n": 26.0,
+        "se": 0.8773615637862577,
+        "mde_80pct_power": 2.4580031880440574,
+        "power_to_detect_effect_of_interest": 0.08795877094186733,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 628.3450859332138
+      },
+      "gameweeks_better": 6,
+      "gameweeks_worse": 7,
+      "gameweeks_equal": 13
+    },
+    "F1_bench_aware_model_implied_gain": 0.39195192307692284,
+    "F2_bench_aware_independent_minus_F0": {
+      "mean": -0.4230769230769231,
+      "se": 0.5297459632338078,
+      "ci95": [
+        -1.4615384615384615,
+        0.6153846153846154
+      ],
+      "n": 26,
+      "method": "circular block bootstrap (block=4)",
+      "power": {
+        "n": 26,
+        "sd_per_period": 4.4736837342224085,
+        "effective_n": 26.0,
+        "se": 0.8773615637862577,
+        "mde_80pct_power": 2.4580031880440574,
+        "power_to_detect_effect_of_interest": 0.08795877094186733,
+        "effect_of_interest": 0.5,
+        "n_needed_for_effect_of_interest": 628.3450859332138
+      },
+      "gameweeks_better": 6,
+      "gameweeks_worse": 7,
+      "gameweeks_equal": 13
+    },
+    "F2_bench_aware_independent_model_implied_gain": 0.39178846153846136,
+    "decision_differs_share": {
+      "any": 0.8846153846153846,
+      "bench_order": 0.8846153846153846,
+      "xi": 0.7692307692307693,
+      "captain": 0.11538461538461539
+    },
+    "seconds_per_squad": {
+      "F0_deterministic": 0.0011455462529109074,
+      "F1_bench_aware": 1.044078515126155,
+      "F2_bench_aware_independent": 1.0177796528889582
+    }
+  },
+  "seconds": 80
+}

@@ -1,0 +1,200 @@
+{
+  "P1_fixture_vintage": {
+    "2022-23": {
+      "fixtures": 380,
+      "events_with_nonstandard_fixture_count": {
+        "8": 7,
+        "12": 9,
+        "19": 11,
+        "20": 12,
+        "22": 11,
+        "23": 11,
+        "27": 12,
+        "28": 7,
+        "29": 16,
+        "32": 8,
+        "34": 13,
+        "36": 11,
+        "37": 12
+      },
+      "fixtures_whose_kickoff_is_closer_to_another_gameweek": 14,
+      "fixtures_event_differs_from_played_round": 0
+    },
+    "2023-24": {
+      "fixtures": 380,
+      "events_with_nonstandard_fixture_count": {
+        "2": 9,
+        "7": 11,
+        "17": 9,
+        "18": 9,
+        "25": 12,
+        "26": 8,
+        "28": 11,
+        "29": 4,
+        "34": 13,
+        "35": 11,
+        "37": 13
+      },
+      "fixtures_whose_kickoff_is_closer_to_another_gameweek": 10,
+      "fixtures_event_differs_from_played_round": 0
+    },
+    "2024-25": {
+      "fixtures": 380,
+      "events_with_nonstandard_fixture_count": {
+        "15": 9,
+        "24": 11,
+        "25": 11,
+        "29": 8,
+        "32": 11,
+        "33": 12,
+        "34": 8
+      },
+      "fixtures_whose_kickoff_is_closer_to_another_gameweek": 5,
+      "fixtures_event_differs_from_played_round": 0
+    },
+    "2025-26": {
+      "fixtures": 380,
+      "events_with_nonstandard_fixture_count": {
+        "26": 11,
+        "31": 8,
+        "33": 13,
+        "34": 7,
+        "36": 11
+      },
+      "fixtures_whose_kickoff_is_closer_to_another_gameweek": 3,
+      "fixtures_event_differs_from_played_round": 0
+    }
+  },
+  "P2_price_timing": {
+    "2022-23": {
+      "corr(dvalue_k, points_k)": 0.059426398127603454,
+      "corr(dvalue_k, points_k-1)": 0.18102972279937637,
+      "corr(dvalue_k, net_transfers_k)": 0.3786991257672469,
+      "corr(dvalue_k, net_transfers_k-1)": 0.2727751341570985,
+      "n": 24179
+    },
+    "2023-24": {
+      "corr(dvalue_k, points_k)": 0.09194192972497443,
+      "corr(dvalue_k, points_k-1)": 0.2089324592342399,
+      "corr(dvalue_k, net_transfers_k)": 0.4379283580873726,
+      "corr(dvalue_k, net_transfers_k-1)": 0.3310538982543368,
+      "n": 27877
+    },
+    "2024-25": {
+      "corr(dvalue_k, points_k)": 0.08317621498136879,
+      "corr(dvalue_k, points_k-1)": 0.2079676860603516,
+      "corr(dvalue_k, net_transfers_k)": 0.45457333132579014,
+      "corr(dvalue_k, net_transfers_k-1)": 0.31815376908344417,
+      "n": 26135
+    },
+    "2025-26": {
+      "corr(dvalue_k, points_k)": 0.07752763884943777,
+      "corr(dvalue_k, points_k-1)": 0.20122816069571098,
+      "corr(dvalue_k, net_transfers_k)": 0.48214383872755096,
+      "corr(dvalue_k, net_transfers_k-1)": 0.38042859687254704,
+      "n": 28497
+    }
+  },
+  "P3_membership": {
+    "2022-23": {
+      "mid_season_club_changes": 29,
+      "rounds_with_changes": [
+        2,
+        3,
+        4,
+        6,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "2023-24": {
+      "mid_season_club_changes": 25,
+      "rounds_with_changes": [
+        2,
+        3,
+        4,
+        5,
+        21,
+        22,
+        23
+      ]
+    },
+    "2024-25": {
+      "mid_season_club_changes": 31,
+      "rounds_with_changes": [
+        2,
+        3,
+        4,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "2025-26": {
+      "mid_season_club_changes": 29,
+      "rounds_with_changes": [
+        2,
+        3,
+        4,
+        20,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  },
+  "P4_scoring": {
+    "2022-23": {
+      "rows": 26505,
+      "exact_match_share": 1.0,
+      "mismatching_rows": 0,
+      "max_abs_diff": 0.0
+    },
+    "2023-24": {
+      "rows": 29725,
+      "exact_match_share": 1.0,
+      "mismatching_rows": 0,
+      "max_abs_diff": 0.0
+    },
+    "2024-25": {
+      "rows": 27283,
+      "exact_match_share": 1.0,
+      "mismatching_rows": 0,
+      "max_abs_diff": 0.0
+    },
+    "2025-26": {
+      "rows": 29757,
+      "exact_match_share": 1.0,
+      "mismatching_rows": 0,
+      "max_abs_diff": 0.0
+    }
+  },
+  "P5_invariance": {
+    "GW8": {
+      "max_abs_forecast_change": 0.0,
+      "max_abs_feature_change": 0.0,
+      "players": 667
+    },
+    "GW20": {
+      "max_abs_forecast_change": 0.0,
+      "max_abs_feature_change": 0.0,
+      "players": 711
+    },
+    "GW33": {
+      "max_abs_forecast_change": 0.0,
+      "max_abs_feature_change": 0.0,
+      "players": 779
+    }
+  },
+  "P1_error_by_fixture_count": {
+    "rmse_standard_gameweeks": 2.705646206522814,
+    "rmse_nonstandard_gameweeks": 2.7132439219480986,
+    "n_standard": 30657,
+    "n_nonstandard": 7899,
+    "gameweeks_nonstandard": 21
+  }
+}

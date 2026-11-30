@@ -1,0 +1,331 @@
+{
+  "seconds": 301,
+  "L_weeks": 4,
+  "stride": 2,
+  "results": [
+    {
+      "split": "dev",
+      "mode": "full_decision",
+      "candidate": "ens_A1_global",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": 0.9444444444444444,
+        "se": 0.6720559260102092,
+        "ci95": [
+          -0.05555555555555555,
+          2.4458333333333386
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 2.9599726195518654,
+      "power": {
+        "n": 18,
+        "sd_per_period": 2.9599726195518654,
+        "effective_n": 18.0,
+        "se": 0.6720559260102092,
+        "mde_80pct_power": 1.8828219480554247,
+        "power_to_detect_effect_of_interest": 0.8451806635904805,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 17.191868110939463
+      }
+    },
+    {
+      "split": "dev",
+      "mode": "full_decision",
+      "candidate": "ens_D4_stacked",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": 1.2222222222222223,
+        "se": 1.5636946009595656,
+        "ci95": [
+          -1.8333333333333333,
+          4.333333333333333
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 6.795808011998846,
+      "power": {
+        "n": 18,
+        "sd_per_period": 6.795808011998846,
+        "effective_n": 18.0,
+        "se": 1.5636946009595656,
+        "mde_80pct_power": 4.380823679691375,
+        "power_to_detect_effect_of_interest": 0.2485539187265396,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 90.62121601782785
+      }
+    },
+    {
+      "split": "dev",
+      "mode": "full_decision",
+      "candidate": "B1_linear",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -0.1111111111111111,
+        "se": 0.10888327722236016,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 0.4714045207910317,
+      "power": {
+        "n": 18,
+        "sd_per_period": 0.4714045207910317,
+        "effective_n": 18.0,
+        "se": 0.10888327722236016,
+        "mde_80pct_power": 0.30504577996586063,
+        "power_to_detect_effect_of_interest": 1.0,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 0.4360488741305047
+      }
+    },
+    {
+      "split": "dev",
+      "mode": "transfer_only",
+      "candidate": "ens_A1_global",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": 0.9444444444444444,
+        "se": 0.6720559260102092,
+        "ci95": [
+          -0.05555555555555555,
+          2.4458333333333386
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 2.9599726195518654,
+      "power": {
+        "n": 18,
+        "sd_per_period": 2.9599726195518654,
+        "effective_n": 18.0,
+        "se": 0.6720559260102092,
+        "mde_80pct_power": 1.8828219480554247,
+        "power_to_detect_effect_of_interest": 0.8451806635904805,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 17.191868110939463
+      }
+    },
+    {
+      "split": "dev",
+      "mode": "transfer_only",
+      "candidate": "ens_D4_stacked",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": 1.5,
+        "se": 1.5682213087907897,
+        "ci95": [
+          -1.6111111111111112,
+          4.555555555555555
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 6.801816366409265,
+      "power": {
+        "n": 18,
+        "sd_per_period": 6.801816366409265,
+        "effective_n": 18.0,
+        "se": 1.5682213087907897,
+        "mde_80pct_power": 4.393505637438048,
+        "power_to_detect_effect_of_interest": 0.24739510942995213,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 90.78152810390525
+      }
+    },
+    {
+      "split": "dev",
+      "mode": "transfer_only",
+      "candidate": "B1_linear",
+      "decisions": 18,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -0.1111111111111111,
+        "se": 0.10888327722236016,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 18,
+        "method": "cluster bootstrap (18 clusters)"
+      },
+      "sd_per_decision": 0.4714045207910317,
+      "power": {
+        "n": 18,
+        "sd_per_period": 0.4714045207910317,
+        "effective_n": 18.0,
+        "se": 0.10888327722236016,
+        "mde_80pct_power": 0.30504577996586063,
+        "power_to_detect_effect_of_interest": 1.0,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 0.4360488741305047
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "full_decision",
+      "candidate": "ens_A1_global",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -8.666666666666666,
+        "se": 6.158097312713599,
+        "ci95": [
+          -22.333333333333332,
+          0.0
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 16.439789130845526,
+      "power": {
+        "n": 6,
+        "sd_per_period": 16.439789130845526,
+        "effective_n": 6.0,
+        "se": 6.158097312713599,
+        "mde_80pct_power": 17.252434402999608,
+        "power_to_detect_effect_of_interest": 0.06216883528128092,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 530.32264071752
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "full_decision",
+      "candidate": "ens_D4_stacked",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -1.6666666666666667,
+        "se": 5.810341769161763,
+        "ci95": [
+          -13.666666666666666,
+          9.333333333333334
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 15.564917817536548,
+      "power": {
+        "n": 6,
+        "sd_per_period": 15.564917817536548,
+        "effective_n": 6.0,
+        "se": 5.810341769161763,
+        "mde_80pct_power": 16.278167612667946,
+        "power_to_detect_effect_of_interest": 0.06368050331685937,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 475.38048257707635
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "full_decision",
+      "candidate": "B1_linear",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -0.16666666666666666,
+        "se": 0.15537830462722796,
+        "ci95": [
+          -0.5,
+          0.0
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 0.408248290463863,
+      "power": {
+        "n": 6,
+        "sd_per_period": 0.408248290463863,
+        "effective_n": 6.0,
+        "se": 0.15537830462722796,
+        "mde_80pct_power": 0.4353055614590956,
+        "power_to_detect_effect_of_interest": 1.0,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 0.3270366555978786
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "transfer_only",
+      "candidate": "ens_A1_global",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -8.666666666666666,
+        "se": 6.158097312713599,
+        "ci95": [
+          -22.333333333333332,
+          0.0
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 16.439789130845526,
+      "power": {
+        "n": 6,
+        "sd_per_period": 16.439789130845526,
+        "effective_n": 6.0,
+        "se": 6.158097312713599,
+        "mde_80pct_power": 17.252434402999608,
+        "power_to_detect_effect_of_interest": 0.06216883528128092,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 530.32264071752
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "transfer_only",
+      "candidate": "ens_D4_stacked",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -1.1666666666666667,
+        "se": 5.055771878647161,
+        "ci95": [
+          -10.5,
+          9.333333333333334
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 13.58553151947566,
+      "power": {
+        "n": 6,
+        "sd_per_period": 13.58553151947566,
+        "effective_n": 6.0,
+        "se": 5.055771878647161,
+        "mde_80pct_power": 14.164175761369117,
+        "power_to_detect_effect_of_interest": 0.06811220395048123,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 362.16039240909066
+      }
+    },
+    {
+      "split": "holdout",
+      "mode": "transfer_only",
+      "candidate": "B1_linear",
+      "decisions": 6,
+      "candidate_minus_ensemble_L_week_points": {
+        "mean": -0.16666666666666666,
+        "se": 0.15537830462722796,
+        "ci95": [
+          -0.5,
+          0.0
+        ],
+        "n": 6,
+        "method": "cluster bootstrap (6 clusters)"
+      },
+      "sd_per_decision": 0.408248290463863,
+      "power": {
+        "n": 6,
+        "sd_per_period": 0.408248290463863,
+        "effective_n": 6.0,
+        "se": 0.15537830462722796,
+        "mde_80pct_power": 0.4353055614590956,
+        "power_to_detect_effect_of_interest": 1.0,
+        "effect_of_interest": 2.0,
+        "n_needed_for_effect_of_interest": 0.3270366555978786
+      }
+    }
+  ]
+}

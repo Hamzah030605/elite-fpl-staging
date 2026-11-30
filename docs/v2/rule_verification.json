@@ -1,0 +1,25 @@
+{
+  "entries_scanned": 50,
+  "entries_with_wc_or_fh": 50,
+  "rule_stats": {
+    "A": {
+      "weeks": 464,
+      "mismatch": 0,
+      "disc_weeks": 19,
+      "disc_mismatch": 0
+    },
+    "B": {
+      "weeks": 464,
+      "mismatch": 5,
+      "disc_weeks": 19,
+      "disc_mismatch": 5
+    },
+    "C": {
+      "weeks": 464,
+      "mismatch": 14,
+      "disc_weeks": 19,
+      "disc_mismatch": 14
+    }
+  },
+  "note": "A=no +1 and nothing consumed in chip week; B=+1 still added; C=reset to 1"
+}
