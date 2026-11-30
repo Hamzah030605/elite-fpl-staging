@@ -495,11 +495,9 @@ def solve_multi_period_fpl(data, options):
 
     ## Free transfer constraints
     # Next week's FTs before clamping: what's left after this week's transfers, plus the 1 earned.
-    # A wildcard or free hit cancels that gain out, so the FT count carries over unchanged.
-    # elite-fpl option ``wc_gains_ft``: if True a Wildcard week still earns the usual +1 (only Free Hit cancels it). The default
-    # (upstream) reading is that both chips leave the banked count unchanged; the official pages do not state which applies.
-    wc_cancel = 0 if options.get("wc_gains_ft") else 1
-    raw_gw_ft = {w: fts[w] - transfer_count[w] + 1 - wc_cancel * use_wc[w] - use_fh[w] for w in gws}
+    # A wildcard or free hit cancels that gain out, so the FT count carries over unchanged (empirically supported by public
+    # manager histories, docs/v2/rule_verification.json; the official pages are silent on it).
+    raw_gw_ft = {w: fts[w] - transfer_count[w] + 1 - use_wc[w] - use_fh[w] for w in gws}
     # Big-M only has to dominate the FT range, which is 0-5 plus transfers already made in current gw.
     big_m = 20
 
@@ -535,6 +533,10 @@ def solve_multi_period_fpl(data, options):
     m.addConstrs([aux[w] <= 1 - use_wc[w - 1] for w in gws if w > next_gw])
     m.addConstrs([aux[w] <= 1 - use_fh[w - 1] for w in gws if w > next_gw])
     m.addConstrs([use_tc[p, w] <= captain[p, w] for p in players for w in gws])
+    # Official 2026/27 rule (Premier League chips article): a Free Hit played in GW19 (first set) means the second-set
+    # Free Hit cannot be played in GW20. Enforced here, in the model, not only in the independent validator.
+    if 19 in gws and 20 in gws:
+        m.addConstr(use_fh[19] + use_fh[20] <= 1)
 
     chip_vars = {"wc": use_wc, "bb": use_bb, "fh": use_fh, "tc": use_tc_gw}
 

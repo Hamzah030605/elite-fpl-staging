@@ -89,7 +89,8 @@ def selling_price(purchase: int, now: int, sell_on_fee: float = 0.5) -> int:
 def replay_free_transfers(transfers: list[dict], first_event: int, next_event: int,
                           wc_events: set[int], fh_events: set[int], max_ft: int = 5) -> int:
     """Replay FT accrual: +1 per GW (cap ``max_ft``), each transfer consumes one (floor 0),
-    and since 2024-25 a WC/FH week neither consumes nor accrues (bank is preserved)."""
+    and a WC/FH week neither consumes nor accrues (bank is preserved). The last point is empirically supported by public
+    manager histories (docs/v2/rule_verification.json); the official pages do not state it."""
     made = {}
     for t in transfers:
         made[t["event"]] = made.get(t["event"], 0) + 1

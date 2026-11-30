@@ -84,7 +84,64 @@ def check_transfers(prev_squad: list[int], new_squad: list[int], t_in: list[int]
     return errs, bank
 
 
-def check_plan(plan, state: SquadState, bootstrap: dict) -> Validation:
+CHIP_OF = {"WC": "wildcard", "FH": "freehit", "BB": "bboost", "TC": "3xc"}
+
+
+def check_chips_and_hits(plan, state: SquadState, max_ft: int = 5) -> list[str]:
+    """Independent audit of chip legality, free-transfer state and points hits for a multi-week plan.
+
+    Official 2026/27 rules encoded here: one chip per gameweek; each chip once per half-season window and only if
+    it is still available; the Free Hit cannot be played in GW1; a Free Hit in GW19 blocks the second-set Free Hit
+    in GW20. Free transfers: +1 per week (cap ``max_ft``) and each transfer consumes one (floor 0). One further
+    behaviour is **empirically supported, not officially confirmed**: a Wildcard or Free Hit week neither consumes
+    nor adds a transfer (the banked count carries over unchanged). The official pages are silent on it; it rests on
+    public manager histories (docs/v2/rule_verification.json: 0 of 19 discriminating weeks mispredicted, against 5/19
+    and 14/19 for the alternatives). Every transfer beyond the available count costs one hit (4 points).
+    """
+    errs: list[str] = []
+    windows = {(c.name, c.start_event, c.stop_event): c for c in state.chips}
+    used_in_window: dict[tuple[str, int, int], int] = {}
+    prev_chip: dict[str, int] = {}
+    ft = state.free_transfers
+    first = True
+    for gp in plan.plans:
+        chip = gp.chip
+        if gp.triple_captain and chip not in (None, "TC"):
+            errs.append(f"GW{gp.gw}: triple captain combined with {chip}")
+        played = "TC" if gp.triple_captain else chip
+        if played:
+            name = CHIP_OF.get(played)
+            win = next((k for k in windows if k[0] == name and k[1] <= gp.gw <= k[2]), None)
+            if win is None:
+                errs.append(f"GW{gp.gw}: {played} is not available in this gameweek")
+            else:
+                c = windows[win]
+                if c.used_event is not None:
+                    errs.append(f"GW{gp.gw}: {played} already used in GW{c.used_event}")
+                used_in_window[win] = used_in_window.get(win, 0) + 1
+                if used_in_window[win] > 1:
+                    errs.append(f"GW{gp.gw}: {played} played twice in the same half-season window")
+            if played == "FH" and gp.gw == 1:
+                errs.append("Free Hit cannot be played in GW1")
+            if played == "FH" and prev_chip.get("FH") == gp.gw - 1 and gp.gw - 1 == 19:
+                errs.append("Free Hit in GW19 blocks the second Free Hit in GW20")
+            prev_chip[played] = gp.gw
+        n_in = len(gp.transfers_in)
+        if not first or state.picks:
+            if gp.free_transfers != ft:
+                errs.append(f"GW{gp.gw}: plan reports {gp.free_transfers} free transfers, rules give {ft}")
+            expected_hits = 0 if chip in ("WC", "FH") else max(0, n_in - ft)
+            if gp.hits != expected_hits:
+                errs.append(f"GW{gp.gw}: plan reports {gp.hits} hit(s), rules give {expected_hits}")
+            if chip in ("WC", "FH"):
+                pass  # banked count carries over unchanged
+            else:
+                ft = min(max(ft - n_in, 0) + 1, max_ft)
+        first = False
+    return errs
+
+
+def check_plan(plan, state: SquadState, bootstrap: dict, check_rules: bool = True) -> Validation:
     elements = {e["id"]: e for e in bootstrap["elements"]}
     rules = bootstrap["game_config"]["rules"]
     types = bootstrap["element_types"]
@@ -107,4 +164,6 @@ def check_plan(plan, state: SquadState, bootstrap: dict) -> Validation:
         for p in gp.transfers_in:  # bought now: future sale price = purchase price at today's cost
             sell[p] = elements[p]["now_cost"]
         squad = new_squad
+    if check_rules:
+        errs += check_chips_and_hits(plan, state, max_ft=1 + int(rules.get("max_extra_free_transfers", 4)))
     return Validation(ok=not errs, errors=errs)

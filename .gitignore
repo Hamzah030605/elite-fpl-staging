@@ -12,3 +12,6 @@ data/processed/
 data/reports/
 data/*.sqlite
 .env
+
+# forward-test ledger (append-only archive; large and machine-specific)
+data/ledger/

@@ -47,7 +47,7 @@ def free_hit_scan(proj: Projection, state: SquadState, bootstrap: dict, gws: lis
     for g in (gws or list(proj.gws)):
         try:
             res = run_solver(single_gw_projection(proj, g), state, bootstrap, horizon=1, label=f"fh{g}",
-                             overrides={"secs": secs, "gap": gap, "objective": "regular",
+                             overrides={"secs": secs, "gap": gap, "objective": "regular", **REBUILD_POOL,
                                         "chip_limits": {"bb": 0, "wc": 0, "fh": 1, "tc": 0},
                                         "forced_chip_gws": {"bb": [], "wc": [], "fh": [g], "tc": []}})
         except SolverError as err:
@@ -82,11 +82,17 @@ def available_chip_windows(state: SquadState) -> dict[str, tuple[int, int]]:
     return out
 
 
+# Player-pool policy. Pruning (the production default) was validated as lossless for ordinary weekly transfers on today's
+# squad at horizons 1/3/5/8, but it cost up to 0.77 objective points (0.5%) when the whole squad is rebuilt from scratch.
+# Wildcard and Free Hit problems are rebuilds, so they use the unrestricted pool.
+REBUILD_POOL = {"ev_per_price_cutoff": 0, "keep_top_ev_percent": 100, "xmin_lb": -1}
+
+
 def solve_fixed_schedule(proj: Projection, state: SquadState, bootstrap: dict, forced: dict[str, int], horizon: int,
-                         booked: list[dict] | None = None, secs: int = 120, gap: float = 0.005, pool_cutoff: int = 60):
+                         booked: list[dict] | None = None, secs: int = 120, gap: float = 0.005, pool: dict | None = None):
     gws = proj.gws[:horizon]
     windows = available_chip_windows(state)
-    ov = {"objective": "regular", "secs": secs, "gap": gap, "ev_per_price_cutoff": pool_cutoff,
+    ov = {"objective": "regular", "secs": secs, "gap": gap, **(REBUILD_POOL if pool is None else pool),
           "chip_limits": {c: (1 if c in forced else 0) for c in CHIP_KEYS},
           "forced_chip_gws": {c: ([forced[c]] if c in forced else []) for c in CHIP_KEYS},
           "allowed_chip_gws": {c: [g for g in gws if windows[c][0] <= g <= windows[c][1]] for c in forced},
@@ -139,7 +145,8 @@ def chip_schedule_search(proj: Projection, state: SquadState, bootstrap: dict, h
             cand = {}
             for c in chips:
                 ws = sorted((w for (cc, w) in gain if cc == c and gain[(cc, w)] == gain[(cc, w)]), key=lambda w: -gain[(c, w)])
-                cand[c] = sorted(set(ws[:k]) | (set(extra_wc_weeks) if c == "wc" else set()))
+                extra = {w for w in extra_wc_weeks if w in weeks and windows["wc"][0] <= w <= windows["wc"][1]} if c == "wc" else set()
+                cand[c] = sorted(set(ws[:k]) | extra)  # only weeks that exist in the horizon and chip window
             combos = [dict(zip(chips, ws, strict=True)) for ws in itertools.product(*[cand[c] for c in chips])
                       if len(set(ws)) == len(chips)]
             if combos or k >= len(weeks):

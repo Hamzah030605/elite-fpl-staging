@@ -87,16 +87,19 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
 
     lines += ["## Strategy by horizon", "", f"| Horizon | GW{gw} transfers | Captain | Objective |", "|---|---|---|---|"]
     for lbl, p in summary["plans"].items():
+        if lbl == "nochip11_full":  # baseline for the Wildcard comparison only
+            continue
         g0 = p["gw_plans"][0]
         mv = ", ".join(f"{a}->{b}" for a, b in zip(g0["transfers_out_names"], g0["transfers_in_names"], strict=False)) or "roll"
         chips = [f"{x['chip']} GW{x['gw']}" for x in p["gw_plans"] if x["chip"]]
         lines.append(f"| {lbl} ({p['horizon']} GW){' chips: ' + ', '.join(chips) if chips else ''} | {mv} | {g0['captain_name']} | {p['objective']:.1f} |")
     lines.append("")
     if "nochip11" in summary["plans"]:
-        base = summary["plans"]["nochip11"]["objective"]
         chip_lines = []
         for k, cp in summary["plans"].items():
             if k.startswith("chips"):
+                # like-for-like: the Wildcard solve uses the unrestricted pool, so it is compared with the no-chip solve over that pool
+                base = summary["plans"].get("nochip11_full", summary["plans"]["nochip11"])["objective"] if k == "chips_wc" else summary["plans"]["nochip11"]["objective"]
                 used = ", ".join(f"{x['chip']} GW{x['gw']}" for x in cp["gw_plans"] if x["chip"]) or "not worth using"
                 gain = cp["objective"] - base
                 if gain < -0.5:  # not using the chip is feasible, so this solve stopped before optimality

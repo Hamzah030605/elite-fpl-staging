@@ -24,7 +24,7 @@ from elitefpl.data.ingest import Snapshot, fetch_snapshot, save_snapshot
 from elitefpl.data.myteam import SquadState, load_squad_state
 from elitefpl.models.learned import apply_ensemble
 from elitefpl.models.xp import Projection, project
-from elitefpl.optimise.chips import chip_schedule_search, free_hit_scan
+from elitefpl.optimise.chips import REBUILD_POOL, chip_schedule_search, free_hit_scan
 from elitefpl.optimise.solver_adapter import PlanResult, best_xi_for_squad, run_solver
 from elitefpl.optimise.validate import check_plan
 
@@ -39,10 +39,13 @@ SOLVE_SPECS = [
     ("h3", 3, 60, 0.002, (), {}),
     ("h5", 5, 90, 0.005, (), {}),
     ("h8", 8, 150, 0.005, (), {}),
-    ("nochip11", 11, 240, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the chip solves
+    ("nochip11", 11, 240, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the BB/TC solves
+    # A Wildcard rebuilds the whole squad, so it is solved over the unrestricted player pool (pruning cost up to 0.5% of the
+    # objective on full rebuilds); its like-for-like baseline is the same no-chip solve over the same pool.
+    ("nochip11_full", 11, 240, 0.005, (), {**UNDISCOUNTED, **REBUILD_POOL}),
     # One solve per chip family: the joint 4-chip undiscounted MILP can fail to find an incumbent in 240 s.
     ("chips_bbtc", 11, 240, 0.01, ("bb", "tc"), UNDISCOUNTED),
-    ("chips_wc", 11, 240, 0.01, ("wc",), UNDISCOUNTED),
+    ("chips_wc", 11, 240, 0.01, ("wc",), {**UNDISCOUNTED, **REBUILD_POOL}),
     # No joint Free Hit solve: its second full squad matrix never found an incumbent in 240 s (failed on every run).
     # A Free Hit week is independent of the others, so it is scored exactly, one single-period solve per GW
     # (optimise/chips.py::free_hit_scan; seconds in total).
@@ -238,7 +241,7 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
     chip_schedule = None
     if chip_search:
         try:  # fixed-week, all-chips-used schedule search (about 5 minutes): never allowed to sink the run
-            chip_schedule = chip_schedule_search(proj, state, snap.bootstrap, extra_wc_weeks=(12, 13, 14, 16))
+            chip_schedule = chip_schedule_search(proj, state, snap.bootstrap, extra_wc_weeks=tuple(proj.gws[:5]))  # compare the next five Wildcard weeks
         except Exception as err:  # noqa: BLE001
             log.error("chip schedule search failed: %s", err)
             chip_schedule = {"failures": [f"{type(err).__name__}: {err}"], "chips": []}
@@ -278,6 +281,12 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
         "model": str(proj.players["model"].iloc[0]) if "model" in proj.players else "structural",
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, default=_json_default))
+    try:  # forward-test ledger: append-only record of forecasts, news, state and recommendation (never affects decisions)
+        from elitefpl.forward.ledger import archive_run
+
+        archive_run(summary, proj, snap, state)
+    except Exception as err:  # noqa: BLE001
+        log.warning("ledger archive failed: %s", err)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     archive = config.PROCESSED_DIR / "runs" / stamp
     archive.mkdir(parents=True, exist_ok=True)

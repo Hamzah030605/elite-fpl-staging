@@ -377,9 +377,10 @@ with tabs[5]:
     chip_plans = {k: v for k, v in plans.items() if k.startswith("chips")}
     if chip_plans:
         st.subheader("Chip opportunities (first-half chips expire after GW19)")
-        base_obj = plans["nochip11"]["objective"] if "nochip11" in plans else None
         rows = []
         for k, cp in chip_plans.items():
+            nm = "nochip11_full" if (k == "chips_wc" and "nochip11_full" in plans) else "nochip11"  # like-for-like pool
+            base_obj = plans[nm]["objective"] if nm in plans else None
             used = [f"{x['chip']} GW{x['gw']}" for x in cp["gw_plans"] if x["chip"]]
             gain = (cp["objective"] - base_obj) if base_obj is not None else np.nan
             # Not using a chip is always feasible, so a negative gain proves the solve stopped before optimality.
