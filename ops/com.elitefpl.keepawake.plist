@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Holds an idle-sleep assertion until 45 minutes after the GW13 deadline, then exits. Remove with:
+     launchctl bootout gui/$(id -u)/com.elitefpl.keepawake; rm ~/Library/LaunchAgents/com.elitefpl.keepawake.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.keepawake</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/caffeinate</string><string>-i</string><string>-m</string><string>-s</string><string>-t</string><string>37300</string></array>
+  <key>RunAtLoad</key><true/>
+</dict></plist>

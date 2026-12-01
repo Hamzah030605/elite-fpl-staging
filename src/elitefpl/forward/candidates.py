@@ -75,6 +75,7 @@ def training_frame() -> tuple[pd.DataFrame, dict]:
 def run_candidates(client=None, now: datetime | None = None) -> dict:
     from elitefpl.data.fpl_client import FPLClient
     from elitefpl.data.ingest import fetch_snapshot
+    from elitefpl.experiments import challenger as CH
 
     now = now or datetime.now(UTC)
     snap = fetch_snapshot(client or FPLClient(), with_summaries=True)
@@ -84,25 +85,12 @@ def run_candidates(client=None, now: datetime | None = None) -> dict:
     proj = project(snap, horizon=5)
     structural = proj.players
     ctrl = apply_ensemble(copy.deepcopy(proj), snap)
-    live = build_live_rows(snap, proj, k)
-    hist = {SEASON_LABEL: MN.history_from_matches(snap.player_gw[["player_id", "event", "kickoff_time", "minutes", "starts", "yellow_cards", "red_cards"]])}
-    live = MN.add_history(live, hist).reset_index(drop=True)
-    train, consts = training_frame()
-    train = train[train["actual"].notna()]
-    one = train[(train["nfix"] == 1) & train["actual_minutes"].notna()]
-    minutes_model = MD.fit_minutes_model(one, MD.BASE + MD.SUSP)
-    sp = MN.structural_class_probs(live.assign(c_p60=live["c_p60"].fillna(0.5), c_pts_app=live["c_pts_app"].fillna(1.0)))
-    single = (live["nfix"] == 1).to_numpy()
-    probs = sp.copy()
-    if single.any():
-        probs[single] = minutes_model(live[single])
-    for i, c in enumerate(("d_p0", "d_p1", "d_p2")):
-        live[c] = probs[:, i]
-    live["d_emin"] = live["d_p1"] * consts["class1_minutes"] + live["d_p2"] * consts["class2_minutes"]
-    a1 = MD.fit_ridge(train, MD.F0 + MD.FX, False, MD.A1_ALPHA)
-    d4 = MD.fit_ridge(train, MD.F0 + MD.FX + ["structural"] + MD.DSTACK, True, MD.D4_ALPHA)
-    live["ens_A1_global"] = 0.5 * live["structural"] + 0.5 * a1(live)
-    live["ens_D4_stacked"] = 0.5 * live["structural"] + 0.5 * d4(live)
+    try:
+        bundle = CH.load()
+    except (FileNotFoundError, RuntimeError):  # missing or fitted under another definition: fit now (about 2 minutes) and keep it
+        bundle = CH.fit()
+        CH.save(bundle)
+    live = CH.live_forecasts(snap, proj, k, bundle)
     live["control_ensemble"] = [ctrl.players.at[p, f"{t}_Pts"] if p in ctrl.players.index else np.nan for p, t in zip(live["player_id"], live["t"], strict=True)]
     live["naive_ppg"] = live["f_season_ppm"] * live["nfix"]  # season-to-date points per club match x fixtures (Stage 1 baseline)
     live["shrunk_ppg"] = live["ppg"]
@@ -117,8 +105,8 @@ def run_candidates(client=None, now: datetime | None = None) -> dict:
     out.mkdir()
     out_df.to_parquet(out / "forecasts.parquet")
     man = {"event": k, "deadline": deadline.isoformat(), "captured_at": now.isoformat(), "seconds_to_deadline": (deadline - now).total_seconds(), "data_fetched_at": snap.fetched_at.isoformat(),
-           "training_rows": int(len(train)), "minutes_model_rows": int(len(one)), "class_minutes": consts, "models": MODELS, "provenance": provenance(),
-           "files": {"forecasts.parquet": _sha(out / "forecasts.parquet")}}
+           "training_rows": bundle.training_rows, "minutes_model_rows": bundle.minutes_rows, "class_minutes": bundle.consts, "models": MODELS, "challenger": {"version": bundle.version, "definition_hash": bundle.definition_hash,
+           "trained_at": bundle.trained_at, "trained_through_event": bundle.trained_through_event}, "provenance": provenance(), "files": {"forecasts.parquet": _sha(out / "forecasts.parquet")}}
     (out / "manifest.json").write_text(json.dumps(man, indent=2, default=str))
     _make_immutable(out)
     return {"event": k, "stamp": stamp, "rows": int(len(out_df)), "players": int(out_df["player_id"].nunique()), "seconds_to_deadline": man["seconds_to_deadline"]}

@@ -98,6 +98,13 @@ def _player_pool(proj: Projection, squad: SquadState, gws: list[int], options: d
     w["total_min"] = w[mins].sum(axis=1)
     keep = set(squad.element_ids) | set(options.get("locked", [])) | {
         bt.get("transfer_in") for bt in options.get("booked_transfers", []) if bt.get("transfer_in")}
+    k_top = options.get("topk_per_position")
+    if k_top and "element_type" in w.columns:  # Stage 3 (S3.8) shortcut: the best k per position by expected points and by expected points per price, plus the current squad
+        sel = set(keep)
+        evpp_all = w["total_ev"] / w["price"]
+        for _, g in w.groupby("element_type"):
+            sel |= set(g.nlargest(k_top, "total_ev").index) | set(evpp_all[g.index].nlargest(k_top).index)
+        return w[w.index.isin(sel)].copy()
     xmin_lb = options.get("xmin_lb", 40 * len(gws))
     top_cut = w["total_ev"].quantile(1 - options.get("keep_top_ev_percent", 5) / 100)
     mask = (w["total_min"] >= xmin_lb) | w.index.isin(keep) | (w["total_ev"] >= top_cut)

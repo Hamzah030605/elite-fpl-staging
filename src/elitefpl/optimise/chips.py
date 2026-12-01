@@ -86,13 +86,21 @@ def available_chip_windows(state: SquadState) -> dict[str, tuple[int, int]]:
 # squad at horizons 1/3/5/8, but it cost up to 0.77 objective points (0.5%) when the whole squad is rebuilt from scratch.
 # Wildcard and Free Hit problems are rebuilds, so they use the unrestricted pool.
 REBUILD_POOL = {"ev_per_price_cutoff": 0, "keep_top_ev_percent": 100, "xmin_lb": -1}
+# Stage 3 (S3.8) measured the limit of that rule: a seven-week rebuild over all 675 players solves in 14 s and gains 0.15% over the pruned pool, but an
+# eleven-week one found no feasible plan in 600 s on a quiet machine, while the pruned pool solved it in 137 s and every larger pool did worse inside the limit
+# (top-60: 318 s, top-80: hit the limit). Unrestricted pools are therefore used only up to this horizon.
+UNRESTRICTED_MAX_HORIZON = 8
+
+
+def pool_for_horizon(horizon: int) -> dict:
+    return REBUILD_POOL if horizon <= UNRESTRICTED_MAX_HORIZON else {}
 
 
 def solve_fixed_schedule(proj: Projection, state: SquadState, bootstrap: dict, forced: dict[str, int], horizon: int,
                          booked: list[dict] | None = None, secs: int = 120, gap: float = 0.005, pool: dict | None = None):
     gws = proj.gws[:horizon]
     windows = available_chip_windows(state)
-    ov = {"objective": "regular", "secs": secs, "gap": gap, **(REBUILD_POOL if pool is None else pool),
+    ov = {"objective": "regular", "secs": secs, "gap": gap, **(pool_for_horizon(horizon) if pool is None else pool),
           "chip_limits": {c: (1 if c in forced else 0) for c in CHIP_KEYS},
           "forced_chip_gws": {c: ([forced[c]] if c in forced else []) for c in CHIP_KEYS},
           "allowed_chip_gws": {c: [g for g in gws if windows[c][0] <= g <= windows[c][1]] for c in forced},

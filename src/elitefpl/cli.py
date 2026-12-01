@@ -29,7 +29,7 @@ def cmd_run(args) -> int:
     from elitefpl.reports.report import write_report
 
     summary = run(entry_id=args.entry, horizon=args.horizon, force=args.force, parallel=not args.serial,
-                  chip_search=not args.no_chip_schedule)
+                  chip_search=not args.no_chip_schedule, challenger=args.challenger or None)
     alerts = detect_changes()
     sens = None
     stale = config.PROCESSED_DIR / "latest" / "sensitivity.json"
@@ -142,6 +142,27 @@ def cmd_predeadline(args) -> int:
     return 1 if "error" in res else 0
 
 
+def cmd_challenger(args) -> int:
+    from elitefpl.experiments import challenger as CH
+
+    if args.action == "train":
+        t0 = __import__("time").time()
+        b = CH.fit()
+        print(json.dumps({"saved": CH.save(b), "version": b.version, "definition_hash": b.definition_hash, "training_rows": b.training_rows, "trained_through_event": b.trained_through_event,
+                          "seconds": round(__import__("time").time() - t0)}, indent=2))
+    else:
+        b = CH.load()
+        print(json.dumps({"version": b.version, "definition_hash": b.definition_hash, "trained_at": b.trained_at, "training_rows": b.training_rows, "trained_through_event": b.trained_through_event}, indent=2))
+    return 0
+
+
+def cmd_confidence(args) -> int:
+    from elitefpl.forward import confidence_report as cr
+
+    print(json.dumps(cr.train_confidence() if args.action == "train" else cr.report(args.event or None), indent=2, default=str))
+    return 0
+
+
 def cmd_ledger(args) -> int:
     from elitefpl.forward.ledger import list_runs, read_health, score_event, storage_report, verify_ledger
 
@@ -167,6 +188,7 @@ def main(argv=None) -> int:
     r.add_argument("--force", action="store_true", help="bypass HTTP cache")
     r.add_argument("--serial", action="store_true", help="solve sequentially")
     r.add_argument("--sensitivity", type=int, default=0, help="number of perturbed re-solves (0 = skip)")
+    r.add_argument("--challenger", default="", help="also solve the plans for a versioned challenger forecast (D4); recorded under summary['challenger']")
     r.add_argument("--no-chip-schedule", action="store_true", help="skip the fixed-week chip schedule search (~5 min)")
     r.set_defaults(func=cmd_run)
     sub.add_parser("report").set_defaults(func=cmd_report)
@@ -181,6 +203,13 @@ def main(argv=None) -> int:
     sh.add_argument("--only", default="production,staging")
     sh.set_defaults(func=cmd_shadow)
     sub.add_parser("predeadline", help="opt-in: shadow run + candidate archive when the next deadline is 3-8 hours away (idempotent)").set_defaults(func=cmd_predeadline)
+    ch = sub.add_parser("challenger", help="train or inspect the frozen, versioned challenger bundle (staging only)")
+    ch.add_argument("action", choices=["train", "info"])
+    ch.set_defaults(func=cmd_challenger)
+    cf = sub.add_parser("confidence", help="decision confidence (train the model once; then report for the current gameweek from archived artefacts)")
+    cf.add_argument("action", choices=["train", "report"])
+    cf.add_argument("--event", type=int, default=0)
+    cf.set_defaults(func=cmd_confidence)
     cd = sub.add_parser("candidates", help="archive the Stage 2 candidate forecasts for the next gameweek (forecasts only); score them later")
     cd.add_argument("action", choices=["run", "score", "report"])
     cd.add_argument("--event", type=int, default=0)

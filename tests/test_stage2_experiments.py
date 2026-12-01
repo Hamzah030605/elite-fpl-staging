@@ -261,3 +261,107 @@ def test_candidate_scoring_compares_models_on_realised_points(tmp_path, monkeypa
     assert all(a["rmse"] < 1.5 for a in res["accuracy"])  # forecasts are the truth plus unit noise
     assert set(res["captain_points"]) == set(CD.MODELS) and set(res["template_squad_points"]) == set(CD.MODELS)
     assert CD.cumulative_candidates()["gameweeks"] == 1
+
+
+# ------------------------------------------------------------------------------------------------ Stage 3 pieces
+def test_event_simulation_is_coherent_goals_never_exceed_team_goals_and_clean_sheets_follow_the_opponent():
+    from elitefpl.models import simulate_events as SE
+
+    rng = np.random.default_rng(0)
+    n = 4000
+    rows = []
+    for t, opp, lam_for, lam_against in ((1, 2, 1.6, 1.1), (2, 1, 1.1, 1.6)):
+        for i in range(12):
+            et = 1 if i == 0 else (2 if i < 5 else (3 if i < 9 else 4))
+            rows.append({"player_id": t * 100 + i, "element_type": et, "team": t, "opp": opp, "lam_for": lam_for, "lam_against": lam_against, "avail": 1.0, "p_start_fx": 0.9 if i < 11 else 0.1,
+                         "q_sub": 0.3, "s60": 0.9, "m_start": 85.0, "m_sub": 20.0, "xg90": 0.05 * (et - 1) ** 1.3, "xa90": 0.04 * (et - 1), "saves90": 0.0, "def_mult": 1.0, "dc90": 5.0,
+                         "pts_bonus": 0.0, "p_app": 0.9, "yc90": 0.0})
+    fx = pd.DataFrame(rows)
+    scoring = {"long_play": 2, "short_play": 1, "goals_scored": {"GKP": 10, "DEF": 6, "MID": 5, "FWD": 4}, "assists": 3, "clean_sheets": {"GKP": 4, "DEF": 4, "MID": 1, "FWD": 0},
+               "goals_conceded": {"GKP": -1, "DEF": -1, "MID": 0, "FWD": 0}, "saves": 1, "defensive_contribution": {"DEF": 2, "MID": 2, "FWD": 2, "GKP": 0}, "yellow_cards": -1}
+    res = SE.simulate_fixture(fx, scoring, n, rng)
+    goals_team1 = sum(res[p][2] for p in res if p // 100 == 1)
+    assert np.allclose(goals_team1.mean(), 1.6, atol=0.1)  # players' goals add up to the team's Poisson goals
+    # a clean sheet for team 1's goalkeeper requires team 2 to have scored nothing, hence team 2's players have no goals in those simulations
+    gk1_cs = (res[100][0] >= 6)  # with no saves, cards or base bonus, 6+ points (2 + 4) occur only with a clean sheet
+    goals_team2 = sum(res[p][2] for p in res if p // 100 == 2)
+    assert (goals_team2[gk1_cs & (res[100][1] >= 60)] == 0).all()
+    # assists never exceed goals and the scorer is not his own assister: team assists <= team goals
+    assists_team1 = sum(res[p][3] for p in res if p // 100 == 1)
+    assert (assists_team1 <= goals_team1).all()
+    # team-mates are positively dependent through the team's goals
+    a, b = res[104][2] + res[105][2], res[106][2] + res[107][2]
+    assert np.corrcoef(goals_team1 - a - b, a)[0, 1] < 0.0  # given the team total, one player's goals take away from the others (coherence)
+
+
+def test_terminal_value_and_topk_pool_options_are_wired_into_the_solver(world):
+    from elitefpl.data.myteam import ChipStatus, Pick, SquadState
+    from elitefpl.models.xp import project
+    from elitefpl.optimise.solver_adapter import _player_pool, run_solver
+
+    proj = project(world, horizon=3)
+    el = world.bootstrap["elements"]
+    chosen, per_team = [], {}
+    for et, need in ((1, 2), (2, 5), (3, 5), (4, 3)):
+        for e in sorted([x for x in el if x["element_type"] == et], key=lambda x: x["now_cost"]):
+            if need == 0:
+                break
+            if per_team.get(e["team"], 0) >= 2:
+                continue
+            chosen.append(e)
+            per_team[e["team"]] = per_team.get(e["team"], 0) + 1
+            need -= 1
+    picks = [Pick(element=e["id"], element_type=e["element_type"], purchase_price=e["now_cost"], selling_price=e["now_cost"], now_cost=e["now_cost"], position=k + 1, multiplier=1, is_captain=k == 0, is_vice_captain=k == 1) for k, e in enumerate(chosen)]
+    state = SquadState(entry_id=1, team_name="T", manager_name="M", next_event=7, based_on_event=6, picks=picks, bank=5, bank_replayed=5, squad_value_sell=0, free_transfers=1,
+                       free_transfers_derived=True, overall_points=0, overall_rank=1, event_points=0, event_rank=1, chips=[ChipStatus("wildcard", "Wildcard", 1, 2, 19, None, True)], history=[])
+    pool = _player_pool(proj, state, proj.gws[:2], {"topk_per_position": 3})
+    assert len(pool) < len(proj.players) and set(state.element_ids) <= set(pool.index)
+    # a large terminal value on one player pulls him into the final squad
+    base = run_solver(proj, state, world.bootstrap, horizon=2, overrides={"secs": 20, "gap": 0.01})
+    target = next(p for p in proj.players.index if p not in base.plans[-1].lineup + base.plans[-1].bench and proj.players.at[p, "price"] <= 6.0)
+    pulled = run_solver(proj, state, world.bootstrap, horizon=2, overrides={"secs": 20, "gap": 0.01, "terminal_value": {int(target): 50.0}})
+    assert target in pulled.plans[-1].lineup + pulled.plans[-1].bench
+
+
+def test_decision_confidence_separates_clear_choices_from_statistical_ties():
+    from elitefpl.optimise import confidence as CF
+
+    tr = _synthetic_training(n=8000, seed=3)
+    cm = CF.fit(tr, n_boot=4)
+    pool = pd.DataFrame({"player_id": [1, 2, 3, 4], "element_type": [3, 3, 4, 2], "team": [1, 2, 3, 4], "opp": [5, 6, 7, 8], "name": list("abcd")})
+    clear = CF.captain_confidence(cm, pool, np.array([7.5, 3.0, 2.5, 2.0]), np.full(4, 0.05), n=6000)
+    tie = CF.captain_confidence(cm, pool, np.array([4.0, 4.0, 3.0, 2.0]), np.full(4, 0.05), n=6000)
+    assert clear["p_better"] > tie["p_better"] > 0.4 and clear["expected_advantage"] > 3 * abs(tie["expected_advantage"])
+    assert clear["classification"] == "material" and tie["classification"] == "statistical tie"
+    assert 0 <= clear["expected_regret"] and clear["pick"] == "a" and tie["outcome_sd"] > 0
+
+
+def test_explain_change_names_the_inputs_that_moved():
+    from elitefpl.optimise import confidence as CF
+
+    gw = {"transfers_in": [9], "transfers_out": [3], "transfers_in_names": ["B"], "transfers_out_names": ["R"], "captain": 1, "captain_name": "H", "lineup": [1, 2, 3], "bench": [4]}
+    prev = {"plans": {"recommended": {"gw_plans": [gw]}}, "squad_state": {"free_transfers": 1, "picks": [{"element": 1}]}, "model": "m"}
+    cur = {"plans": {"recommended": {"gw_plans": [{**gw, "transfers_in": [10], "transfers_in_names": ["C"], "captain": 2, "captain_name": "P"}]}}, "squad_state": {"free_transfers": 2, "picks": [{"element": 1}]}, "model": "m"}
+    a = pd.DataFrame({"id": [1, 2, 3, 4, 9, 10], "web_name": list("abcdef"), "status": "a", "news": "", "now_cost": 50})
+    b = a.copy()
+    b.loc[b["id"] == 9, ["status", "news"]] = ["d", "knock"]
+    text = " | ".join(CF.explain_change(prev, cur, a, b))
+    assert "free transfers 1 -> 2" in text and "availability a -> d" in text and "captain H -> P" in text and "became" in text
+
+
+def test_terminal_values_use_only_weeks_after_the_horizon_and_scale_with_lambda():
+    from elitefpl.experiments import policy_sim as PS
+
+    fc = pd.DataFrame({"k": 5, "t": [5, 6, 7, 8, 9] * 2, "player_id": [1] * 5 + [2] * 5, "ensemble": [9, 9, 2, 3, 4, 1, 1, 1, 1, 1]})
+    tv = PS.terminal_values(fc, 5, 3, "ensemble", 1.0, 2)  # weeks 8 and 9 only
+    assert tv == {1: 0.75 * 7.0, 2: 0.75 * 2.0}
+    assert PS.terminal_values(fc, 5, 3, "ensemble", 0.5, 2)[1] == 0.5 * 0.75 * 7.0
+    assert PS.terminal_values(fc, 5, 3, "ensemble", 0.0, 2) == {} and PS.terminal_values(fc, 5, 3, "ensemble", 1.0, 0) == {}
+
+
+def test_churn_counts_players_sold_within_the_window_only():
+    from elitefpl.experiments import policy_sim as PS
+
+    df = pd.DataFrame({"gw": [3, 4, 5, 9], "ins": [[10], [11], [], [12]], "outs": [[], [10], [11], []]})
+    assert PS.churn(df, window=3) == 2 / 3  # 10 sold one week later, 11 one week later, 12 never
+    assert PS.churn(pd.DataFrame({"gw": [3], "ins": [[]], "outs": [[]]})) == 0.0

@@ -18,6 +18,7 @@ import json
 import logging
 import os
 import shutil
+import signal
 import subprocess
 import time
 from datetime import UTC, datetime
@@ -117,15 +118,53 @@ def cache_deviation(frozen_files: dict[str, str | None], work_cache: Path) -> di
 
 
 # ---------------------------------------------------------------------------------------------- one side
-def _run_side(name: str, repo: Path, work_data: Path, env_extra: dict, log_path: Path, timeout: int) -> dict:
+FAST_SPECS = [("h1", 1, 20, 0.0, (), {}), ("h3", 3, 40, 0.002, (), {}), ("h5", 5, 60, 0.005, (), {}), ("h8", 8, 90, 0.005, (), {})]
+_FAST_SNIPPET = """
+import sys
+from elitefpl.pipeline import run
+from elitefpl.reports.report import write_report
+specs = %r
+kw = dict(specs=specs, chip_search=False)
+if %r:
+    kw["challenger"] = %r
+s = run(**kw)
+write_report()
+sys.exit(2 if any(not v["ok"] for v in s["validation"].values()) else 0)
+"""
+
+
+def _kill_tree(proc: subprocess.Popen) -> None:
+    """The pipeline spawns solver worker processes; kill the whole process group, not just the parent."""
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
+def _run_side(name: str, repo: Path, work_data: Path, env_extra: dict, log_path: Path, timeout: float, fast: bool = False, challenger: str | None = None,
+              low_priority: bool = False) -> dict:
     py = repo / ".venv" / "bin" / "python"
     env = {**os.environ, "ELITEFPL_DATA_DIR": str(work_data), "PYTHONWARNINGS": "ignore", **env_extra}
     if "ELITEFPL_LEDGER_DIR" not in env_extra:
         env.pop("ELITEFPL_LEDGER_DIR", None)  # production code has no ledger and must not see the staging one
+    if fast:
+        cmd = [str(py), "-c", _FAST_SNIPPET % (FAST_SPECS, challenger, challenger)]
+    else:
+        cmd = [str(py), "-m", "elitefpl.cli", "run", *(["--challenger", challenger] if challenger else [])]
+    if low_priority:
+        cmd = ["nice", "-n", "10", *cmd]
     t0 = time.time()
+    timed_out = False
     with open(log_path, "w") as fh:
-        proc = subprocess.run([str(py), "-m", "elitefpl.cli", "run"], cwd=repo, env=env, stdout=fh, stderr=subprocess.STDOUT, timeout=timeout, check=False)
-    return {"side": name, "returncode": proc.returncode, "seconds": round(time.time() - t0, 1), "repo": str(repo)}
+        proc = subprocess.Popen(cmd, cwd=repo, env=env, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)  # noqa: S603
+        try:
+            rc = proc.wait(timeout=max(timeout, 1))
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            _kill_tree(proc)
+            proc.wait()
+            rc = None
+    return {"side": name, "returncode": rc, "timed_out": timed_out, "timeout_s": round(timeout, 1), "seconds": round(time.time() - t0, 1), "repo": str(repo), "fast": fast}
 
 
 def _repo_provenance(repo: Path) -> dict:
@@ -158,12 +197,46 @@ def decision_record(summary: dict) -> dict:
             "squad_state": summary.get("squad_state")}
 
 
-def run_shadow(entry_id: int | None = None, only: tuple[str, ...] = ("production", "staging"), timeout: int = 3600, reuse_cache: bool = True) -> dict:
+def _prune_work(base: Path, keep_days: int) -> None:
+    """Scratch directories of earlier runs (a frozen cache and two data directories, about 60 MB each) are not part of the record."""
+    if not base.exists():
+        return
+    for d in base.iterdir():
+        try:
+            if d.is_dir() and time.time() - d.stat().st_mtime > keep_days * 86400:
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            continue
+
+
+def side_is_valid(summary: dict | None, event: int) -> tuple[bool, str]:
+    """A recommendation may become the 'last good' one only if the run produced a validated plan for this gameweek."""
+    if not summary:
+        return False, "no summary"
+    if (summary.get("next_event") or {}).get("id") != event:
+        return False, "summary is for another gameweek"
+    v = summary.get("validation", {})
+    if "recommended" not in v or not v["recommended"].get("ok"):
+        return False, "recommended plan failed validation"
+    if "recommended" not in summary.get("plans", {}):
+        return False, "no recommended plan"
+    return True, "ok"
+
+
+def run_shadow(entry_id: int | None = None, only: tuple[str, ...] = ("production", "staging"), timeout: int = 3600, reuse_cache: bool = True,
+               end_by: datetime | None = None, fast: bool = False, challenger: str | None = "D4", reserve_s: float = 60.0, on_side_done=None) -> dict:
+    """Freeze the public data once, run each side on its own copy, archive both recommendations.
+
+    ``end_by`` is a hard wall-clock limit: each side gets at most the time left (minus ``reserve_s``) and is killed (whole process
+    group) when it runs out; a side that has no time left is skipped and recorded as such. Production always runs first and
+    staging at low priority, so a slow experiment can never delay the production recommendation.
+    ``on_side_done(name, summary_or_None, result)`` lets a caller store the validated recommendation as soon as a side finishes."""
     from elitefpl.data.fpl_client import FPLClient
     from elitefpl.data.ingest import fetch_snapshot
 
     entry_id = entry_id or config.MANAGER_ID
     stamp = _stamp()
+    _prune_work(Path(os.environ.get("ELITEFPL_SHADOW_WORK", Path.home() / "elite-fpl-shadow-work")), keep_days=3)
     client0 = FPLClient()
     nxt = fetch_snapshot(client0, with_summaries=False).next_event
     event = int(nxt["id"])
@@ -174,37 +247,51 @@ def run_shadow(entry_id: int | None = None, only: tuple[str, ...] = ("production
     info = freeze_information(frozen, entry_id, reuse=reuse)
     root.mkdir(parents=True)
     sides = {"production": (PROD_REPO, PROD_REPO / "data"), "staging": (config.PROJECT_ROOT, config.DATA_DIR)}
-    result: dict = {"event": event, "stamp": stamp, "deadline": nxt["deadline_time"], "information": {k: v for k, v in info.items() if k != "files"}, "sides": {}}
-    side_dirs = {}
+    result: dict = {"event": event, "stamp": stamp, "deadline": nxt["deadline_time"], "fast": fast, "frozen_at": info["captured_at"],
+                    "information": {k: v for k, v in info.items() if k != "files"}, "sides": {}}
     for name in only:
         repo, repo_data = sides[name]
+        out = root / name
+        out.mkdir()
+        left = (end_by - datetime.now(UTC)).total_seconds() - reserve_s if end_by else float("inf")
+        if left < 30:
+            result["sides"][name] = {"side": name, "returncode": None, "skipped": "no time left before the cut-off", "time_left_s": round(left, 1)}
+            if on_side_done:
+                on_side_done(name, None, result["sides"][name])
+            continue
         wd = work / name / "data"
         seed_work_dir(wd, frozen, repo_data)
         extra = {"ELITEFPL_LEDGER_DIR": str(work / name / "ledger")} if name == "staging" else {}
-        run = _run_side(name, repo, wd, extra, root.parent / f"{stamp}_{name}.log", timeout)
+        log_path = root.parent / f"{stamp}_{name}.log"
+        run = _run_side(name, repo, wd, extra, log_path, min(timeout, left), fast=fast, challenger=challenger if name == "staging" else None, low_priority=name == "staging")
         run["provenance"] = _repo_provenance(repo)
         run["information_deviation"] = cache_deviation(info["files"], wd / "cache")
-        side_dirs[name] = wd
-        out = root / name
-        out.mkdir()
         latest = wd / "processed" / "latest"
         for f in SIDE_FILES:
             if (latest / f).exists():
                 shutil.copy2(latest / f, out / f)
         for rep in sorted((wd / "reports").glob("*.md"))[-1:]:
             shutil.copy2(rep, out / "report.md")
+        summary = None
         summary_path = out / "summary.json"
-        if summary_path.exists():
+        if summary_path.exists() and run["returncode"] in (0, 2):  # 2 = ran to completion but a plan failed validation
             summary = json.loads(summary_path.read_text())
             (out / "decision.json").write_text(json.dumps(decision_record(summary), indent=2, default=str))
             run["generated_at"] = summary.get("generated_at")
             run["next_event"] = summary.get("next_event")
             run["solve_failures"] = summary.get("solve_failures")
             run["chip_schedule_failed"] = (summary.get("chip_schedule") or {}).get("n_failed")
-        shutil.copy2(root.parent / f"{stamp}_{name}.log", out / "run.log")
+        ok, why = side_is_valid(summary, event)
+        run["valid"], run["validity_note"] = ok and run["returncode"] == 0, why if run["returncode"] == 0 else f"run did not finish cleanly (returncode {run['returncode']}, timed_out {run['timed_out']})"
+        if log_path.exists():
+            shutil.copy2(log_path, out / "run.log")
+        run["archive_dir"] = out
+        run["frozen_at"] = info["captured_at"]
         result["sides"][name] = run
-    result["identical_information"] = all(not s["information_deviation"]["changed"] and not s["information_deviation"]["added"]
-                                          for s in result["sides"].values()) or _added_pages_agree(result)
+        if on_side_done:
+            on_side_done(name, summary if run["valid"] else None, run)
+    done = {k: v for k, v in result["sides"].items() if "information_deviation" in v}
+    result["identical_information"] = bool(done) and (all(not s["information_deviation"]["changed"] and not s["information_deviation"]["added"] for s in done.values()) or _added_pages_agree({"sides": done}))
     result["staging_provenance"] = provenance()
     (root / "frozen_information.json").write_text(json.dumps({"captured_at": info["captured_at"], "files": info["files"]}, indent=2))
     (root / "record.json").write_text(json.dumps(result, indent=2, default=str))

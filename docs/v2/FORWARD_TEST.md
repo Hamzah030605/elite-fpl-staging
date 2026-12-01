@@ -46,10 +46,34 @@ fixture-aware ridge ensemble (Experiment A), the minutes-distribution stacked en
 and the naive and shrunk points-per-game baselines. `elitefpl candidates score --event N` compares them with realised points
 (accuracy, top-20, captain among the 20 most-owned, template-squad lineup) once the gameweek is final. No decision uses them.
 
-## Pre-deadline job (opt-in, not installed)
-`elitefpl predeadline` runs one shadow run and one candidate archive when the next deadline is 3 to 8 hours away and nothing was
-recorded in that window (idempotent if scheduled hourly). It costs 20-40 minutes of CPU per gameweek, so `ops/com.elitefpl.ledger.predeadline.plist`
-is provided but not loaded; without it the shadow and candidate records exist only when someone runs the commands.
+## Pre-deadline orchestration (installed 2026-11-30, every 5 minutes)
+`elitefpl predeadline` is called every five minutes (`com.elitefpl.ledger.predeadline`); each call decides from the clock alone what is due, holds an
+exclusive lock (no overlapping runs) and is idempotent. Per gameweek:
+
+| Phase | When (minutes before the deadline) | What |
+|---|---|---|
+| Heavy run | 125 down to 60; hard cut-off at 40 | One shadow run on one frozen information set: **production first** (normal priority, about 5 minutes), then staging with the D4 challenger (low priority, 15-20 minutes), then the candidate archive. Every side is killed (whole process group) when it runs out of time; a side with no time left is skipped and recorded. |
+| Final refresh | 25 down to 6 | About 6 public requests. Re-optimises (fast mode, about 1 minute, production first) only if something **material** changed and at least 12 minutes remain. |
+| Always | | The last *validated* recommendation per side is retained (`predeadline/GW<n>/last_good/`, every version kept under `history/`), written to `LATEST_RECOMMENDATION.md` with its data freshness, phase outcomes and failures. |
+
+Material change = for a player in the squad, a first-week transfer, a captain pick or the top eight projections: a status change, a change of at
+least 25 points in the chance of playing, new news on a non-available player, or a price change; or a changed squad (a transfer or chip was made),
+a moved deadline or moved fixtures. Fallbacks, in order: the last validated run of this job (retained even if later runs fail); if production fails the
+heavy run it is retried once in fast mode; then production's own latest summary if it is for this gameweek (flagged FALLBACK); otherwise an explicit
+"NO validated recommendation" alarm. A failed staging or challenger run never displaces the production recommendation. All execution is read-only with
+respect to FPL. Read `~/elite-fpl-ledger/LATEST_RECOMMENDATION.md` for the current answer.
+
+## Keeping the Mac awake (the single biggest reliability risk)
+launchd cannot run anything while the Mac sleeps, and no software can wake a sleeping Mac without administrator rights. Before each deadline window
+(from 125 minutes before the deadline until 45 minutes after it):
+1. Keep it plugged in and the lid open (a closed lid sleeps it unless an external display is attached). In System Settings > Battery (or Energy), turn on
+   "Prevent automatic sleeping on power adapter when the display is off".
+2. Run `~/elite-fpl-staging-2/ops/keep_awake_until_deadline.sh` in a terminal (it holds a `caffeinate` assertion until 45 minutes after the next deadline; stop it
+   with Ctrl-C or `pkill caffeinate`). It changes no setting.
+3. Optional, needs your password: schedule a wake for the start of the window, for example for the GW13 window (this Mac's clock is UTC):
+   `sudo pmset schedule wake "12/01/2026 16:15:00"`. List scheduled events with `pmset -g sched`.
+4. The orchestrator also holds a `caffeinate` assertion while a run is in progress, but that only protects a run that has already started.
+5. Check afterwards: `elitefpl ledger --health` (last success), `~/elite-fpl-ledger/logs/snapshot.log`, and `predeadline/GW<n>/state.json`.
 
 ## Commands
 ```
@@ -61,7 +85,8 @@ elitefpl shadow run                     # production + staging from one frozen i
 elitefpl shadow score --event 13        # realised points of every archived recommendation, then the cumulative comparison
 elitefpl shadow report                  # cumulative comparison only
 elitefpl candidates run | score --event N | report   # Stage 2 candidate forecasts
-elitefpl predeadline                    # opt-in job body (see above)
+elitefpl predeadline                    # orchestrator tick (called every 5 minutes by launchd)
+elitefpl challenger train | info        # frozen, versioned D4 challenger bundle (staging only)
 ```
 
 ## How a shadow run guarantees identical information

@@ -839,6 +839,11 @@ def solve_multi_period_fpl(data, options):
         objective_expr = sum_(gw_total[w] for w in gws)
     else:
         objective_expr = sum_(gw_total[w] * pow(decay_base, w - next_gw) for w in gws)
+    # Optional terminal valuation (Stage 3, experiment S3.3): value of the squad that is left after the last planned gameweek
+    # (expected points beyond the horizon), added undiscounted. {player id: value}; absent players are worth nothing.
+    terminal_value = options.get("terminal_value") or {}
+    if terminal_value:
+        objective_expr = objective_expr + sum_(terminal_value[p] * squad[p, gws[-1]] for p in players if p in terminal_value)
     m.setObjective(objective_expr, sense=highspy.ObjSense.kMaximize)
 
     report_decay_base = options.get("report_decay_base", [])
@@ -858,6 +863,8 @@ def solve_multi_period_fpl(data, options):
     solver = options.get("solver", "highs")
 
     m.setOptionValue("parallel", "on")
+    if options.get("threads"):  # several solver processes share the machine: cap each HiGHS thread pool (default: all cores per process)
+        m.setOptionValue("threads", int(options["threads"]))
     m.setOptionValue("random_seed", random_seed)
     m.setOptionValue("presolve", presolve)
     m.setOptionValue("time_limit", secs)

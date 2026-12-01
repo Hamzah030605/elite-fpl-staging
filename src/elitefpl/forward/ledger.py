@@ -232,8 +232,8 @@ class SnapshotBusy(RuntimeError):
 
 
 class _Lock:
-    def __init__(self):
-        self.path = ledger_dir() / ".snapshot.lock"
+    def __init__(self, name: str = ".snapshot.lock"):
+        self.path = ledger_dir() / name
 
     def __enter__(self):
         self.fh = open(self.path, "w")  # noqa: SIM115

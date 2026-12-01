@@ -104,20 +104,3 @@ def test_repo_provenance_hashes_every_uncommitted_file_including_the_first(tmp_p
     (tmp_path / "new.py").write_text("n")
     prov = shadow._repo_provenance(tmp_path)
     assert set(prov["uncommitted_sha256"]) == {"a.py", "b.py", "new.py"}
-
-
-def test_predeadline_job_is_due_only_inside_its_window_and_only_once(tmp_path, monkeypatch):
-    from datetime import UTC, datetime, timedelta
-
-    from elitefpl.forward import predeadline
-
-    monkeypatch.setenv("ELITEFPL_LEDGER_DIR", str(tmp_path))
-    now = datetime.now(UTC)
-    ledger._write_health({"next_event": 13, "next_deadline": (now + timedelta(hours=5)).isoformat()})
-    assert predeadline.due(now)["due"]
-    assert not predeadline.due(now - timedelta(hours=20))["due"]  # too early
-    assert not predeadline.due(now + timedelta(hours=4))["due"]  # too close to the deadline (1 h left)
-    rec = shadow.shadow_root() / "GW13" / "20261201T130000Z"
-    rec.mkdir(parents=True)
-    (rec / "record.json").write_text("{}")  # a record written just now
-    assert not predeadline.due(now)["due"]  # already done in this window

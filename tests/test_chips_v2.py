@@ -72,3 +72,10 @@ def test_wildcard_and_free_hit_rebuilds_use_the_unrestricted_player_pool(world, 
     except chips.SolverError:
         pass
     assert seen[0][1]["keep_top_ev_percent"] == 5 and "xmin_lb" not in seen[0][1]
+    seen.clear()
+    try:  # long horizons (the 11-week Wildcard solve) keep the pruned pool: the unrestricted problem does not converge in the time limit
+        chips.solve_fixed_schedule(proj, state, world.bootstrap, {"wc": proj.gws[1]}, horizon=chips.UNRESTRICTED_MAX_HORIZON + 3)
+    except (chips.SolverError, IndexError):
+        pass
+    assert chips.pool_for_horizon(11) == {} and chips.pool_for_horizon(7) == chips.REBUILD_POOL
+    assert not seen or "keep_top_ev_percent" not in seen[0][1]

@@ -6,6 +6,7 @@ the dashboard and the pre-deadline report read one consistent run.
 
 from __future__ import annotations
 
+import copy
 import json
 import logging
 import shutil
@@ -24,7 +25,7 @@ from elitefpl.data.ingest import Snapshot, fetch_snapshot, save_snapshot
 from elitefpl.data.myteam import SquadState, load_squad_state
 from elitefpl.models.learned import apply_ensemble
 from elitefpl.models.xp import Projection, project
-from elitefpl.optimise.chips import REBUILD_POOL, chip_schedule_search, free_hit_scan
+from elitefpl.optimise.chips import chip_schedule_search, free_hit_scan
 from elitefpl.optimise.solver_adapter import PlanResult, best_xi_for_squad, run_solver
 from elitefpl.optimise.validate import check_plan
 
@@ -40,12 +41,9 @@ SOLVE_SPECS = [
     ("h5", 5, 90, 0.005, (), {}),
     ("h8", 8, 150, 0.005, (), {}),
     ("nochip11", 11, 240, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the BB/TC solves
-    # A Wildcard rebuilds the whole squad, so it is solved over the unrestricted player pool (pruning cost up to 0.5% of the
-    # objective on full rebuilds); its like-for-like baseline is the same no-chip solve over the same pool.
-    ("nochip11_full", 11, 240, 0.005, (), {**UNDISCOUNTED, **REBUILD_POOL}),
     # One solve per chip family: the joint 4-chip undiscounted MILP can fail to find an incumbent in 240 s.
     ("chips_bbtc", 11, 240, 0.01, ("bb", "tc"), UNDISCOUNTED),
-    ("chips_wc", 11, 240, 0.01, ("wc",), {**UNDISCOUNTED, **REBUILD_POOL}),
+    ("chips_wc", 11, 240, 0.01, ("wc",), UNDISCOUNTED),  # eleven weeks: the pruned pool (an unrestricted one did not converge, see optimise/chips.py)
     # No joint Free Hit solve: its second full squad matrix never found an incumbent in 240 s (failed on every run).
     # A Free Hit week is independent of the others, so it is scored exactly, one single-period solve per GW
     # (optimise/chips.py::free_hit_scan; seconds in total).
@@ -197,8 +195,41 @@ def data_quality(snap: Snapshot, proj: Projection, state: SquadState | None) -> 
     return q
 
 
+def _run_challenger(name: str, proj_struct: Projection, proj_control: Projection, state: SquadState, snap: Snapshot, parallel: bool = True) -> dict:
+    """Solve the same plans for a versioned challenger forecast. Never raises: a failure is recorded and the control result stands."""
+    t0 = time.time()
+    try:
+        from elitefpl.experiments import challenger as CH
+
+        if name != "D4":
+            raise ValueError(f"unknown challenger {name!r}")
+        projD, info, _ = CH.challenger_projection(proj_struct, proj_control, snap)
+        specs = sorted((s for s in SOLVE_SPECS if s[0] in ("h1", "h3", "h5", "h8")), key=lambda s: -s[2])
+        jobs = [(projD, state, snap.bootstrap, *s) for s in specs]
+        if parallel:
+            with ProcessPoolExecutor(max_workers=min(len(jobs), 4)) as ex:
+                results = list(ex.map(_solve_job, jobs))
+        else:
+            results = [_solve_job(j) for j in jobs]
+        failures = [r for r in results if isinstance(r, str)]
+        plans = [r for r in results if not isinstance(r, str)]
+        base = next((p for p in plans if p.label == "h8"), None)
+        if base is None:
+            raise RuntimeError(f"challenger base plan failed: {failures}")
+        recommended, robust_info = robust_recommendation(projD, state, snap, base)
+        recommended.label = "recommended"
+        plans = [recommended, *plans]
+        val = {p.label: check_plan(p, state, snap.bootstrap) for p in plans}
+        return {"name": name, "version": info["version"], "info": info, "plans": {p.label: plan_to_dict(p, projD, snap.bootstrap) for p in plans},
+                "validation": {k: {"ok": v.ok, "errors": v.errors} for k, v in val.items()}, "robustness": robust_info, "solve_failures": failures,
+                "runtime_seconds": round(time.time() - t0, 1)}
+    except Exception as err:  # noqa: BLE001 - the control recommendation must never be lost to an experiment
+        log.error("challenger %s failed: %s", name, err)
+        return {"name": name, "error": f"{type(err).__name__}: {err}", "runtime_seconds": round(time.time() - t0, 1)}
+
+
 def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, parallel: bool = True,
-        out_dir: Path | None = None, specs=None, ensemble: bool = True, chip_search: bool = False) -> dict:
+        out_dir: Path | None = None, specs=None, ensemble: bool = True, chip_search: bool = False, challenger: str | None = None) -> dict:
     t0 = time.time()
     entry_id = entry_id or config.MANAGER_ID
     client = FPLClient()
@@ -207,6 +238,7 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
     state = load_squad_state(entry_id, client, snap.bootstrap, force=force)
     market, odds_status = live_market(snap)
     proj = project(snap, horizon=horizon, market=market)
+    proj_struct = copy.deepcopy(proj) if challenger else None  # the challenger stacks on the structural forecast, before the production blend
     if ensemble:
         proj = apply_ensemble(proj, snap)
     specs = sorted(specs or SOLVE_SPECS, key=lambda s: -s[2])  # longest solves first
@@ -287,6 +319,10 @@ def run(entry_id: int | None = None, horizon: int = 11, force: bool = False, par
         archive_run(summary, proj, snap, state)
     except Exception as err:  # noqa: BLE001
         log.warning("ledger archive failed: %s", err)
+    if challenger:  # after the control summary is safely on disk, so a timeout here cannot cost the control recommendation
+        summary["challenger"] = _run_challenger(challenger, proj_struct, proj, state, snap, parallel)
+        summary["runtime_seconds"] = round(time.time() - t0, 1)
+        (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, default=_json_default))
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     archive = config.PROCESSED_DIR / "runs" / stamp
     archive.mkdir(parents=True, exist_ok=True)

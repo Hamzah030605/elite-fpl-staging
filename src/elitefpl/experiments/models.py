@@ -32,34 +32,45 @@ def add_interactions(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def fit_ridge(train: pd.DataFrame, features: list[str], by_pos: bool, alpha: float):
-    """Returns predict(test) -> array, mirroring ``exp_a_fixture_ridge.fit_predict`` fitted once instead of walk-forward."""
+class RidgePredictor:
+    """Ridge (global or per position) fitted once; picklable, unlike the closures used by the walk-forward scripts."""
+
+    def __init__(self, models: dict, features: list[str]):
+        self.models, self.features = models, features
+
+    def __call__(self, test: pd.DataFrame) -> np.ndarray:
+        out = np.full(len(test), np.nan)
+        for key, (med, pipe) in self.models.items():
+            sel = np.ones(len(test), bool) if key == 0 else (test["element_type"] == key).to_numpy()
+            if sel.any():
+                out[sel] = pipe.predict(test.loc[sel, self.features].fillna(med).fillna(0))
+        return out
+
+
+def fit_ridge(train: pd.DataFrame, features: list[str], by_pos: bool, alpha: float) -> RidgePredictor:
+    """Mirrors ``exp_a_fixture_ridge.fit_predict`` fitted once instead of walk-forward."""
     def one(tr):
         med = tr[features].median()
         pipe = make_pipeline(StandardScaler(), Ridge(alpha=alpha)).fit(tr[features].fillna(med).fillna(0), tr["actual"])
         return med, pipe
 
     models = {0: one(train)} if not by_pos else {et: one(train[train["element_type"] == et]) for et in (1, 2, 3, 4) if (train["element_type"] == et).sum() > 300}
-
-    def predict(test: pd.DataFrame) -> np.ndarray:
-        out = np.full(len(test), np.nan)
-        for key, (med, pipe) in models.items():
-            sel = np.ones(len(test), bool) if key == 0 else (test["element_type"] == key).to_numpy()
-            if sel.any():
-                out[sel] = pipe.predict(test.loc[sel, features].fillna(med).fillna(0))
-        return out
-    return predict
+    return RidgePredictor(models, features)
 
 
-def fit_minutes_model(train: pd.DataFrame, features: list[str]):
-    """Three-class (absent / 1-59 / 60+) boosted model on single-fixture rows; returns predict_proba(test) -> n x 3."""
-    tr = train
-    med = tr[features].median()
-    m = lgb.LGBMClassifier(objective="multiclass", **LGB).fit(tr[features].fillna(med).fillna(0), tr["y"])
+class MinutesPredictor:
+    def __init__(self, model, median: pd.Series, features: list[str]):
+        self.model, self.median, self.features = model, median, features
 
-    def predict(test: pd.DataFrame) -> np.ndarray:
-        p = m.predict_proba(test[features].fillna(med).fillna(0))
+    def __call__(self, test: pd.DataFrame) -> np.ndarray:
+        p = self.model.predict_proba(test[self.features].fillna(self.median).fillna(0))
         full = np.zeros((len(test), 3))
-        full[:, m.classes_.astype(int)] = p
+        full[:, self.model.classes_.astype(int)] = p
         return full
-    return predict
+
+
+def fit_minutes_model(train: pd.DataFrame, features: list[str]) -> MinutesPredictor:
+    """Three-class (absent / 1-59 / 60+) boosted model on single-fixture rows; callable returning n x 3 probabilities."""
+    med = train[features].median()
+    m = lgb.LGBMClassifier(objective="multiclass", **LGB).fit(train[features].fillna(med).fillna(0), train["y"])
+    return MinutesPredictor(m, med, features)
