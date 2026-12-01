@@ -83,16 +83,18 @@ def report(event: int | None = None) -> dict:
         out["changes_since_previous_run"] = CF.explain_change(prev, s, pd.read_parquet(hist[-2] / "players.parquet") if (hist[-2] / "players.parquet").exists() else None,
                                                               pd.read_parquet(prod["dir"] / "players.parquet") if (prod["dir"] / "players.parquet").exists() else None)
     lines = [f"# Decision confidence: GW{event}", "", "Model: calibrated joint predictive model (absence from the minutes model, Gaussian copula), 20 bootstrap refits for model uncertainty. Read-only.", ""]
+    luck = lambda p: " Outcome is dominated by luck (P(better) under 60%)." if p < 0.6 else ""  # noqa: E731
     c = out["captain"]
     lines += ["## Captain", f"- Pick **{c['pick']}** over **{c['runner_up']}**: expected advantage {c['expected_advantage']:.2f} points (doubled), outcome sd {c['outcome_sd']:.1f}, "
               f"P(pick scores more) {c['p_better']:.0%}, expected regret {c['expected_regret']:.2f}.",
               f"- Model uncertainty of the advantage: [{c['advantage_interval_model_uncertainty'][0]:.2f}, {c['advantage_interval_model_uncertainty'][1]:.2f}] -> **{c['classification']}**.",
-              f"- P(pick is the best scorer of the XI) {c['p_pick_is_best_of_xi']:.0%}, P(runner-up is) {c['p_runner_up_is_best_of_xi']:.0%}.", ""]
+              f"- P(pick is the best scorer of the XI) {c['p_pick_is_best_of_xi']:.0%}, P(runner-up is) {c['p_runner_up_is_best_of_xi']:.0%}.{luck(c['p_better'])}",
+              "- Validation note: over 98 historical gameweeks the stated *advantage* was about 3x the realised one (selection of the top pair), while the probabilities were calibrated; read advantages at 0.3-0.7 of face value.", ""]
     t = out["transfers"]
     lines += ["## Transfers", f"- Recommended: {t['recommended']}."]
     if "expected_advantage" in t:
         lines += [f"- Versus keeping the squad over three gameweeks (hits included): expected advantage {t['expected_advantage']:.2f} points, outcome sd {t['outcome_sd']:.1f}, P(better) {t['p_better']:.0%}, "
-                  f"expected regret {t['expected_regret']:.2f}; model-uncertainty interval [{t['advantage_interval_model_uncertainty'][0]:.2f}, {t['advantage_interval_model_uncertainty'][1]:.2f}] -> **{t['classification']}**."]
+                  f"expected regret {t['expected_regret']:.2f}; model-uncertainty interval [{t['advantage_interval_model_uncertainty'][0]:.2f}, {t['advantage_interval_model_uncertainty'][1]:.2f}] -> **{t['classification']}**.{luck(t['p_better'])}"]
     if "challenger_differences" in out:
         d = out["challenger_differences"]
         lines += ["", "## Challenger D4-ens-v1 versus control", f"- Same transfers: {d['transfers_same']}; same XI: {d['xi_same']}; same bench order: {d['bench_order_same']}; captain {d['captain']}; vice {d['vice_captain']}."]
