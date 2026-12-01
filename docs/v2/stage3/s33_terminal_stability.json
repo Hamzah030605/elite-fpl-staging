@@ -1,0 +1,575 @@
+{
+  "summary": [
+    {
+      "candidate": "H1",
+      "states": 10,
+      "agree_with_h8": 0.5,
+      "mean_regret": -0.0920147784,
+      "median_regret": -0.1707224082,
+      "max_regret": 1.9909017812,
+      "mean_transfers": 1.3
+    },
+    {
+      "candidate": "H3",
+      "states": 10,
+      "agree_with_h8": 0.7,
+      "mean_regret": -0.4209526212,
+      "median_regret": -0.3277199835,
+      "max_regret": 0.4708,
+      "mean_transfers": 1.2
+    },
+    {
+      "candidate": "H3_TV0.5",
+      "states": 10,
+      "agree_with_h8": 0.5,
+      "mean_regret": 0.5666806915,
+      "median_regret": 0.2407865,
+      "max_regret": 3.3477938752,
+      "mean_transfers": 1.3
+    },
+    {
+      "candidate": "H3_TV1.0",
+      "states": 10,
+      "agree_with_h8": 0.2,
+      "mean_regret": 2.422322472,
+      "median_regret": 2.292385603,
+      "max_regret": 6.1152969083,
+      "mean_transfers": 1.7
+    },
+    {
+      "candidate": "H5",
+      "states": 10,
+      "agree_with_h8": 0.6,
+      "mean_regret": -0.4062934862,
+      "median_regret": -0.1903753084,
+      "max_regret": 0.353475,
+      "mean_transfers": 1.1
+    },
+    {
+      "candidate": "reference_H8",
+      "states": 10,
+      "agree_with_h8": 1.0,
+      "mean_regret": 0.0,
+      "median_regret": 0.0,
+      "max_regret": 0.0,
+      "mean_transfers": 1.3
+    }
+  ],
+  "paired_vs_H3": {
+    "H3_TV0.5": {
+      "mean_regret_minus_H3": 0.9876333126865404,
+      "ci95": [
+        0.23306982090554698,
+        1.9662969182140557
+      ],
+      "states": 10
+    },
+    "H3_TV1.0": {
+      "mean_regret_minus_H3": 2.84327509321663,
+      "ci95": [
+        1.497947430699455,
+        4.253324367375565
+      ],
+      "states": 10
+    },
+    "H5": {
+      "mean_regret_minus_H3": 0.014659135003256551,
+      "ci95": [
+        -0.1137710649967687,
+        0.13027953500325679
+      ],
+      "states": 10
+    },
+    "H1": {
+      "mean_regret_minus_H3": 0.3289378427842564,
+      "ci95": [
+        -0.011894640825414627,
+        0.8020304994717378
+      ],
+      "states": 10
+    }
+  },
+  "rows": [
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "H1",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.3796452292
+    },
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.3796452292
+    },
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "H5",
+      "same_first_move": false,
+      "transfers": 0,
+      "regret_under_h8": -0.1049558792
+    },
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "H3_TV0.5",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 0.8428538153
+    },
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 6.1152969083
+    },
+    {
+      "season": "2024-25",
+      "k": 6,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "H1",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 1.9909017812
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.010773
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "H5",
+      "same_first_move": false,
+      "transfers": 0,
+      "regret_under_h8": 0.353475
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "H3_TV0.5",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.010773
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 2.9620146316
+    },
+    {
+      "season": "2024-25",
+      "k": 12,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "H1",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -1.3537324429
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -1.3537324429
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -1.3537324429
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "H3_TV0.5",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 0.9769657661
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 3,
+      "regret_under_h8": 5.1255753769
+    },
+    {
+      "season": "2024-25",
+      "k": 18,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "H1",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.0656500788
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.0656500788
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.0656500788
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "H3_TV0.5",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.0656500788
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 2.6028993601
+    },
+    {
+      "season": "2024-25",
+      "k": 24,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "H1",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -0.2757947377
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -0.2757947377
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -0.2757947377
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "H3_TV0.5",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": -0.2757947377
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 1.981871846
+    },
+    {
+      "season": "2024-25",
+      "k": 30,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 2,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "H1",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "H3_TV0.5",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "H3_TV1.0",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 0,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "H1",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 0.361924574
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "H3",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": -0.9914245701
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "H5",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": -0.9914245701
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "H3_TV0.5",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 3.3477938752
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 3.3477938752
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "H1",
+      "same_first_move": false,
+      "transfers": 3,
+      "regret_under_h8": -0.9150451745
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "H3",
+      "same_first_move": true,
+      "transfers": 3,
+      "regret_under_h8": -0.8401982637
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 3,
+      "regret_under_h8": -0.8401982637
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "H3_TV0.5",
+      "same_first_move": true,
+      "transfers": 3,
+      "regret_under_h8": -0.8401982637
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "H3_TV1.0",
+      "same_first_move": true,
+      "transfers": 3,
+      "regret_under_h8": -0.8401982637
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 3,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "H1",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": -0.7846538893
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "H3",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": -0.7846538893
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "H5",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": -0.7846538893
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "H3_TV0.5",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 1.1992635387
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 2,
+      "regret_under_h8": 1.6330335727
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "H1",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 0.5015474133
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "H3",
+      "same_first_move": false,
+      "transfers": 0,
+      "regret_under_h8": 0.4708
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "H5",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": -0.0
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "H3_TV0.5",
+      "same_first_move": false,
+      "transfers": 0,
+      "regret_under_h8": 0.4708
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "H3_TV1.0",
+      "same_first_move": false,
+      "transfers": 1,
+      "regret_under_h8": 1.2949374133
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "candidate": "reference_H8",
+      "same_first_move": true,
+      "transfers": 1,
+      "regret_under_h8": 0.0
+    }
+  ],
+  "seconds": 414
+}

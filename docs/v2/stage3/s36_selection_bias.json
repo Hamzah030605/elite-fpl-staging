@@ -1,0 +1,543 @@
+{
+  "results": {
+    "development_2023-24_to_2025-26_GW19": {
+      "accuracy": [
+        {
+          "model": "ensemble",
+          "n": 29519,
+          "gameweeks": 79,
+          "rmse": 2.706044496,
+          "mae": 1.7929027726,
+          "bias": 0.0788603483,
+          "spearman": 0.4611949753,
+          "rmse_minus_control": null,
+          "rmse_diff_ci95": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "n": 29519,
+          "gameweeks": 79,
+          "rmse": 2.7113844642,
+          "mae": 1.7907182122,
+          "bias": 0.0908123773,
+          "spearman": 0.46614685,
+          "rmse_minus_control": 0.0053399682,
+          "rmse_diff_ci95": [
+            0.0021702667,
+            0.0084088002
+          ]
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "n": 29519,
+          "gameweeks": 79,
+          "rmse": 2.7061848089,
+          "mae": 1.7928497358,
+          "bias": 0.0793493745,
+          "spearman": 0.4611465849,
+          "rmse_minus_control": 0.0001403129,
+          "rmse_diff_ci95": [
+            2.48072e-05,
+            0.0002584289
+          ]
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "n": 29519,
+          "gameweeks": 79,
+          "rmse": 2.7063718674,
+          "mae": 1.7951109371,
+          "bias": 0.0683331758,
+          "spearman": 0.461204085,
+          "rmse_minus_control": 0.0003273714,
+          "rmse_diff_ci95": [
+            -0.0010342481,
+            0.0017180065
+          ]
+        }
+      ],
+      "top15_calibration": [
+        {
+          "model": "ensemble",
+          "group": "top15",
+          "forecast": 4.8477585438,
+          "actual": 5.0936708861,
+          "bias_actual_minus_forecast": 0.2459123423,
+          "ci95": [
+            -0.0318822473,
+            0.5421959245
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "ensemble",
+          "group": "price>=10",
+          "forecast": 5.508903714,
+          "actual": 5.2141350211,
+          "bias_actual_minus_forecast": -0.2947686929,
+          "ci95": [
+            -0.9255906566,
+            0.3640754137
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "group": "top15",
+          "forecast": 4.9238484859,
+          "actual": 5.1485232068,
+          "bias_actual_minus_forecast": 0.2246747208,
+          "ci95": [
+            -0.0480192598,
+            0.4995989838
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "group": "price>=10",
+          "forecast": 5.6436335188,
+          "actual": 5.2141350211,
+          "bias_actual_minus_forecast": -0.4294984977,
+          "ci95": [
+            -1.0634765098,
+            0.2434505034
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "group": "top15",
+          "forecast": 4.8474083954,
+          "actual": 5.1071729958,
+          "bias_actual_minus_forecast": 0.2597646004,
+          "ci95": [
+            -0.0200271116,
+            0.5579238251
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "group": "price>=10",
+          "forecast": 5.5109582891,
+          "actual": 5.2141350211,
+          "bias_actual_minus_forecast": -0.296823268,
+          "ci95": [
+            -0.9269821237,
+            0.363711141
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "group": "top15",
+          "forecast": 5.1138307585,
+          "actual": 5.1097046414,
+          "bias_actual_minus_forecast": -0.0041261171,
+          "ci95": [
+            -0.2970912891,
+            0.3067621484
+          ],
+          "gameweeks": 79
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "group": "price>=10",
+          "forecast": 5.738315615,
+          "actual": 5.2141350211,
+          "bias_actual_minus_forecast": -0.5241805939,
+          "ci95": [
+            -1.1463871216,
+            0.1378708797
+          ],
+          "gameweeks": 79
+        }
+      ],
+      "captaincy": [
+        {
+          "model": "ensemble",
+          "gameweeks": 79,
+          "mean_pts": 6.9746835443,
+          "regret_vs_pool_oracle": 7.7088607595,
+          "hit1": 0.2025316456,
+          "hit3": 0.3544303797,
+          "mean_rank_corr": 0.3035443115,
+          "hauls_ge10": 21,
+          "blanks_le2": 25,
+          "minus_control": null,
+          "ci95": null,
+          "power_effective_n": null,
+          "power_mde_80pct_power": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "gameweeks": 79,
+          "mean_pts": 6.8860759494,
+          "regret_vs_pool_oracle": 7.7974683544,
+          "hit1": 0.1772151899,
+          "hit3": 0.3670886076,
+          "mean_rank_corr": 0.3046109997,
+          "hauls_ge10": 21,
+          "blanks_le2": 23,
+          "minus_control": -0.0886075949,
+          "ci95": [
+            -0.582278481,
+            0.3417721519
+          ],
+          "power_effective_n": 79.0,
+          "power_mde_80pct_power": 0.856835292
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "gameweeks": 79,
+          "mean_pts": 6.9746835443,
+          "regret_vs_pool_oracle": 7.7088607595,
+          "hit1": 0.2025316456,
+          "hit3": 0.3544303797,
+          "mean_rank_corr": 0.3029114945,
+          "hauls_ge10": 21,
+          "blanks_le2": 25,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "power_effective_n": 79.0,
+          "power_mde_80pct_power": 0.0
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "gameweeks": 79,
+          "mean_pts": 6.9746835443,
+          "regret_vs_pool_oracle": 7.7088607595,
+          "hit1": 0.2025316456,
+          "hit3": 0.3544303797,
+          "mean_rank_corr": 0.303264276,
+          "hauls_ge10": 21,
+          "blanks_le2": 25,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "power_effective_n": 79.0,
+          "power_mde_80pct_power": 0.0
+        }
+      ],
+      "lineup": [
+        {
+          "model": "ensemble",
+          "gameweeks": 74,
+          "mean_pts": 62.2297297297,
+          "regret_vs_hindsight": 13.527027027,
+          "minus_control": null,
+          "ci95": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "gameweeks": 74,
+          "mean_pts": 62.4054054054,
+          "regret_vs_hindsight": 13.3513513514,
+          "minus_control": 0.1756756757,
+          "ci95": [
+            -0.4327702703,
+            0.7027027027
+          ]
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "gameweeks": 74,
+          "mean_pts": 62.2297297297,
+          "regret_vs_hindsight": 13.527027027,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "gameweeks": 74,
+          "mean_pts": 62.2297297297,
+          "regret_vs_hindsight": 13.527027027,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "former_holdout_2025-26_GW20+_and_2026-27": {
+      "accuracy": [
+        {
+          "model": "ensemble",
+          "n": 10830,
+          "gameweeks": 29,
+          "rmse": 2.7165635453,
+          "mae": 1.8666863503,
+          "bias": 0.121855452,
+          "spearman": 0.4509915926,
+          "rmse_minus_control": null,
+          "rmse_diff_ci95": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "n": 10830,
+          "gameweeks": 29,
+          "rmse": 2.7194829818,
+          "mae": 1.8699506663,
+          "bias": 0.1265356851,
+          "spearman": 0.4525066537,
+          "rmse_minus_control": 0.0029194365,
+          "rmse_diff_ci95": [
+            0.000436086,
+            0.0055654078
+          ]
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "n": 10830,
+          "gameweeks": 29,
+          "rmse": 2.7166222325,
+          "mae": 1.8670035682,
+          "bias": 0.1211414961,
+          "spearman": 0.4509595683,
+          "rmse_minus_control": 5.86872e-05,
+          "rmse_diff_ci95": [
+            -9.3716e-06,
+            0.0001199814
+          ]
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "n": 10830,
+          "gameweeks": 29,
+          "rmse": 2.71710085,
+          "mae": 1.8685137012,
+          "bias": 0.1137256378,
+          "spearman": 0.4509915926,
+          "rmse_minus_control": 0.0005373047,
+          "rmse_diff_ci95": [
+            -0.0002792268,
+            0.0014529041
+          ]
+        }
+      ],
+      "top15_calibration": [
+        {
+          "model": "ensemble",
+          "group": "top15",
+          "forecast": 4.6562285267,
+          "actual": 4.6068965517,
+          "bias_actual_minus_forecast": -0.0493319749,
+          "ci95": [
+            -0.3284987187,
+            0.2172546882
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "ensemble",
+          "group": "price>=10",
+          "forecast": 5.0873935075,
+          "actual": 4.3804597701,
+          "bias_actual_minus_forecast": -0.7069337373,
+          "ci95": [
+            -1.4494545259,
+            0.1000919635
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "group": "top15",
+          "forecast": 4.6527392106,
+          "actual": 4.5632183908,
+          "bias_actual_minus_forecast": -0.0895208198,
+          "ci95": [
+            -0.3434301767,
+            0.1699262814
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "group": "price>=10",
+          "forecast": 5.0653620251,
+          "actual": 4.3804597701,
+          "bias_actual_minus_forecast": -0.684902255,
+          "ci95": [
+            -1.419225608,
+            0.1171245729
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "group": "top15",
+          "forecast": 4.6572042232,
+          "actual": 4.5931034483,
+          "bias_actual_minus_forecast": -0.0641007749,
+          "ci95": [
+            -0.3478601214,
+            0.2043682004
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "group": "price>=10",
+          "forecast": 5.087718137,
+          "actual": 4.3804597701,
+          "bias_actual_minus_forecast": -0.7072583669,
+          "ci95": [
+            -1.4491663065,
+            0.0979969112
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "group": "top15",
+          "forecast": 4.8586328665,
+          "actual": 4.6068965517,
+          "bias_actual_minus_forecast": -0.2517363148,
+          "ci95": [
+            -0.5320133029,
+            0.0145680018
+          ],
+          "gameweeks": 29
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "group": "price>=10",
+          "forecast": 5.2500575238,
+          "actual": 4.3804597701,
+          "bias_actual_minus_forecast": -0.8695977537,
+          "ci95": [
+            -1.6247160035,
+            -0.057374485
+          ],
+          "gameweeks": 29
+        }
+      ],
+      "captaincy": [
+        {
+          "model": "ensemble",
+          "gameweeks": 29,
+          "mean_pts": 5.5862068966,
+          "regret_vs_pool_oracle": 7.3448275862,
+          "hit1": 0.1724137931,
+          "hit3": 0.3448275862,
+          "mean_rank_corr": 0.1642037187,
+          "hauls_ge10": 6,
+          "blanks_le2": 12,
+          "minus_control": null,
+          "ci95": null,
+          "power_effective_n": null,
+          "power_mde_80pct_power": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "gameweeks": 29,
+          "mean_pts": 5.7586206897,
+          "regret_vs_pool_oracle": 7.1724137931,
+          "hit1": 0.1724137931,
+          "hit3": 0.3448275862,
+          "mean_rank_corr": 0.1642724693,
+          "hauls_ge10": 7,
+          "blanks_le2": 11,
+          "minus_control": 0.1724137931,
+          "ci95": [
+            -0.2413793103,
+            0.7931034483
+          ],
+          "power_effective_n": 29.0,
+          "power_mde_80pct_power": 0.8115593654
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "gameweeks": 29,
+          "mean_pts": 5.7586206897,
+          "regret_vs_pool_oracle": 7.1724137931,
+          "hit1": 0.1724137931,
+          "hit3": 0.3793103448,
+          "mean_rank_corr": 0.16465787,
+          "hauls_ge10": 6,
+          "blanks_le2": 12,
+          "minus_control": 0.1724137931,
+          "ci95": [
+            0.0,
+            0.5172413793
+          ],
+          "power_effective_n": 29.0,
+          "power_mde_80pct_power": 0.4830319342
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "gameweeks": 29,
+          "mean_pts": 5.5862068966,
+          "regret_vs_pool_oracle": 7.3448275862,
+          "hit1": 0.1724137931,
+          "hit3": 0.3448275862,
+          "mean_rank_corr": 0.1642037187,
+          "hauls_ge10": 6,
+          "blanks_le2": 12,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "power_effective_n": 29.0,
+          "power_mde_80pct_power": 0.0
+        }
+      ],
+      "lineup": [
+        {
+          "model": "ensemble",
+          "gameweeks": 29,
+          "mean_pts": 60.1379310345,
+          "regret_vs_hindsight": 12.3448275862,
+          "minus_control": null,
+          "ci95": null
+        },
+        {
+          "model": "R1_pooled_calibration",
+          "gameweeks": 29,
+          "mean_pts": 60.4482758621,
+          "regret_vs_hindsight": 12.0344827586,
+          "minus_control": 0.3103448276,
+          "ci95": [
+            -0.1034482759,
+            0.8620689655
+          ]
+        },
+        {
+          "model": "R2_bagged_ridge",
+          "gameweeks": 29,
+          "mean_pts": 60.1379310345,
+          "regret_vs_hindsight": 12.3448275862,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "model": "R3_haircut_negative_control",
+          "gameweeks": 29,
+          "mean_pts": 60.1379310345,
+          "regret_vs_hindsight": 12.3448275862,
+          "minus_control": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 17
+}

@@ -1,0 +1,306 @@
+[
+  {
+    "config": "FT_estimated",
+    "seasons": 2,
+    "total_2024-25": 2256.0,
+    "total_2025-26": 1920.0,
+    "mean_total": 2088.0,
+    "weekly_diff_vs_default": -0.0416666667,
+    "ci95": [
+      -2.3059027778,
+      2.3336805556
+    ],
+    "season_equivalent_diff": -1.5,
+    "mde_weekly_80pct": 3.3219062841,
+    "hits": 2,
+    "transfers": 74,
+    "churn_within_3_gw": 0.1081081081,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "FT_estimated_no_penalty",
+    "seasons": 2,
+    "total_2024-25": 2273.0,
+    "total_2025-26": 1926.0,
+    "mean_total": 2099.5,
+    "weekly_diff_vs_default": 0.2777777778,
+    "ci95": [
+      -2.1666666667,
+      2.8472222222
+    ],
+    "season_equivalent_diff": 10.0,
+    "mde_weekly_80pct": 3.5682521054,
+    "hits": 2,
+    "transfers": 74,
+    "churn_within_3_gw": 0.0945945946,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "FT_heuristic",
+    "seasons": 2,
+    "total_2024-25": 2247.0,
+    "total_2025-26": 1932.0,
+    "mean_total": 2089.5,
+    "weekly_diff_vs_default": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "season_equivalent_diff": 0.0,
+    "mde_weekly_80pct": 0.0,
+    "hits": 0,
+    "transfers": 72,
+    "churn_within_3_gw": 0.1111111111,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "FT_no_penalty",
+    "seasons": 2,
+    "total_2024-25": 2258.0,
+    "total_2025-26": 1922.0,
+    "mean_total": 2090.0,
+    "weekly_diff_vs_default": 0.0138888889,
+    "ci95": [
+      -2.3194444444,
+      2.4583333333
+    ],
+    "season_equivalent_diff": 0.5,
+    "mde_weekly_80pct": 3.4025995384,
+    "hits": 2,
+    "transfers": 74,
+    "churn_within_3_gw": 0.0945945946,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "FT_none",
+    "seasons": 2,
+    "total_2024-25": 2202.0,
+    "total_2025-26": 1843.0,
+    "mean_total": 2022.5,
+    "weekly_diff_vs_default": -1.8611111111,
+    "ci95": [
+      -4.7916666667,
+      0.875
+    ],
+    "season_equivalent_diff": -67.0,
+    "mde_weekly_80pct": 4.1141441382,
+    "hits": 8,
+    "transfers": 80,
+    "churn_within_3_gw": 0.2263914947,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H1",
+    "seasons": 2,
+    "total_2024-25": 2138.0,
+    "total_2025-26": 1962.0,
+    "mean_total": 2050.0,
+    "weekly_diff_vs_default": -1.0972222222,
+    "ci95": [
+      -5.3059027778,
+      2.7222222222
+    ],
+    "season_equivalent_diff": -39.5,
+    "mde_weekly_80pct": 5.7722211394,
+    "hits": 2,
+    "transfers": 73,
+    "churn_within_3_gw": 0.274024024,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H3_d0.8",
+    "seasons": 2,
+    "total_2024-25": 2228.0,
+    "total_2025-26": 1999.0,
+    "mean_total": 2113.5,
+    "weekly_diff_vs_default": 0.6666666667,
+    "ci95": [
+      -2.3475694444,
+      3.6944444444
+    ],
+    "season_equivalent_diff": 24.0,
+    "mde_weekly_80pct": 4.3106251943,
+    "hits": 2,
+    "transfers": 74,
+    "churn_within_3_gw": 0.0950292398,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H3_d0.9",
+    "seasons": 2,
+    "total_2024-25": 2247.0,
+    "total_2025-26": 1932.0,
+    "mean_total": 2089.5,
+    "weekly_diff_vs_default": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "season_equivalent_diff": 0.0,
+    "mde_weekly_80pct": 0.0,
+    "hits": 0,
+    "transfers": 72,
+    "churn_within_3_gw": 0.1111111111,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H3_d1.0",
+    "seasons": 2,
+    "total_2024-25": 2314.0,
+    "total_2025-26": 1892.0,
+    "mean_total": 2103.0,
+    "weekly_diff_vs_default": 0.375,
+    "ci95": [
+      -1.9722222222,
+      2.6111111111
+    ],
+    "season_equivalent_diff": 13.5,
+    "mde_weekly_80pct": 3.3001550987,
+    "hits": 5,
+    "transfers": 77,
+    "churn_within_3_gw": 0.1040540541,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H5_d0.8",
+    "seasons": 2,
+    "total_2024-25": 2244.0,
+    "total_2025-26": 1927.0,
+    "mean_total": 2085.5,
+    "weekly_diff_vs_default": -0.1111111111,
+    "ci95": [
+      -2.5833333333,
+      2.3753472222
+    ],
+    "season_equivalent_diff": -4.0,
+    "mde_weekly_80pct": 3.5397280237,
+    "hits": 0,
+    "transfers": 72,
+    "churn_within_3_gw": 0.125,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H5_d0.9",
+    "seasons": 2,
+    "total_2024-25": 2338.0,
+    "total_2025-26": 1860.0,
+    "mean_total": 2099.0,
+    "weekly_diff_vs_default": 0.2638888889,
+    "ci95": [
+      -2.1527777778,
+      2.6388888889
+    ],
+    "season_equivalent_diff": 9.5,
+    "mde_weekly_80pct": 3.4447564687,
+    "hits": 1,
+    "transfers": 72,
+    "churn_within_3_gw": 0.0818532819,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H5_d1.0",
+    "seasons": 2,
+    "total_2024-25": 2322.0,
+    "total_2025-26": 1947.0,
+    "mean_total": 2134.5,
+    "weekly_diff_vs_default": 1.25,
+    "ci95": [
+      -1.4586805556,
+      4.2225694444
+    ],
+    "season_equivalent_diff": 45.0,
+    "mde_weekly_80pct": 4.1213787445,
+    "hits": 1,
+    "transfers": 73,
+    "churn_within_3_gw": 0.1366366366,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "H8_d0.9",
+    "seasons": 2,
+    "total_2024-25": 2245.0,
+    "total_2025-26": 1968.0,
+    "mean_total": 2106.5,
+    "weekly_diff_vs_default": 0.4722222222,
+    "ci95": [
+      -1.5694444444,
+      2.6111111111
+    ],
+    "season_equivalent_diff": 17.0,
+    "mde_weekly_80pct": 2.9203211908,
+    "hits": 4,
+    "transfers": 76,
+    "churn_within_3_gw": 0.1836451836,
+    "solver_fallbacks": 1,
+    "weeks": 72
+  },
+  {
+    "config": "H8_d1.0",
+    "seasons": 2,
+    "total_2024-25": 2254.0,
+    "total_2025-26": 1914.0,
+    "mean_total": 2084.0,
+    "weekly_diff_vs_default": -0.1527777778,
+    "ci95": [
+      -2.3753472222,
+      2.1114583333
+    ],
+    "season_equivalent_diff": -5.5,
+    "mde_weekly_80pct": 3.2523276645,
+    "hits": 9,
+    "transfers": 81,
+    "churn_within_3_gw": 0.1007326007,
+    "solver_fallbacks": 1,
+    "weeks": 72
+  },
+  {
+    "config": "TV_lambda0.5",
+    "seasons": 2,
+    "total_2024-25": 2286.0,
+    "total_2025-26": 1831.0,
+    "mean_total": 2058.5,
+    "weekly_diff_vs_default": -0.8611111111,
+    "ci95": [
+      -3.6392361111,
+      1.6388888889
+    ],
+    "season_equivalent_diff": -31.0,
+    "mde_weekly_80pct": 3.793190176,
+    "hits": 5,
+    "transfers": 77,
+    "churn_within_3_gw": 0.0748644986,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  },
+  {
+    "config": "TV_lambda1.0",
+    "seasons": 2,
+    "total_2024-25": 2353.0,
+    "total_2025-26": 1952.0,
+    "mean_total": 2152.5,
+    "weekly_diff_vs_default": 1.75,
+    "ci95": [
+      -1.0416666667,
+      4.2777777778
+    ],
+    "season_equivalent_diff": 63.0,
+    "mde_weekly_80pct": 3.8649161769,
+    "hits": 6,
+    "transfers": 77,
+    "churn_within_3_gw": 0.1300675676,
+    "solver_fallbacks": 0,
+    "weeks": 72
+  }
+]

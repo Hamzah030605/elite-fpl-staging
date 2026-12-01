@@ -1,0 +1,287 @@
+{
+  "results": [
+    {
+      "problem": "FH",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.0,
+      "objective": 59.7573302,
+      "seconds": 0.58,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "FH",
+      "variant": 0,
+      "pool": "production_pruned",
+      "gap": 0.0,
+      "objective": 59.7025248,
+      "seconds": 0.12,
+      "pool_size": 161,
+      "ok": true,
+      "objective_loss": 0.05480539999999934,
+      "objective_loss_pct": 0.09171326733736733
+    },
+    {
+      "problem": "FH",
+      "variant": 0,
+      "pool": "top30",
+      "gap": 0.0,
+      "objective": 59.7214028,
+      "seconds": 0.13,
+      "pool_size": 145,
+      "ok": true,
+      "objective_loss": 0.0359273999999985,
+      "objective_loss_pct": 0.060122163891449254
+    },
+    {
+      "problem": "FH",
+      "variant": 0,
+      "pool": "top45",
+      "gap": 0.0,
+      "objective": 59.751809,
+      "seconds": 0.28,
+      "pool_size": 206,
+      "ok": true,
+      "objective_loss": 0.005521199999996895,
+      "objective_loss_pct": 0.009239368595481355
+    },
+    {
+      "problem": "FH",
+      "variant": 0,
+      "pool": "top60",
+      "gap": 0.0,
+      "objective": 59.7573302,
+      "seconds": 0.36,
+      "pool_size": 253,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.01,
+      "objective": 407.2768268,
+      "seconds": 13.62,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "production_pruned",
+      "gap": 0.01,
+      "objective": 406.6511022000009,
+      "seconds": 2.79,
+      "pool_size": 168,
+      "ok": true,
+      "objective_loss": 0.6257245999991028,
+      "objective_loss_pct": 0.1536361901352112
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "top30",
+      "gap": 0.01,
+      "objective": 406.67485420005875,
+      "seconds": 5.23,
+      "pool_size": 145,
+      "ok": true,
+      "objective_loss": 0.6019725999412344,
+      "objective_loss_pct": 0.14780428453810435
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "top45",
+      "gap": 0.01,
+      "objective": 406.6748542000023,
+      "seconds": 8.0,
+      "pool_size": 207,
+      "ok": true,
+      "objective_loss": 0.6019725999976799,
+      "objective_loss_pct": 0.1478042845519636
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "top60",
+      "gap": 0.01,
+      "objective": 407.2768268,
+      "seconds": 4.19,
+      "pool_size": 255,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.01,
+      "objective": 426.7769172,
+      "seconds": 16.27,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "production_pruned",
+      "gap": 0.01,
+      "objective": 426.7221118,
+      "seconds": 4.26,
+      "pool_size": 168,
+      "ok": true,
+      "objective_loss": 0.054805400000020654,
+      "objective_loss_pct": 0.012841697334426656
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "top30",
+      "gap": 0.01,
+      "objective": 426.7409898000012,
+      "seconds": 4.01,
+      "pool_size": 145,
+      "ok": true,
+      "objective_loss": 0.03592739999879768,
+      "objective_loss_pct": 0.008418309086281033
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "top45",
+      "gap": 0.01,
+      "objective": 426.74098979999997,
+      "seconds": 3.47,
+      "pool_size": 207,
+      "ok": true,
+      "objective_loss": 0.03592740000004824,
+      "objective_loss_pct": 0.008418309086574056
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "top60",
+      "gap": 0.01,
+      "objective": 426.7769172,
+      "seconds": 5.65,
+      "pool_size": 255,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.0025,
+      "objective": 407.2768268,
+      "seconds": 13.58,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.005,
+      "objective": 407.2768268,
+      "seconds": 13.64,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "WC7",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.02,
+      "objective": 407.2768268,
+      "seconds": 13.83,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.0025,
+      "objective": 426.7769172,
+      "seconds": 16.01,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.005,
+      "objective": 426.7769172,
+      "seconds": 16.27,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    },
+    {
+      "problem": "ALL4",
+      "variant": 0,
+      "pool": "full",
+      "gap": 0.02,
+      "objective": 426.7769172,
+      "seconds": 16.7,
+      "pool_size": 675,
+      "ok": true,
+      "objective_loss": 0.0,
+      "objective_loss_pct": 0.0
+    }
+  ],
+  "scaling": [
+    {
+      "workers": 1,
+      "wall_seconds": 147.5,
+      "solves": 8,
+      "sum_solve_seconds": 145.8,
+      "failed": 0
+    },
+    {
+      "workers": 2,
+      "wall_seconds": 83.1,
+      "solves": 8,
+      "sum_solve_seconds": 156.3,
+      "failed": 0
+    },
+    {
+      "workers": 4,
+      "wall_seconds": 61.0,
+      "solves": 8,
+      "sum_solve_seconds": 213.2,
+      "failed": 0
+    },
+    {
+      "workers": 8,
+      "wall_seconds": 56.4,
+      "solves": 8,
+      "sum_solve_seconds": 402.3,
+      "failed": 0
+    }
+  ],
+  "seconds": 507
+}

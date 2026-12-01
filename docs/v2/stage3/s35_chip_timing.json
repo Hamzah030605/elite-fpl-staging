@@ -1,0 +1,175 @@
+{
+  "windows": [
+    {
+      "chip": "bb",
+      "half": "first",
+      "season": "2023-24",
+      "fixed_week": 12,
+      "fixed": 10.0,
+      "adaptive": 10.0,
+      "adaptive_week": 8,
+      "average_week": 6.8333333333,
+      "oracle": 23.0,
+      "tau": 11.1904134121
+    },
+    {
+      "chip": "bb",
+      "half": "first",
+      "season": "2024-25",
+      "fixed_week": 4,
+      "fixed": 11.0,
+      "adaptive": 19.0,
+      "adaptive_week": 7,
+      "average_week": 12.9411764706,
+      "oracle": 27.0,
+      "tau": 11.1904134121
+    },
+    {
+      "chip": "bb",
+      "half": "first",
+      "season": "2025-26",
+      "fixed_week": 6,
+      "fixed": 5.0,
+      "adaptive": 5.0,
+      "adaptive_week": 6,
+      "average_week": 14.5294117647,
+      "oracle": 32.0,
+      "tau": 11.228567261
+    },
+    {
+      "chip": "bb",
+      "half": "second",
+      "season": "2023-24",
+      "fixed_week": 23,
+      "fixed": 8.0,
+      "adaptive": 21.0,
+      "adaptive_week": 21,
+      "average_week": 13.7894736842,
+      "oracle": 29.0,
+      "tau": 11.00658896
+    },
+    {
+      "chip": "bb",
+      "half": "second",
+      "season": "2024-25",
+      "fixed_week": 23,
+      "fixed": 7.0,
+      "adaptive": 11.0,
+      "adaptive_week": 22,
+      "average_week": 13.4736842105,
+      "oracle": 30.0,
+      "tau": 12.0484330704
+    },
+    {
+      "chip": "bb",
+      "half": "second",
+      "season": "2025-26",
+      "fixed_week": 22,
+      "fixed": 16.0,
+      "adaptive": 16.0,
+      "adaptive_week": 22,
+      "average_week": 12.2105263158,
+      "oracle": 31.0,
+      "tau": 11.9820091372
+    },
+    {
+      "chip": "tc",
+      "half": "first",
+      "season": "2023-24",
+      "fixed_week": 11,
+      "fixed": 1.0,
+      "adaptive": 8.0,
+      "adaptive_week": 10,
+      "average_week": 6.3333333333,
+      "oracle": 16.0,
+      "tau": 6.7144209443
+    },
+    {
+      "chip": "tc",
+      "half": "first",
+      "season": "2024-25",
+      "fixed_week": 4,
+      "fixed": 13.0,
+      "adaptive": 13.0,
+      "adaptive_week": 4,
+      "average_week": 9.5294117647,
+      "oracle": 21.0,
+      "tau": 6.7144209443
+    },
+    {
+      "chip": "tc",
+      "half": "first",
+      "season": "2025-26",
+      "fixed_week": 5,
+      "fixed": 5.0,
+      "adaptive": 9.0,
+      "adaptive_week": 4,
+      "average_week": 6.0,
+      "oracle": 16.0,
+      "tau": 7.1126397967
+    },
+    {
+      "chip": "tc",
+      "half": "second",
+      "season": "2023-24",
+      "fixed_week": 24,
+      "fixed": 2.0,
+      "adaptive": 16.0,
+      "adaptive_week": 20,
+      "average_week": 6.8421052632,
+      "oracle": 18.0,
+      "tau": 5.8062422733
+    },
+    {
+      "chip": "tc",
+      "half": "second",
+      "season": "2024-25",
+      "fixed_week": 24,
+      "fixed": 29.0,
+      "adaptive": 7.0,
+      "adaptive_week": 20,
+      "average_week": 8.1052631579,
+      "oracle": 29.0,
+      "tau": 5.8062422733
+    },
+    {
+      "chip": "tc",
+      "half": "second",
+      "season": "2025-26",
+      "fixed_week": 23,
+      "fixed": 1.0,
+      "adaptive": 13.0,
+      "adaptive_week": 33,
+      "average_week": 5.7368421053,
+      "oracle": 14.0,
+      "tau": 8.5042638056
+    }
+  ],
+  "note": "six windows per chip; descriptive only",
+  "means": {
+    "bb": {
+      "fixed": 9.5,
+      "adaptive": 13.666666666666666,
+      "average_week": 12.296267629858962,
+      "oracle": 28.666666666666668
+    },
+    "tc": {
+      "fixed": 8.5,
+      "adaptive": 11.0,
+      "average_week": 7.091159270725833,
+      "oracle": 19.0
+    }
+  },
+  "adaptive_minus_fixed": {
+    "bb": {
+      "mean": 4.166666666666667,
+      "windows": 6,
+      "sd": 5.382068994974578
+    },
+    "tc": {
+      "mean": 2.5,
+      "windows": 6,
+      "sd": 13.049904214207858
+    }
+  }
+}

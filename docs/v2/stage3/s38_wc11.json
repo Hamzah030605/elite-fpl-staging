@@ -1,0 +1,36 @@
+[
+  {
+    "pool": "full",
+    "gap": 0.01,
+    "ok": false,
+    "error": "SolverError: wc11full: no feasible solution within 600s",
+    "seconds": 601.7
+  },
+  {
+    "pool": "production_pruned",
+    "gap": 0.01,
+    "objective": 628.6540572,
+    "seconds": 136.8,
+    "pool_size": 169,
+    "ok": true,
+    "loss_pct": 0.0
+  },
+  {
+    "pool": "top60",
+    "gap": 0.01,
+    "objective": 627.3622262000002,
+    "seconds": 317.9,
+    "pool_size": 256,
+    "ok": true,
+    "loss_pct": 0.20549155536409613
+  },
+  {
+    "pool": "top80",
+    "gap": 0.01,
+    "objective": 626.2746198,
+    "seconds": 601.1,
+    "pool_size": 322,
+    "ok": true,
+    "loss_pct": 0.3784971038917569
+  }
+]
