@@ -64,3 +64,20 @@ def test_archive_monitor_flags_missing_failed_and_stale(tmp_path):
     rows = ["stamp,kind,status,sha256,changed,last_modified,server_date"] + [f"{f(m)},{k},ok,z,1,," for m in (40, 10) for k in ("fpl_ep", "odds")]
     (tmp_path / "checks.csv").write_text("\n".join(rows) + "\n")
     assert am.evaluate(tmp_path, now)["ok"]
+
+
+def test_h2_report_recommends_no_chip_unless_a_chip_is_separated():
+    h2 = _load("h2_report")
+
+    def act(lb, ub, sched):
+        w = [{"gw": 14, "chip": None, "captain": "Haaland", "hits": 0, "in": ["Hill"], "out": ["Van Hecke"]}]
+        return {"best_lower_bound": lb, "upper_bound_of_solved_set": ub, "best": {"schedule": sched, "weeks": w}, "n_solved": 25, "n_refined": 5, "completions_total": 260}
+
+    def case(lb_wc, ub_none):
+        return {"next_event": 14, "stamp": "x", "bank": 24, "free_transfers": 1, "chips_available": {"wc": [2, 19]}, "weeks": [14, 15], "wall_seconds": 600, "single": {"base_objective": 347.0},
+                "actions": {"none": act(368.0, ub_none, {"wc": 16}), "wc": act(lb_wc, lb_wc + 0.3, {"wc": 14})}}
+
+    tie = h2.render(case(368.5, 368.6))  # the chip is ahead by 0.5 but inside the no-chip upper bound: not separated, no chip
+    assert "**Recommendation: No chip" in tie and "NOT separated" in tie
+    sep = h2.render(case(369.5, 368.6))  # the chip's lower bound exceeds the no-chip upper bound: separated, chip recommended
+    assert "**Recommendation: Wildcard" in sep and "It is separated from no chip" in sep
