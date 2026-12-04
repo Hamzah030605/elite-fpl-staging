@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <!-- NOT INSTALLED. Proposed Stage 6 agent (needs the owner's approval): two read-only GETs every 30 minutes; no lock shared with the ledger jobs. -->
+  <!-- Stage 7 agent (installed with the owner's approval 2026-12-04): two read-only GETs every 30 minutes; no lock shared with the ledger jobs. -->
   <key>Label</key><string>com.elitefpl.external.capture</string>
   <key>ProgramArguments</key><array><string>/Users/malikyousufadem/elite-fpl-staging-2/.venv/bin/python</string><string>scripts/v6/external_capture.py</string></array>
   <key>WorkingDirectory</key><string>/Users/malikyousufadem/elite-fpl-staging-2</string>

@@ -1,0 +1,46 @@
+"""Stage 6 analysis helpers: de-margining methods and the oracle class construction (loaded from scripts/v6 by path)."""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "v6" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_demargin_methods_sum_to_one_and_preserve_order():
+    nm = _load("n_market")
+    odds = np.array([1.9, 3.6, 4.2])  # a typical 1X2 line with a margin
+    q = 1 / odds
+    assert q.sum() > 1
+    for fn in nm.METHODS.values():
+        p = fn(q)
+        assert abs(p.sum() - 1) < 1e-6
+        assert np.all(np.diff(p[np.argsort(-q)]) <= 1e-12)  # same ranking as the raw prices
+    # power and Shin both take less from favourites than from long shots, relative to proportional
+    prop, powr, shin = (nm.METHODS[k](q) for k in ("proportional", "power", "shin"))
+    assert powr[0] > prop[0] and shin[0] > prop[0]
+
+
+def test_two_way_market_demargin():
+    nm = _load("n_market")
+    q = 1 / np.array([1.8, 2.05])
+    for fn in nm.METHODS.values():
+        assert abs(fn(q).sum() - 1) < 1e-6
+
+
+def test_oracle_classes():
+    so = _load("s_oracle")
+    d = pd.DataFrame({"minutes": [0, 30, 90, 180], "n": [1, 1, 1, 2], "goals": [0, 0, 3, 1], "assists": [0, 2, 0, 0], "tgf": [0, 1, 5, 2], "tga": [2, 0, 4, 0]})
+    c = so.classes(d.copy())
+    assert c["A"].tolist() == [0, 1, 1, 1]
+    assert c["M"].tolist() == [0, 1, 2, 2]  # 180 minutes over two fixtures = 90 each
+    assert c["Pg"].tolist() == [0, 0, 2, 1] and c["Pa"].tolist() == [0, 1, 0, 0]
+    assert c["Tga"].tolist() == [2, 0, 2, 0] and c["Tgf"].tolist() == [0, 1, 3, 2]
