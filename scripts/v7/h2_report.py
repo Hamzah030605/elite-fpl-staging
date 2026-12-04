@@ -35,7 +35,7 @@ def effective_bounds(res: dict) -> tuple[dict, float]:
     return ub, imax
 
 
-def render(res: dict) -> str:
+def decide(res: dict) -> dict:
     acts = res["actions"]
     ub, imax = effective_bounds(res)
     order = sorted(acts, key=lambda a: -acts[a]["best_lower_bound"])
@@ -46,6 +46,14 @@ def render(res: dict) -> str:
     rec = best if (best == "none" or sep(best, "none")) else "none"
     margin = acts[rec]["best_lower_bound"] - ub["none"] if rec != "none" and "none" in acts else None
     alt = next(a for a in order if a != rec)
+    return {"order": order, "best": best, "rec": rec, "alt": alt, "margin": margin, "ub": ub, "imax": imax, "sep": sep,
+            "lead_over_none": (acts[rec]["best_lower_bound"] - acts["none"]["best_lower_bound"]) if "none" in acts else None}
+
+
+def render(res: dict) -> str:
+    acts = res["actions"]
+    d = decide(res)
+    ub, imax, order, best, rec, alt, margin, sep = d["ub"], d["imax"], d["order"], d["best"], d["rec"], d["alt"], d["margin"], d["sep"]
     L = [f"# GW{res['next_event']} chip decision with tightened bounds (study {res['stamp']})", "",
          f"State: bank {res['bank'] / 10:.1f}m, free transfers {res['free_transfers']}, chips available {sorted(res['chips_available'])}; horizon GW{res['weeks'][0]} to GW{res['weeks'][-1]}; "
          f"objective in expected points, undiscounted, as the production chip search. No-chip baseline (stage 0): {res['single']['base_objective']:.2f}. "
