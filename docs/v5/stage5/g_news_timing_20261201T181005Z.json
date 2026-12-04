@@ -1,0 +1,114 @@
+{
+  "deadline": "2026-12-01T18:30:00Z",
+  "deadline_snapshot": "20261201T181005Z",
+  "rows": [
+    {
+      "ownership_at_least_pct": 0.0,
+      "hours_before_deadline": 18.2,
+      "flagged_at_deadline": 199,
+      "already_flagged": 197,
+      "share_already_flagged": 0.9899497487437185,
+      "newly_flagged_since": 2,
+      "cleared_since": 1
+    },
+    {
+      "ownership_at_least_pct": 0.0,
+      "hours_before_deadline": 17.4,
+      "flagged_at_deadline": 199,
+      "already_flagged": 197,
+      "share_already_flagged": 0.9899497487437185,
+      "newly_flagged_since": 2,
+      "cleared_since": 1
+    },
+    {
+      "ownership_at_least_pct": 0.0,
+      "hours_before_deadline": 12.4,
+      "flagged_at_deadline": 199,
+      "already_flagged": 197,
+      "share_already_flagged": 0.9899497487437185,
+      "newly_flagged_since": 2,
+      "cleared_since": 1
+    },
+    {
+      "ownership_at_least_pct": 0.0,
+      "hours_before_deadline": 6.4,
+      "flagged_at_deadline": 199,
+      "already_flagged": 197,
+      "share_already_flagged": 0.9899497487437185,
+      "newly_flagged_since": 2,
+      "cleared_since": 1
+    },
+    {
+      "ownership_at_least_pct": 3.0,
+      "hours_before_deadline": 18.2,
+      "flagged_at_deadline": 13,
+      "already_flagged": 13,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 3.0,
+      "hours_before_deadline": 17.4,
+      "flagged_at_deadline": 13,
+      "already_flagged": 13,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 3.0,
+      "hours_before_deadline": 12.4,
+      "flagged_at_deadline": 13,
+      "already_flagged": 13,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 3.0,
+      "hours_before_deadline": 6.4,
+      "flagged_at_deadline": 13,
+      "already_flagged": 13,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 10.0,
+      "hours_before_deadline": 18.2,
+      "flagged_at_deadline": 5,
+      "already_flagged": 5,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 10.0,
+      "hours_before_deadline": 17.4,
+      "flagged_at_deadline": 5,
+      "already_flagged": 5,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 10.0,
+      "hours_before_deadline": 12.4,
+      "flagged_at_deadline": 5,
+      "already_flagged": 5,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    },
+    {
+      "ownership_at_least_pct": 10.0,
+      "hours_before_deadline": 6.4,
+      "flagged_at_deadline": 5,
+      "already_flagged": 5,
+      "share_already_flagged": 1.0,
+      "newly_flagged_since": 0,
+      "cleared_since": 0
+    }
+  ]
+}

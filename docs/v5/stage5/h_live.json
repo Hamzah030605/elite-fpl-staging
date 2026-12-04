@@ -1,0 +1,270 @@
+{
+  "gw": 14,
+  "weeks": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "base_objective": 347.4741156,
+  "solver_summary": {
+    "n": 60,
+    "optimal": 0,
+    "within_gap": 60,
+    "time_limited": 0,
+    "unknown": 0,
+    "max_bound_gap_points": 1.7628879667603883,
+    "gap_requested": null
+  },
+  "single_chip_gain": {
+    "wc": {
+      "14": 3.35,
+      "15": 1.59,
+      "16": 0.92,
+      "17": -0.05,
+      "18": -0.45,
+      "19": 0.86
+    },
+    "fh": {
+      "14": 0.77,
+      "15": 0.97,
+      "16": -0.45,
+      "17": 0.27,
+      "18": -0.4,
+      "19": 0.91
+    },
+    "tc": {
+      "14": 5.82,
+      "15": 6.48,
+      "16": 6.14,
+      "17": 6.0,
+      "18": 5.9,
+      "19": 5.81
+    },
+    "bb": {
+      "14": 12.15,
+      "15": 12.55,
+      "16": 12.06,
+      "17": 12.41,
+      "18": 12.09,
+      "19": 12.04
+    }
+  },
+  "opportunity_cost": {
+    "wc": {
+      "gain_now": 3.35,
+      "best_later_week": 15,
+      "best_later_gain": 1.59,
+      "opportunity_cost_of_playing_now": -1.76,
+      "spread_of_gain_across_weeks": 3.8
+    },
+    "fh": {
+      "gain_now": 0.77,
+      "best_later_week": 15,
+      "best_later_gain": 0.97,
+      "opportunity_cost_of_playing_now": 0.2,
+      "spread_of_gain_across_weeks": 1.42
+    },
+    "tc": {
+      "gain_now": 5.82,
+      "best_later_week": 15,
+      "best_later_gain": 6.48,
+      "opportunity_cost_of_playing_now": 0.66,
+      "spread_of_gain_across_weeks": 0.67
+    },
+    "bb": {
+      "gain_now": 12.15,
+      "best_later_week": 15,
+      "best_later_gain": 12.55,
+      "opportunity_cost_of_playing_now": 0.4,
+      "spread_of_gain_across_weeks": 0.51
+    }
+  },
+  "interactions": [
+    {
+      "schedule": {
+        "wc": 14,
+        "fh": 19,
+        "tc": 15,
+        "bb": 17
+      },
+      "joint_gain": 21.94,
+      "sum_of_single_gains": 23.14,
+      "interaction": -1.21,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 14,
+        "fh": 19,
+        "tc": 16,
+        "bb": 17
+      },
+      "joint_gain": 21.6,
+      "sum_of_single_gains": 22.8,
+      "interaction": -1.21,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 16,
+        "fh": 14,
+        "tc": 15,
+        "bb": 17
+      },
+      "joint_gain": 21.52,
+      "sum_of_single_gains": 20.58,
+      "interaction": 0.94,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 15,
+        "fh": 14,
+        "tc": 16,
+        "bb": 17
+      },
+      "joint_gain": 21.48,
+      "sum_of_single_gains": 20.91,
+      "interaction": 0.58,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 14,
+        "fh": 15,
+        "tc": 16,
+        "bb": 17
+      },
+      "joint_gain": 21.48,
+      "sum_of_single_gains": 22.86,
+      "interaction": -1.38,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 14,
+        "fh": 19,
+        "tc": 17,
+        "bb": 15
+      },
+      "joint_gain": 21.32,
+      "sum_of_single_gains": 22.8,
+      "interaction": -1.48,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 14,
+        "fh": 19,
+        "tc": 16,
+        "bb": 15
+      },
+      "joint_gain": 21.26,
+      "sum_of_single_gains": 22.95,
+      "interaction": -1.69,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 16,
+        "fh": 19,
+        "tc": 15,
+        "bb": 17
+      },
+      "joint_gain": 20.79,
+      "sum_of_single_gains": 20.72,
+      "interaction": 0.07,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 15,
+        "fh": 19,
+        "tc": 16,
+        "bb": 17
+      },
+      "joint_gain": 20.74,
+      "sum_of_single_gains": 21.05,
+      "interaction": -0.31,
+      "optimality": "within_gap"
+    },
+    {
+      "schedule": {
+        "wc": 15,
+        "fh": 19,
+        "tc": 17,
+        "bb": 14
+      },
+      "joint_gain": 20.38,
+      "sum_of_single_gains": 20.64,
+      "interaction": -0.26,
+      "optimality": "within_gap"
+    }
+  ],
+  "near_ties_with_best": [
+    {
+      "wc": 14,
+      "fh": 19,
+      "tc": 15,
+      "bb": 17
+    },
+    {
+      "wc": 14,
+      "fh": 19,
+      "tc": 16,
+      "bb": 17
+    },
+    {
+      "wc": 16,
+      "fh": 14,
+      "tc": 15,
+      "bb": 17
+    },
+    {
+      "wc": 15,
+      "fh": 14,
+      "tc": 16,
+      "bb": 17
+    },
+    {
+      "wc": 14,
+      "fh": 15,
+      "tc": 16,
+      "bb": 17
+    },
+    {
+      "wc": 14,
+      "fh": 19,
+      "tc": 17,
+      "bb": 15
+    },
+    {
+      "wc": 14,
+      "fh": 19,
+      "tc": 16,
+      "bb": 15
+    },
+    {
+      "wc": 16,
+      "fh": 19,
+      "tc": 15,
+      "bb": 17
+    },
+    {
+      "wc": 15,
+      "fh": 19,
+      "tc": 16,
+      "bb": 17
+    },
+    {
+      "wc": 15,
+      "fh": 19,
+      "tc": 17,
+      "bb": 14
+    }
+  ],
+  "tie_tolerance": 1.7628879667603883
+}

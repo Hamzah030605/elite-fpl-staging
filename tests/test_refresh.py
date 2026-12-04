@@ -137,3 +137,26 @@ def test_freezer_failure_is_recorded_not_raised(data):
     st = R.run_refresh(runner=fake_runner(), freezer=boom)
     assert st["state"] == "failed" and "network down" in st["reason"]
     assert latest_marker(data) == "previous validated result"
+
+
+def test_zombie_owner_is_not_alive(data):
+    """A refresh killed while its parent keeps running leaves an unreaped zombie; it must not look alive (found by real failure injection)."""
+    import subprocess
+    import sys
+    import time
+
+    p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.2)"])
+    time.sleep(0.8)  # exited, not yet reaped by us
+    assert R._pid_alive(p.pid) is False
+    p.wait()
+    (data / "refresh_status.json").write_text(json.dumps({"state": "running", "pid": p.pid, "started_at": "2026-12-04T17:00:00+00:00", "timeout_s": 2700}))
+    assert R.read_status()["state"] == "failed"
+
+
+def test_running_status_that_outlives_its_timeout_is_failed(data):
+    import datetime as dt
+
+    old = (dt.datetime.now(dt.UTC) - dt.timedelta(hours=3)).isoformat()
+    (data / "refresh_status.json").write_text(json.dumps({"state": "running", "pid": os.getpid(), "started_at": old, "timeout_s": 600}))
+    st = R.read_status()
+    assert st["state"] == "failed" and "outlived" in st["reason"]

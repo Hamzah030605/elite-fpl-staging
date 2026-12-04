@@ -1,0 +1,168 @@
+{
+  "squad": [
+    "Verbruggen",
+    "De Cuyper",
+    "Hill",
+    "Gabriel",
+    "Tavernier",
+    "Gibbs-White",
+    "Wirtz",
+    "Barnes",
+    "Evanilson",
+    "Calvert-Lewin",
+    "Haaland",
+    "Kinsky",
+    "Gomez",
+    "Thomas",
+    "Diop"
+  ],
+  "p_absent": {
+    "Verbruggen": 0.059,
+    "De Cuyper": 0.16,
+    "Hill": 0.063,
+    "Gabriel": 0.054,
+    "Tavernier": 0.163,
+    "Gibbs-White": 0.042,
+    "Wirtz": 0.058,
+    "Barnes": 0.062,
+    "Evanilson": 0.066,
+    "Calvert-Lewin": 0.056,
+    "Haaland": 0.034,
+    "Kinsky": 0.091,
+    "Gomez": 0.114,
+    "Thomas": 0.102,
+    "Diop": 0.073
+  },
+  "same_club_pairs": 6,
+  "scenarios": 6000,
+  "lams": {
+    "0.0": {
+      "xi": [
+        "Verbruggen",
+        "De Cuyper",
+        "Hill",
+        "Gabriel",
+        "Tavernier",
+        "Gibbs-White",
+        "Wirtz",
+        "Barnes",
+        "Evanilson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "bench_order": [
+        "Kinsky",
+        "Gomez",
+        "Thomas",
+        "Diop"
+      ],
+      "captain": "Haaland",
+      "vice": "Calvert-Lewin",
+      "expected_points": 53.32233333333333,
+      "mean_players_absent": 1.196,
+      "sd_players_absent": 1.043671723611724,
+      "p_three_or_more_absent": 0.11083333333333334
+    },
+    "0.3": {
+      "xi": [
+        "Verbruggen",
+        "De Cuyper",
+        "Hill",
+        "Gabriel",
+        "Tavernier",
+        "Gibbs-White",
+        "Wirtz",
+        "Barnes",
+        "Evanilson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "bench_order": [
+        "Kinsky",
+        "Gomez",
+        "Thomas",
+        "Diop"
+      ],
+      "captain": "Haaland",
+      "vice": "Calvert-Lewin",
+      "expected_points": 53.3015,
+      "mean_players_absent": 1.1966666666666668,
+      "sd_players_absent": 1.076718265017466,
+      "p_three_or_more_absent": 0.11816666666666667
+    },
+    "0.6": {
+      "xi": [
+        "Verbruggen",
+        "De Cuyper",
+        "Hill",
+        "Gabriel",
+        "Tavernier",
+        "Gibbs-White",
+        "Wirtz",
+        "Barnes",
+        "Evanilson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "bench_order": [
+        "Kinsky",
+        "Gomez",
+        "Thomas",
+        "Diop"
+      ],
+      "captain": "Haaland",
+      "vice": "Calvert-Lewin",
+      "expected_points": 53.4065,
+      "mean_players_absent": 1.189,
+      "sd_players_absent": 1.1494690078466665,
+      "p_three_or_more_absent": 0.12916666666666668
+    },
+    "1.0": {
+      "xi": [
+        "Verbruggen",
+        "De Cuyper",
+        "Hill",
+        "Gabriel",
+        "Tavernier",
+        "Gibbs-White",
+        "Wirtz",
+        "Barnes",
+        "Evanilson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "bench_order": [
+        "Kinsky",
+        "Gomez",
+        "Thomas",
+        "Diop"
+      ],
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "expected_points": 53.0875,
+      "mean_players_absent": 1.2103333333333333,
+      "sd_players_absent": 1.3525629580746161,
+      "p_three_or_more_absent": 0.175
+    }
+  },
+  "cross_evaluation": {
+    "0.3": {
+      "value_of_decision_chosen_for_these_scenarios": 53.3015,
+      "value_of_independent_decision": 53.3015,
+      "regret_of_ignoring_dependence": 0.0,
+      "same_decision": true
+    },
+    "0.6": {
+      "value_of_decision_chosen_for_these_scenarios": 53.4065,
+      "value_of_independent_decision": 53.4065,
+      "regret_of_ignoring_dependence": 0.0,
+      "same_decision": true
+    },
+    "1.0": {
+      "value_of_decision_chosen_for_these_scenarios": 53.0875,
+      "value_of_independent_decision": 53.08716666666667,
+      "regret_of_ignoring_dependence": 0.000333333333330188,
+      "same_decision": false
+    }
+  }
+}

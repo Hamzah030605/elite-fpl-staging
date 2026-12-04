@@ -64,8 +64,30 @@ def fit() -> FittedChallenger:
                             MD.fit_ridge(train, MD.F0 + MD.FX + ["structural"] + MD.DSTACK, True, MD.D4_ALPHA), MD.fit_ridge(train, MD.F0 + MD.FX, False, MD.A1_ALPHA))
 
 
+def _manifest_path(path):
+    return path.with_name(path.name + ".frozen.json")
+
+
+def _sha256(path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def freeze(path=None, extra: dict | None = None) -> dict:
+    """Stage 5: freeze the bundle. Writes ``<bundle>.frozen.json`` (version, definition hash, SHA-256 of the file, training provenance) and makes the file read-only.
+    From then on ``save`` refuses to replace it and ``load`` refuses a file whose hash differs from the manifest. A changed model is a new version (D5), never a retrain in place."""
+    path = path or BUNDLE
+    b = pickle.loads(path.read_bytes())  # noqa: S301 - our own artefact
+    man = {"version": b.version, "definition_hash": b.definition_hash, "sha256": _sha256(path), "trained_at": b.trained_at, "training_rows": b.training_rows,
+           "trained_through_event": b.trained_through_event, "frozen_at": datetime.now(UTC).isoformat(), **(extra or {})}
+    _manifest_path(path).write_text(json.dumps(man, indent=2, default=str))
+    path.chmod(0o444)
+    return man
+
+
 def save(bundle: FittedChallenger, path=None) -> str:
     path = path or BUNDLE
+    if _manifest_path(path).exists() and path.exists():
+        raise PermissionError(f"{path.name} is frozen ({_manifest_path(path).name}); a model that differs from it is a new version, not a retrain in place")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     tmp.write_bytes(pickle.dumps(bundle))
@@ -74,7 +96,10 @@ def save(bundle: FittedChallenger, path=None) -> str:
 
 
 def load(path=None) -> FittedChallenger:
-    b = pickle.loads((path or BUNDLE).read_bytes())  # noqa: S301 - our own artefact, written by ``fit``
+    path = path or BUNDLE
+    if _manifest_path(path).exists() and _sha256(path) != json.loads(_manifest_path(path).read_text())["sha256"]:
+        raise RuntimeError(f"{path.name} does not match its frozen manifest: the file has been altered")
+    b = pickle.loads(path.read_bytes())  # noqa: S301 - our own artefact, written by ``fit``
     if b.definition_hash != definition_hash():
         raise RuntimeError(f"challenger bundle was fitted under a different definition ({b.definition_hash} vs {definition_hash()}); retrain with `elitefpl challenger train`")
     return b

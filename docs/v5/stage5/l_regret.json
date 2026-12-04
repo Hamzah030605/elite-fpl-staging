@@ -1,0 +1,84 @@
+{
+  "states": 30,
+  "solves": 60,
+  "H3": {
+    "n": 30,
+    "mean_regret": 0.2567090666667771,
+    "median_regret": 9.805489753489383e-13,
+    "q90": 0.9183057000000275,
+    "max": 1.3499918000009927,
+    "share_same_first_move": 0.5,
+    "share_material_regret": 0.2,
+    "mean_bound_gap": 0.1287819225304427,
+    "mean_transfers": {
+      "incumbent": 1.0,
+      "pure": 1.4
+    },
+    "hits": {
+      "incumbent": 1,
+      "pure": 2
+    },
+    "mean_regret_ci95": [
+      0.1326335395001367,
+      0.3975673655002807
+    ],
+    "realised_next_gw_pure_minus_incumbent": {
+      "mean": 1.1333333333333333,
+      "se": 1.6335410609884022,
+      "ci95": [
+        -1.9008333333333312,
+        4.500833333333336
+      ],
+      "n": 30,
+      "method": "cluster bootstrap (30 clusters)",
+      "note": "one gameweek, underpowered"
+    },
+    "by_season": {
+      "2023-24": 0.2205853799998465,
+      "2024-25": 0.2013168000001258,
+      "2025-26": 0.3482250200003591
+    }
+  },
+  "H5": {
+    "n": 30,
+    "mean_regret": -0.2662638533332114,
+    "median_regret": 0.0,
+    "q90": 0.17837347999997927,
+    "max": 1.0768160000082503,
+    "share_same_first_move": 0.5666666666666667,
+    "share_material_regret": 0.06666666666666667,
+    "mean_bound_gap": 0.7843982195090082,
+    "mean_transfers": {
+      "incumbent": 1.0666666666666667,
+      "pure": 1.4
+    },
+    "hits": {
+      "incumbent": 1,
+      "pure": 2
+    },
+    "mean_regret_ci95": [
+      -0.8716593810001599,
+      0.10755867633252596
+    ],
+    "realised_next_gw_pure_minus_incumbent": {
+      "mean": -0.16666666666666666,
+      "se": 1.9117207033057717,
+      "ci95": [
+        -3.900833333333331,
+        3.7
+      ],
+      "n": 30,
+      "method": "cluster bootstrap (30 clusters)",
+      "note": "one gameweek, underpowered"
+    },
+    "by_season": {
+      "2023-24": -0.008292739999032506,
+      "2024-25": -0.8786037799999178,
+      "2025-26": 0.08810495999931618
+    }
+  },
+  "per_season_points_at_stake": {
+    "H3": 9.75494453333753,
+    "H5": -10.118026426662032
+  }
+}

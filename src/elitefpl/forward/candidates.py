@@ -31,7 +31,8 @@ from elitefpl.models.xp import project
 
 log = logging.getLogger(__name__)
 SEASON_LABEL = "2026-27"
-MODELS = ["control_ensemble", "structural", "ens_A1_global", "ens_D4_stacked", "naive_ppg", "shrunk_ppg"]  # the two baselines were added after the first GW13 archive
+MODELS = ["control_ensemble", "structural", "ens_A1_global", "ens_D4_stacked", "ens_D5", "naive_ppg", "shrunk_ppg"]  # baselines added after the first GW13 archive; D5 (Stage 5) from the GW14 archives
+D5_COLUMNS = ["ens_D5", "d5_p0", "d5_p1", "d5_p2", "d5_emin"]
 
 
 def candidates_root():
@@ -94,8 +95,20 @@ def run_candidates(client=None, now: datetime | None = None) -> dict:
     live["control_ensemble"] = [ctrl.players.at[p, f"{t}_Pts"] if p in ctrl.players.index else np.nan for p, t in zip(live["player_id"], live["t"], strict=True)]
     live["naive_ppg"] = live["f_season_ppm"] * live["nfix"]  # season-to-date points per club match x fixtures (Stage 1 baseline)
     live["shrunk_ppg"] = live["ppg"]
+    d5_meta = None
+    try:  # Stage 5: D5 is a separate, frozen challenger; its failure must never cost the control / D4 archive (and never reaches the deadline path)
+        from elitefpl.experiments import d5 as D5
+
+        b5 = D5.load()
+        l5 = D5.live_forecasts(snap, proj, k, b5)[["player_id", "t", "ens_D5", "d_p0", "d_p1", "d_p2", "d_emin"]].rename(columns={"d_p0": "d5_p0", "d_p1": "d5_p1", "d_p2": "d5_p2", "d_emin": "d5_emin"})
+        n0 = len(live)
+        live = live.merge(l5.drop_duplicates(["player_id", "t"]), on=["player_id", "t"], how="left")
+        assert len(live) == n0
+        d5_meta = {"version": b5.version, "definition_hash": b5.definition_hash, "trained_at": b5.trained_at, "trained_through_event": b5.trained_through_event, "training_rows": b5.training_rows}
+    except Exception as err:  # noqa: BLE001
+        log.warning("D5 forecasts not archived (%s: %s); the control and D4 archive is unaffected", type(err).__name__, err)
     keep = ["player_id", "t", "lead", "nfix", "element_type", "team", "opp", "price", "selected", "structural", "control_ensemble", "ens_A1_global", "ens_D4_stacked", "naive_ppg", "shrunk_ppg",
-            "d_p0", "d_p1", "d_p2", "d_emin"]
+            "d_p0", "d_p1", "d_p2", "d_emin", *[c for c in D5_COLUMNS if c in live.columns]]
     out_df = live[keep].copy()
     out_df["structural"] = [structural.at[p, f"{t}_Pts"] for p, t in zip(out_df["player_id"], out_df["t"], strict=True)]
     root = candidates_root() / f"GW{k}"
@@ -106,7 +119,7 @@ def run_candidates(client=None, now: datetime | None = None) -> dict:
     out_df.to_parquet(out / "forecasts.parquet")
     man = {"event": k, "deadline": deadline.isoformat(), "captured_at": now.isoformat(), "seconds_to_deadline": (deadline - now).total_seconds(), "data_fetched_at": snap.fetched_at.isoformat(),
            "training_rows": bundle.training_rows, "minutes_model_rows": bundle.minutes_rows, "class_minutes": bundle.consts, "models": MODELS, "challenger": {"version": bundle.version, "definition_hash": bundle.definition_hash,
-           "trained_at": bundle.trained_at, "trained_through_event": bundle.trained_through_event}, "provenance": provenance(), "files": {"forecasts.parquet": _sha(out / "forecasts.parquet")}}
+           "trained_at": bundle.trained_at, "trained_through_event": bundle.trained_through_event}, "challenger_d5": d5_meta, "provenance": provenance(), "files": {"forecasts.parquet": _sha(out / "forecasts.parquet")}}
     (out / "manifest.json").write_text(json.dumps(man, indent=2, default=str))
     _make_immutable(out)
     return {"event": k, "stamp": stamp, "rows": int(len(out_df)), "players": int(out_df["player_id"].nunique()), "seconds_to_deadline": man["seconds_to_deadline"]}

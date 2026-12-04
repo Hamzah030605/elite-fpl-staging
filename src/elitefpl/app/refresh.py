@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -53,6 +54,8 @@ def _write_json(path: Path, obj: dict) -> None:
 
 
 def _pid_alive(pid: int | None) -> bool:
+    """True only for a live process. An exited but unreaped child (a zombie) still answers ``kill(pid, 0)``; it is not alive: otherwise a refresh killed while its parent (the dashboard) keeps
+    running would look 'running' forever and block every later refresh (found by failure injection, Stage 5)."""
     if not pid:
         return False
     try:
@@ -61,7 +64,20 @@ def _pid_alive(pid: int | None) -> bool:
         return False
     except PermissionError:
         return True
-    return True
+    try:
+        stat = subprocess.run(["ps", "-o", "stat=", "-p", str(int(pid))], capture_output=True, text=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return True
+    return bool(stat) and not stat.startswith("Z")
+
+
+def _kill_group(pgid: int | None) -> None:
+    if not pgid:
+        return
+    try:
+        os.killpg(int(pgid), signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, ValueError):
+        pass
 
 
 def read_status() -> dict:
@@ -73,8 +89,16 @@ def read_status() -> dict:
         st = json.loads(p.read_text())
     except (OSError, ValueError):
         return {"state": "unknown", "reason": "status file unreadable"}
-    if st.get("state") == "running" and not _pid_alive(st.get("pid")):
-        st = {**st, "state": "failed", "reason": "the refresh process ended without recording a result (interrupted)", "finished_at": st.get("finished_at")}
+    if st.get("state") == "running":
+        too_old = False
+        try:
+            too_old = (datetime.now(UTC) - datetime.fromisoformat(st["started_at"])).total_seconds() > float(st.get("timeout_s", 2700.0)) + 900.0
+        except (KeyError, ValueError):
+            pass
+        alive = _pid_alive(st.get("pid"))
+        if not alive or too_old:
+            st = {**st, "state": "failed", "reason": "the refresh process ended without recording a result (interrupted)" if not alive else "the refresh outlived its time limit (treated as failed)",
+                  "finished_at": st.get("finished_at")}
     return st
 
 
@@ -96,11 +120,13 @@ def _acquire(lock: Path) -> bool:
     return True
 
 
-def _default_runner(cmd: list[str], env: dict, cwd: Path, log_path: Path, timeout_s: float) -> dict:
+def _default_runner(cmd: list[str], env: dict, cwd: Path, log_path: Path, timeout_s: float, on_start=None) -> dict:
     t0 = time.time()
     timed_out = False
     with open(log_path, "w") as fh:
         proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)  # noqa: S603
+        if on_start:
+            on_start(proc.pid)  # the pipeline's own process group: recorded so that an interrupted refresh can be cleaned up
         try:
             rc = proc.wait(timeout=max(timeout_s, 1))
         except subprocess.TimeoutExpired:
@@ -172,11 +198,14 @@ def run_refresh(challenger: str | None = "D4", sensitivity: int = 16, timeout_s:
     p = paths()
     runner = runner or _default_runner
     entry_id = entry_id or config.MANAGER_ID
+    prev = read_status()
+    if prev.get("state") == "failed" and prev.get("pipeline_pid") and not prev.get("finished_at") and not _pid_alive(prev.get("pid")):
+        _kill_group(prev["pipeline_pid"])  # the refresh process of an earlier run died abruptly: stop the pipeline it left behind
     if not _acquire(p["lock"]):
         return {"state": "already_running", **{k: v for k, v in read_status().items() if k in ("started_at", "pid")}}
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     started = _now()
-    status = {"state": "running", "pid": os.getpid(), "started_at": started, "challenger": challenger, "sensitivity": sensitivity, "stamp": stamp}
+    status = {"state": "running", "pid": os.getpid(), "started_at": started, "challenger": challenger, "sensitivity": sensitivity, "stamp": stamp, "timeout_s": timeout_s}
     _write_json(p["status"], status)
     work = p["work"] / stamp
     log_path = p["logs"] / f"{stamp}.log"
@@ -191,7 +220,11 @@ def run_refresh(challenger: str | None = "D4", sensitivity: int = 16, timeout_s:
         cmd = [sys.executable, "-m", "elitefpl.cli", "run", *(["--challenger", challenger] if challenger else []), "--sensitivity", str(int(sensitivity))]
         env = {**os.environ, "ELITEFPL_DATA_DIR": str(work_data), "PYTHONWARNINGS": "ignore"}
         env.pop("ELITEFPL_LEDGER_DIR", None)  # a dashboard refresh is not a forward-test record
-        run = runner(cmd, env, config.PROJECT_ROOT, log_path, timeout_s)
+        def note_pipeline(pid: int) -> None:
+            status["pipeline_pid"] = pid
+            _write_json(p["status"], status)
+
+        run = runner(cmd, env, config.PROJECT_ROOT, log_path, timeout_s, on_start=note_pipeline) if runner is _default_runner else runner(cmd, env, config.PROJECT_ROOT, log_path, timeout_s)
         status.update(run)
         latest = work_data / "processed" / "latest"
         if run.get("timed_out"):

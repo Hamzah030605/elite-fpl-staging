@@ -1,0 +1,6 @@
+# Production change: 480 s limit for the three 11-week solves (2026-12-04)
+Approved by the owner on 2026-12-04 (Stage 5 decision 2). Scope: `src/elitefpl/pipeline.py`, three numeric literals in `SOLVE_SPECS` (nochip11, chips_bbtc, chips_wc: 240 -> 480). Nothing else.
+Why: the 11-week Bench Boost + Triple Captain solve needs about 125 s alone and about 235 s with four solves on the machine; at 240 s it returned its first incumbent (632.09 instead of 644.19, -12.1 objective points, chip gain +7.8 instead of +19.9) as soon as anything else was running (Stage 4, S4.3c). The solves still stop at their requested gap, so a quiet run takes the same time.
+Regression test (isolated, frozen GW14 data, production venv, separate data directories): baseline production vs a patched copy: plans, validation, solve failures, robustness, Free Hit scan, chip schedules (42 solved, 0 failed), parquet outputs and report text identical; 181 s vs 186 s; first moves identical.
+Production unit tests: 49 passed; ruff clean on pipeline.py. Hashes: SHA256_before.txt / SHA256_after.txt; HEAD unchanged (`HEAD_before.txt`, da4afde); the change is UNCOMMITTED in the working tree.
+Rollback (either): `cd ~/elite-fpl && git checkout -- src/elitefpl/pipeline.py`  (returns to the committed da4afde), or copy `before/pipeline.py` back.
