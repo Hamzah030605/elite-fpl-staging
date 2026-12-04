@@ -1,0 +1,105 @@
+{
+ "note": "GW13, unflagged (available) players with minutes this season; ownership at the pre-deadline snapshot; share = season minutes over the 12 finished gameweeks",
+ "rows": {
+  "all unflagged with minutes": {
+   "n": 388,
+   "zero": 89,
+   "zero_share": 0.229,
+   "zero_ci": [
+    0.19,
+    0.274
+   ],
+   "sixty_plus_share": 0.528
+  },
+  "owned <1%": {
+   "n": 234,
+   "zero": 75,
+   "zero_share": 0.321,
+   "zero_ci": [
+    0.264,
+    0.383
+   ],
+   "sixty_plus_share": 0.397
+  },
+  "owned 1-5%": {
+   "n": 94,
+   "zero": 10,
+   "zero_share": 0.106,
+   "zero_ci": [
+    0.059,
+    0.185
+   ],
+   "sixty_plus_share": 0.691
+  },
+  "owned 5-15%": {
+   "n": 35,
+   "zero": 1,
+   "zero_share": 0.029,
+   "zero_ci": [
+    0.005,
+    0.145
+   ],
+   "sixty_plus_share": 0.771
+  },
+  "owned >=15%": {
+   "n": 25,
+   "zero": 3,
+   "zero_share": 0.12,
+   "zero_ci": [
+    0.042,
+    0.3
+   ],
+   "sixty_plus_share": 0.8
+  },
+  "regular (>=60% of minutes)": {
+   "n": 164,
+   "zero": 10,
+   "zero_share": 0.061,
+   "zero_ci": [
+    0.033,
+    0.109
+   ],
+   "sixty_plus_share": 0.78
+  },
+  "rotation (30-60%)": {
+   "n": 87,
+   "zero": 16,
+   "zero_share": 0.184,
+   "zero_ci": [
+    0.116,
+    0.278
+   ],
+   "sixty_plus_share": 0.54
+  },
+  "fringe (<30%)": {
+   "n": 137,
+   "zero": 63,
+   "zero_share": 0.46,
+   "zero_ci": [
+    0.379,
+    0.543
+   ],
+   "sixty_plus_share": 0.219
+  },
+  "owned>=5% & regular": {
+   "n": 55,
+   "zero": 3,
+   "zero_share": 0.055,
+   "zero_ci": [
+    0.019,
+    0.149
+   ],
+   "sixty_plus_share": 0.836
+  },
+  "owned>=5% & not regular": {
+   "n": 5,
+   "zero": 1,
+   "zero_share": 0.2,
+   "zero_ci": [
+    0.036,
+    0.624
+   ],
+   "sixty_plus_share": 0.2
+  }
+ }
+}

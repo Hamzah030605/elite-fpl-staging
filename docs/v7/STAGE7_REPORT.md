@@ -29,7 +29,7 @@ Design as pre-registered: five first actions (no chip, Wildcard, Free Hit, Tripl
 | | Status | Result in one line |
 |---|---|---|
 | T D6 odds-blend (`D6_MODEL_SPECIFICATION.md`) | **specified, tested, held for GW15** | MSE -0.018 [-0.030, -0.007] against the control at lead 0, all seasons and positions; clean-sheet log-loss -0.0059 [-0.0109, -0.0013]; **no decision gain** (captain top-3 +0.06, transfer top-5 +0.13, intervals include 0); the market overstates home advantage by 0.09 goals |
-| U availability (`AVAILABILITY_INTELLIGENCE.md`) | **framework + estimator built; calibration queued** | official "out" flag 98% reliable (61/62), a 75% flag is a coin flip, **23% of unflagged players did not play**: most minutes risk is rotation, not injury news |
+| U availability (`AVAILABILITY_INTELLIGENCE.md`) | **framework + estimator built; calibration queued** | official "out" flag 98% reliable (61/62), a 75% flag is a coin flip, 23% of unflagged players did not play, **but that is fringe players; among unflagged players owned by at least 5% it is about 7% (corrected in Stage 8)** |
 | V role changes (`ROLE_AND_FRONTIER_AUDIT.md`) | **insufficient evidence** | pre-registered detector flags 11 to 17 player-weeks a season: untestable, not rejected |
 | W responsiveness (same) | **small real persistence; corrective challenger insufficient evidence** | slope 0.07-0.08 overall, 0.19-0.22 for captain candidates (criterion met); corrective captain top-3 +0.3 to +0.5, intervals include 0; **returners and new starters under-forecast by +0.3 to +0.7 points** (W2 proposed) |
 | X leaderboard (`COMPETITIVE_BENCHMARKS.md`) | **scorer built, tested; first scoring after GW14** | no result yet; no external forecaster other than FPL `ep_next` is accessible |

@@ -1,0 +1,159 @@
+{
+ "snapshots_total": 8105,
+ "first": "2021-04-18 16:41:00+00:00",
+ "last": "2026-12-04 20:37:00+00:00",
+ "duplicate_paths": 0,
+ "monotone_by_path": true,
+ "seasons": {
+  "2021-22": {
+   "snapshots": 1458,
+   "first": "2021-07-15 01:06:00+00:00",
+   "last": "2022-07-14 18:28:00+00:00",
+   "median_gap_h": 5.966666666666667,
+   "gaps_over_6_5h": 365,
+   "gaps_over_12h": 2,
+   "max_gap_h": 12.483333333333333,
+   "days_with_4": 363,
+   "days_with_fewer_than_4": 2,
+   "days_with_more_than_4": 0,
+   "days": 365,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 38,
+    "with_a_snapshot_before": 38,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.583333333333333,
+     "p95": 6.066666666666666,
+     "max": 6.066666666666666
+    },
+    "share_within_7h": 1.0
+   },
+   "deadlines_taken_from_snapshot": "cache/2022/2/15/0122.json.xz"
+  },
+  "2022-23": {
+   "snapshots": 1458,
+   "first": "2022-07-15 02:33:00+00:00",
+   "last": "2023-07-14 18:24:00+00:00",
+   "median_gap_h": 5.866666666666666,
+   "gaps_over_6_5h": 367,
+   "gaps_over_12h": 1,
+   "max_gap_h": 12.983333333333333,
+   "days_with_4": 363,
+   "days_with_fewer_than_4": 2,
+   "days_with_more_than_4": 0,
+   "days": 365,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 38,
+    "with_a_snapshot_before": 38,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.566666666666666,
+     "p95": 6.15,
+     "max": 6.15
+    },
+    "share_within_7h": 1.0
+   },
+   "deadlines_taken_from_snapshot": "cache/2023/2/15/0147.json.xz"
+  },
+  "2023-24": {
+   "snapshots": 1463,
+   "first": "2023-07-15 01:56:00+00:00",
+   "last": "2024-07-14 18:35:00+00:00",
+   "median_gap_h": 5.991666666666667,
+   "gaps_over_6_5h": 367,
+   "gaps_over_12h": 0,
+   "max_gap_h": 11.3,
+   "days_with_4": 365,
+   "days_with_fewer_than_4": 1,
+   "days_with_more_than_4": 0,
+   "days": 366,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 38,
+    "with_a_snapshot_before": 38,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.65,
+     "p95": 5.748333333333333,
+     "max": 6.133333333333334
+    },
+    "share_within_7h": 1.0
+   },
+   "deadlines_taken_from_snapshot": "cache/2024/2/15/0114.json.xz"
+  },
+  "2024-25": {
+   "snapshots": 1457,
+   "first": "2024-07-15 01:35:00+00:00",
+   "last": "2025-07-14 18:39:00+00:00",
+   "median_gap_h": 6.108333333333333,
+   "gaps_over_6_5h": 366,
+   "gaps_over_12h": 1,
+   "max_gap_h": 13.166666666666666,
+   "days_with_4": 362,
+   "days_with_fewer_than_4": 3,
+   "days_with_more_than_4": 0,
+   "days": 365,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 38,
+    "with_a_snapshot_before": 38,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.5,
+     "p95": 5.983333333333333,
+     "max": 5.983333333333333
+    },
+    "share_within_7h": 1.0
+   },
+   "deadlines_taken_from_snapshot": "cache/2025/2/15/0144.json.xz"
+  },
+  "2025-26": {
+   "snapshots": 1450,
+   "first": "2025-07-15 02:21:00+00:00",
+   "last": "2026-07-14 19:36:00+00:00",
+   "median_gap_h": 5.75,
+   "gaps_over_6_5h": 373,
+   "gaps_over_12h": 5,
+   "max_gap_h": 18.383333333333333,
+   "days_with_4": 356,
+   "days_with_fewer_than_4": 9,
+   "days_with_more_than_4": 0,
+   "days": 365,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 38,
+    "with_a_snapshot_before": 38,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.433333333333334,
+     "p95": 5.349166666666666,
+     "max": 5.583333333333333
+    },
+    "share_within_7h": 1.0
+   },
+   "deadlines_taken_from_snapshot": "cache/2026/2/15/0254.json.xz"
+  },
+  "2026-27": {
+   "snapshots": 472,
+   "first": "2026-07-15 03:13:00+00:00",
+   "last": "2026-12-04 20:37:00+00:00",
+   "median_gap_h": 6.75,
+   "gaps_over_6_5h": 255,
+   "gaps_over_12h": 29,
+   "max_gap_h": 57.1,
+   "days_with_4": 79,
+   "days_with_fewer_than_4": 63,
+   "days_with_more_than_4": 0,
+   "days": 142,
+   "deadline_alignment": {
+    "gameweeks": 38,
+    "deadlines_passed": 13,
+    "with_a_snapshot_before": 13,
+    "hours_last_snapshot_before_deadline": {
+     "median": 4.516666666666667,
+     "p95": 14.153333333333327,
+     "max": 16.833333333333332
+    },
+    "share_within_7h": 0.7692307692307693
+   },
+   "deadlines_taken_from_snapshot": "cache/2026/12/4/2037.json.xz"
+  }
+ }
+}
