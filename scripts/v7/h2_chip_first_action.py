@@ -60,8 +60,10 @@ def solve(args):
     el = {e["id"]: e["web_name"] for e in _G["bootstrap"]["elements"]}
     return forced, {"objective": float(r.objective), "dual_bound": d.get("dual_bound"), "bound_gap_points": d.get("bound_gap_points"), "optimality": r.optimality,
                     "solve_seconds": float(r.solve_seconds), "wall": round(time.time() - t0), "status": d.get("status"),
-                    "weeks": [{"gw": p.gw, "chip": p.chip, "hits": p.hits, "captain": el.get(p.captain), "in": [el.get(x) for x in p.transfers_in], "out": [el.get(x) for x in p.transfers_out],
-                               "xi": [el.get(x) for x in p.lineup], "bench": [el.get(x) for x in p.bench]} for p in r.plans]}
+                    "weeks": [{"gw": p.gw, "chip": p.chip, "hits": p.hits, "captain": el.get(p.captain), "vice": el.get(getattr(p, "vice_captain", None)), "in": [el.get(x) for x in p.transfers_in],
+                               "out": [el.get(x) for x in p.transfers_out], "xi": [el.get(x) for x in p.lineup], "bench": [el.get(x) for x in p.bench], "xp_lineup": getattr(p, "xp_lineup", None),
+                               "free_transfers": getattr(p, "free_transfers", None), "itb_after": getattr(p, "itb_after", None), "xi_ids": [int(x) for x in p.lineup], "bench_ids": [int(x) for x in p.bench],
+                               "captain_id": int(p.captain), "vice_id": int(p.vice_captain) if getattr(p, "vice_captain", None) is not None else None} for p in r.plans]}
 
 
 def key(f: dict) -> str:
@@ -99,6 +101,10 @@ def main() -> int:
     ap.add_argument("--refine-gap", type=float, default=0.0005)
     ap.add_argument("--refine-workers", type=int, default=2)
     ap.add_argument("--dry", action="store_true", help="count the schedules only (no data, no solves)")
+    ap.add_argument("--actions", default="none,wc,fh,tc,bb", help="first actions to evaluate (stage 0 is shared)")
+    ap.add_argument("--w-struct", type=float, default=None, help="sensitivity: weight of the structural component in the ensemble (production 0.5); 1.0 = structural only, 0.0 = ridge only")
+    ap.add_argument("--tag", default="", help="suffix for the output file")
+    ap.add_argument("--paired", action="store_true", help="paired Monte Carlo of the GW-first-gameweek points of the best 'none' and 'fh' plans (needs both)")
     a = ap.parse_args()
     weeks = list(range(14, 14 + a.horizon))
     if a.dry:
@@ -110,7 +116,8 @@ def main() -> int:
     snap = fetch_snapshot(client, force=True)
     state = load_squad_state(config.MANAGER_ID, client, snap.bootstrap, force=True)
     market, _ = live_market(snap)
-    proj = apply_ensemble(project(snap, horizon=11, market=market), snap)
+    base_proj = project(snap, horizon=11, market=market)
+    proj = apply_ensemble(base_proj, snap) if a.w_struct is None else apply_ensemble(base_proj, snap, w_struct=a.w_struct)
     windows = available_chip_windows(state)
     weeks = proj.gws[: a.horizon]
     t_all = time.time()
@@ -126,7 +133,8 @@ def main() -> int:
         print("stage 0 done", round(time.time() - t_all), "s; base", round(base, 2), flush=True)
         g = lambda c, w: gain.get(f"{c.upper()}{w}", 0.0)  # noqa: E731
         stage1 = []
-        for first in ("none", *[c for c in CHIPS if c in windows]):
+        wanted = set(a.actions.split(","))
+        for first in [x for x in ("none", *[c for c in CHIPS if c in windows]) if x in wanted]:
             comps = completions(first, windows, weeks)
             lead = g(first, weeks[0]) if first != "none" else 0.0
             scored = sorted(((lead + sum(g(c, w) for c, w in s.items() if c != first), s) for s in comps), key=lambda z: -z[0])
@@ -161,9 +169,29 @@ def main() -> int:
                                       "n_solved": len(sols), "n_refined": sum(1 for z in sols if z["stage"] == 2)})
     acts = list(res["actions"])
     res["separation_LB_minus_UB_solved_set"] = {f"{x} over {y}": res["actions"][x]["best_lower_bound"] - res["actions"][y]["upper_bound_of_solved_set"] for x in acts for y in acts if x != y}
+    if a.paired and "none" in acts and "fh" in acts:
+        try:
+            import numpy as np
+
+            from elitefpl.models.simulate import simulate_players
+
+            wn, wf = acts["none"]["best"]["weeks"][0], acts["fh"]["best"]["weeks"][0]
+            ids = sorted(set(wn["xi_ids"]) | set(wf["xi_ids"]))
+            sims = simulate_players(proj, ids, weeks[0], snap.scoring, n=20000, seed=11)
+
+            def total(w):  # static eleven with the captain doubled; automatic substitutions ignored (stated)
+                return sims[w["xi_ids"]].sum(axis=1) + sims[w["captain_id"]]
+
+            dfh = total(wf) - total(wn)
+            res["paired_first_gameweek"] = {"n": int(len(dfh)), "mc_mean_fh_minus_none": float(dfh.mean()), "mc_sd_of_difference": float(dfh.std()), "p_fh_ahead": float((dfh > 0).mean()),
+                                            "quantiles_5_50_95": [float(np.quantile(dfh, q)) for q in (0.05, 0.5, 0.95)], "mc_mean_fh": float(total(wf).mean()), "mc_mean_none": float(total(wn).mean()),
+                                            "note": "structural-model Monte Carlo with shared team goals-against; static elevens, captain doubled, no automatic substitutions; its means are structural, the study's objective uses the ensemble"}
+        except Exception as err:  # noqa: BLE001 - reported, never fatal
+            res["paired_first_gameweek"] = {"error": f"{type(err).__name__}: {err}"}
+    res["w_struct"] = a.w_struct
     res["wall_seconds"] = round(time.time() - t_all)
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"h2_{res['stamp']}.json"
+    path = OUT / f"h2_{res['stamp']}{('_' + a.tag) if a.tag else ''}.json"
     path.write_text(json.dumps(res, indent=1, default=_js))
     for first in acts:
         r = res["actions"][first]
