@@ -70,7 +70,7 @@ def week_lines(w: dict, ptype: dict, label: str) -> list[str]:
             f"* Hits: {w['hits']} ({4 * w['hits']} points); expected points this gameweek {w['xp_lineup']:.2f}" if w.get("xp_lineup") is not None else f"* Hits: {w['hits']}", ""]
 
 
-def fh_vs_none_block(ptype: dict) -> tuple[list[str], dict | None]:
+def fh_vs_none_block(ptype: dict, proj: pd.DataFrame, k: int, state: dict, prod: dict) -> tuple[list[str], dict | None]:
     fin, fn = find_tagged("final")
     if not fin or not {"none", "fh"} <= set(fin["actions"]):
         return ["## 3b. Free Hit versus no chip on identical fresh inputs", "", "**Not available:** the morning study did not run or did not finish; the evening study (previous section) stands, with its older data.", ""], None
@@ -113,16 +113,60 @@ def fh_vs_none_block(ptype: dict) -> tuple[list[str], dict | None]:
             p_norm = 0.5 * (1 + erf(d_ens / pr["mc_sd_of_difference"] / sqrt(2)))
         L += [f"**Paired simulation of GW14 only** (existing Monte Carlo with shared team goals-against, 20,000 draws, static elevens with the captain doubled, automatic substitutions ignored): the structural-model mean difference is {pr['mc_mean_fh_minus_none']:+.2f} points; "
               f"standard deviation of the difference {pr['mc_sd_of_difference']:.1f}; Free Hit scores more in {100 * pr['p_fh_ahead']:.0f}% of draws; 5th/50th/95th percentile {pr['quantiles_5_50_95'][0]:+.1f} / {pr['quantiles_5_50_95'][1]:+.1f} / {pr['quantiles_5_50_95'][2]:+.1f}. "
-              + (f"The simulation uses the structural model, whose mean gap can differ from the production ensemble's ({d_ens:+.2f} expected points for this gameweek in the study's objective); **using the ensemble's gap with the simulated spread, Free Hit scores more with probability about {100 * p_norm:.0f}%.** " if d_ens is not None else "")
+              + (f"The simulation uses the structural model, whose mean gap can differ from the production ensemble's ({d_ens:+.2f} expected points for this gameweek in the study's objective); **a normal approximation using the ensemble's gap and the structural simulation's spread (not a directly calibrated ensemble probability) puts the chance that Free Hit scores more at about {100 * p_norm:.0f}%.** " if d_ens is not None else "")
               + "**A paired simulation of the cumulative difference through GW19 is not supported by the existing infrastructure** (the season simulator does not model chips), so the six-gameweek comparison above is expected-value only.", ""]
     else:
         L += ["**Paired simulation:** not available in this run.", ""]
     tie = abs(diff) < 1.0 or overlap
-    L += [f"### Selected action (maximises expected cumulative net points on these inputs): **{'Free Hit' if sel == 'fh' else 'No chip'} in GW14**", "",
-          f"It leads by {abs(diff):.2f} expected points over six gameweeks (about {0.3 * abs(diff):.1f} to {0.7 * abs(diff):.1f} realised at the Stage 3 discount) against a gameweek outcome standard deviation of 14 to 26 points. "
+    # staleness: do the pipeline's later (frozen, validated) forecasts still agree with the study's GW14 numbers?
+    stale: list[str] = []
+    rf = state.get("refresh") or {}
+    if rf.get("status") and rf["status"] != "no_material_change":
+        stale.append(f"the final refresh reported '{rf['status']}' (material changes: {rf.get('material_changes')})")
+    col = f"{k}_Pts"
+    if col in proj.columns:
+        def xi_xp(w):
+            return float(sum(proj.at[i, col] for i in w["xi_ids"] if i in proj.index) + (proj.at[w["captain_id"], col] if w["captain_id"] in proj.index else 0.0))
+
+        wf0, wn0 = fh["best"]["weeks"][0], no["best"]["weeks"][0]
+        pf, pn = xi_xp(wf0), xi_xp(wn0)
+        if wf0.get("xp_lineup") is not None and wn0.get("xp_lineup") is not None:
+            if abs(pf - wf0["xp_lineup"]) > 0.5 or abs(pn - wn0["xp_lineup"]) > 0.5:
+                stale.append(f"GW{k} expected points of the studied lineups moved by more than 0.5 under the pipeline's later forecasts (Free Hit {wf0['xp_lineup']:.1f} to {pf:.1f}; no chip {wn0['xp_lineup']:.1f} to {pn:.1f})")
+            if (pf - pn > 0) != (wf0["xp_lineup"] - wn0["xp_lineup"] > 0):
+                stale.append("the sign of the GW14 gap between the options flips under the pipeline's later forecasts")
+        flagged = [f"{proj.at[i, 'web_name']} ({proj.at[i, 'status']}, {proj.at[i, 'chance_of_playing_next_round']})" for w in (wf0, wn0) for i in w["xi_ids"]
+                   if i in proj.index and (proj.at[i, "status"] != "a" or (pd.notna(proj.at[i, "chance_of_playing_next_round"]) and proj.at[i, "chance_of_playing_next_round"] < 100))]
+        if flagged:
+            stale.append("a player in a studied lineup is flagged in the pipeline's data: " + ", ".join(sorted(set(flagged))))
+    # cross-check on the pipeline's own frozen forecasts: the best joint chip schedules it solved, by what they do in GW14
+    sch = ((prod.get("chip_schedule") or {}).get("schedules")) or []
+    fh14 = [s for s in sch if s["weeks_by_chip"].get("fh") == 14]
+    no14 = [s for s in sch if 14 not in s["weeks_by_chip"].values()]
+    cross = None
+    if fh14 and no14:
+        cross = max(s["objective"] for s in fh14) - max(s["objective"] for s in no14)
+    L += ["### Staleness check against the pipeline's later forecasts", ""]
+    if stale:
+        L += ["**STALE: the morning comparison no longer matches the pipeline's later data.** Reasons: " + "; ".join(stale) + ".", "",
+              "Treat the morning study as indicative only; the pipeline's own validated chip schedule below (its frozen, fresher forecasts) is the primary basis."]
+    else:
+        L += [f"Not stale on these checks: the pipeline's later forecasts reproduce the study's GW{k} expected points for both lineups within 0.5, the sign of the gap agrees, no studied lineup player is flagged, and the final refresh "
+              f"reported {rf.get('status', 'no refresh yet (this file may be assembled before the final refresh at about 10:35 UTC)')}. This tests GW{k} only: the cumulative GW14-19 objective cannot be recomputed without re-running the study."]
+    L += ["", "**Cross-check on the pipeline's frozen forecasts (its joint chip-schedule search over GW14-19, 0.5% solver gap, ten best schedules listed):** " + (
+        f"best schedule with a Free Hit in GW14 minus best with no chip in GW14 = {cross:+.2f} expected points." if cross is not None else
+        "not available (the ten best schedules do not contain both a Free Hit-in-GW14 and a no-chip-in-GW14 schedule).") + "", ""]
+    sel_final = sel if not stale else ("fh" if (cross is not None and cross > 0) else "none")
+    basis = "the 07:20 UTC study (cumulative expected net points through GW19)" if not stale else "the pipeline's frozen chip-schedule search (the morning study is flagged stale)"
+    L += [f"### Selected action: **{'Free Hit' if sel_final == 'fh' else 'No chip'} in GW14** (basis: {basis})", "",
+          f"On the study's inputs the Free Hit leads no chip by {diff:+.2f} expected points over six gameweeks (about {0.3 * abs(diff):.1f} to {0.7 * abs(diff):.1f} realised at the Stage 3 discount) against a gameweek outcome standard deviation of 14 to 26 points. "
           + ("**This difference is practically insignificant" + (" and the bounds overlap: the mathematical evidence cannot distinguish the two options." if overlap else "; the solver separates them only marginally.") + "**" if tie else "The difference exceeds one expected point and is separated beyond the bounds.")
-          + " The Wildcard is not evaluated here (not preferred: irreversible, unresolved bound).", ""]
-    return L, {"sel": sel, "diff": diff, "overlap": overlap, "tie": tie}
+          + " The recommendation rests on cumulative expected net points through GW19, not on the GW14 simulation. The Wildcard is not evaluated here (not preferred: irreversible, unresolved bound).", "",
+          "**Methodological qualifications (read before relying on any probability):**", "",
+          "* The probability that the Free Hit scores more in GW14 is a normal approximation: the production ensemble's expected gap divided by the structural model's simulated standard deviation. It is not a directly calibrated ensemble probability.",
+          "* The paired simulation covers GW14 only, ignores automatic substitutions, and cannot establish the superiority of the complete GW14-19 chip strategy.",
+          "* Any figure from the smoke tests of this tooling (tiny three-gameweek runs) is not decision evidence and is never read by this report.", ""]
+    return L, {"sel": sel_final, "diff": diff, "overlap": overlap, "tie": tie, "stale": stale}
 
 
 def fmt_gap(plan: dict) -> str:
@@ -179,7 +223,7 @@ def main() -> int:
         else:
             L.append("The tightened-bound chip study is not available for this gameweek.")
         ptype = {int(i): int(proj.at[i, "element_type"]) for i in proj.index}
-        blk, fin_dec = fh_vs_none_block(ptype)
+        blk, fin_dec = fh_vs_none_block(ptype, proj, k, state, prod)
         L += [""] + blk
         L += ["", f"## 4. The pipeline's own weekly plan: captain and vice-captain: **{g.get('captain_name', name(g['captain']))}** (C), **{g.get('vice_captain_name', name(g['vice_captain']))}** (VC)", ""]
         L += ["## 5. Starting XI (expected points this gameweek)", "", "| Pos | Player | xP |", "|---|---|---|"]
