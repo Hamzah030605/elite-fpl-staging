@@ -1,0 +1,462 @@
+{
+  "states": 11,
+  "failed": 0,
+  "seconds": 262,
+  "shadow_price": {
+    "1": {
+      "mean_total_gain_points": 0.12401903636456589,
+      "points_per_0.1m": 0.12401903636456589,
+      "median_points_per_0.1m": 6.934897101018578e-12,
+      "share_states_with_gain": 0.45454545454545453,
+      "max_points_per_0.1m": 0.5943659999997521,
+      "n": 11
+    },
+    "5": {
+      "mean_total_gain_points": 0.6447859455370313,
+      "points_per_0.1m": 0.12895718910740625,
+      "median_points_per_0.1m": 0.12603960000002418,
+      "share_states_with_gain": 0.9090909090909091,
+      "max_points_per_0.1m": 0.3519282001806573,
+      "n": 11
+    },
+    "10": {
+      "mean_total_gain_points": 1.6245964181818289,
+      "points_per_0.1m": 0.1624596418181829,
+      "median_points_per_0.1m": 0.1470520399999941,
+      "share_states_with_gain": 1.0,
+      "max_points_per_0.1m": 0.2942673999999613,
+      "n": 11
+    }
+  },
+  "optimality_of_solves": {
+    "within_gap": 31,
+    "time_limited": 13
+  },
+  "oracle_price_timing": {
+    "2023-24": {
+      "mean_rise_per_target_units_0.1m": 0.17564625850340138,
+      "mean_change_per_target": 0.10897959183673471,
+      "share_targets_rising": 0.17564625850340138,
+      "all_players_mean_rise": 0.02203907890955659,
+      "gameweeks": 35,
+      "oracle_saving_per_season_units_0.1m_at_1_transfer_per_week": 6.674557823129252,
+      "upper_bound_points_per_season_using_shadow_price_of_0.1m_step": 0.8277722293840645
+    },
+    "2024-25": {
+      "mean_rise_per_target_units_0.1m": 0.20170613700025466,
+      "mean_change_per_target": 0.15561497326203208,
+      "share_targets_rising": 0.19778456837280367,
+      "all_players_mean_rise": 0.02257704367948692,
+      "gameweeks": 35,
+      "oracle_saving_per_season_units_0.1m_at_1_transfer_per_week": 7.6648332060096775,
+      "upper_bound_points_per_season_using_shadow_price_of_0.1m_step": 0.9505852281044463
+    },
+    "2025-26": {
+      "mean_rise_per_target_units_0.1m": 0.17873303167420818,
+      "mean_change_per_target": 0.16304675716440425,
+      "share_targets_rising": 0.1767722473604827,
+      "all_players_mean_rise": 0.02157545498018832,
+      "gameweeks": 35,
+      "oracle_saving_per_season_units_0.1m_at_1_transfer_per_week": 6.79185520361991,
+      "upper_bound_points_per_season_using_shadow_price_of_0.1m_step": 0.8423193374806037
+    }
+  },
+  "rows": [
+    {
+      "season": "2025-26",
+      "k": 3,
+      "delta": 0,
+      "V": 278.676,
+      "total_xp": 272.166,
+      "bank": 0,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "delta": 1,
+      "V": 278.517,
+      "total_xp": 271.717,
+      "bank": 0,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "delta": 5,
+      "V": 279.307,
+      "total_xp": 272.29,
+      "bank": 0,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 3,
+      "delta": 10,
+      "V": 279.612,
+      "total_xp": 272.561,
+      "bank": 0,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 6,
+      "delta": 0,
+      "V": 283.337,
+      "total_xp": 276.656,
+      "bank": 1,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 6,
+      "delta": 1,
+      "V": 283.337,
+      "total_xp": 276.656,
+      "bank": 1,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 6,
+      "delta": 5,
+      "V": 283.982,
+      "total_xp": 276.748,
+      "bank": 1,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 6,
+      "delta": 10,
+      "V": 286.28,
+      "total_xp": 279.033,
+      "bank": 1,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "delta": 0,
+      "V": 276.962,
+      "total_xp": 269.952,
+      "bank": 12,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "delta": 1,
+      "V": 277.556,
+      "total_xp": 270.747,
+      "bank": 12,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "delta": 5,
+      "V": 278.722,
+      "total_xp": 271.753,
+      "bank": 12,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 9,
+      "delta": 10,
+      "V": 279.786,
+      "total_xp": 272.77,
+      "bank": 12,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 12,
+      "delta": 0,
+      "V": 284.486,
+      "total_xp": 277.29,
+      "bank": 10,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 12,
+      "delta": 1,
+      "V": 284.969,
+      "total_xp": 277.75,
+      "bank": 10,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 12,
+      "delta": 5,
+      "V": 284.872,
+      "total_xp": 277.443,
+      "bank": 10,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 12,
+      "delta": 10,
+      "V": 286.183,
+      "total_xp": 278.709,
+      "bank": 10,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "delta": 0,
+      "V": 274.366,
+      "total_xp": 267.516,
+      "bank": 0,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "delta": 1,
+      "V": 274.579,
+      "total_xp": 267.531,
+      "bank": 0,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "delta": 5,
+      "V": 275.09,
+      "total_xp": 268.221,
+      "bank": 0,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 15,
+      "delta": 10,
+      "V": 275.73,
+      "total_xp": 268.814,
+      "bank": 0,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 18,
+      "delta": 0,
+      "V": 271.603,
+      "total_xp": 264.508,
+      "bank": 1,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 18,
+      "delta": 1,
+      "V": 271.304,
+      "total_xp": 264.075,
+      "bank": 1,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 18,
+      "delta": 5,
+      "V": 271.776,
+      "total_xp": 264.88,
+      "bank": 1,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 18,
+      "delta": 10,
+      "V": 273.073,
+      "total_xp": 266.225,
+      "bank": 1,
+      "optimality": "time_limited"
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "delta": 0,
+      "V": 259.686,
+      "total_xp": 253.374,
+      "bank": 5,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "delta": 1,
+      "V": 259.686,
+      "total_xp": 253.375,
+      "bank": 5,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "delta": 5,
+      "V": 259.716,
+      "total_xp": 253.374,
+      "bank": 5,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 21,
+      "delta": 10,
+      "V": 260.102,
+      "total_xp": 253.761,
+      "bank": 5,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 24,
+      "delta": 0,
+      "V": 263.29,
+      "total_xp": 256.678,
+      "bank": 24,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 24,
+      "delta": 1,
+      "V": 263.29,
+      "total_xp": 256.678,
+      "bank": 24,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 24,
+      "delta": 5,
+      "V": 263.51,
+      "total_xp": 256.108,
+      "bank": 24,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 24,
+      "delta": 10,
+      "V": 264.451,
+      "total_xp": 257.692,
+      "bank": 24,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "delta": 0,
+      "V": 255.267,
+      "total_xp": 249.087,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "delta": 1,
+      "V": 255.267,
+      "total_xp": 249.087,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "delta": 5,
+      "V": 255.267,
+      "total_xp": 249.087,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 27,
+      "delta": 10,
+      "V": 255.912,
+      "total_xp": 249.881,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 30,
+      "delta": 0,
+      "V": 272.427,
+      "total_xp": 266.36,
+      "bank": 7,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 30,
+      "delta": 1,
+      "V": 272.783,
+      "total_xp": 266.514,
+      "bank": 7,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 30,
+      "delta": 5,
+      "V": 274.058,
+      "total_xp": 267.787,
+      "bank": 7,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 30,
+      "delta": 10,
+      "V": 274.68,
+      "total_xp": 268.476,
+      "bank": 7,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 33,
+      "delta": 0,
+      "V": 287.427,
+      "total_xp": 280.353,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 33,
+      "delta": 1,
+      "V": 287.603,
+      "total_xp": 280.566,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 33,
+      "delta": 5,
+      "V": 288.322,
+      "total_xp": 281.271,
+      "bank": 3,
+      "optimality": "within_gap"
+    },
+    {
+      "season": "2025-26",
+      "k": 33,
+      "delta": 10,
+      "V": 289.588,
+      "total_xp": 282.35,
+      "bank": 3,
+      "optimality": "within_gap"
+    }
+  ]
+}

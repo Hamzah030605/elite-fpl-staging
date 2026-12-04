@@ -55,6 +55,27 @@ class SolverError(RuntimeError):
     """The MILP returned no feasible solution (e.g. time limit reached before an incumbent was found)."""
 
 
+def optimality_label(diag: dict | None, tol: float = 1e-6) -> str:
+    """What the solver can actually claim about a plan.
+
+    ``optimal``       HiGHS proved optimality (relative gap <= tol): the objective cannot be improved.
+    ``within_gap``    HiGHS stopped at its requested gap: within ``mip_gap`` (a fraction) of the best possible objective.
+    ``time_limited``  the time limit was reached: the plan is the best incumbent found; only ``bound_gap_points`` is guaranteed.
+    ``unknown``       no diagnostics were recorded (older runs, or another solver backend).
+    A plan is never described as globally optimal unless the label is ``optimal``."""
+    if not diag or "status" not in diag or str(diag.get("status", "")).startswith("unavailable"):
+        return "unknown"
+    gap = diag.get("mip_gap", float("nan"))
+    known = gap == gap and gap < 1e9
+    if known and gap <= tol:
+        return "optimal"
+    if known and gap <= float(diag.get("requested_gap", 0.0)) + 1e-9:
+        return "within_gap"  # the requested gap was reached (even if the clock ran out in the same instant)
+    if diag.get("time_limit_hit"):
+        return "time_limited"
+    return "within_gap" if str(diag.get("status", "")).lower() == "optimal" else "unknown"
+
+
 @dataclass
 class GWPlan:
     gw: int
@@ -84,6 +105,11 @@ class PlanResult:
     solve_seconds: float
     label: str = ""
     notes: list[str] = field(default_factory=list)
+    diagnostics: dict = field(default_factory=dict)  # Stage 4 (S4.3): HiGHS status, dual bound and gap of this solve
+
+    @property
+    def optimality(self) -> str:
+        return optimality_label(self.diagnostics)
 
     @property
     def first(self) -> GWPlan:
@@ -200,8 +226,11 @@ def run_solver(proj: Projection, squad: SquadState, bootstrap: dict, horizon: in
             itb_after=float(st["itb"]), xp_lineup=float(st["xP"]),
         ))
     res = PlanResult(horizon=len(gws), gws=gws, plans=plans, objective=float(sol["score"]),
-                     total_xp=float(sol["total_xp"]), picks=picks, options=options, solve_seconds=secs, label=label)
-    log.info("solve %s (h=%d) %.1fs obj=%.2f", label, len(gws), secs, res.objective)
+                     total_xp=float(sol["total_xp"]), picks=picks, options=options, solve_seconds=secs, label=label,
+                     diagnostics=dict(sol.get("solver") or {}))
+    d = res.diagnostics
+    log.info("solve %s (h=%d) %.1fs obj=%.2f [%s%s]", label, len(gws), secs, res.objective, res.optimality,
+             f", gap {100 * d['mip_gap']:.2f}%, bound +{d['bound_gap_points']:.2f}" if d.get("mip_gap") == d.get("mip_gap") and "mip_gap" in d and d["mip_gap"] < 1e9 else "")
     return res
 
 

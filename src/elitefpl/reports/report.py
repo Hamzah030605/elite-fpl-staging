@@ -26,6 +26,40 @@ def pair_transfers(outs: list[int], ins: list[int], proj: pd.DataFrame) -> list[
     return pairs
 
 
+def solver_cell(plan: dict) -> str:
+    """One-line statement of what the solver can claim about a plan (Stage 4, S4.3). Never 'optimal' unless HiGHS proved it."""
+    lab, d = plan.get("optimality", "unknown"), plan.get("solver") or {}
+    gap, pts = d.get("mip_gap"), d.get("bound_gap_points")
+    ok = gap is not None and gap == gap and gap < 1e9
+    if lab == "optimal":
+        return "proven optimal"
+    if lab == "within_gap":
+        return f"within {100 * gap:.2f}% of optimal" if ok else "within requested gap"
+    if lab == "time_limited":
+        return f"TIME-LIMITED: best found, at most +{pts:.1f} pts left" if (pts is not None and pts == pts and pts < 1e9) else "TIME-LIMITED: no bound"
+    return "not recorded"
+
+
+def objective_tag(plan: dict) -> str:
+    """Objectives of different plans are only comparable when horizon and discounting match: say which kind each one is."""
+    t = plan.get("objective_type")
+    if t is None:
+        return ""
+    return "(undiscounted)" if t == "regular" else f"(decayed x{plan.get('decay_base') or 0.9:g}/GW)"
+
+
+def solver_overview(summary: dict) -> str:
+    plans = {k: p for k, p in summary.get("plans", {}).items() if k != "nochip11_full"}
+    labs = [p.get("optimality", "unknown") for p in plans.values()]
+    txt = ", ".join(f"{labs.count(k)} {k.replace('_', ' ')}" for k in ("optimal", "within_gap", "time_limited", "unknown") if labs.count(k))
+    cs = (summary.get("chip_schedule") or {}).get("solver_summary")
+    if cs:
+        txt += f"; chip-schedule search: {cs['n']} solves ({cs['optimal']} optimal, {cs['within_gap']} within gap, {cs['time_limited']} time-limited" + \
+               (f", largest remaining bound gap {cs['max_bound_gap_points']:.1f} pts" if cs.get("max_bound_gap_points") is not None else "") + ")"
+    slow = [k for k, p in plans.items() if p.get("optimality") == "time_limited"]
+    return f"plans: {txt or 'not recorded'}" + (f". **Time-limited plans ({', '.join(slow)}) are the best solution found, not proven optimal.**" if slow else ".")
+
+
 def _name_map(players: pd.DataFrame) -> dict[int, str]:
     return players.set_index("player_id")["web_name"].to_dict()
 
@@ -85,14 +119,15 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
         lines.append(f"| {POS[int(proj.at[pid, 'element_type'])]} | {names[pid]}{tag} | {proj.at[pid, 'team_short'] if 'team_short' in proj else ''} | {proj.at[pid, f'{gw}_Pts']:.2f} |")
     lines += ["", "**Bench (in order):** " + ", ".join(f"{names[p]} ({proj.at[p, f'{gw}_Pts']:.1f})" for p in gp["bench"]), ""]
 
-    lines += ["## Strategy by horizon", "", f"| Horizon | GW{gw} transfers | Captain | Objective |", "|---|---|---|---|"]
+    lines += ["## Strategy by horizon", "", "Objectives are not comparable across rows unless horizon and discounting match (the 8-GW plan is decayed; the 11-GW plans are undiscounted).", "",
+              f"| Horizon | GW{gw} transfers | Captain | Objective | Solver |", "|---|---|---|---|---|"]
     for lbl, p in summary["plans"].items():
         if lbl == "nochip11_full":  # baseline for the Wildcard comparison only
             continue
         g0 = p["gw_plans"][0]
         mv = ", ".join(f"{a}->{b}" for a, b in zip(g0["transfers_out_names"], g0["transfers_in_names"], strict=False)) or "roll"
         chips = [f"{x['chip']} GW{x['gw']}" for x in p["gw_plans"] if x["chip"]]
-        lines.append(f"| {lbl} ({p['horizon']} GW){' chips: ' + ', '.join(chips) if chips else ''} | {mv} | {g0['captain_name']} | {p['objective']:.1f} |")
+        lines.append(f"| {lbl} ({p['horizon']} GW){' chips: ' + ', '.join(chips) if chips else ''} | {mv} | {g0['captain_name']} | {p['objective']:.1f} {objective_tag(p)} | {solver_cell(p)} |")
     lines.append("")
     if "nochip11" in summary["plans"]:
         chip_lines = []
@@ -102,8 +137,8 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
                 base = summary["plans"].get("nochip11_full", summary["plans"]["nochip11"])["objective"] if k == "chips_wc" else summary["plans"]["nochip11"]["objective"]
                 used = ", ".join(f"{x['chip']} GW{x['gw']}" for x in cp["gw_plans"] if x["chip"]) or "not worth using"
                 gain = cp["objective"] - base
-                if gain < -0.5:  # not using the chip is feasible, so this solve stopped before optimality
-                    chip_lines.append(f"- {k.replace('chips_', '').upper()}: solve did not converge in the time limit - indicative only")
+                if cp.get("optimality") == "time_limited" or gain < -0.5:  # time limit hit (or, for older runs, not using the chip would have scored higher)
+                    chip_lines.append(f"- {k.replace('chips_', '').upper()}: solve stopped at its time limit ({solver_cell(cp)}) - gain vs no chips {gain:+.1f} is a lower bound, indicative only")
                 else:
                     chip_lines.append(f"- {k.replace('chips_', '').upper()}: best timing {used} ({gain:+.1f} vs no chips)")
         fh_weeks = summary.get("free_hit_scan") or []
@@ -150,6 +185,7 @@ def build_report(summary: dict, projections: pd.DataFrame, alerts: list[str] | N
         lines += ["**Solve failures (plans omitted):** " + "; ".join(summary["solve_failures"]), ""]
     lines += ["## Checks", "",
               "- Legality (independent checker): " + ", ".join(f"{k}: {'PASS' if x['ok'] else 'FAIL'}" for k, x in v.items()),
+              "- Solver: " + solver_overview(summary),
               "- Transfers are never executed automatically; apply them yourself in the FPL app.", ""]
     dq = summary["data_quality"]
     lines += ["## Data quality & limitations", "", f"- Data fetched {dq['fetched_at'][:16]} UTC; "

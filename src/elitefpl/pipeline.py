@@ -35,15 +35,19 @@ log = logging.getLogger(__name__)
 # Chip timing uses the undiscounted objective: every first-half chip must be used by GW19 anyway, and the
 # default 0.9/GW decay would push all chips to the earliest week (verified: TC moved GW9 -> GW17 without decay).
 UNDISCOUNTED = {"objective": "regular"}
+# Stage 4 (S4.3c): the 11-week Bench Boost + Triple Captain solve needs about 125 s alone and about 235 s when four solves share the machine; at the former
+# 240 s limit it returned its first incumbent (632.09, -12.1 objective points) as soon as anything else was running. 480 s costs nothing when the solve ends
+# early (it stops at its requested gap) and recovers the full result at four-way concurrency.
+LONG_SOLVE_SECS = 480
 SOLVE_SPECS = [
     ("h1", 1, 30, 0.0, (), {}),
     ("h3", 3, 60, 0.002, (), {}),
     ("h5", 5, 90, 0.005, (), {}),
     ("h8", 8, 150, 0.005, (), {}),
-    ("nochip11", 11, 240, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the BB/TC solves
+    ("nochip11", 11, LONG_SOLVE_SECS, 0.005, (), UNDISCOUNTED),  # like-for-like baseline for the BB/TC solves
     # One solve per chip family: the joint 4-chip undiscounted MILP can fail to find an incumbent in 240 s.
-    ("chips_bbtc", 11, 240, 0.01, ("bb", "tc"), UNDISCOUNTED),
-    ("chips_wc", 11, 240, 0.01, ("wc",), UNDISCOUNTED),  # eleven weeks: the pruned pool (an unrestricted one did not converge, see optimise/chips.py)
+    ("chips_bbtc", 11, LONG_SOLVE_SECS, 0.01, ("bb", "tc"), UNDISCOUNTED),
+    ("chips_wc", 11, LONG_SOLVE_SECS, 0.01, ("wc",), UNDISCOUNTED),  # eleven weeks: the pruned pool (an unrestricted one did not converge, see optimise/chips.py)
     # No joint Free Hit solve: its second full squad matrix never found an incumbent in 240 s (failed on every run).
     # A Free Hit week is independent of the others, so it is scored exactly, one single-period solve per GW
     # (optimise/chips.py::free_hit_scan; seconds in total).
@@ -87,7 +91,8 @@ def _solve_job(args):
 def plan_to_dict(plan: PlanResult, proj: Projection, bootstrap: dict) -> dict:
     el = {e["id"]: e for e in bootstrap["elements"]}
     out = {"label": plan.label, "horizon": plan.horizon, "gws": plan.gws, "objective": plan.objective,
-           "total_xp": plan.total_xp, "solve_seconds": plan.solve_seconds, "gw_plans": []}
+           "total_xp": plan.total_xp, "solve_seconds": plan.solve_seconds, "optimality": plan.optimality, "solver": plan.diagnostics,
+           "objective_type": plan.options.get("objective", "decay"), "decay_base": plan.options.get("decay_base"), "gw_plans": []}
     for gp in plan.plans:
         d = asdict(gp)
         d["transfers_in_names"] = [el[i]["web_name"] for i in gp.transfers_in]

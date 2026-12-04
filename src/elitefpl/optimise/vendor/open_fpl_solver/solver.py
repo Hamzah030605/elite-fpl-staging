@@ -42,6 +42,21 @@ INT = highspy.HighsVarType.kInteger
 CONT = highspy.HighsVarType.kContinuous
 
 
+def highs_diagnostics(m, time_limit: float, requested_gap: float = 0.0) -> dict:
+    """Stage 4 (S4.3): what HiGHS knows about the solve it just did. ``mip_gap`` is the relative gap |primal - dual| / |primal| (inf without an incumbent);
+    ``bound_gap_points`` is the largest objective improvement still possible (dual bound minus primal objective, in objective points)."""
+    try:
+        info = m.getInfo()
+        status = m.modelStatusToString(m.getModelStatus())
+        primal, dual = float(info.objective_function_value), float(info.mip_dual_bound)
+        gap = float(info.mip_gap)
+        return {"status": status, "time_limit_hit": "time limit" in status.lower(), "primal_objective": primal, "dual_bound": dual, "mip_gap": gap,
+                "bound_gap_points": (dual - primal) if (primal == primal and dual == dual and abs(dual) < 1e30) else float("inf"),
+                "run_seconds": float(m.getRunTime()), "time_limit_s": float(time_limit), "requested_gap": float(requested_gap), "nodes": int(info.mip_node_count)}
+    except Exception as err:  # noqa: BLE001 - diagnostics must never break a solve
+        return {"status": f"unavailable ({type(err).__name__})", "time_limit_hit": False, "mip_gap": float("nan"), "bound_gap_points": float("nan")}
+
+
 def generate_team_json(team_id, options):
     static_url = f"{BASE_URL}/bootstrap-static/"
     static = cached_request(static_url)
@@ -884,9 +899,13 @@ def solve_multi_period_fpl(data, options):
 
         return val
 
+    solver_diag: dict = {}
+
     def run_solve(iteration):
         if solver != "gurobi":
             m.run()
+            solver_diag.clear()
+            solver_diag.update(highs_diagnostics(m, secs, gap))
             # read the solution vector once - m.val re-copies it out of HiGHS on every single call
             return make_val(list(m.getSolution().col_value))
 
@@ -1007,7 +1026,7 @@ def solve_multi_period_fpl(data, options):
 
         if not picks:  # elite-fpl: no incumbent (time limit / infeasible) - report instead of crashing
             solutions.append({"iter": iteration, "picks": None, "total_xp": 0.0, "summary": "", "statistics": {},
-                              "buy": "-", "sell": "-", "chip": "-", "score": float("nan"), "decay_metrics": {}})
+                              "buy": "-", "sell": "-", "chip": "-", "score": float("nan"), "decay_metrics": {}, "solver": dict(solver_diag)})
             return solutions
         picks_df = pd.DataFrame(picks).sort_values(by=["week", "lineup", "type", "xP"], ascending=[True, False, True, True])
         total_xp = val(sum_((lineup[p, w] + captain[p, w]) * points_player_week[p, w] for p in players for w in gws))
@@ -1099,6 +1118,7 @@ def solve_multi_period_fpl(data, options):
                 "chip": chip_decisions,
                 "score": val(objective_expr),
                 "decay_metrics": {key: val(value) for key, value in decay_metrics.items()},
+                "solver": dict(solver_diag),  # Stage 4 (S4.3): status, primal objective, dual bound and relative gap of this solve
             }
         )
 

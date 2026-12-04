@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from elitefpl import config  # noqa: E402
-from elitefpl.reports.report import pair_transfers  # noqa: E402
+from elitefpl.app import refresh as RF  # noqa: E402
+from elitefpl.reports.report import pair_transfers, solver_cell, solver_overview  # noqa: E402
 
 LATEST = config.PROCESSED_DIR / "latest"
 BT_DIR = config.PROCESSED_DIR / "backtest"
@@ -55,15 +55,32 @@ def load(mtime: float):
 
 
 def run_pipeline():
-    with st.spinner("Refreshing FPL data, re-optimising and running the robustness check (about 6-8 minutes)..."):
-        res = subprocess.run([sys.executable, "-m", "elitefpl.cli", "run", "--force", "--sensitivity", "16"], cwd=ROOT,
-                             capture_output=True, text=True)
-    if res.returncode == 0:
-        st.success("Refresh complete.")
-    else:
-        st.error("Refresh failed - see details below.")
-        st.code((res.stdout or "")[-3000:] + "\n" + (res.stderr or "")[-3000:])
-    st.cache_data.clear()
+    """Stage 4: start a *detached* refresh (control engine + D4 challenger + robustness re-solves in an isolated work directory). Closing the page or
+    rerunning Streamlit cannot kill it; the last validated result stays on screen until a new one has passed validation. See ``elitefpl.app.refresh``."""
+    RF.start_detached(challenger="D4", sensitivity=16)
+
+
+@st.fragment(run_every="5s")
+def refresh_panel():
+    """Live status of the refresh: running / ok / failed, with the reason and the log tail on failure. Re-renders the app once when a refresh publishes."""
+    s = RF.read_status()
+    seen = st.session_state.get("_refresh_state")
+    st.session_state["_refresh_state"] = (s.get("state"), s.get("finished_at"))
+    if s.get("state") == "running":
+        started = pd.Timestamp(s["started_at"])
+        st.info(f"Refresh running since {started.strftime('%H:%M:%S')} UTC ({(pd.Timestamp(datetime.now(UTC)) - started).total_seconds() / 60:.0f} min; "
+                "about 10-15 min). The result on screen is the last validated one and will be replaced only if the new run passes validation.")
+    elif s.get("state") == "failed":
+        st.error(f"Last refresh FAILED ({s.get('finished_at', '')[:16]} UTC): {s.get('reason', 'unknown')}. Still showing the last validated result.")
+        if s.get("log_tail"):
+            with st.expander("Log tail"):
+                st.code(s["log_tail"])
+    elif s.get("state") == "ok" and seen and seen[0] == "running":
+        st.cache_data.clear()
+        st.rerun(scope="app")
+    elif s.get("state") == "ok":
+        for w in s.get("warnings") or []:
+            st.warning(w)
 
 
 if not (LATEST / "summary.json").exists():
@@ -71,7 +88,7 @@ if not (LATEST / "summary.json").exists():
     st.warning("No pipeline output yet. Run `elitefpl run` (or press the button) to fetch data and optimise.")
     if st.button("Run pipeline now"):
         run_pipeline()
-        st.rerun()
+    refresh_panel()
     st.stop()
 
 summary, proj, players, detail, fixtures, team_model, sens, captaincy = load((LATEST / "summary.json").stat().st_mtime)
@@ -118,14 +135,14 @@ with left:
     st.caption(f"Manager {state['manager_name']} · entry {state['entry_id']} · model run "
                f"{generated.strftime('%d %b %H:%M')} UTC ({age_h:.1f} h ago)")
 with right:
-    if st.button("🔄 Refresh data & re-optimise", use_container_width=True):
+    if st.button("🔄 Refresh data & re-optimise", use_container_width=True, disabled=RF.is_running()):
         run_pipeline()
-        st.rerun()
     if age_h > 6:
         st.warning("Projections are over 6 hours old - refresh before the deadline.")
+refresh_panel()
 
 tabs = st.tabs(["Overview", "Optimal XI", "Transfers", "Player rankings", "Captaincy", "5-GW planner",
-                "Backtesting", "Data quality"])
+                "Backtesting", "Data quality", "Challenger & solver"])
 
 # ----------------------------------------------------------------------------- overview
 with tabs[0]:
@@ -501,3 +518,67 @@ with tabs[7]:
                                          "chance_of_playing_next_round": "Chance %", "news": "News"}),
                  hide_index=True, use_container_width=True, height=300)
     st.caption(f"Model parameters: {summary['model_params']}")
+
+# ----------------------------------------------------------------------------- challenger, solver, freshness (Stage 4)
+with tabs[8]:
+    st.subheader("Freshness")
+    rs = RF.read_status()
+    f1, f2, f3, f4 = st.columns(4)
+    fetched = pd.Timestamp(summary["data_quality"]["fetched_at"])
+    f1.metric("Data fetched (UTC)", fetched.strftime("%d %b %H:%M"))
+    f2.metric("Model run (UTC)", generated.strftime("%d %b %H:%M"))
+    f3.metric("Age of this result", f"{age_h:.1f} h")
+    f4.metric("Last refresh", {"ok": "succeeded", "failed": "FAILED", "running": "running", "never": "none yet"}.get(rs.get("state"), "unknown"))
+    st.caption("A refresh publishes only after the new run passes validation; if it fails, this page keeps showing the last validated result "
+               "(the failure and its reason appear at the top). Projections older than the deadline-minus-hours you care about should be refreshed.")
+
+    st.subheader("Challenger D4 versus the control engine")
+    ch = summary.get("challenger")
+    if not ch:
+        st.info("This result contains no challenger plans. The refresh button runs the D4 challenger; from a terminal use `elitefpl run --challenger D4`.")
+    else:
+        ci = ch["info"]
+        c1, c2, c3b, c4 = st.columns(4)
+        c1.metric("Version", ci["version"])
+        c1.caption(f"definition hash {ci['definition_hash']}")
+        c2.metric("Trained through", f"GW{ci['trained_through_event']}")
+        c3b.metric("Latest finished GW", f"GW{ci['latest_finished_event']}")
+        c4.metric("Forecasts replaced", f"{ci['values_replaced']:,}")
+        if ci.get("stale_by_gameweeks", 0) > 0:
+            st.warning(f"The challenger has not learned from the last {ci['stale_by_gameweeks']} finished gameweek(s). Retraining changes the record under "
+                       "evaluation, so it is done deliberately, not automatically.")
+
+        def _mv(g):
+            return ", ".join(f"{a} → {b}" for a, b in zip(g["transfers_out_names"], g["transfers_in_names"], strict=False)) or "roll"
+        rows = []
+        for lbl in ("recommended", "h5", "h3", "h1"):
+            if lbl in ch["plans"] and lbl in plans:
+                cc, pp = ch["plans"][lbl]["gw_plans"][0], plans[lbl]["gw_plans"][0]
+                rows.append({"Plan": lbl, "Control move": _mv(pp), "Challenger move": _mv(cc), "Same move": "✅" if _mv(pp) == _mv(cc) else "≠",
+                             "Control captain": pp["captain_name"], "Challenger captain": cc["captain_name"],
+                             "Control vice": pp["vice_captain_name"], "Challenger vice": cc["vice_captain_name"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        cr, pr_ = ch["plans"]["recommended"]["gw_plans"][0], plans["recommended"]["gw_plans"][0]
+        only_c = sorted(names.get(p, str(p)) for p in set(pr_["lineup"]) - set(cr["lineup"]))
+        only_h = sorted(names.get(p, str(p)) for p in set(cr["lineup"]) - set(pr_["lineup"]))
+        st.markdown(f"**Starting XI:** {'identical' if not only_c and not only_h else f'only in control: {only_c or chr(8212)}; only in challenger: {only_h or chr(8212)}'}  \n"
+                    f"**Bench order:** control {', '.join(names.get(p, str(p)) for p in pr_['bench'])} · challenger {', '.join(names.get(p, str(p)) for p in cr['bench'])}")
+        st.caption("The challenger is experimental and is **not** used for the recommendation. A disagreement is not evidence that either model is right; "
+                   "they are compared prospectively on realised points (ledger), and a milestone review is not an automatic promotion.")
+
+    st.subheader("Solver diagnostics")
+    st.caption(solver_overview(summary))
+    srows = []
+    for k, p in plans.items():
+        d = p.get("solver") or {}
+        srows.append({"Plan": k, "Horizon (GW)": p["horizon"], "Seconds": round(p["solve_seconds"], 1), "Objective": round(p["objective"], 2),
+                      "What the solver can claim": solver_cell(p),
+                      "Relative gap %": (round(100 * d["mip_gap"], 2) if d.get("mip_gap") is not None and d["mip_gap"] < 1e9 else None),
+                      "Bound gap (pts)": (round(d["bound_gap_points"], 2) if d.get("bound_gap_points") is not None and d["bound_gap_points"] < 1e9 else None)})
+    st.dataframe(pd.DataFrame(srows), hide_index=True, use_container_width=True)
+    css = (summary.get("chip_schedule") or {}).get("solver_summary")
+    if css:
+        st.caption(f"Chip-schedule search: {css['n']} solves - {css['optimal']} proven optimal, {css['within_gap']} within the requested gap, "
+                   f"{css['time_limited']} stopped at the time limit.")
+    st.caption("'Within gap' means HiGHS stopped because the plan was within the requested relative gap of the best possible objective. "
+               "A time-limited plan is the best one found; only its bound gap is guaranteed. Time limits under load can lower the objective of the long chip solves.")

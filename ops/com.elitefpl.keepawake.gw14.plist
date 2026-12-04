@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.keepawake.gw14</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/caffeinate</string><string>-i</string><string>-m</string><string>-s</string><string>-t</string><string>61695</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><false/>
+  <key>StandardOutPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-keepawake-gw14.out</string>
+  <key>StandardErrorPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-keepawake-gw14.err</string>
+</dict></plist>

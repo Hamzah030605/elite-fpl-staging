@@ -15,3 +15,9 @@ data/*.sqlite
 
 # forward-test ledger (append-only archive; large and machine-specific)
 data/ledger/
+
+# dashboard refresh runtime files (status, logs, work directories, lock)
+data/refresh_status.json
+data/refresh_logs/
+data/refresh_work/
+data/.refresh.lock

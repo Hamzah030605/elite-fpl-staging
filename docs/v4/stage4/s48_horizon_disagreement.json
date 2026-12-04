@@ -1,0 +1,402 @@
+[
+  {
+    "mode": "production settings",
+    "H": 1,
+    "move": "roll (no transfer)",
+    "J": 58.4795946,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "production settings",
+    "H": 1,
+    "move": "Van Hecke -> Hill",
+    "J": 58.9313946,
+    "optimality": "optimal",
+    "bound_gap_points": 7.105427357601002e-15,
+    "seconds": 0.1,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 1,
+    "move": "Thomas -> Hill",
+    "J": 58.9199396,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 1,
+    "move": "Gomez -> Gross",
+    "J": 58.2849136,
+    "optimality": "optimal",
+    "bound_gap_points": -7.105427357601002e-15,
+    "seconds": 0.1,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "production settings",
+    "H": 1,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 58.7394946,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "production settings",
+    "H": 3,
+    "move": "roll (no transfer)",
+    "J": 158.230253388,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "production settings",
+    "H": 3,
+    "move": "Van Hecke -> Hill",
+    "J": 157.782179388,
+    "optimality": "optimal",
+    "bound_gap_points": 2.842170943040401e-14,
+    "seconds": 0.2,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 3,
+    "move": "Thomas -> Hill",
+    "J": 157.862693048,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.2,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 3,
+    "move": "Gomez -> Gross",
+    "J": 157.362788368,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.2,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "production settings",
+    "H": 3,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 157.150188388,
+    "optimality": "optimal",
+    "bound_gap_points": 2.842170943040401e-14,
+    "seconds": 0.2,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "production settings",
+    "H": 5,
+    "move": "roll (no transfer)",
+    "J": 236.69407421724,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.12898787956336832,
+    "seconds": 1.2,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "production settings",
+    "H": 5,
+    "move": "Van Hecke -> Hill",
+    "J": 236.84977421723974,
+    "optimality": "optimal",
+    "bound_gap_points": 2.842170943040401e-14,
+    "seconds": 0.7,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 5,
+    "move": "Thomas -> Hill",
+    "J": 236.93219056724,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.7,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 5,
+    "move": "Gomez -> Gross",
+    "J": 236.26075814884004,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 1.3,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "production settings",
+    "H": 5,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 235.85686989724,
+    "optimality": "optimal",
+    "bound_gap_points": 2.842170943040401e-14,
+    "seconds": 0.6,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "production settings",
+    "H": 8,
+    "move": "roll (no transfer)",
+    "J": 328.09927247620055,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.6306857367342218,
+    "seconds": 5.4,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "production settings",
+    "H": 8,
+    "move": "Van Hecke -> Hill",
+    "J": 328.11490392315693,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.5455270024567085,
+    "seconds": 5.2,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 8,
+    "move": "Thomas -> Hill",
+    "J": 327.5887320783941,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.5495170645996268,
+    "seconds": 11.6,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "production settings",
+    "H": 8,
+    "move": "Gomez -> Gross",
+    "J": 327.79692292315707,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.608063642671425,
+    "seconds": 4.2,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "production settings",
+    "H": 8,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 327.29504075330243,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.357856429199785,
+    "seconds": 4.0,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 1,
+    "move": "roll (no transfer)",
+    "J": 55.2875946,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 1,
+    "move": "Van Hecke -> Hill",
+    "J": 55.9953946,
+    "optimality": "optimal",
+    "bound_gap_points": 7.105427357601002e-15,
+    "seconds": 0.1,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 1,
+    "move": "Thomas -> Hill",
+    "J": 56.0719396,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 1,
+    "move": "Gomez -> Gross",
+    "J": 55.4049136,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 1,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 55.7634946,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.1,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 3,
+    "move": "roll (no transfer)",
+    "J": 170.1327222,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.2934792481086106,
+    "seconds": 1.1,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 3,
+    "move": "Van Hecke -> Hill",
+    "J": 170.730674,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.037290264131200956,
+    "seconds": 0.6,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 3,
+    "move": "Thomas -> Hill",
+    "J": 170.2198026,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.3297176560934929,
+    "seconds": 2.0,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 3,
+    "move": "Gomez -> Gross",
+    "J": 170.2500412,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.25638801715061277,
+    "seconds": 1.5,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 3,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 170.2278496,
+    "optimality": "optimal",
+    "bound_gap_points": 0.0,
+    "seconds": 0.4,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 5,
+    "move": "roll (no transfer)",
+    "J": 282.0233579999995,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.5598204583675965,
+    "seconds": 11.8,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 5,
+    "move": "Van Hecke -> Hill",
+    "J": 282.62044960000003,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.5510077491344987,
+    "seconds": 8.7,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 5,
+    "move": "Thomas -> Hill",
+    "J": 282.33047300000027,
+    "optimality": "optimal",
+    "bound_gap_points": 0.00016799999946215394,
+    "seconds": 16.8,
+    "gw14_xp": 54.513
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 5,
+    "move": "Gomez -> Gross",
+    "J": 282.140677,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.5523876661477516,
+    "seconds": 8.7,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 5,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 282.1160340000003,
+    "optimality": "within_gap",
+    "bound_gap_points": 0.3914525076111204,
+    "seconds": 4.3,
+    "gw14_xp": 54.2811
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 8,
+    "move": "roll (no transfer)",
+    "J": 451.8418874,
+    "optimality": "time_limited",
+    "bound_gap_points": 2.6601868044082266,
+    "seconds": 40.3,
+    "gw14_xp": 53.805200000000006
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 8,
+    "move": "Van Hecke -> Hill",
+    "J": 380.72433639999997,
+    "optimality": "time_limited",
+    "bound_gap_points": 73.51250095999745,
+    "seconds": 40.4,
+    "gw14_xp": 53.26690000000001
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 8,
+    "move": "Thomas -> Hill",
+    "J": 389.3959726,
+    "optimality": "time_limited",
+    "bound_gap_points": 64.77506896773872,
+    "seconds": 40.4,
+    "gw14_xp": 52.797200000000004
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 8,
+    "move": "Gomez -> Gross",
+    "J": 451.5936198,
+    "optimality": "time_limited",
+    "bound_gap_points": 1.6683875042804743,
+    "seconds": 40.4,
+    "gw14_xp": 53.8104
+  },
+  {
+    "mode": "no heuristic terms, undiscounted",
+    "H": 8,
+    "move": "Van Hecke -> Muharemovic",
+    "J": 451.7007656,
+    "optimality": "time_limited",
+    "bound_gap_points": 1.2415707750556635,
+    "seconds": 40.3,
+    "gw14_xp": 54.2811
+  }
+]

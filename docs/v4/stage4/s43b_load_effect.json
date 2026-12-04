@@ -1,0 +1,13 @@
+[
+  {
+    "burners": 8,
+    "limit_s": 240,
+    "wall_s": 136.9,
+    "objective": 644.186265,
+    "optimality": "within_gap",
+    "status": "Optimal",
+    "dual_bound": 647.3606322373691,
+    "mip_gap": 0.004927716422779781,
+    "bound_gap_points": 3.1743672373696654
+  }
+]

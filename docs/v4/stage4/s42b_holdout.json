@@ -1,0 +1,277 @@
+{
+  "split": "holdout",
+  "rows": 46602,
+  "models": [
+    "ensemble",
+    "ens_phi50"
+  ],
+  "control": "ensemble",
+  "accuracy_1gw": [
+    {
+      "model": "ensemble",
+      "n": 10649,
+      "gameweeks": 29,
+      "rmse": 2.738832,
+      "mae": 1.891826,
+      "bias": 0.124566,
+      "spearman": 0.435988,
+      "rmse_minus_control": null,
+      "rmse_diff_ci95": null
+    },
+    {
+      "model": "ens_phi50",
+      "n": 10649,
+      "gameweeks": 29,
+      "rmse": 2.738628,
+      "mae": 1.896425,
+      "bias": 0.110886,
+      "spearman": 0.43558,
+      "rmse_minus_control": -0.000204,
+      "rmse_diff_ci95": [
+        -0.000978,
+        0.000549
+      ]
+    }
+  ],
+  "accuracy_3gw_sum": [
+    {
+      "model": "ensemble",
+      "n": 8772,
+      "gameweeks": 25,
+      "rmse": 5.328079,
+      "mae": 4.063067,
+      "bias": 0.180645,
+      "spearman": 0.515283,
+      "rmse_minus_control": null,
+      "rmse_diff_ci95": null
+    },
+    {
+      "model": "ens_phi50",
+      "n": 8772,
+      "gameweeks": 25,
+      "rmse": 5.330878,
+      "mae": 4.070801,
+      "bias": 0.139521,
+      "spearman": 0.514293,
+      "rmse_minus_control": 0.002799,
+      "rmse_diff_ci95": [
+        0.001027,
+        0.004472
+      ]
+    }
+  ],
+  "topn_calibration": [
+    {
+      "model": "ensemble",
+      "group": "top5",
+      "forecast": 5.259852,
+      "actual": 4.737931,
+      "bias_actual_minus_forecast": -0.521921,
+      "ci95": [
+        -0.988924,
+        -0.043243
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ensemble",
+      "group": "top10",
+      "forecast": 4.877072,
+      "actual": 4.413793,
+      "bias_actual_minus_forecast": -0.463279,
+      "ci95": [
+        -0.831449,
+        -0.09313
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ensemble",
+      "group": "top20",
+      "forecast": 4.500341,
+      "actual": 4.606897,
+      "bias_actual_minus_forecast": 0.106556,
+      "ci95": [
+        -0.157725,
+        0.372408
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ensemble",
+      "group": "top50",
+      "forecast": 3.965772,
+      "actual": 4.229655,
+      "bias_actual_minus_forecast": 0.263884,
+      "ci95": [
+        0.079714,
+        0.440682
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ensemble",
+      "group": "price>=10",
+      "forecast": 5.155267,
+      "actual": 4.487931,
+      "bias_actual_minus_forecast": -0.667336,
+      "ci95": [
+        -1.426463,
+        0.133601
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ens_phi50",
+      "group": "top5",
+      "forecast": 5.335189,
+      "actual": 4.868966,
+      "bias_actual_minus_forecast": -0.466223,
+      "ci95": [
+        -0.98101,
+        0.081792
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ens_phi50",
+      "group": "top10",
+      "forecast": 4.942952,
+      "actual": 4.548276,
+      "bias_actual_minus_forecast": -0.394676,
+      "ci95": [
+        -0.795446,
+        0.011984
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ens_phi50",
+      "group": "top20",
+      "forecast": 4.555245,
+      "actual": 4.634483,
+      "bias_actual_minus_forecast": 0.079238,
+      "ci95": [
+        -0.204629,
+        0.35487
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ens_phi50",
+      "group": "top50",
+      "forecast": 4.002962,
+      "actual": 4.211034,
+      "bias_actual_minus_forecast": 0.208073,
+      "ci95": [
+        0.034885,
+        0.380571
+      ],
+      "gameweeks": 29
+    },
+    {
+      "model": "ens_phi50",
+      "group": "price>=10",
+      "forecast": 5.24163,
+      "actual": 4.487931,
+      "bias_actual_minus_forecast": -0.753699,
+      "ci95": [
+        -1.515232,
+        0.04941
+      ],
+      "gameweeks": 29
+    }
+  ],
+  "captaincy_selected20": [
+    {
+      "model": "ensemble",
+      "gameweeks": 29,
+      "mean_pts": 5.586207,
+      "regret_vs_pool_oracle": 7.344828,
+      "hit1": 0.172414,
+      "hit3": 0.344828,
+      "mean_rank_corr": 0.119178,
+      "hauls_ge10": 6,
+      "blanks_le2": 12,
+      "minus_control": null,
+      "ci95": null,
+      "power_effective_n": null,
+      "power_mde_80pct_power": null
+    },
+    {
+      "model": "ens_phi50",
+      "gameweeks": 29,
+      "mean_pts": 5.689655,
+      "regret_vs_pool_oracle": 7.241379,
+      "hit1": 0.172414,
+      "hit3": 0.344828,
+      "mean_rank_corr": 0.123475,
+      "hauls_ge10": 6,
+      "blanks_le2": 12,
+      "minus_control": 0.103448,
+      "ci95": [
+        0.0,
+        0.310345
+      ],
+      "power_effective_n": 29.0,
+      "power_mde_80pct_power": 0.289819
+    }
+  ],
+  "captaincy_union": [
+    {
+      "model": "ensemble",
+      "gameweeks": 29,
+      "mean_pts": 5.62069,
+      "regret_vs_pool_oracle": 6.241379,
+      "hit1": 0.206897,
+      "hit3": 0.413793,
+      "mean_rank_corr": 0.033316,
+      "hauls_ge10": 6,
+      "blanks_le2": 12,
+      "minus_control": null,
+      "ci95": null,
+      "power_effective_n": null,
+      "power_mde_80pct_power": null
+    },
+    {
+      "model": "ens_phi50",
+      "gameweeks": 29,
+      "mean_pts": 5.724138,
+      "regret_vs_pool_oracle": 6.137931,
+      "hit1": 0.206897,
+      "hit3": 0.448276,
+      "mean_rank_corr": 0.051964,
+      "hauls_ge10": 6,
+      "blanks_le2": 12,
+      "minus_control": 0.103448,
+      "ci95": [
+        0.0,
+        0.310345
+      ],
+      "power_effective_n": 29.0,
+      "power_mde_80pct_power": 0.289819
+    }
+  ],
+  "lineup_template_squad": [
+    {
+      "model": "ensemble",
+      "gameweeks": 29,
+      "mean_pts": 60.724138,
+      "regret_vs_hindsight": 12.793103,
+      "minus_control": null,
+      "ci95": null
+    },
+    {
+      "model": "ens_phi50",
+      "gameweeks": 29,
+      "mean_pts": 61.206897,
+      "regret_vs_hindsight": 12.310345,
+      "minus_control": 0.482759,
+      "ci95": [
+        -0.37931,
+        1.517241
+      ]
+    }
+  ],
+  "seconds": 0.8
+}

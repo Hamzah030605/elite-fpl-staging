@@ -1,0 +1,122 @@
+{
+  "single fixture": {
+    "n": 40812,
+    "clusters": 113,
+    "mean_forecast": 2.112,
+    "mean_actual": 2.195,
+    "ensemble_bias [mean, lo, hi]": [
+      0.083,
+      0.061,
+      0.107
+    ],
+    "structural_bias": [
+      0.057,
+      0.033,
+      0.083
+    ],
+    "ridge_bias": [
+      0.109,
+      0.087,
+      0.133
+    ],
+    "relative_bias_pct": 4.0
+  },
+  "double gameweek (2 fixtures)": {
+    "n": 779,
+    "clusters": 12,
+    "mean_forecast": 4.187,
+    "mean_actual": 4.647,
+    "ensemble_bias [mean, lo, hi]": [
+      0.46,
+      0.142,
+      0.739
+    ],
+    "structural_bias": [
+      0.513,
+      0.191,
+      0.779
+    ],
+    "ridge_bias": [
+      0.407,
+      0.083,
+      0.704
+    ],
+    "relative_bias_pct": 11.0
+  },
+  "DGW likely starters (xmins>=140)": {
+    "n": 278,
+    "clusters": 12,
+    "mean_forecast": 5.522,
+    "mean_actual": 6.381,
+    "ensemble_bias [mean, lo, hi]": [
+      0.859,
+      0.031,
+      1.554
+    ],
+    "structural_bias": [
+      0.318,
+      -0.525,
+      1.013
+    ],
+    "ridge_bias": [
+      1.4,
+      0.579,
+      2.104
+    ],
+    "relative_bias_pct": 15.6
+  },
+  "single, likely starters (xmins>=70)": {
+    "n": 15948,
+    "clusters": 113,
+    "mean_forecast": 2.97,
+    "mean_actual": 3.002,
+    "ensemble_bias [mean, lo, hi]": [
+      0.032,
+      -0.022,
+      0.087
+    ],
+    "structural_bias": [
+      -0.109,
+      -0.163,
+      -0.055
+    ],
+    "ridge_bias": [
+      0.174,
+      0.117,
+      0.232
+    ],
+    "relative_bias_pct": 1.1
+  },
+  "DGW by season": {
+    "2023-24": {
+      "n": 396,
+      "bias": 0.409
+    },
+    "2024-25": {
+      "n": 192,
+      "bias": 0.63
+    },
+    "2025-26": {
+      "n": 191,
+      "bias": 0.396
+    }
+  },
+  "DGW by position": {
+    "1": {
+      "n": 46,
+      "bias": 1.08
+    },
+    "2": {
+      "n": 268,
+      "bias": 0.204
+    },
+    "3": {
+      "n": 372,
+      "bias": 0.582
+    },
+    "4": {
+      "n": 93,
+      "bias": 0.402
+    }
+  }
+}

@@ -118,7 +118,7 @@ def _sched_job(args):
         r = solve_fixed_schedule(proj, state, bootstrap, forced, horizon, booked, secs)
     except Exception as err:  # noqa: BLE001 - reported, never fatal
         return forced, None, f"{type(err).__name__}: {err}"
-    return forced, {"objective": r.objective, "total_xp": r.total_xp,
+    return forced, {"objective": r.objective, "total_xp": r.total_xp, "optimality": r.optimality, "solver": r.diagnostics,
                     "weeks": [{"gw": p.gw, "chip": p.chip, "n_in": len(p.transfers_in), "hits": p.hits,
                                "captain": p.captain, "in": p.transfers_in, "out": p.transfers_out} for p in r.plans]}, None
 
@@ -141,11 +141,14 @@ def chip_schedule_search(proj: Projection, state: SquadState, bootstrap: dict, h
         if base[1] is None:
             return {"chips": chips, "failures": [base[2]], "note": "baseline solve failed"}
         base_obj = base[1]["objective"]
+        diags = [(base[1]["optimality"], base[1]["solver"])]
         singles = [{c: w} for c in chips for w in weeks if windows[c][0] <= w <= windows[c][1]]
         gain: dict[tuple[str, int], float] = {}
         for f, r, err in ex.map(_sched_job, jobs_args(singles)):
             (c, w), = f.items()
             gain[(c, w)] = r["objective"] - base_obj if r else float("nan")
+            if r:
+                diags.append((r["optimality"], r["solver"]))
             if err:
                 failures.append(f"{_key(f)}: {err}")
         k = top_k
@@ -163,7 +166,8 @@ def chip_schedule_search(proj: Projection, state: SquadState, bootstrap: dict, h
         solved = []
         for f, r, err in ex.map(_sched_job, jobs_args(combos)):
             if r:
-                solved.append({"weeks_by_chip": f, "objective": r["objective"], "total_xp": r["total_xp"],
+                diags.append((r["optimality"], r["solver"]))
+                solved.append({"weeks_by_chip": f, "objective": r["objective"], "total_xp": r["total_xp"], "optimality": r["optimality"],
                                "gain": r["objective"] - base_obj, "weeks": r["weeks"]})
             else:
                 failures.append(f"{_key(f)}: {err}")
@@ -175,4 +179,13 @@ def chip_schedule_search(proj: Projection, state: SquadState, bootstrap: dict, h
     return {"chips": chips, "horizon": horizon, "base_objective": base_obj,
             "single_chip_gain": {f"{c}{w}": v for (c, w), v in gain.items()},
             "schedules": solved[:top_n], "best_by_wildcard_week": {str(k): v for k, v in best_by_wc.items()},
-            "n_solved": len(solved), "n_failed": len(failures), "failures": failures[:5]}
+            "n_solved": len(solved), "n_failed": len(failures), "failures": failures[:5], "solver_summary": solver_summary(diags)}
+
+
+def solver_summary(diags: list[tuple[str, dict]]) -> dict:
+    """Counts of what the solver could prove across a batch of solves, and the largest remaining bound gap (objective points)."""
+    labels = [d[0] for d in diags]
+    gaps = [d[1].get("bound_gap_points") for d in diags if d[1] and d[1].get("bound_gap_points") is not None]
+    finite = [g for g in gaps if g == g and g < 1e9]
+    return {"n": len(diags), **{k: labels.count(k) for k in ("optimal", "within_gap", "time_limited", "unknown")},
+            "max_bound_gap_points": max(finite) if finite else None, "gap_requested": None}

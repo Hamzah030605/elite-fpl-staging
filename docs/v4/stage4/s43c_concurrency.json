@@ -1,0 +1,113 @@
+[
+  {
+    "concurrent_solves": 4,
+    "limit_s": 240,
+    "elapsed_s": 241.9,
+    "objectives": [
+      632.09,
+      632.09,
+      632.09,
+      632.09
+    ],
+    "labels": [
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited"
+    ],
+    "wall_s": [
+      240.9,
+      240.9,
+      240.9,
+      240.8
+    ],
+    "swap_before": "total = 7168.00M  used = 5792.38M  free = 1375.62M  (encrypted)",
+    "swap_after": "total = 7168.00M  used = 6412.38M  free = 755.62M  (encrypted)"
+  },
+  {
+    "concurrent_solves": 8,
+    "limit_s": 240,
+    "elapsed_s": 590.7,
+    "objectives": [
+      632.09,
+      632.09,
+      632.09,
+      632.09,
+      632.09,
+      632.09,
+      632.09,
+      632.09
+    ],
+    "labels": [
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited",
+      "time_limited"
+    ],
+    "wall_s": [
+      588.4,
+      588.4,
+      588.4,
+      588.4,
+      588.4,
+      588.4,
+      588.3,
+      588.3
+    ],
+    "swap_before": "total = 7168.00M  used = 6412.38M  free = 755.62M  (encrypted)",
+    "swap_after": "total = 7168.00M  used = 6108.06M  free = 1059.94M  (encrypted)",
+    "invalid": "Mac idle sleep during the run (pmset: 17:23:04-17:31:43 and 17:33:39-17:49:08 UTC); HiGHS wall-clock limit kept counting; result and wall times not usable"
+  },
+  {
+    "concurrent_solves": 3,
+    "limit_s": 240,
+    "elapsed_s": 1028.9,
+    "objectives": [
+      632.09,
+      632.09,
+      632.09
+    ],
+    "labels": [
+      "time_limited",
+      "time_limited",
+      "time_limited"
+    ],
+    "wall_s": [
+      1028.0,
+      1027.9,
+      1027.9
+    ],
+    "swap_before": "total = 7168.00M  used = 5884.06M  free = 1283.94M  (encrypted)",
+    "swap_after": "total = 7168.00M  used = 5904.94M  free = 1263.06M  (encrypted)",
+    "invalid": "Mac idle sleep during the run (pmset: 17:23:04-17:31:43 and 17:33:39-17:49:08 UTC); HiGHS wall-clock limit kept counting; result and wall times not usable"
+  },
+  {
+    "concurrent_solves": 4,
+    "limit_s": 480,
+    "elapsed_s": 234.7,
+    "objectives": [
+      644.19,
+      644.19,
+      644.19,
+      644.19
+    ],
+    "labels": [
+      "within_gap",
+      "within_gap",
+      "within_gap",
+      "within_gap"
+    ],
+    "wall_s": [
+      233.4,
+      233.4,
+      233.5,
+      233.4
+    ],
+    "swap_before": "total = 7168.00M  used = 5904.94M  free = 1263.06M  (encrypted)",
+    "swap_after": "total = 8192.00M  used = 6879.56M  free = 1312.44M  (encrypted)"
+  }
+]
