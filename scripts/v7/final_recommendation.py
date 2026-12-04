@@ -114,8 +114,7 @@ def fh_vs_none_block(ptype: dict) -> tuple[list[str], dict | None]:
         L += [f"**Paired simulation of GW14 only** (existing Monte Carlo with shared team goals-against, 20,000 draws, static elevens with the captain doubled, automatic substitutions ignored): the structural-model mean difference is {pr['mc_mean_fh_minus_none']:+.2f} points; "
               f"standard deviation of the difference {pr['mc_sd_of_difference']:.1f}; Free Hit scores more in {100 * pr['p_fh_ahead']:.0f}% of draws; 5th/50th/95th percentile {pr['quantiles_5_50_95'][0]:+.1f} / {pr['quantiles_5_50_95'][1]:+.1f} / {pr['quantiles_5_50_95'][2]:+.1f}. "
               + (f"The simulation uses the structural model, whose mean gap is larger than the production ensemble's ({d_ens:+.2f} expected points for this gameweek in the study's objective); **using the ensemble's gap with the simulated spread, Free Hit scores more with probability about {100 * p_norm:.0f}%.** " if d_ens is not None else "")
-              + "
-              "**A paired simulation of the cumulative difference through GW19 is not supported by the existing infrastructure** (the season simulator does not model chips), so the six-gameweek comparison above is expected-value only.", ""]
+              + "**A paired simulation of the cumulative difference through GW19 is not supported by the existing infrastructure** (the season simulator does not model chips), so the six-gameweek comparison above is expected-value only.", ""]
     else:
         L += ["**Paired simulation:** not available in this run.", ""]
     tie = abs(diff) < 1.0 or overlap
