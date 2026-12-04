@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load(name: str):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "v6" / f"{name}.py")
+    path = next(p for v in ("v6", "v7") if (p := ROOT / "scripts" / v / f"{name}.py").exists())
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -44,3 +45,22 @@ def test_oracle_classes():
     assert c["M"].tolist() == [0, 1, 2, 2]  # 180 minutes over two fixtures = 90 each
     assert c["Pg"].tolist() == [0, 0, 2, 1] and c["Pa"].tolist() == [0, 1, 0, 0]
     assert c["Tga"].tolist() == [2, 0, 2, 0] and c["Tgf"].tolist() == [0, 1, 3, 2]
+
+
+def test_archive_monitor_flags_missing_failed_and_stale(tmp_path):
+    import datetime as dt
+
+    am = _load("archive_monitor")
+    now = dt.datetime(2026, 12, 5, 12, 0, tzinfo=dt.UTC)
+    f = lambda m: (now - dt.timedelta(minutes=m)).strftime("%Y%m%dT%H%M%SZ")  # noqa: E731
+    rows = ["stamp,kind,status,sha256,changed,last_modified,server_date"]
+    rows += [f"{f(m)},fpl_ep,ok,x,1,," for m in (200, 170, 140)]  # last success 140 minutes ago: missing
+    rows += [f"{f(m)},odds,ok,y,0,," for m in (60, 30)] + [f"{f(0)},odds,failed,,,,"]
+    (tmp_path / "checks.csv").write_text("\n".join(rows) + "\n")
+    res = am.evaluate(tmp_path, now)
+    text = " | ".join(res["warnings"])
+    assert not res["ok"] and "fpl_ep: MISSING" in text and "odds: 1 consecutive failed" in text
+    # a healthy archive
+    rows = ["stamp,kind,status,sha256,changed,last_modified,server_date"] + [f"{f(m)},{k},ok,z,1,," for m in (40, 10) for k in ("fpl_ep", "odds")]
+    (tmp_path / "checks.csv").write_text("\n".join(rows) + "\n")
+    assert am.evaluate(tmp_path, now)["ok"]

@@ -1,0 +1,206 @@
+{
+ "stamp": "20261204T212703Z",
+ "next_event": {
+  "id": 14,
+  "name": "Gameweek 14",
+  "deadline_time": "2026-12-05 11:00:00+00:00",
+  "release_time": null,
+  "average_entry_score": 0,
+  "finished": false,
+  "data_checked": false,
+  "highest_scoring_entry": NaN,
+  "deadline_time_epoch": 1796468400,
+  "deadline_time_game_offset": 0,
+  "highest_score": NaN,
+  "is_previous": false,
+  "is_current": false,
+  "is_next": true,
+  "cup_leagues_created": true,
+  "h2h_ko_matches_created": true,
+  "can_enter": true,
+  "can_manage": true,
+  "released": true,
+  "ranked_count": 0,
+  "overrides": {
+   "rules": {},
+   "scoring": {},
+   "element_types": [],
+   "pick_multiplier": null
+  },
+  "chip_plays": [],
+  "most_selected": NaN,
+  "most_transferred_in": NaN,
+  "top_element": NaN,
+  "top_element_info": null,
+  "transfers_made": 0,
+  "most_captained": NaN,
+  "most_vice_captained": NaN
+ },
+ "horizon": 4,
+ "gws": [
+  14,
+  15,
+  16,
+  17
+ ],
+ "secs": 40,
+ "gap": 0.01,
+ "free_transfers": 1,
+ "bank": 24,
+ "chips_available": {
+  "wc": [
+   2,
+   19
+  ],
+  "fh": [
+   2,
+   19
+  ],
+  "tc": [
+   1,
+   19
+  ],
+  "bb": [
+   1,
+   19
+  ]
+ },
+ "actions": {
+  "none": {
+   "objective": 231.5190136,
+   "total_xp": 218.4617,
+   "optimality": "time_limited",
+   "solve_seconds": 40.54719305038452,
+   "dual_bound": 283.0023607040849,
+   "bound_gap_points": 51.48334710408585,
+   "mip_gap": 0.22237200437038346,
+   "status": "Time limit reached",
+   "chips_by_week": {
+    "15": "WC"
+   },
+   "weeks": [
+    {
+     "gw": 14,
+     "chip": null,
+     "hits": 0,
+     "captain": "Haaland",
+     "in": [],
+     "out": [],
+     "xi": [
+      "Verbruggen",
+      "Van Hecke",
+      "De Cuyper",
+      "Gabriel",
+      "Tavernier",
+      "Gibbs-White",
+      "Wirtz",
+      "Barnes",
+      "Evanilson",
+      "Calvert-Lewin",
+      "Haaland"
+     ],
+     "bench": [
+      "Kinsky",
+      "Gomez",
+      "Thomas",
+      "Diop"
+     ],
+     "xp_lineup": 53.805200000000006
+    },
+    {
+     "gw": 15,
+     "chip": "WC",
+     "hits": 0,
+     "captain": "Haaland",
+     "in": [
+      "Jacquet",
+      "Gro\u00df",
+      "Trafford"
+     ],
+     "out": [
+      "Kinsky",
+      "Van Hecke",
+      "Gomez"
+     ],
+     "xi": [
+      "Verbruggen",
+      "Jacquet",
+      "De Cuyper",
+      "Gabriel",
+      "Gro\u00df",
+      "Wirtz",
+      "Gibbs-White",
+      "Barnes",
+      "Evanilson",
+      "Calvert-Lewin",
+      "Haaland"
+     ],
+     "bench": [
+      "Trafford",
+      "Tavernier",
+      "Thomas",
+      "Diop"
+     ],
+     "xp_lineup": 54.8192
+    },
+    {
+     "gw": 16,
+     "chip": null,
+     "hits": 0,
+     "captain": "Haaland",
+     "in": [],
+     "out": [],
+     "xi": [
+      "Trafford",
+      "Jacquet",
+      "De Cuyper",
+      "Gabriel",
+      "Barnes",
+      "Tavernier",
+      "Wirtz",
+      "Gro\u00df",
+      "Gibbs-White",
+      "Evanilson",
+      "Haaland"
+     ],
+     "bench": [
+      "Verbruggen",
+      "Calvert-Lewin",
+      "Thomas",
+      "Diop"
+     ],
+     "xp_lineup": 56.1255
+    },
+    {
+     "gw": 17,
+     "chip": null,
+     "hits": 0,
+     "captain": "Haaland",
+     "in": [],
+     "out": [],
+     "xi": [
+      "Verbruggen",
+      "Jacquet",
+      "De Cuyper",
+      "Gabriel",
+      "Gro\u00df",
+      "Barnes",
+      "Wirtz",
+      "Gibbs-White",
+      "Evanilson",
+      "Calvert-Lewin",
+      "Haaland"
+     ],
+     "bench": [
+      "Trafford",
+      "Tavernier",
+      "Thomas",
+      "Diop"
+     ],
+     "xp_lineup": 53.711800000000004
+    }
+   ],
+   "wall_seconds": 41
+  }
+ }
+}
