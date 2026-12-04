@@ -175,7 +175,7 @@ def main() -> int:
 
             from elitefpl.models.simulate import simulate_players
 
-            wn, wf = acts["none"]["best"]["weeks"][0], acts["fh"]["best"]["weeks"][0]
+            wn, wf = res["actions"]["none"]["best"]["weeks"][0], res["actions"]["fh"]["best"]["weeks"][0]
             ids = sorted(set(wn["xi_ids"]) | set(wf["xi_ids"]))
             sims = simulate_players(proj, ids, weeks[0], snap.scoring, n=20000, seed=11)
 
