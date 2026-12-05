@@ -1,0 +1,80 @@
+{
+ "V (N.Jackson)": {
+  "cost": 99.7,
+  "plain_control": 56.15,
+  "plain_D4": 58.11,
+  "plain_avg(ctrl,D4)": 57.07,
+  "plain_structural": 61.09,
+  "plain_ridge": 52.44,
+  "sub_control@1.0": 60.2,
+  "sub_D4@1.0": 63.36,
+  "sub_control@0.5": 58.4,
+  "sub_D4@0.5": 61.22
+ },
+ "V with Evanilson instead of N.Jackson (0.7m unspent)": {
+  "cost": 99.0,
+  "plain_control": 55.82,
+  "plain_D4": 57.36,
+  "plain_avg(ctrl,D4)": 56.53,
+  "plain_structural": 60.11,
+  "plain_ridge": 53.15,
+  "sub_control@1.0": 59.8,
+  "sub_D4@1.0": 62.56,
+  "sub_control@0.5": 58.02,
+  "sub_D4@0.5": 60.43
+ },
+ "avg(ctrl,D4) optimum with Evanilson forced in (budget redeployed)": {
+  "cost": 99.7,
+  "plain_control": 56.26,
+  "plain_D4": 58.02,
+  "plain_avg(ctrl,D4)": 57.08,
+  "plain_structural": 60.87,
+  "plain_ridge": 52.63,
+  "sub_control@1.0": 59.6,
+  "sub_D4@1.0": 62.57,
+  "sub_control@0.5": 58.05,
+  "sub_D4@0.5": 60.64,
+  "changes_vs_V": {
+   "in": [
+    "Trafford",
+    "Gabriel",
+    "Evanilson",
+    "Thomas",
+    "Ahoka"
+   ],
+   "out": [
+    "Verbruggen",
+    "Gibbs-White",
+    "N.Jackson",
+    "Justin",
+    "Diop"
+   ]
+  }
+ },
+ "cons3(ctrl,D4,ridge) optimum with Evanilson forced in (budget redeployed)": {
+  "cost": 99.7,
+  "plain_control": 55.86,
+  "plain_D4": 57.43,
+  "plain_avg(ctrl,D4)": 56.54,
+  "plain_structural": 59.81,
+  "plain_ridge": 53.59,
+  "sub_control@1.0": 60.15,
+  "sub_D4@1.0": 62.78,
+  "sub_control@0.5": 58.22,
+  "sub_D4@0.5": 60.55,
+  "changes_vs_V": {
+   "in": [
+    "Trafford",
+    "De Cuyper",
+    "Evanilson",
+    "O'Nien"
+   ],
+   "out": [
+    "Verbruggen",
+    "Muharemovi\u0107",
+    "N.Jackson",
+    "Diop"
+   ]
+  }
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "V": {
+  "control@1.0": 60.2,
+  "D4@1.0": 63.36,
+  "control@0.5": 58.4,
+  "D4@0.5": 61.22
+ },
+ "ladder": {
+  "0.1": {
+   "swaps": [
+    "Justin (4.6) -> Pau (4.4, AVL)"
+   ],
+   "saving": 0.2,
+   "cost": 99.5,
+   "plain_cons3_avg_delta": 0.0,
+   "ids": [
+    109,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166,
+    497,
+    34,
+    259,
+    212
+   ],
+   "control@1.0": 59.49,
+   "bench": [
+    "Dubravka",
+    "Pau",
+    "Diop",
+    "Hughes"
+   ],
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "cap": "Haaland",
+   "D4@1.0": 62.58,
+   "control@0.5": 57.96,
+   "D4@0.5": 60.71,
+   "score": 61.035,
+   "score_half": 59.335
+  },
+  "0.2": {
+   "swaps": [
+    "Justin (4.6) -> Pau (4.4, AVL)"
+   ],
+   "saving": 0.2,
+   "cost": 99.5,
+   "plain_cons3_avg_delta": 0.0,
+   "ids": [
+    109,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166,
+    497,
+    34,
+    259,
+    212
+   ],
+   "control@1.0": 59.49,
+   "bench": [
+    "Dubravka",
+    "Pau",
+    "Diop",
+    "Hughes"
+   ],
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "cap": "Haaland",
+   "D4@1.0": 62.58,
+   "control@0.5": 57.96,
+   "D4@0.5": 60.71,
+   "score": 61.035,
+   "score_half": 59.335
+  },
+  "0.3": {
+   "swaps": [
+    "Justin (4.6) -> F.Kad\u0131o\u011flu (4.3, BHA)"
+   ],
+   "saving": 0.3,
+   "cost": 99.4,
+   "plain_cons3_avg_delta": 0.0,
+   "ids": [
+    109,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166,
+    497,
+    113,
+    259,
+    212
+   ],
+   "control@1.0": 59.29,
+   "bench": [
+    "Dubravka",
+    "F.Kad\u0131o\u011flu",
+    "Diop",
+    "Hughes"
+   ],
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "cap": "Haaland",
+   "D4@1.0": 62.24,
+   "control@0.5": 57.84,
+   "D4@0.5": 60.5,
+   "score": 60.765,
+   "score_half": 59.17
+  },
+  "0.6": {
+   "swaps": [
+    "Justin (4.6) -> Thomas (4.0, COV)"
+   ],
+   "saving": 0.6,
+   "cost": 99.1,
+   "plain_cons3_avg_delta": 0.0,
+   "ids": [
+    109,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166,
+    497,
+    173,
+    259,
+    212
+   ],
+   "control@1.0": 59.48,
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Diop",
+    "Hughes"
+   ],
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "cap": "Haaland",
+   "D4@1.0": 62.44,
+   "control@0.5": 57.97,
+   "D4@0.5": 60.63,
+   "score": 60.959999999999994,
+   "score_half": 59.3
+  }
+ }
+}

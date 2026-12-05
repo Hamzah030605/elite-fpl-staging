@@ -1,0 +1,281 @@
+{
+ "V (buffer 0.0)": {
+  "cost": 99.7,
+  "slack": 0.0,
+  "in_vs_V": [],
+  "out_vs_V": [],
+  "control@1.0": 60.2,
+  "xi": [
+   "Verbruggen",
+   "Hill",
+   "Muharemovi\u0107",
+   "Silva",
+   "B.Fernandes",
+   "Barnes",
+   "Wirtz",
+   "Gibbs-White",
+   "Haaland",
+   "Calvert-Lewin",
+   "N.Jackson"
+  ],
+  "bench": [
+   "Dubravka",
+   "Justin",
+   "Diop",
+   "Hughes"
+  ],
+  "ids": [
+   109,
+   60,
+   334,
+   566,
+   426,
+   453,
+   366,
+   480,
+   411,
+   346,
+   166,
+   497,
+   332,
+   259,
+   212
+  ],
+  "D4@1.0": 63.36,
+  "control@0.5": 58.4,
+  "D4@0.5": 61.22,
+  "plain_control": 56.15,
+  "plain_D4": 58.11,
+  "plain_avg(ctrl,D4)": 57.07
+ },
+ "cons3 optimum with budget 99.6 (short by 0.1)": {
+  "cost": 99.6,
+  "slack": 0.1,
+  "in_vs_V": [
+   "De Cuyper",
+   "Evanilson",
+   "Thomas",
+   "Ahoka"
+  ],
+  "out_vs_V": [
+   "Silva",
+   "N.Jackson",
+   "Diop",
+   "Hughes"
+  ],
+  "control@1.0": 60.34,
+  "xi": [
+   "Verbruggen",
+   "Hill",
+   "Muharemovi\u0107",
+   "De Cuyper",
+   "B.Fernandes",
+   "Barnes",
+   "Wirtz",
+   "Gibbs-White",
+   "Haaland",
+   "Calvert-Lewin",
+   "Evanilson"
+  ],
+  "bench": [
+   "Dubravka",
+   "Justin",
+   "Thomas",
+   "Ahoka"
+  ],
+  "ids": [
+   109,
+   115,
+   334,
+   60,
+   480,
+   366,
+   453,
+   426,
+   79,
+   346,
+   411,
+   497,
+   332,
+   173,
+   613
+  ],
+  "D4@1.0": 63.17,
+  "control@0.5": 58.12,
+  "D4@0.5": 60.37,
+  "plain_control": 55.68,
+  "plain_D4": 57.05,
+  "plain_avg(ctrl,D4)": 56.26
+ },
+ "cons3 optimum with budget 99.5 (short by 0.2)": {
+  "cost": 99.5,
+  "slack": 0.2,
+  "in_vs_V": [
+   "De Cuyper",
+   "Evanilson",
+   "Thomas",
+   "Yates"
+  ],
+  "out_vs_V": [
+   "Silva",
+   "N.Jackson",
+   "Diop",
+   "Hughes"
+  ],
+  "control@1.0": 60.24,
+  "xi": [
+   "Verbruggen",
+   "Hill",
+   "Muharemovi\u0107",
+   "De Cuyper",
+   "B.Fernandes",
+   "Barnes",
+   "Wirtz",
+   "Gibbs-White",
+   "Haaland",
+   "Calvert-Lewin",
+   "Evanilson"
+  ],
+  "bench": [
+   "Dubravka",
+   "Justin",
+   "Thomas",
+   "Yates"
+  ],
+  "ids": [
+   109,
+   115,
+   334,
+   60,
+   480,
+   366,
+   453,
+   426,
+   79,
+   346,
+   411,
+   497,
+   332,
+   173,
+   489
+  ],
+  "D4@1.0": 62.94,
+  "control@0.5": 58.11,
+  "D4@0.5": 60.32,
+  "plain_control": 55.68,
+  "plain_D4": 57.05,
+  "plain_avg(ctrl,D4)": 56.26
+ },
+ "cons3 optimum with budget 99.4 (short by 0.3)": {
+  "cost": 99.4,
+  "slack": 0.3,
+  "in_vs_V": [
+   "De Cuyper",
+   "Evanilson",
+   "Thomas"
+  ],
+  "out_vs_V": [
+   "Silva",
+   "N.Jackson",
+   "Diop"
+  ],
+  "control@1.0": 60.12,
+  "xi": [
+   "Verbruggen",
+   "Hill",
+   "Muharemovi\u0107",
+   "De Cuyper",
+   "B.Fernandes",
+   "Barnes",
+   "Wirtz",
+   "Gibbs-White",
+   "Haaland",
+   "Calvert-Lewin",
+   "Evanilson"
+  ],
+  "bench": [
+   "Dubravka",
+   "Justin",
+   "Thomas",
+   "Hughes"
+  ],
+  "ids": [
+   109,
+   115,
+   334,
+   60,
+   480,
+   366,
+   453,
+   426,
+   79,
+   346,
+   411,
+   497,
+   332,
+   173,
+   212
+  ],
+  "D4@1.0": 62.62,
+  "control@0.5": 58.09,
+  "D4@0.5": 60.26,
+  "plain_control": 55.68,
+  "plain_D4": 57.05,
+  "plain_avg(ctrl,D4)": 56.26
+ },
+ "cons3 optimum with budget 99.1 (short by 0.6)": {
+  "cost": 99.1,
+  "slack": 0.6,
+  "in_vs_V": [
+   "Evanilson",
+   "O'Nien"
+  ],
+  "out_vs_V": [
+   "N.Jackson",
+   "Diop"
+  ],
+  "control@1.0": 59.93,
+  "xi": [
+   "Verbruggen",
+   "Hill",
+   "Muharemovi\u0107",
+   "Silva",
+   "B.Fernandes",
+   "Barnes",
+   "Wirtz",
+   "Gibbs-White",
+   "Haaland",
+   "Calvert-Lewin",
+   "Evanilson"
+  ],
+  "bench": [
+   "Dubravka",
+   "Justin",
+   "O'Nien",
+   "Hughes"
+  ],
+  "ids": [
+   109,
+   566,
+   334,
+   60,
+   480,
+   366,
+   453,
+   426,
+   79,
+   346,
+   411,
+   497,
+   332,
+   539,
+   212
+  ],
+  "D4@1.0": 62.93,
+  "control@0.5": 58.05,
+  "D4@0.5": 60.58,
+  "plain_control": 55.82,
+  "plain_D4": 57.36,
+  "plain_avg(ctrl,D4)": 56.53
+ }
+}

@@ -1,0 +1,566 @@
+{
+ "A (original FH squad)": {
+  "control": {
+   "autosub_xp": 59.874732686890155,
+   "no_autosub_xp": 56.49602231258233,
+   "autosub_gain": 3.378710374307822,
+   "deterministic_xp": 56.36814922610141,
+   "p_all_xi_play": 0.2803333333333333,
+   "exp_xi_not_playing": 1.1881666666666666,
+   "xi": [
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Ahoka",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes"
+  },
+  "D4": {
+   "autosub_xp": 63.124028679833096,
+   "no_autosub_xp": 58.45823579027534,
+   "autosub_gain": 4.665792889557757,
+   "deterministic_xp": 58.363556666639084,
+   "p_all_xi_play": 0.146,
+   "exp_xi_not_playing": 1.7768333333333333,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Gabriel",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Ahoka",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland"
+  },
+  "avg": {
+   "autosub_xp": 61.45984199442824,
+   "no_autosub_xp": 57.431572639280844,
+   "autosub_gain": 4.028269355147394,
+   "deterministic_xp": 57.304947155360345,
+   "p_all_xi_play": 0.20366666666666666,
+   "exp_xi_not_playing": 1.4725,
+   "xi": [
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Ahoka",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland"
+  }
+ },
+ "G (combined avg model; retains Gibbs-White)": {
+  "control": {
+   "autosub_xp": 59.813326111224384,
+   "no_autosub_xp": 56.46137946256324,
+   "autosub_gain": 3.3519466486611478,
+   "deterministic_xp": 56.338645155231,
+   "p_all_xi_play": 0.2996666666666667,
+   "exp_xi_not_playing": 1.1283333333333334,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "diff_vs_A": -0.06140657566575902,
+   "diff_se": 0.025430126695425208
+  },
+  "D4": {
+   "autosub_xp": 63.421638541219195,
+   "no_autosub_xp": 58.70275922471461,
+   "autosub_gain": 4.718879316504584,
+   "deterministic_xp": 58.60270871408784,
+   "p_all_xi_play": 0.15083333333333335,
+   "exp_xi_not_playing": 1.7216666666666667,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.29760986138609263,
+   "diff_se": 0.03990292643107889
+  },
+  "avg": {
+   "autosub_xp": 61.55281369844511,
+   "no_autosub_xp": 57.51297465617524,
+   "autosub_gain": 4.039839042269868,
+   "deterministic_xp": 57.409771143649515,
+   "p_all_xi_play": 0.21683333333333332,
+   "exp_xi_not_playing": 1.4158333333333333,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.09297170401686196,
+   "diff_se": 0.03176689531082924
+  }
+ },
+ "V (three-model consensus; retains Verbruggen)": {
+  "control": {
+   "autosub_xp": 60.197412289949774,
+   "no_autosub_xp": 56.247639458763985,
+   "autosub_gain": 3.94977283118579,
+   "deterministic_xp": 56.149229244342145,
+   "p_all_xi_play": 0.2986666666666667,
+   "exp_xi_not_playing": 1.1346666666666667,
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Justin",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "diff_vs_A": 0.3226796030596207,
+   "diff_se": 0.029444993493076513
+  },
+  "D4": {
+   "autosub_xp": 63.48265280900298,
+   "no_autosub_xp": 57.92050771603484,
+   "autosub_gain": 5.562145092968137,
+   "deterministic_xp": 57.885215470408696,
+   "p_all_xi_play": 0.14383333333333334,
+   "exp_xi_not_playing": 1.7793333333333334,
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Gibbs-White",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.35862412916987796,
+   "diff_se": 0.045377790576333954
+  },
+  "avg": {
+   "autosub_xp": 61.77646602937369,
+   "no_autosub_xp": 56.78841730802902,
+   "autosub_gain": 4.9880487213446685,
+   "deterministic_xp": 56.73985301201574,
+   "p_all_xi_play": 0.20083333333333334,
+   "exp_xi_not_playing": 1.4808333333333332,
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Gibbs-White",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.3166240349454407,
+   "diff_se": 0.03689369034668107
+  }
+ },
+ "S-ctrl (control optimum; De Cuyper)": {
+  "control": {
+   "autosub_xp": 60.17382061034127,
+   "no_autosub_xp": 56.373540876647574,
+   "autosub_gain": 3.800279733693692,
+   "deterministic_xp": 56.21618871915462,
+   "p_all_xi_play": 0.3085,
+   "exp_xi_not_playing": 1.1133333333333333,
+   "xi": [
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Slater",
+    "Kusi-Asare"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "diff_vs_A": 0.29908792345111773,
+   "diff_se": 0.032188259251494586
+  },
+  "D4": {
+   "autosub_xp": 62.9095641351518,
+   "no_autosub_xp": 57.68655430300249,
+   "autosub_gain": 5.223009832149309,
+   "deterministic_xp": 57.57450988906193,
+   "p_all_xi_play": 0.151,
+   "exp_xi_not_playing": 1.7411666666666668,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Gabriel",
+    "Silva",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Slater",
+    "Kusi-Asare"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": -0.21446454468130033,
+   "diff_se": 0.04746237514747336
+  },
+  "avg": {
+   "autosub_xp": 61.48381522873546,
+   "no_autosub_xp": 56.973969155385156,
+   "autosub_gain": 4.509846073350303,
+   "deterministic_xp": 56.83444351309837,
+   "p_all_xi_play": 0.22016666666666668,
+   "exp_xi_not_playing": 1.4145,
+   "xi": [
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Slater",
+    "Kusi-Asare"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.02397323430720364,
+   "diff_se": 0.03970296049008086
+  }
+ },
+ "S-D4 (D4 optimum)": {
+  "control": {
+   "autosub_xp": 60.28798380535999,
+   "no_autosub_xp": 55.91011192632849,
+   "autosub_gain": 4.3778718790315025,
+   "deterministic_xp": 55.81617651036376,
+   "p_all_xi_play": 0.2698333333333333,
+   "exp_xi_not_playing": 1.2161666666666666,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Manzambi",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Thiaw",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "diff_vs_A": 0.41325111846984186,
+   "diff_se": 0.03148452985560059
+  },
+  "D4": {
+   "autosub_xp": 64.81175244632601,
+   "no_autosub_xp": 58.59418925125038,
+   "autosub_gain": 6.217563195075634,
+   "deterministic_xp": 58.544753597435374,
+   "p_all_xi_play": 0.1415,
+   "exp_xi_not_playing": 1.7756666666666667,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Manzambi",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Thiaw",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 1.687723766492915,
+   "diff_se": 0.049177614532878874
+  },
+  "avg": {
+   "autosub_xp": 62.490465032540534,
+   "no_autosub_xp": 57.1879089553043,
+   "autosub_gain": 5.302556077236233,
+   "deterministic_xp": 57.119559262889666,
+   "p_all_xi_play": 0.19866666666666666,
+   "exp_xi_not_playing": 1.4908333333333332,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Manzambi",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Thiaw",
+    "O'Nien",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 1.0306230381122765,
+   "diff_se": 0.04045647410931616
+  }
+ },
+ "R4 (retain De Cuyper+Tavernier+Evanilson+Verbruggen)": {
+  "control": {
+   "autosub_xp": 60.461273635076076,
+   "no_autosub_xp": 55.655797906807585,
+   "autosub_gain": 4.80547572826849,
+   "deterministic_xp": 55.532884553421546,
+   "p_all_xi_play": 0.25833333333333336,
+   "exp_xi_not_playing": 1.2636666666666667,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Tavernier",
+    "Haaland",
+    "Calvert-Lewin",
+    "Evanilson"
+   ],
+   "bench": [
+    "Verbruggen",
+    "Rudoni",
+    "Thomas",
+    "O'Shea"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "diff_vs_A": 0.5865409481859266,
+   "diff_se": 0.038020018785382435
+  },
+  "D4": {
+   "autosub_xp": 63.55308032153351,
+   "no_autosub_xp": 56.99601647530183,
+   "autosub_gain": 6.557063846231678,
+   "deterministic_xp": 56.93646769788637,
+   "p_all_xi_play": 0.14333333333333334,
+   "exp_xi_not_playing": 1.7846666666666666,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Tavernier",
+    "Haaland",
+    "Calvert-Lewin",
+    "Evanilson"
+   ],
+   "bench": [
+    "Verbruggen",
+    "Rudoni",
+    "Thomas",
+    "O'Shea"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.42905164170039983,
+   "diff_se": 0.05681012886608039
+  },
+  "avg": {
+   "autosub_xp": 62.00294828601546,
+   "no_autosub_xp": 56.27286540221794,
+   "autosub_gain": 5.730082883797522,
+   "deterministic_xp": 56.173770334644054,
+   "p_all_xi_play": 0.19233333333333333,
+   "exp_xi_not_playing": 1.5288333333333333,
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "De Cuyper",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Tavernier",
+    "Haaland",
+    "Calvert-Lewin",
+    "Evanilson"
+   ],
+   "bench": [
+    "Verbruggen",
+    "Rudoni",
+    "Thomas",
+    "O'Shea"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "diff_vs_A": 0.5431062915872127,
+   "diff_se": 0.04731131398877991
+  }
+ }
+}

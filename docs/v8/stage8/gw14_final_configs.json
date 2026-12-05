@@ -1,0 +1,167 @@
+{
+ "A": {
+  "config": {
+   "formation": [
+    4,
+    3,
+    3
+   ],
+   "xi": [
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "xi_ids": [
+    385,
+    4,
+    60,
+    566,
+    332,
+    426,
+    453,
+    366,
+    411,
+    346,
+    166
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Ahoka",
+    "Hughes"
+   ],
+   "bench_ids": [
+    497,
+    173,
+    613,
+    212
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland"
+  },
+  "values": [
+   59.763157212497944,
+   63.0383627401181,
+   58.14182090938503,
+   61.0567383458812
+  ]
+ },
+ "G": {
+  "config": {
+   "formation": [
+    3,
+    4,
+    3
+   ],
+   "xi": [
+    "Trafford",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "xi_ids": [
+    385,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "O'Nien",
+    "Hughes"
+   ],
+   "bench_ids": [
+    497,
+    173,
+    539,
+    212
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland"
+  },
+  "values": [
+   59.68658540357514,
+   63.28237178829507,
+   58.095465243236085,
+   61.25807845449831
+  ]
+ },
+ "V": {
+  "config": {
+   "formation": [
+    3,
+    4,
+    3
+   ],
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "xi_ids": [
+    109,
+    60,
+    334,
+    566,
+    426,
+    453,
+    366,
+    480,
+    411,
+    346,
+    166
+   ],
+   "bench": [
+    "Dubravka",
+    "Justin",
+    "Diop",
+    "Hughes"
+   ],
+   "bench_ids": [
+    497,
+    332,
+    259,
+    212
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland"
+  },
+  "values": [
+   60.10835135669562,
+   63.38513492620295,
+   58.28393632473973,
+   61.23294425373056
+  ]
+ }
+}
