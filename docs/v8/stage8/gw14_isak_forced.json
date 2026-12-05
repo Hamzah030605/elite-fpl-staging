@@ -1,0 +1,185 @@
+{
+ "budget": 99.7,
+ "squads": {
+  "control|optimum": {
+   "ids": [
+    385,
+    115,
+    566,
+    334,
+    60,
+    4,
+    366,
+    453,
+    426,
+    346,
+    411,
+    497,
+    183,
+    290,
+    272
+   ],
+   "xi": [
+    "Trafford",
+    "De Cuyper",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Gabriel",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Slater",
+    "Kusi-Asare"
+   ],
+   "C": "Haaland",
+   "VC": "B.Fernandes",
+   "xp": 56.21619999999999,
+   "cost": 99.7,
+   "gap": 0.005940546919120493,
+   "control_xp": 56.21618871915462,
+   "d4_xp": 57.0296878439028
+  },
+  "control|Isak forced in": {
+   "ids": [
+    109,
+    332,
+    566,
+    334,
+    60,
+    366,
+    453,
+    426,
+    379,
+    346,
+    411,
+    497,
+    445,
+    290,
+    212
+   ],
+   "xi": [
+    "Verbruggen",
+    "Justin",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Isak",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thiaw",
+    "Slater",
+    "Hughes"
+   ],
+   "C": "Haaland",
+   "VC": "B.Fernandes",
+   "xp": 55.856399999999994,
+   "cost": 99.7,
+   "gap": 0.0,
+   "control_xp": 55.85631124802935,
+   "d4_xp": 56.81791266087924
+  },
+  "D4|optimum": {
+   "ids": [
+    385,
+    566,
+    334,
+    60,
+    53,
+    366,
+    453,
+    426,
+    346,
+    166,
+    411,
+    57,
+    445,
+    539,
+    212
+   ],
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Manzambi",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Calvert-Lewin",
+    "N.Jackson",
+    "Haaland"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Thiaw",
+    "O'Nien",
+    "Hughes"
+   ],
+   "C": "B.Fernandes",
+   "VC": "Haaland",
+   "xp": 58.5449,
+   "cost": 99.7,
+   "gap": 0.0,
+   "control_xp": 55.69436492834392,
+   "d4_xp": 58.544753597435374
+  },
+  "D4|Isak forced in": {
+   "ids": [
+    385,
+    566,
+    4,
+    334,
+    60,
+    366,
+    453,
+    426,
+    379,
+    346,
+    166,
+    57,
+    480,
+    445,
+    290
+   ],
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Gabriel",
+    "Muharemovi\u0107",
+    "Hill",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Isak",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Gibbs-White",
+    "Thiaw",
+    "Slater"
+   ],
+   "C": "B.Fernandes",
+   "VC": "N.Jackson",
+   "xp": 57.8369,
+   "cost": 99.7,
+   "gap": 0.003885291637381272,
+   "control_xp": 55.23281029278025,
+   "d4_xp": 57.83680949688977
+  }
+ }
+}

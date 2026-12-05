@@ -1,0 +1,95 @@
+{
+ "budget": 99.7,
+ "squads": {
+  "avg|optimum": {
+   "ids": [
+    385,
+    566,
+    334,
+    60,
+    480,
+    366,
+    453,
+    426,
+    166,
+    346,
+    411,
+    497,
+    173,
+    539,
+    212
+   ],
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Gibbs-White",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "O'Nien",
+    "Hughes"
+   ],
+   "C": "B.Fernandes",
+   "VC": "Haaland",
+   "xp": 57.409600000000005,
+   "cost": 99.7,
+   "gap": 0.0,
+   "control_xp": 56.21683357321116,
+   "d4_xp": 58.60270871408785
+  },
+  "avg|Isak forced in": {
+   "ids": [
+    385,
+    334,
+    60,
+    4,
+    480,
+    366,
+    453,
+    426,
+    379,
+    166,
+    346,
+    57,
+    566,
+    445,
+    290
+   ],
+   "xi": [
+    "Trafford",
+    "Muharemovi\u0107",
+    "Hill",
+    "Gabriel",
+    "Gibbs-White",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Isak",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Petrovi\u0107",
+    "Silva",
+    "Thiaw",
+    "Slater"
+   ],
+   "C": "B.Fernandes",
+   "VC": "Calvert-Lewin",
+   "xp": 56.603500000000004,
+   "cost": 99.7,
+   "gap": 0.0005565499999349299,
+   "control_xp": 55.44675523548873,
+   "d4_xp": 57.76041181744027
+  }
+ }
+}
