@@ -104,6 +104,8 @@ def main() -> int:
     ap.add_argument("--actions", default="none,wc,fh,tc,bb", help="first actions to evaluate (stage 0 is shared)")
     ap.add_argument("--w-struct", type=float, default=None, help="sensitivity: weight of the structural component in the ensemble (production 0.5); 1.0 = structural only, 0.0 = ridge only")
     ap.add_argument("--tag", default="", help="suffix for the output file")
+    ap.add_argument("--frozen", action="store_true", help="read the public data from the cache of ELITEFPL_DATA_DIR (a seeded copy of a shadow-frozen cache) instead of fetching it")
+    ap.add_argument("--engine", default="control", choices=["control", "d4"], help="forecast engine: the production ensemble, or the frozen D4 challenger's projection (existing challenger_projection)")
     ap.add_argument("--paired", action="store_true", help="paired Monte Carlo of the GW-first-gameweek points of the best 'none' and 'fh' plans (needs both)")
     a = ap.parse_args()
     weeks = list(range(14, 14 + a.horizon))
@@ -113,11 +115,19 @@ def main() -> int:
             print(first, len(completions(first, w, weeks)), "completions")
         return 0
     client = FPLClient()
-    snap = fetch_snapshot(client, force=True)
-    state = load_squad_state(config.MANAGER_ID, client, snap.bootstrap, force=True)
+    snap = fetch_snapshot(client, force=not a.frozen)
+    state = load_squad_state(config.MANAGER_ID, client, snap.bootstrap, force=not a.frozen)
     market, _ = live_market(snap)
+    import copy
+
     base_proj = project(snap, horizon=11, market=market)
+    struct_proj = copy.deepcopy(base_proj)
     proj = apply_ensemble(base_proj, snap) if a.w_struct is None else apply_ensemble(base_proj, snap, w_struct=a.w_struct)
+    if a.engine == "d4":  # the frozen challenger, exactly as the pipeline builds it (stacked on the structural forecast, control values kept where D4 has none)
+        from elitefpl.experiments import challenger as CH
+
+        proj, d4info, _ = CH.challenger_projection(struct_proj, proj, snap)
+        print("D4 engine:", {k: d4info.get(k) for k in ("version", "trained_through_event", "players_with_forecast", "values_replaced")}, flush=True)
     windows = available_chip_windows(state)
     weeks = proj.gws[: a.horizon]
     t_all = time.time()
@@ -189,6 +199,8 @@ def main() -> int:
         except Exception as err:  # noqa: BLE001 - reported, never fatal
             res["paired_first_gameweek"] = {"error": f"{type(err).__name__}: {err}"}
     res["w_struct"] = a.w_struct
+    res["engine"] = a.engine
+    res["frozen"] = bool(a.frozen)
     res["wall_seconds"] = round(time.time() - t_all)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"h2_{res['stamp']}{('_' + a.tag) if a.tag else ''}.json"

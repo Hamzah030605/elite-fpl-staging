@@ -1,0 +1,129 @@
+{
+ "rows": {
+  "control_ensemble": {
+   "Free Hit XI (study)": 56.37,
+   "No chip, production weekly plan (V.Hecke->Hill)": 54.51,
+   "No chip, study plan (roll FT)": 53.81
+  },
+  "structural": {
+   "Free Hit XI (study)": 60.88,
+   "No chip, production weekly plan (V.Hecke->Hill)": 55.0,
+   "No chip, study plan (roll FT)": 53.62
+  },
+  "ens_A1_global": {
+   "Free Hit XI (study)": 57.1,
+   "No chip, production weekly plan (V.Hecke->Hill)": 54.3,
+   "No chip, study plan (roll FT)": 53.41
+  },
+  "ens_D4_stacked": {
+   "Free Hit XI (study)": 57.82,
+   "No chip, production weekly plan (V.Hecke->Hill)": 54.28,
+   "No chip, study plan (roll FT)": 53.04
+  },
+  "ens_D5": {
+   "Free Hit XI (study)": 57.8,
+   "No chip, production weekly plan (V.Hecke->Hill)": 54.33,
+   "No chip, study plan (roll FT)": 53.08
+  }
+ },
+ "decision_players": {
+  "control_ensemble": {
+   "Haaland": 5.82,
+   "Calvert-Lewin": 4.6,
+   "Gabriel": 4.66,
+   "B.Fernandes": 5.7,
+   "Wirtz": 4.55,
+   "Barnes": 4.57,
+   "Van Hecke": 3.72,
+   "Thomas": 2.25,
+   "Hill": 4.43,
+   "Trafford": 3.62,
+   "Verbruggen": 3.43,
+   "Kinsky": 3.15
+  },
+  "structural": {
+   "Haaland": 5.48,
+   "Calvert-Lewin": 5.19,
+   "Gabriel": 5.02,
+   "B.Fernandes": 6.45,
+   "Wirtz": 4.49,
+   "Barnes": 4.7,
+   "Van Hecke": 3.64,
+   "Thomas": 2.11,
+   "Hill": 5.02,
+   "Trafford": 4.1,
+   "Verbruggen": 3.34,
+   "Kinsky": 3.22
+  },
+  "ens_A1_global": {
+   "Haaland": 5.61,
+   "Calvert-Lewin": 4.88,
+   "Gabriel": 4.55,
+   "B.Fernandes": 5.74,
+   "Wirtz": 4.56,
+   "Barnes": 4.67,
+   "Van Hecke": 3.6,
+   "Thomas": 2.1,
+   "Hill": 4.49,
+   "Trafford": 3.87,
+   "Verbruggen": 3.34,
+   "Kinsky": 3.04
+  },
+  "ens_D4_stacked": {
+   "Haaland": 5.45,
+   "Calvert-Lewin": 4.97,
+   "Gabriel": 4.56,
+   "B.Fernandes": 6.0,
+   "Wirtz": 4.5,
+   "Barnes": 4.74,
+   "Van Hecke": 3.35,
+   "Thomas": 2.37,
+   "Hill": 4.6,
+   "Trafford": 3.88,
+   "Verbruggen": 3.39,
+   "Kinsky": 3.09
+  },
+  "ens_D5": {
+   "Haaland": 5.43,
+   "Calvert-Lewin": 4.98,
+   "Gabriel": 4.56,
+   "B.Fernandes": 6.0,
+   "Wirtz": 4.51,
+   "Barnes": 4.75,
+   "Van Hecke": 3.35,
+   "Thomas": 2.38,
+   "Hill": 4.6,
+   "Trafford": 3.88,
+   "Verbruggen": 3.41,
+   "Kinsky": 3.11
+  },
+  "d_emin(D4)": {
+   "Haaland": 80.39372965989556,
+   "Calvert-Lewin": 77.06380458888016,
+   "Gabriel": 79.10241427948077,
+   "B.Fernandes": 80.3959418919855,
+   "Wirtz": 75.8350524949122,
+   "Barnes": 76.17171997466818,
+   "Van Hecke": 58.50319619058988,
+   "Thomas": 66.26967318881317,
+   "Hill": 77.81670045080457,
+   "Trafford": 77.35023335371609,
+   "Verbruggen": 79.60403342251529,
+   "Kinsky": 77.21723172847287
+  },
+  "d5_emin": {
+   "Haaland": 79.5962036016218,
+   "Calvert-Lewin": 76.7394742332686,
+   "Gabriel": 78.79195743242579,
+   "B.Fernandes": 80.24209699137693,
+   "Wirtz": 75.73315569851039,
+   "Barnes": 76.63874952919352,
+   "Van Hecke": 58.03904922094323,
+   "Thomas": 66.47673910615987,
+   "Hill": 77.77105620534643,
+   "Trafford": 77.54565847228163,
+   "Verbruggen": 80.37514036941675,
+   "Kinsky": 78.06778615209001
+  }
+ }
+}
