@@ -1,0 +1,363 @@
+{
+ "squads": {
+  "L: live optimum": {
+   "xi": [
+    "Trafford",
+    "De Cuyper",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Gabriel",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Slater",
+    "Kusi-Asare"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.271699999999996,
+   "objective": 60.95279580000006,
+   "gap": 0.005899726970696406,
+   "cost": 99.7,
+   "budget": 99.7,
+   "slack": 0.0,
+   "has_tavernier": false,
+   "has_ahoka": false,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  },
+  "L1: live optimum, 0.1m price buffer": {
+   "xi": [
+    "Trafford",
+    "De Cuyper",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Gabriel",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Rudoni",
+    "Ahoka",
+    "Kusi-Asare"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.271699999999996,
+   "objective": 60.910481800000206,
+   "gap": 0.0,
+   "cost": 99.6,
+   "budget": 99.7,
+   "slack": 0.1,
+   "has_tavernier": false,
+   "has_ahoka": true,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  },
+  "T: Tavernier forced in, live": {
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Tavernier",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thiaw",
+    "Thomas",
+    "Ahoka"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.0582,
+   "objective": 60.7999842,
+   "gap": 0.0,
+   "cost": 99.7,
+   "budget": 99.7,
+   "slack": 0.0,
+   "has_tavernier": true,
+   "has_ahoka": true,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  },
+  "A: the 23:26-freeze squad, re-priced live (fixed)": {
+   "xi": null,
+   "bench": null,
+   "captain": null,
+   "vice": null,
+   "solver_xp_lineup": null,
+   "objective": null,
+   "gap": null,
+   "cost": 99.7,
+   "budget": 99.7,
+   "slack": 0.0,
+   "has_tavernier": false,
+   "has_ahoka": true,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  }
+ },
+ "exact_substitution_evaluation": {
+  "structural simulation": {
+   "L: live optimum": {
+    "expected_realised_points": 62.40375,
+    "xi": [
+     "Trafford",
+     "De Cuyper",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "Calvert-Lewin",
+     "Kusi-Asare"
+    ],
+    "bench": [
+     "Dubravka",
+     "Haaland",
+     "Rudoni",
+     "Slater"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "Calvert-Lewin",
+    "solver_choice_realised": 61.3275,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "L1: live optimum, 0.1m price buffer": {
+    "expected_realised_points": 62.3635,
+    "xi": [
+     "Trafford",
+     "De Cuyper",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "Calvert-Lewin",
+     "Kusi-Asare"
+    ],
+    "bench": [
+     "Dubravka",
+     "Haaland",
+     "Rudoni",
+     "Ahoka"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "Calvert-Lewin",
+    "solver_choice_realised": 61.286,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "T: Tavernier forced in, live": {
+    "expected_realised_points": 62.8465,
+    "xi": [
+     "Trafford",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Thiaw",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin"
+    ],
+    "bench": [
+     "Dubravka",
+     "Haaland",
+     "Ahoka",
+     "Thomas"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "Calvert-Lewin",
+    "solver_choice_realised": 62.09625,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "A: the 23:26-freeze squad, re-priced live (fixed)": {
+    "expected_realised_points": 62.989,
+    "xi": [
+     "Trafford",
+     "Justin",
+     "Silva",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "Dubravka",
+     "Ahoka",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "Calvert-Lewin",
+    "solver_choice_realised": null,
+    "solver_choice_paired_sd_vs_A": null
+   }
+  },
+  "ensemble-calibrated": {
+   "L: live optimum": {
+    "expected_realised_points": 58.03589419364989,
+    "xi": [
+     "Dubravka",
+     "De Cuyper",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Gabriel",
+     "Barnes",
+     "B.Fernandes",
+     "Calvert-Lewin",
+     "Haaland",
+     "Kusi-Asare"
+    ],
+    "bench": [
+     "Trafford",
+     "Wirtz",
+     "Rudoni",
+     "Slater"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.736462643723286,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "L1: live optimum, 0.1m price buffer": {
+    "expected_realised_points": 58.00563058566583,
+    "xi": [
+     "Dubravka",
+     "De Cuyper",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Gabriel",
+     "Barnes",
+     "B.Fernandes",
+     "Calvert-Lewin",
+     "Haaland",
+     "Kusi-Asare"
+    ],
+    "bench": [
+     "Trafford",
+     "Wirtz",
+     "Rudoni",
+     "Ahoka"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.70753836783642,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "T: Tavernier forced in, live": {
+    "expected_realised_points": 58.02857729487966,
+    "xi": [
+     "Dubravka",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "Trafford",
+     "Thiaw",
+     "Ahoka",
+     "Thomas"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.82487577307624,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "A: the 23:26-freeze squad, re-priced live (fixed)": {
+    "expected_realised_points": 57.844551826978325,
+    "xi": [
+     "Dubravka",
+     "Justin",
+     "Silva",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "Trafford",
+     "Ahoka",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": null,
+    "solver_choice_paired_sd_vs_A": null
+   }
+  }
+ },
+ "scenarios": 4000,
+ "tavernier": {
+  "id": 68,
+  "selling": 6.7,
+  "now": 7.0
+ },
+ "ahoka": {
+  "id": 613,
+  "now": 4.4
+ }
+}

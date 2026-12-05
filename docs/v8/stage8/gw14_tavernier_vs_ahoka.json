@@ -1,0 +1,290 @@
+{
+ "squads": {
+  "A: free Free Hit optimum": {
+   "xi": [
+    "Trafford",
+    "Justin",
+    "Silva",
+    "Hill",
+    "Gabriel",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "Dubravka",
+    "Thomas",
+    "Ahoka",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.3681,
+   "objective": 60.882798400000006,
+   "gap": 0.005408032188633172,
+   "cost": 99.3,
+   "budget": 99.3,
+   "slack": 0.0,
+   "has_tavernier": false,
+   "has_ahoka": true,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  },
+  "B: Tavernier forced in": {
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Tavernier",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "G. Pickford",
+    "Thiaw",
+    "Thomas",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.0012,
+   "objective": 60.7420144,
+   "gap": 0.003800163941988899,
+   "cost": 99.3,
+   "budget": 99.3,
+   "slack": 0.0,
+   "has_tavernier": true,
+   "has_ahoka": false,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  },
+  "C: Tavernier forced in, Ahoka banned": {
+   "xi": [
+    "Trafford",
+    "Silva",
+    "Muharemovi\u0107",
+    "Hill",
+    "Tavernier",
+    "Wirtz",
+    "Barnes",
+    "B.Fernandes",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "bench": [
+    "G. Pickford",
+    "Thiaw",
+    "Thomas",
+    "Hughes"
+   ],
+   "captain": "Haaland",
+   "vice": "B.Fernandes",
+   "solver_xp_lineup": 56.0012,
+   "objective": 60.7420144,
+   "gap": 0.0,
+   "cost": 99.3,
+   "budget": 99.3,
+   "slack": 0.0,
+   "has_tavernier": true,
+   "has_ahoka": false,
+   "positions": {
+    "1": 2,
+    "2": 5,
+    "3": 5,
+    "4": 3
+   },
+   "max_club": 3
+  }
+ },
+ "exact_substitution_evaluation": {
+  "structural simulation": {
+   "A: free Free Hit optimum": {
+    "expected_realised_points": 62.87575,
+    "xi": [
+     "Trafford",
+     "Justin",
+     "Silva",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "Dubravka",
+     "Ahoka",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "N.Jackson",
+    "solver_choice_realised": 61.5935,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "B: Tavernier forced in": {
+    "expected_realised_points": 63.37775,
+    "xi": [
+     "Trafford",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "G. Pickford",
+     "Thiaw",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "N.Jackson",
+    "solver_choice_realised": 62.126,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "C: Tavernier forced in, Ahoka banned": {
+    "expected_realised_points": 63.37775,
+    "xi": [
+     "Trafford",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "G. Pickford",
+     "Thiaw",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "B.Fernandes",
+    "vice": "N.Jackson",
+    "solver_choice_realised": 62.126,
+    "solver_choice_paired_sd_vs_A": null
+   }
+  },
+  "ensemble-calibrated": {
+   "A: free Free Hit optimum": {
+    "expected_realised_points": 57.84558062067017,
+    "xi": [
+     "Dubravka",
+     "Justin",
+     "Silva",
+     "Hill",
+     "Gabriel",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "Trafford",
+     "Thomas",
+     "Ahoka",
+     "Hughes"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.65738856704659,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "B: Tavernier forced in": {
+    "expected_realised_points": 57.77119635797861,
+    "xi": [
+     "Trafford",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "G. Pickford",
+     "Thiaw",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.77119635797861,
+    "solver_choice_paired_sd_vs_A": null
+   },
+   "C: Tavernier forced in, Ahoka banned": {
+    "expected_realised_points": 57.77119635797861,
+    "xi": [
+     "Trafford",
+     "Silva",
+     "Muharemovi\u0107",
+     "Hill",
+     "Tavernier",
+     "Wirtz",
+     "Barnes",
+     "B.Fernandes",
+     "N.Jackson",
+     "Calvert-Lewin",
+     "Haaland"
+    ],
+    "bench": [
+     "G. Pickford",
+     "Thiaw",
+     "Thomas",
+     "Hughes"
+    ],
+    "captain": "Haaland",
+    "vice": "B.Fernandes",
+    "solver_choice_realised": 57.77119635797861,
+    "solver_choice_paired_sd_vs_A": null
+   }
+  }
+ },
+ "scenarios": 4000,
+ "tavernier": {
+  "id": 68,
+  "selling": 6.7,
+  "now": 6.9
+ },
+ "ahoka": {
+  "id": 613,
+  "now": 4.4
+ }
+}
