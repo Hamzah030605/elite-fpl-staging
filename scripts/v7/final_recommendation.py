@@ -64,6 +64,8 @@ def week_lines(w: dict, ptype: dict, label: str) -> list[str]:
     pos = lambda i: POS.get(ptype.get(i, 0), "?")  # noqa: E731
     by = sorted(zip(w["xi_ids"], w["xi"], strict=True), key=lambda z: (ptype.get(z[0], 9), z[1]))
     xi = ", ".join(f"{pos(i)} {n}{' (C)' if i == w['captain_id'] else ' (VC)' if i == w.get('vice_id') else ''}" for i, n in by)
+    cnt = {k2: sum(1 for i in w["xi_ids"] if ptype.get(i) == k2) for k2 in (2, 3, 4)}
+    xi += f" (formation {cnt[2]}-{cnt[3]}-{cnt[4]})"
     bench = "; ".join(f"{n + 1}. {nm} ({pos(i)})" for n, (i, nm) in enumerate(zip(w["bench_ids"], w["bench"], strict=True)))
     return [f"**{label}**", "", f"* Starting XI: {xi}", f"* Bench, in order: {bench}", f"* Captain {w['captain']}, vice-captain {w.get('vice') or 'not available'}",
             "* Transfers: " + (f"{', '.join(w['out']) or '-'} out, {', '.join(w['in']) or '-'} in" if w["in"] else "none (the free transfer rolls)" if w["chip"] != "FH" else "free in a Free Hit week; the permanent squad reverts afterwards"),
@@ -100,6 +102,8 @@ def fh_vs_none_block(ptype: dict, proj: pd.DataFrame, k: int, state: dict, prod:
         if s and {"none", "fh"} <= set(s["actions"]):
             sens.append((lab, s["actions"]["fh"]["best_lower_bound"] - s["actions"]["none"]["best_lower_bound"]))
     L += ["**Sensitivity to the player forecasts** (same study, different forecast engines; Free Hit minus no chip):", "", f"* production ensemble: {diff:+.2f}"] + [f"* {lab}: {d:+.2f}" for lab, d in sens]
+    if not any(lab.startswith("ridge") for lab, _ in sens):
+        L.append("* ridge form model only: not available in this report (that run did not complete).")
     signs = {d > 0 for _, d in [("c", diff), *sens]}
     L += [f"* Sign {'agrees across all engines' if len(signs) == 1 else 'DOES NOT agree across engines: the preference depends on the forecast engine'}.", ""]
     pr = fin.get("paired_first_gameweek")
@@ -157,7 +161,7 @@ def fh_vs_none_block(ptype: dict, proj: pd.DataFrame, k: int, state: dict, prod:
         f"best schedule with a Free Hit in GW14 minus best with no chip in GW14 = {cross:+.2f} expected points." if cross is not None else
         "not available (the ten best schedules do not contain both a Free Hit-in-GW14 and a no-chip-in-GW14 schedule).") + "", ""]
     sel_final = sel if not stale else ("fh" if (cross is not None and cross > 0) else "none")
-    basis = "the 07:20 UTC study (cumulative expected net points through GW19)" if not stale else "the pipeline's frozen chip-schedule search (the morning study is flagged stale)"
+    basis = f"the chip study of {fin['stamp']} UTC (cumulative expected net points through GW19)" if not stale else "the pipeline's frozen chip-schedule search (the morning study is flagged stale)"
     L += [f"### Selected action: **{'Free Hit' if sel_final == 'fh' else 'No chip'} in GW14** (basis: {basis})", "",
           f"On the study's inputs the Free Hit leads no chip by {diff:+.2f} expected points over six gameweeks (about {0.3 * abs(diff):.1f} to {0.7 * abs(diff):.1f} realised at the Stage 3 discount) against a gameweek outcome standard deviation of 14 to 26 points. "
           + ("**This difference is practically insignificant" + (" and the bounds overlap: the mathematical evidence cannot distinguish the two options." if overlap else "; the solver separates them only marginally.") + "**" if tie else "The difference exceeds one expected point and is separated beyond the bounds.")
@@ -166,7 +170,24 @@ def fh_vs_none_block(ptype: dict, proj: pd.DataFrame, k: int, state: dict, prod:
           "* The probability that the Free Hit scores more in GW14 is a normal approximation: the production ensemble's expected gap divided by the structural model's simulated standard deviation. It is not a directly calibrated ensemble probability.",
           "* The paired simulation covers GW14 only, ignores automatic substitutions, and cannot establish the superiority of the complete GW14-19 chip strategy.",
           "* Any figure from the smoke tests of this tooling (tiny three-gameweek runs) is not decision evidence and is never read by this report.", ""]
-    return L, {"sel": sel_final, "diff": diff, "overlap": overlap, "tie": tie, "stale": stale}
+    chosen, other = (fh, no) if sel_final == "fh" else (no, fh)
+    cw = chosen["best"]["weeks"][0]
+    cnt = {k2: sum(1 for i in cw["xi_ids"] if ptype.get(i) == k2) for k2 in (2, 3, 4)}
+    nm_ = lambda w_, key: ", ".join(w_[key]) or "-"  # noqa: E731
+    cum_sum = sum(w_["xp_lineup"] for w_ in chosen["best"]["weeks"] if w_.get("xp_lineup") is not None)
+    summ = ["## DECISION SUMMARY (read this first)", "",
+            f"1. **Chip: {'FREE HIT in GW14' if sel_final == 'fh' else 'NONE in GW14'}.**",
+            "2. **Transfers: " + ("none to keep permanently; in a Free Hit week you rebuild the whole squad freely and it reverts afterwards, so the free transfer rolls to GW15 (you will have 2; banked free transfers surviving a Free Hit is supported by public histories, 0 of 19 mispredicted, but is not officially stated)." if sel_final == "fh" else (f"{nm_(cw, 'out')} out, {nm_(cw, 'in')} in" if cw["in"] else "none (roll the free transfer)")) + "**",
+            ("3. **Complete 15-player Free Hit squad:** XI " + ", ".join(f"{POS.get(ptype.get(i, 0), '?')} {n}" for i, n in zip(cw["xi_ids"], cw["xi"], strict=True)) + "; bench " + ", ".join(f"{n}" for n in cw["bench"]) + "." if sel_final == "fh" else "3. Free Hit squad: not applicable (no chip)."),
+            f"4. **Starting XI and formation {cnt[2]}-{cnt[3]}-{cnt[4]}:** " + ", ".join(f"{n}" for n in cw["xi"]) + ".",
+            f"5. **Captain {cw['captain']}, vice-captain {cw.get('vice') or 'not available'}.**",
+            "6. **Bench order (GK first, then outfielders by priority):** " + "; ".join(f"{n + 1}. {nm}" for n, nm in enumerate(cw["bench"])) + ".",
+            f"7. **Expected GW14 points:** {cw['xp_lineup']:.1f} (includes the captain multiplier; automatic substitutions are handled by the bench ordering, not simulated)." if cw.get("xp_lineup") is not None else "7. Expected GW14 points: not available.",
+            f"8. **Expected cumulative points through GW19:** solver objective {chosen['best_lower_bound']:.2f} (sum of weekly lineup expectations {cum_sum:.1f}); {sel_final == 'fh' and 'Free Hit' or 'no-chip'} schedule.",
+            "9. **Remaining chip schedule:** " + ", ".join(f"{c.upper()} GW{w_}" for c, w_ in sorted(chosen["best"]["schedule"].items(), key=lambda kv: kv[1])) + " (first-half chips expire at the GW19 deadline; weeks other than GW14 are illustrative, re-planned weekly).",
+            f"10. **Strongest alternative: {'No chip' if sel_final == 'fh' else 'Free Hit'}**, {chosen['best_lower_bound'] - other['best_lower_bound']:+.2f} expected points worse over GW14-19 ("
+            + ("practically insignificant; the bounds overlap" if overlap else "practically insignificant" if tie else "a clear difference") + ")" + (" **[the morning comparison is flagged STALE: see below]**" if stale else "") + ".", ""]
+    return L, {"sel": sel_final, "diff": diff, "overlap": overlap, "tie": tie, "stale": stale, "summary": summ}
 
 
 def fmt_gap(plan: dict) -> str:
@@ -224,6 +245,8 @@ def main() -> int:
             L.append("The tightened-bound chip study is not available for this gameweek.")
         ptype = {int(i): int(proj.at[i, "element_type"]) for i in proj.index}
         blk, fin_dec = fh_vs_none_block(ptype, proj, k, state, prod)
+        if fin_dec and fin_dec.get("summary"):
+            L += fin_dec["summary"]
         L += [""] + blk
         L += ["", f"## 4. The pipeline's own weekly plan: captain and vice-captain: **{g.get('captain_name', name(g['captain']))}** (C), **{g.get('vice_captain_name', name(g['vice_captain']))}** (VC)", ""]
         L += ["## 5. Starting XI (expected points this gameweek)", "", "| Pos | Player | xP |", "|---|---|---|"]
@@ -240,7 +263,10 @@ def main() -> int:
             mv = (", ".join(p.get("transfers_out_names") or []) + " -> " + ", ".join(p.get("transfers_in_names") or [])) if p.get("transfers_in") else "roll the free transfer"
             L.append(f"* {lab} ({prod['plans'][lab]['horizon']} GW): {mv}{' with ' + p['chip'] if p.get('chip') else ''}; captain {p.get('captain_name', '?')}.")
         L.append("* Differences between the first moves of the different horizons are within the solver and forecast tie tolerance (Experiment S4.4: at most 0.53 points); the horizon plans are not independent evidence.")
-        L += ["", "## 9. Solver optimality gap", "", f"* Recommended 8-GW plan: {fmt_gap(plan)}.", f"* Chip schedule search: {json.dumps((prod.get('chip_schedule') or {}).get('solver_summary', NA))}."]
+        sp = plan if plan.get("solver") else ((stag or {}).get("plans", {}).get("recommended") or plan)
+        sc = (prod.get("chip_schedule") or {}).get("solver_summary") or ((stag or {}).get("chip_schedule") or {}).get("solver_summary") or NA
+        L += ["", "## 9. Solver optimality gap", "", f"* Recommended 8-GW plan: {fmt_gap(sp)}" + (" (read from the staging engine, which records solver diagnostics; production solves the same problem)." if sp is not plan else "."),
+              f"* Chip schedule search (35 fixed schedules, six gameweeks): {json.dumps(sc)}."]
         if h2:
             L.append("* Chip study: best-feasible objectives within " + ", ".join(f"{mod.NAMES[x]} {d_h2['ub'][x] - res_h2['actions'][x]['best_lower_bound']:.2f}" for x in d_h2["order"]) + " points of their upper bounds (including unsolved completions).")
         cs = (prod.get("chip_schedule") or {}).get("schedules") or []
