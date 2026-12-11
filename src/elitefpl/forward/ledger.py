@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from elitefpl import config
+from elitefpl.safety import check_state_dir
 
 log = logging.getLogger(__name__)
 
@@ -40,6 +41,7 @@ def ledger_dir() -> Path:
     production and staging records live side by side and survive a clean checkout; default is ``<data>/ledger``."""
     env = os.environ.get("ELITEFPL_LEDGER_DIR")
     d = Path(env).expanduser() if env else config.DATA_DIR / "ledger"
+    check_state_dir(d, "ledger")  # fail closed: a test process can never resolve (or create) the live ledger, however its environment was inherited
     d.mkdir(parents=True, exist_ok=True)
     return d
 

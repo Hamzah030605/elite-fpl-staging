@@ -27,6 +27,28 @@ ELEMENT_TYPES = [
 ]
 
 
+def pytest_sessionstart(session):
+    """Belt and braces: a live location inherited through the environment is removed before any test runs and the session says so (the code-level guard in elitefpl/safety.py is the fail-closed part)."""
+    import os
+    from pathlib import Path
+
+    from elitefpl import safety
+
+    for var in ("ELITEFPL_LEDGER_DIR", "ELITEFPL_SHADOW_WORK"):
+        v = os.environ.get(var)
+        if v and safety.is_live(Path(v)):
+            print(f"\n[elitefpl tests] {var}={v} points at LIVE state: ignoring it for this session")
+        os.environ.pop(var, None)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_state_dirs(monkeypatch):
+    """Tests must never touch the owner's real ledger or shadow work area, even if ELITEFPL_LEDGER_DIR / ELITEFPL_SHADOW_WORK are exported in the shell that runs them (that once wrote synthetic archives into the
+    live ledger). The variables are removed for the duration of every test; a test that needs its own location sets it afterwards with monkeypatch.setenv (or patches config), which wins."""
+    monkeypatch.delenv("ELITEFPL_LEDGER_DIR", raising=False)
+    monkeypatch.delenv("ELITEFPL_SHADOW_WORK", raising=False)
+
+
 def make_world(n_teams: int = 8, players_per_team: int = 10, n_played: int = 6, n_future: int = 6, seed: int = 0):
     rng = np.random.default_rng(seed)
     teams = [{"id": t, "name": f"Team{t}", "short_name": f"T{t:02d}", "code": 100 + t} for t in range(1, n_teams + 1)]

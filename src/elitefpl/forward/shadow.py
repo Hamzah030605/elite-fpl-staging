@@ -29,12 +29,19 @@ import pandas as pd
 
 from elitefpl import config
 from elitefpl.forward.ledger import _make_immutable, _sha, _stamp, ledger_dir, provenance
+from elitefpl.safety import check_state_dir
 
 log = logging.getLogger(__name__)
 
 PROD_REPO = Path(os.environ.get("ELITEFPL_PROD_REPO", "~/elite-fpl")).expanduser()
 PLAN_LABELS = ("recommended", "h1", "h3", "h5", "nochip11", "nochip11_full", "chips_bbtc", "chips_wc")
 SIDE_FILES = ("summary.json", "projections.parquet", "captaincy.parquet", "players.parquet", "fixtures.parquet", "team_model.parquet")
+
+
+def shadow_work() -> Path:
+    """Scratch area of the shadow runs (frozen caches, per-side data); guarded so a test process can never prune or write the live one."""
+    d = Path(os.environ.get("ELITEFPL_SHADOW_WORK", Path.home() / "elite-fpl-shadow-work"))
+    return check_state_dir(d, "shadow work area")
 
 
 def shadow_root() -> Path:
@@ -236,12 +243,12 @@ def run_shadow(entry_id: int | None = None, only: tuple[str, ...] = ("production
 
     entry_id = entry_id or config.MANAGER_ID
     stamp = _stamp()
-    _prune_work(Path(os.environ.get("ELITEFPL_SHADOW_WORK", Path.home() / "elite-fpl-shadow-work")), keep_days=3)
+    _prune_work(shadow_work(), keep_days=3)
     client0 = FPLClient()
     nxt = fetch_snapshot(client0, with_summaries=False).next_event
     event = int(nxt["id"])
     root = shadow_root() / f"GW{event}" / stamp
-    work = Path(os.environ.get("ELITEFPL_SHADOW_WORK", Path.home() / "elite-fpl-shadow-work")) / f"GW{event}_{stamp}"
+    work = shadow_work() / f"GW{event}_{stamp}"
     frozen = work / "frozen_cache"
     reuse = [PROD_REPO / "data" / "cache", config.CACHE_DIR] if reuse_cache else []
     info = freeze_information(frozen, entry_id, reuse=reuse)

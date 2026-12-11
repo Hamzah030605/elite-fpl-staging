@@ -1,0 +1,134 @@
+{
+ "ledger": "/Users/malikyousufadem/elite-fpl-ledger",
+ "checked_at": "2026-12-11T19:26:24",
+ "manifests": {
+  "files_checked": 138,
+  "problems": []
+ },
+ "candidates_manifests_files_checked": 8,
+ "news": {
+  "index_rows": 197,
+  "written_rows": 189,
+  "files": 189,
+  "hash_mismatches": 0,
+  "indexed_but_missing": 0,
+  "files_without_index_row": []
+ },
+ "squad_fixtures": {
+  "squad_files": 80,
+  "invalid_json": 0,
+  "latest_hash_matches_newest_squad_file": true,
+  "fixture_archives": 3,
+  "latest_hash_matches_newest_fixture_file": true
+ },
+ "backup_comparison": {
+  "backup": "/Users/malikyousufadem/elite-fpl-backups/gw14-preexperiment-2026-12-04",
+  "backup_matches_its_own_sha256sums": true,
+  "note": "the backup is the 16:15 UTC run; the ledger record was frozen at 16:49 UTC: run outputs differ by design, data-independent files must match",
+  "files_compared": 14,
+  "identical": 6,
+  "data_independent_files": 4,
+  "data_independent_identical": 4,
+  "details": [
+   {
+    "file": "dev/captaincy.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": false
+   },
+   {
+    "file": "dev/fixtures.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": true
+   },
+   {
+    "file": "dev/players.parquet",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "dev/projections.parquet",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "dev/report.md",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "dev/summary.json",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "dev/team_model.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": true
+   },
+   {
+    "file": "staging/captaincy.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": false
+   },
+   {
+    "file": "staging/fixtures.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": true
+   },
+   {
+    "file": "staging/players.parquet",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "staging/projections.parquet",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "staging/report.md",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "staging/summary.json",
+    "identical_to_ledger_copy": false,
+    "data_independent": false
+   },
+   {
+    "file": "staging/team_model.parquet",
+    "identical_to_ledger_copy": true,
+    "data_independent": true
+   }
+  ]
+ },
+ "incident_window": {
+  "files_with_mtime_in_window": [
+   ".LIVE_LEDGER",
+   "GW15_FINAL_RECOMMENDATION_20261211T1858Z.md",
+   "external/checks.csv",
+   "external/fpl_ep/20261211T191205Z.parquet",
+   "external/health.json",
+   "external/index.csv",
+   "fixtures/20261211T185321Z.parquet",
+   "fixtures/latest.hash",
+   "health.json",
+   "news/20261211T185321Z.parquet",
+   "news/20261211T190703Z.parquet",
+   "news/index.csv",
+   "squad/20261211T185321Z.json",
+   "squad/latest.hash"
+  ],
+  "not_explained_by_the_repair_or_real_jobs": [],
+  "rule": "a file touched in the window is explained if it is a shared pointer/index (health, latest.hash, index.csv), an external-capture file, a report copy, or a NEW archive whose stamp is at/after the incident start; any file with an OLDER stamp would be a modified historical record"
+ },
+ "index_repair": {
+  "rows_before": 207,
+  "rows_after": 197,
+  "rows_removed": 12,
+  "removed_rows_that_were_not_synthetic": []
+ },
+ "sealed_records_still_writable": [],
+ "problems": [],
+ "ok": true
+}
