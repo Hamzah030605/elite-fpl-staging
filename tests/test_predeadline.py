@@ -211,3 +211,76 @@ def test_side_validity_requires_a_validated_plan_for_this_gameweek():
     assert not shadow.side_is_valid(_summary(ok=False), 13)[0]
     assert not shadow.side_is_valid(_summary(event=12), 13)[0]
     assert not shadow.side_is_valid(None, 13)[0]
+
+
+def test_decision_layer_hook_runs_after_the_standard_result_and_its_failure_changes_nothing(led):
+    now = datetime.now(UTC)
+    _arm(now + timedelta(minutes=100))
+    calls = []
+
+    def boom(event, stamp, timeout_s):
+        calls.append((event, stamp, timeout_s))
+        raise RuntimeError("decision layer exploded")
+
+    deps = P.Deps(run_shadow=FakeShadow(), run_candidates=lambda: {"event": 13}, awake=lambda s: P._null(), production_latest=lambda: None, run_decision=boom)
+    out = P.tick(now, deps)
+    assert out["heavy"] == "done" and len(calls) == 1 and calls[0][1] == "S" and calls[0][2] > 240  # receives the fresh shadow stamp and a time budget
+    assert "Haaland" in (ledger.ledger_dir() / "LATEST_RECOMMENDATION.md").read_text()  # the standard recommendation is stored regardless
+    st = P.load_state(13)
+    assert any(e["kind"] == "decision_layer_error" for e in st["log"])
+
+
+def test_nothing_runs_between_the_heavy_phase_and_the_verification_phase(led):
+    now = datetime.now(UTC)
+    _arm(now + timedelta(minutes=50))  # after the heavy window (60 min) and before the verification window (45 min)
+    called = []
+    deps = P.Deps(run_shadow=FakeShadow(), run_candidates=lambda: {"event": 13}, awake=lambda s: P._null(), production_latest=lambda: None, run_decision=lambda *a: called.append(a) or {})
+    assert "idle" in P.tick(now, deps) and called == []
+
+
+def test_phase_windows_include_the_decision_verification_phase():
+    st = {"heavy": {"status": "done", "attempts": 1}, "refresh": {"status": "pending"}, "verify": {"status": "pending"}}
+    assert P.decide(40, st) == "verify" and P.decide(31, st) == "verify" and P.decide(46, st) is None and P.decide(29, st) is None
+    assert P.decide(24, st) == "refresh"
+    assert P.decide(40, {**st, "verify": {"status": "done"}}) is None
+    assert P.decide(40, {**st, "verify": {"status": "failed", "attempts": 2}}) is None  # two attempts at most
+
+
+def test_verification_phase_delivers_the_decision_at_least_twenty_minutes_before_the_deadline(led):
+    now = datetime.now(UTC)
+    deadline = now + timedelta(minutes=40)
+    _arm(deadline)
+    calls = []
+
+    def hook(event, stamp, timeout_s, notify=False):
+        calls.append((event, stamp, timeout_s, notify))
+        return {"path": "reuse_all", "run_id": "r1", "complete": True, "summary": {"chip": "tc", "captain": "Haaland", "vice": "Gabriel", "xi": "x", "bench": "b", "confidence": "low", "report": "/r.md", "verify_all_ok": True, "minutes_before_deadline": 39}}
+
+    deps = P.Deps(run_shadow=FakeShadow(), awake=lambda s: P._null(), production_latest=lambda: None, fetch_light=_light(_players()), run_decision=hook)
+    out = P.tick(now, deps)
+    assert out["phase"] == "verify"
+    st = P.load_state(13)
+    assert st["verify"]["status"] == "done" and st["verify"]["delivered_in_time"] is True and calls[0][3] is True  # notify requested
+    assert calls[0][2] <= (40 - P.DELIVERY_DEADLINE_MIN) * 60 + 1  # the hook may not run past deadline - 20 minutes
+    text = (ledger.ledger_dir() / "LATEST_RECOMMENDATION.md").read_text()
+    assert "Decision layer" in text and "Haaland" in text and "all checks pass" in text
+
+
+def test_a_late_verification_is_flagged(led):
+    t0 = datetime.now(UTC)
+    deadline = t0 + timedelta(minutes=40)
+    clock = iter([t0, t0 + timedelta(minutes=1)] + [t0 + timedelta(minutes=22)] * 40)  # the decision layer finishes 18 minutes before the deadline
+    st = P.load_state(13)
+    deps = P.Deps(run_shadow=FakeShadow(), awake=lambda s: P._null(), production_latest=lambda: None, fetch_light=_light(_players()), run_decision=lambda *a: {"path": "reuse_all", "complete": True})
+    P.run_verify(13, deadline, st, deps, lambda: next(clock))
+    assert st["verify"]["delivered_in_time"] is False and any(e["kind"] == "verify_late" for e in st["log"])
+
+
+def test_the_decision_layer_is_bounded_by_the_delivery_deadline_in_the_verification_phase(led):
+    now = datetime.now(UTC)
+    deadline = now + timedelta(minutes=40)
+    _arm(deadline)
+    timeouts = []
+    deps = P.Deps(run_shadow=FakeShadow(), awake=lambda s: P._null(), production_latest=lambda: None, fetch_light=_light(_players()), run_decision=lambda e, s, t, notify=False: timeouts.append(t) or {"path": "reuse_all", "complete": True})
+    P.tick(now, deps)
+    assert timeouts and all(t <= (40 - P.DELIVERY_DEADLINE_MIN) * 60 + 1 for t in timeouts)  # no hook call may outlive deadline - 20 minutes

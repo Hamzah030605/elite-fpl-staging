@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Day-ahead decision scheduler (installed with the owner's approval 2026-12-11). Every 30 minutes: if the next OFFICIAL deadline (read from the ledger health copy of the official API, or the live API when that is stale) is 3-30 h away, no complete decision run exists for it and the Mac is on mains power, run the standard pipeline (if its record is older than 4 h) and the full decision pipeline (idempotent, one run at a time; heavy stages never start later than 150 min before the deadline). Follows the deadline whenever FPL moves it. Read-only with respect to FPL.
+     Install:  cp ops/com.elitefpl.decision.tick.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.elitefpl.decision.tick.plist
+     Remove:  launchctl bootout gui/$(id -u)/com.elitefpl.decision.tick; rm ~/Library/LaunchAgents/com.elitefpl.decision.tick.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.decision.tick</string>
+  <key>ProgramArguments</key><array><string>/Users/malikyousufadem/elite-fpl-staging-2/.venv/bin/python</string><string>-m</string><string>elitefpl.decision</string><string>tick</string></array>
+  <key>WorkingDirectory</key><string>/Users/malikyousufadem/elite-fpl-staging-2</string>
+  <key>EnvironmentVariables</key><dict><key>ELITEFPL_LEDGER_DIR</key><string>/Users/malikyousufadem/elite-fpl-ledger</string><key>PYTHONWARNINGS</key><string>ignore</string></dict>
+  <key>StartCalendarInterval</key><array><dict><key>Minute</key><integer>17</integer></dict><dict><key>Minute</key><integer>47</integer></dict></array>
+  <key>RunAtLoad</key><false/>
+  <key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-decision.out</string>
+  <key>StandardErrorPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-decision.err</string>
+</dict></plist>

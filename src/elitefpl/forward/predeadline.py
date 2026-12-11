@@ -32,6 +32,7 @@ from elitefpl.forward.ledger import SnapshotBusy, _Lock, _logger, _stamp, ledger
 
 HEAVY_START_MIN, HEAVY_LATEST_START_MIN, HEAVY_CUTOFF_MIN = 125, 60, 40
 REFRESH_FIRST_MIN, REFRESH_LAST_MIN, REOPT_MIN_LEFT, REOPT_CUTOFF_MIN = 25, 6, 12, 3
+VERIFY_FIRST_MIN, VERIFY_LAST_MIN, DELIVERY_DEADLINE_MIN = 45, 30, 20  # decision verification phase; the final recommendation must be delivered at least DELIVERY_DEADLINE_MIN before the deadline
 WATCH_CHANCE_DELTA = 25
 LOCK = ".predeadline.lock"
 
@@ -45,7 +46,7 @@ def pd_root(event: int) -> Path:
 
 def load_state(event: int) -> dict:
     p = pd_root(event) / "state.json"
-    return json.loads(p.read_text()) if p.exists() else {"event": event, "heavy": {"status": "pending", "attempts": 0}, "refresh": {"status": "pending"}, "log": [], "fallback": None}
+    return json.loads(p.read_text()) if p.exists() else {"event": event, "heavy": {"status": "pending", "attempts": 0}, "verify": {"status": "pending"}, "refresh": {"status": "pending"}, "log": [], "fallback": None}
 
 
 def save_state(event: int, st: dict) -> None:
@@ -147,6 +148,7 @@ class Deps:
     fetch_light: Callable[[], dict] | None = None
     production_latest: Callable[[], dict | None] | None = None
     awake: Callable[[float], object] | None = None
+    run_decision: Callable[..., dict] | None = None  # Stage 9: the decision-selection pipeline's scheduled reassessment (optional; failure-isolated; never changes the standard result)
     extra: dict = field(default_factory=dict)
 
 
@@ -170,6 +172,29 @@ class _caffeinate:
             self.proc.terminate()
 
 
+def _decision_hook(event: int, stamp: str | None, timeout_s: float, notify: bool = False) -> dict:
+    """``python -m elitefpl.decision auto`` in its own process group with a hard timeout (the whole group is killed): reuse every unchanged stage, re-score stale plans, or do nothing, whichever is
+    sound in the time left. It writes only to ``ledger/decision/`` and never touches the standard recommendation files."""
+    import os
+    import signal
+    import sys
+
+    cmd = [sys.executable, "-m", "elitefpl.decision", "auto", "--event", str(event), *(["--stamp", stamp] if stamp else []), *(["--notify"] if notify else [])]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=str(config.PROJECT_ROOT), start_new_session=True)  # noqa: S603
+    try:
+        out, _ = proc.communicate(timeout=max(60.0, timeout_s))
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+        return {"error": "decision reassessment timed out and was killed"}
+    try:
+        return json.loads(out[out.index("{"):])
+    except (ValueError, json.JSONDecodeError):
+        return {"returncode": proc.returncode, "tail": out[-300:]}
+
+
 def _default_deps() -> Deps:
     from elitefpl.forward import candidates, shadow
 
@@ -190,7 +215,7 @@ def _default_deps() -> Deps:
         p = shadow.PROD_REPO / "data" / "processed" / "latest" / "summary.json"
         return json.loads(p.read_text()) if p.exists() else None
 
-    return Deps(run_shadow=shadow.run_shadow, run_candidates=candidates.run_candidates, fetch_light=fetch_light, production_latest=production_latest, awake=_caffeinate)
+    return Deps(run_shadow=shadow.run_shadow, run_candidates=candidates.run_candidates, fetch_light=fetch_light, production_latest=production_latest, awake=_caffeinate, run_decision=_decision_hook)
 
 
 class _null:
@@ -241,6 +266,12 @@ def run_heavy(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Call
                 st["heavy"]["candidates"] = deps.run_candidates()
             except Exception as err:  # noqa: BLE001
                 note(st, "candidates_error", f"{type(err).__name__}: {err}", now_fn())
+    if deps.run_decision and (cutoff - now_fn()).total_seconds() > 240:  # the decision layer reuses sealed evidence; it cannot delay or alter the standard recommendation stored above
+        try:
+            st["heavy"]["decision"] = deps.run_decision(event, st["heavy"].get("shadow_stamp"), (cutoff - now_fn()).total_seconds())
+            note(st, "decision_layer", json.dumps({k: v for k, v in st["heavy"]["decision"].items() if k in ("path", "complete", "run_id", "error", "reason")}), now_fn())
+        except Exception as err:  # noqa: BLE001
+            note(st, "decision_layer_error", f"{type(err).__name__}: {err}", now_fn())
     have = last_good(event, "production")
     if have is None:
         latest = deps.production_latest() if deps.production_latest else None
@@ -256,9 +287,10 @@ def run_heavy(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Call
     save_state(event, st)
 
 
-def run_refresh(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Callable[[], datetime]) -> None:
+def run_refresh(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Callable[[], datetime], hook_until: datetime | None = None) -> None:
     now = now_fn()
     left = (deadline - now).total_seconds() / 60
+    hook_until = hook_until or deadline - timedelta(minutes=2)  # the decision layer may never run past this instant (the verification phase passes deadline - 20 minutes)
     base = last_good(event, "production")
     try:
         cur = deps.fetch_light()
@@ -287,6 +319,11 @@ def run_refresh(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Ca
     if not changes:
         st["refresh"]["status"] = "no_material_change"
         note(st, "refresh_ok", "no material change since the last validated recommendation", now)
+        if deps.run_decision:  # reassess the decision evidence against the same data: every sealed stage is reused, only the live state and verification are redone (about a minute)
+            try:
+                st["refresh"]["decision"] = deps.run_decision(event, None, max(60.0, (hook_until - now_fn()).total_seconds()))
+            except Exception as err:  # noqa: BLE001
+                note(st, "decision_layer_error", f"{type(err).__name__}: {err}", now)
         save_state(event, st)
         return
     if st["refresh"].get("reoptimised_for") == sig:
@@ -311,6 +348,45 @@ def run_refresh(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Ca
             note(st, "refresh_reopt_error", f"{type(err).__name__}: {err}", now_fn())
     st["refresh"]["reoptimised_for"] = sig
     st["refresh"]["status"] = "reoptimised" if "production" in holder else "reopt_failed_kept_last_good"
+    if st["refresh"]["status"] == "reoptimised" and deps.run_decision:  # re-score the decision under the new information (also re-tests the Triple Captain's timing); an alert if it changed
+        try:
+            st["refresh"]["decision"] = deps.run_decision(event, None, max(60.0, (hook_until - now_fn()).total_seconds()), True)
+        except Exception as err:  # noqa: BLE001
+            note(st, "decision_layer_error", f"{type(err).__name__}: {err}", now_fn())
+    save_state(event, st)
+
+
+def run_verify(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Callable[[], datetime]) -> None:
+    """Decision verification (45-30 minutes before the deadline), so that the FINAL recommendation exists at least 20 minutes before it. It repeats the final refresh's material-change check against the
+    freshest public data (and re-optimises in fast mode if something changed), then reassesses the decision layer (reuse the sealed evidence, or re-score the plans under the new information, which also
+    re-tests the Triple Captain's timing) and delivers the result. The final refresh phase that follows is then only a last-minute alert."""
+    import copy
+
+    now = now_fn()
+    v = st.setdefault("verify", {"status": "pending"})
+    v.update({"status": "running", "started": now.isoformat(), "attempts": v.get("attempts", 0) + 1})
+    save_state(event, st)
+    saved = copy.deepcopy(st["refresh"])
+    st["refresh"] = {"status": "pending"}
+    try:
+        run_refresh(event, deadline, st, deps, now_fn, hook_until=deadline - timedelta(minutes=DELIVERY_DEADLINE_MIN))  # material-change detection and, if needed, fast re-optimisation + re-scoring
+    except Exception as err:  # noqa: BLE001
+        note(st, "verify_refresh_error", f"{type(err).__name__}: {err}", now_fn())
+    vr = st["refresh"]
+    st["refresh"] = saved  # the real final-refresh phase still runs later against the (possibly newer) last-good baseline
+    decision = vr.get("decision") if vr.get("status") == "reoptimised" else None  # after a re-optimisation the hook already re-scored and notified; otherwise deliver (and notify) now
+    if decision is None and deps.run_decision:
+        try:
+            decision = deps.run_decision(event, None, max(60.0, (deadline - now_fn()).total_seconds() - DELIVERY_DEADLINE_MIN * 60), True)
+        except Exception as err:  # noqa: BLE001
+            note(st, "decision_layer_error", f"{type(err).__name__}: {err}", now_fn())
+    done = now_fn()
+    mins_left = (deadline - done).total_seconds() / 60
+    ok = bool(decision) and "error" not in (decision or {}) and (decision or {}).get("path") != "none"
+    v.update({"status": "done" if ok or not deps.run_decision else "failed", "finished": done.isoformat(), "refresh_outcome": {k: vr.get(k) for k in ("status", "material_changes")}, "decision": decision,
+              "minutes_before_deadline_at_finish": round(mins_left, 1), "delivered_in_time": mins_left >= DELIVERY_DEADLINE_MIN})
+    if not v["delivered_in_time"]:
+        note(st, "verify_late", f"the final recommendation finished {mins_left:.0f} min before the deadline (target at least {DELIVERY_DEADLINE_MIN})", done)
     save_state(event, st)
 
 
@@ -318,8 +394,11 @@ def run_refresh(event: int, deadline: datetime, st: dict, deps: Deps, now_fn: Ca
 def decide(left_min: float, st: dict) -> str | None:
     """Which phase (if any) is due at this moment."""
     h, r = st["heavy"], st["refresh"]
+    v = st.get("verify", {"status": "pending"})
     if h["status"] in ("pending", "failed") and HEAVY_LATEST_START_MIN < left_min <= HEAVY_START_MIN and h.get("attempts", 0) < 2:
         return "heavy"
+    if VERIFY_LAST_MIN <= left_min <= VERIFY_FIRST_MIN and v["status"] in ("pending", "failed") and v.get("attempts", 0) < 2:
+        return "verify"
     if REFRESH_LAST_MIN <= left_min <= REFRESH_FIRST_MIN and r["status"] not in ("reoptimised", "already_reoptimised"):
         return "refresh"
     return None
@@ -344,7 +423,7 @@ def tick(now: datetime | None = None, deps: Deps | None = None) -> dict:
             if phase is None:
                 return {"idle": f"nothing due ({left:.0f} min to deadline)", "event": event, "heavy": st["heavy"]["status"], "refresh": st["refresh"]["status"]}
             deps = deps or _default_deps()
-            (run_heavy if phase == "heavy" else run_refresh)(event, deadline, st, deps, now_fn)
+            {"heavy": run_heavy, "verify": run_verify, "refresh": run_refresh}[phase](event, deadline, st, deps, now_fn)
             write_latest(event, st, deadline, now_fn())
             return {"event": event, "phase": phase, "heavy": st["heavy"]["status"], "refresh": st["refresh"]["status"], "fallback": st.get("fallback")}
     except SnapshotBusy:
@@ -384,6 +463,17 @@ def write_latest(event: int, st: dict, deadline: datetime, now: datetime) -> Pat
         if rec:
             lines.append(f"- {name}: generated {rec['meta'].get('generated_at')}, information frozen {rec['meta'].get('frozen_at')}, fast={rec['meta'].get('fast')}")
     lines.append(f"- heavy phase: {st['heavy']['status']} (attempts {st['heavy'].get('attempts', 0)}, partial={st['heavy'].get('partial')})")
+    dec = (st.get("verify") or {}).get("decision") or (st["refresh"].get("decision")) or st["heavy"].get("decision")
+    vst = st.get("verify") or {}
+    if dec and dec.get("summary"):
+        s = dec["summary"]
+        lines += ["", "## Decision layer (full GW14 methodology: chip study, candidates, auto-substitutions, captaincy, live verification)", f"- path: {dec.get('path')}; run {dec.get('run_id')}; report: {s.get('report')}",
+                  f"- **chip: {s.get('chip') or 'none'}; transfers: {s.get('transfers') or 'roll'}; captain {s.get('captain')}, vice {s.get('vice')}**; confidence: {s.get('confidence')}",
+                  f"- XI: {s.get('xi')}; bench: {s.get('bench')}", f"- live verification: {'all checks pass' if s.get('verify_all_ok') else 'SOME CHECKS FAIL: read the report'}; late: {s.get('minutes_before_deadline')} min before the deadline"]
+        if vst:
+            lines.append(f"- decision verification phase: {vst.get('status')}, finished {vst.get('minutes_before_deadline_at_finish')} min before the deadline (delivered in time: {vst.get('delivered_in_time')})")
+    elif dec:
+        lines += ["", f"## Decision layer: {dec.get('path') or dec.get('error') or dec.get('reason') or 'no result'}"]
     r = st["refresh"]
     lines.append(f"- final refresh: {r['status']} (checked {r.get('checked_at')}, data fetched {r.get('data_fetched_at')})")
     if r.get("material_changes"):

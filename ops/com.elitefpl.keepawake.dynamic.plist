@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Dynamic keep-awake (installed with the owner's approval 2026-12-11; replaces the fixed-time agents com.elitefpl.keepawake*, which expired). Holds the Mac awake only around the OFFICIAL deadline
+     (150 min before to 10 min after), while the day-ahead decision run is pending, and while a decision/pre-deadline job runs; never at or below 15% on battery, on battery only above 25%.
+     Read-only with respect to FPL. Remove:  launchctl bootout gui/$(id -u)/com.elitefpl.keepawake.dynamic; rm ~/Library/LaunchAgents/com.elitefpl.keepawake.dynamic.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.elitefpl.keepawake.dynamic</string>
+  <key>ProgramArguments</key><array><string>/Users/malikyousufadem/elite-fpl-staging-2/.venv/bin/python</string><string>-m</string><string>elitefpl.decision</string><string>keepawake</string></array>
+  <key>WorkingDirectory</key><string>/Users/malikyousufadem/elite-fpl-staging-2</string>
+  <key>EnvironmentVariables</key><dict><key>ELITEFPL_LEDGER_DIR</key><string>/Users/malikyousufadem/elite-fpl-ledger</string><key>PYTHONWARNINGS</key><string>ignore</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>Nice</key><integer>5</integer>
+  <key>StandardOutPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-keepawake.out</string>
+  <key>StandardErrorPath</key><string>/Users/malikyousufadem/elite-fpl-ledger/logs/launchd-keepawake.err</string>
+</dict></plist>
