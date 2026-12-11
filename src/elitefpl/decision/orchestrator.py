@@ -387,9 +387,9 @@ def schedule(event: int | None = None, deadline: datetime | None = None) -> dict
     m = lambda x: deadline - timedelta(minutes=x)  # noqa: E731
     rows = {
         "official_deadline": deadline, "deadline_source": src,
-        "day_ahead_window_opens (decide tick, needs mains power or >=40% battery)": deadline - timedelta(hours=30),
+        "day_ahead_window_opens (decide tick, mains power only)": deadline - timedelta(hours=30),
         "day_ahead_window_closes": deadline - timedelta(hours=3), "day_ahead_latest_heavy_stage_start": m(150),
-        "keep_awake_day_ahead_hold_opens (until a complete run exists)": deadline - timedelta(hours=30),
+        "keep_awake_day_ahead_hold (mains power, until a complete run exists)": deadline - timedelta(hours=30),
         "keep_awake_on_mains_power": f"{local(deadline - timedelta(hours=12))} to {local(deadline + timedelta(minutes=10))} (12 h before the deadline; on battery only {local(m(150))} onward and only above 25%)",
         "predeadline_heavy_phase_first_tick": five(m(125)), "predeadline_heavy_phase_last_start": m(60), "predeadline_heavy_hard_cutoff": m(40),
         "decision_reassessment_after_heavy_phase (hook, reuse or stale re-score)": "right after the standard heavy run, about 10-12 minutes after its first tick",
