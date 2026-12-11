@@ -121,6 +121,13 @@ def cmd_shadow(args) -> int:
     return 0
 
 
+def cmd_decide(args) -> int:
+    """Full decision-selection pipeline (read-only): ``elitefpl decide run|refresh|report|status``; see elitefpl/decision/orchestrator.py."""
+    from elitefpl.decision.__main__ import main as decide_main
+
+    return decide_main(args)
+
+
 def cmd_candidates(args) -> int:
     from elitefpl.forward import candidates
 
@@ -214,6 +221,11 @@ def main(argv=None) -> int:
     cd.add_argument("action", choices=["run", "score", "report"])
     cd.add_argument("--event", type=int, default=0)
     cd.set_defaults(func=cmd_candidates)
+    dc = sub.add_parser("decide", help="full decision-selection pipeline for the next gameweek (read-only): chip study, first actions, horizons, robustness, report")
+    from elitefpl.decision.__main__ import add_arguments as _decide_args
+
+    _decide_args(dc)
+    dc.set_defaults(func=cmd_decide)
     sn = sub.add_parser("snapshot", help="archive news/prices/fixtures/squad state to the forward-test ledger (schedulable)")
     sn.add_argument("--deadline-watch", action="store_true", help="cheap 5-minute check; captures only within 20 minutes of a deadline")
     sn.set_defaults(func=cmd_snapshot)

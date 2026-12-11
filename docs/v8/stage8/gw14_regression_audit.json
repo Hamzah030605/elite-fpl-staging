@@ -1,0 +1,370 @@
+{
+ "inputs": {
+  "projections": "344d721a60c90bea",
+  "candidates": "2153ef304181ed6c"
+ },
+ "T2_autosub_on_V": {
+  "computed": {
+   "control@1.0": 60.19718581769134,
+   "control@0.5": 58.398544247954504,
+   "d4@1.0": 63.36189804087125,
+   "d4@0.5": 61.216511815456606
+  },
+  "documented": {
+   "control@1.0": 60.2,
+   "d4@1.0": 63.36,
+   "control@0.5": 58.4,
+   "d4@0.5": 61.22
+  },
+  "max_abs_diff": 0.003488184543392947
+ },
+ "T3_team_sheet_from_V": {
+  "computed": {
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Justin",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "formation": [
+    3,
+    4,
+    3
+   ]
+  },
+  "documented": {
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "Calvert-Lewin",
+    "N.Jackson"
+   ],
+   "bench": [
+    "Dubravka",
+    "Justin",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "formation": [
+    3,
+    4,
+    3
+   ]
+  },
+  "same_players_xi": true,
+  "same_bench_order": true,
+  "same_captain_vice": true
+ },
+ "T4_candidates": {
+  "A": {
+   "label": "A: recommended (control-optimal, H2)",
+   "scored_with_substitutions_in_the_review": true,
+   "cost": 99.7
+  },
+  "D4-H2": {
+   "label": "D4-H2: frozen-D4 optimum (H2, prices as frozen)",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.7
+  },
+  "S-ctrl": {
+   "label": "S-ctrl: optimum, control",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.7
+  },
+  "S-D4": {
+   "label": "S-D4: optimum, D4",
+   "scored_with_substitutions_in_the_review": true,
+   "cost": 99.7
+  },
+  "S-avg": {
+   "label": "S-avg: optimum, avg(ctrl,D4)",
+   "scored_with_substitutions_in_the_review": true,
+   "cost": 99.7
+  },
+  "S-cons3": {
+   "label": "S-cons3: optimum, cons3(ctrl,D4,ridge)",
+   "scored_with_substitutions_in_the_review": true,
+   "cost": 99.7
+  },
+  "S-struct": {
+   "label": "S-struct: optimum, structural only",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.7
+  },
+  "S-ridge": {
+   "label": "S-ridge: optimum, ridge (form) only",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.7
+  },
+  "R4-ctrl": {
+   "label": "R4-ctrl: retain De Cuyper+Tavernier+Evanilson+Verbruggen, control",
+   "scored_with_substitutions_in_the_review": true,
+   "cost": 99.7
+  },
+  "R4-avg": {
+   "label": "R4-avg: same, avg(ctrl,D4)",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.3
+  },
+  "R4-cons3": {
+   "label": "R4-cons3: same, cons3",
+   "scored_with_substitutions_in_the_review": false,
+   "cost": 99.7
+  }
+ },
+ "T5_selection": {
+  "chip": "fh",
+  "picked": "robust|fh:cons3",
+  "tied": [
+   "robust|fh:cons3",
+   "robust|fh:cons3+retain-four",
+   "robust|fh:avg",
+   "robust|fh:avg+retain-four",
+   "control|first:fh",
+   "robust|fh:control+retain-four",
+   "robust|fh:control"
+  ],
+  "sensitivity_to_reference": {
+   "primary: conservative half no-play rate + solver terminal terms": {
+    "pick": "robust|fh:cons3",
+    "n_tied": 7,
+    "primary_pick_is_tied_here": true,
+    "primary_pick_gap": 0.0
+   },
+   "archive no-play rate": {
+    "pick": "robust|fh:avg+retain-four",
+    "n_tied": 1,
+    "primary_pick_is_tied_here": false,
+    "primary_pick_gap": 1.37420403338416
+   },
+   "forecast-backed only (no solver terminal terms)": {
+    "pick": "robust|fh:cons3",
+    "n_tied": 7,
+    "primary_pick_is_tied_here": true,
+    "primary_pick_gap": 0.0
+   },
+   "plain forecasts, no substitutions, no terminal terms": {
+    "pick": "robust|fh:cons3",
+    "n_tied": 4,
+    "primary_pick_is_tied_here": true,
+    "primary_pick_gap": 0.2799999999999727
+   }
+  },
+  "pool": [
+   {
+    "id": "d4|first:fh",
+    "generated_by": [
+     "d4"
+    ],
+    "eligible": false,
+    "score_half_rate": 289.9018549303984,
+    "score_archive_rate": 292.33616587728926,
+    "score_plain": 280.8323430508284,
+    "autosub_first_week_half_rate": 60.24997693346951,
+    "autosub_first_week_archive_rate": 62.68428788036042,
+    "tied_with_best": false,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:d4",
+    "generated_by": [
+     "d4"
+    ],
+    "eligible": false,
+    "score_half_rate": 289.3624769334695,
+    "score_archive_rate": 291.79678788036045,
+    "score_plain": 280.2925,
+    "autosub_first_week_half_rate": 60.24997693346951,
+    "autosub_first_week_archive_rate": 62.68428788036042,
+    "tied_with_best": false,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:struct",
+    "generated_by": [
+     "struct"
+    ],
+    "eligible": false,
+    "score_half_rate": 289.0827120539316,
+    "score_archive_rate": 291.4113330290561,
+    "score_plain": 280.34499999999997,
+    "autosub_first_week_half_rate": 60.00271205393158,
+    "autosub_first_week_archive_rate": 62.3313330290561,
+    "tied_with_best": false,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:cons3",
+    "generated_by": [
+     "control",
+     "d4",
+     "ridge"
+    ],
+    "eligible": true,
+    "score_half_rate": 289.0700280317056,
+    "score_archive_rate": 291.04204192928137,
+    "score_plain": 280.39250000000004,
+    "autosub_first_week_half_rate": 59.80752803170556,
+    "autosub_first_week_archive_rate": 61.779541929281294,
+    "tied_with_best": true,
+    "picked": true
+   },
+   {
+    "id": "robust|fh:avg",
+    "generated_by": [
+     "control",
+     "d4"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.9410630248882,
+    "score_archive_rate": 290.75495188339363,
+    "score_plain": 280.6725,
+    "autosub_first_week_half_rate": 59.73856302488815,
+    "autosub_first_week_archive_rate": 61.5524518833936,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:avg+retain-four",
+    "generated_by": [
+     "control",
+     "d4"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.9104894237177,
+    "score_archive_rate": 292.4162459626655,
+    "score_plain": 279.43,
+    "autosub_first_week_half_rate": 59.730489423717714,
+    "autosub_first_week_archive_rate": 63.236245962665535,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "control|first:fh",
+    "generated_by": [
+     "control"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.83975106201865,
+    "score_archive_rate": 290.6253895599881,
+    "score_plain": 280.55674324431294,
+    "autosub_first_week_half_rate": 59.64886076407596,
+    "autosub_first_week_archive_rate": 61.43449926204541,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:control",
+    "generated_by": [
+     "control"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.79295559491356,
+    "score_archive_rate": 290.7739413397695,
+    "score_plain": 280.1875,
+    "autosub_first_week_half_rate": 59.50045559491353,
+    "autosub_first_week_archive_rate": 61.48144133976949,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:cons3+retain-four",
+    "generated_by": [
+     "control",
+     "d4",
+     "ridge"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.70745875602154,
+    "score_archive_rate": 291.5693618411168,
+    "score_plain": 279.6325,
+    "autosub_first_week_half_rate": 59.309958756021544,
+    "autosub_first_week_archive_rate": 62.17186184111678,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:control+retain-four",
+    "generated_by": [
+     "control"
+    ],
+    "eligible": true,
+    "score_half_rate": 288.69359677541064,
+    "score_archive_rate": 291.5070651869025,
+    "score_plain": 279.6325,
+    "autosub_first_week_half_rate": 59.296096775410646,
+    "autosub_first_week_archive_rate": 62.109565186902486,
+    "tied_with_best": true,
+    "picked": false
+   },
+   {
+    "id": "robust|fh:ridge",
+    "generated_by": [
+     "ridge"
+    ],
+    "eligible": false,
+    "score_half_rate": 286.710286362522,
+    "score_archive_rate": 288.980311741391,
+    "score_plain": 278.0625,
+    "autosub_first_week_half_rate": 57.02778636252203,
+    "autosub_first_week_archive_rate": 59.297811741390994,
+    "tied_with_best": false,
+    "picked": false
+   }
+  ],
+  "sheet": {
+   "xi": [
+    "Verbruggen",
+    "Hill",
+    "Muharemovi\u0107",
+    "Silva",
+    "B.Fernandes",
+    "Barnes",
+    "Wirtz",
+    "Gibbs-White",
+    "Haaland",
+    "N.Jackson",
+    "Calvert-Lewin"
+   ],
+   "bench": [
+    "Dubravka",
+    "Justin",
+    "Diop",
+    "Hughes"
+   ],
+   "captain": "B.Fernandes",
+   "vice": "Haaland",
+   "formation": [
+    3,
+    4,
+    3
+   ]
+  },
+  "same_bench_as_documented": true,
+  "same_captain_vice_as_documented": true
+ }
+}

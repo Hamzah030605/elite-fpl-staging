@@ -1,0 +1,1489 @@
+{
+ "stamp": "20261211T180811Z",
+ "next_event": 15,
+ "weeks": [
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "free_transfers": 1,
+ "bank": 24,
+ "chips_available": {
+  "wc": [
+   2,
+   19
+  ],
+  "tc": [
+   1,
+   19
+  ],
+  "bb": [
+   1,
+   19
+  ]
+ },
+ "params": {
+  "horizon": 5,
+  "workers": 3,
+  "top": 25,
+  "secs": 120,
+  "gap": 0.005,
+  "refine_secs": 600,
+  "refine_gap": 0.0005,
+  "refine_workers": 2,
+  "dry": false,
+  "actions": "none,wc,fh,tc,bb",
+  "w_struct": null,
+  "tag": "gw15_control_20261211T1712",
+  "frozen": true,
+  "engine": "control",
+  "paired": false
+ },
+ "single": {
+  "base_objective": 291.5533042,
+  "gain": {
+   "WC15": 4.699291000010362,
+   "WC16": 2.6316700000000424,
+   "WC17": 1.7558190000000309,
+   "WC18": 0.08959900000002108,
+   "WC19": 0.6588439999999878,
+   "TC15": 6.438400000000058,
+   "TC16": 6.143900000000826,
+   "TC17": 6.031300000000044,
+   "TC18": 5.997599999999977,
+   "TC19": 5.864900000000262,
+   "BB15": 12.096106200007114,
+   "BB16": 11.67514719999997,
+   "BB17": 11.982975399999987,
+   "BB18": 11.66550639999997,
+   "BB19": 11.583941400000015
+  },
+  "bound_gap_points_max": 1.4144718726719816
+ },
+ "actions": {
+  "none": {
+   "completions_total": 36,
+   "screened_top": 25,
+   "additive_best": 20.612245400000006,
+   "additive_margin_to_last_kept": 2.80283899999921,
+   "best_lower_bound": 312.3834648,
+   "upper_bound_of_solved_set": 312.5354957375006,
+   "upper_bound_with_screening_allowance": 314.0354957375006,
+   "best": {
+    "schedule": {
+     "wc": 16,
+     "tc": 17,
+     "bb": 18
+    },
+    "stage": 2,
+    "objective": 312.3834648,
+    "dual_bound": 312.5354957375031,
+    "bound_gap_points": 0.1520309375005695,
+    "optimality": "within_gap",
+    "wall": 9,
+    "weeks": [
+     {
+      "gw": 15,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Verbruggen",
+       "Van Hecke",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Wirtz",
+       "Gibbs-White",
+       "Barnes",
+       "Evanilson",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Kinsky",
+       "Tavernier",
+       "Thomas",
+       "Diop"
+      ],
+      "xp_lineup": 54.43839999999999,
+      "free_transfers": 1,
+      "itb_after": 2.4000000000000004,
+      "xi_ids": [
+       109,
+       112,
+       115,
+       4,
+       127,
+       366,
+       480,
+       453,
+       79,
+       346,
+       411
+      ],
+      "bench_ids": [
+       496,
+       68,
+       173,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 16,
+      "chip": "WC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [
+       "Hill",
+       "Gro\u00df",
+       "Tzolakis",
+       "Barry",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "out": [
+       "Kinsky",
+       "Diop",
+       "Thomas",
+       "Van Hecke",
+       "Gomez",
+       "Evanilson"
+      ],
+      "xi": [
+       "Verbruggen",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Barnes",
+       "Tavernier",
+       "Wirtz",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Tzolakis",
+       "Barry",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "xp_lineup": 56.95140000000001,
+      "free_transfers": 2,
+      "itb_after": 2.324807013565078e-15,
+      "xi_ids": [
+       109,
+       60,
+       115,
+       4,
+       453,
+       68,
+       366,
+       124,
+       480,
+       346,
+       411
+      ],
+      "bench_ids": [
+       572,
+       249,
+       598,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 17,
+      "chip": "TC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Wirtz",
+       "Barnes",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Verbruggen",
+       "Tavernier",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "xp_lineup": 60.7296,
+      "free_transfers": 2,
+      "itb_after": 2.324807013565078e-15,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       124,
+       366,
+       453,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       109,
+       68,
+       598,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 18,
+      "chip": "BB",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Verbruggen",
+       "Tzolakis",
+       "Ajayi",
+       "Elvedi",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Tavernier",
+       "Barnes",
+       "Wirtz",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [],
+      "xp_lineup": 68.774,
+      "free_transfers": 3,
+      "itb_after": 2.324807013565078e-15,
+      "xi_ids": [
+       109,
+       572,
+       279,
+       598,
+       60,
+       115,
+       4,
+       124,
+       68,
+       453,
+       366,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 19,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Tavernier",
+       "Barnes",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Wirtz",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Verbruggen",
+       "Elvedi",
+       "Barry",
+       "Ajayi"
+      ],
+      "xp_lineup": 56.535,
+      "free_transfers": 4,
+      "itb_after": 2.324807013565078e-15,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       68,
+       453,
+       124,
+       480,
+       366,
+       346,
+       411
+      ],
+      "bench_ids": [
+       109,
+       598,
+       249,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     }
+    ]
+   },
+   "top5": [
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 17,
+      "bb": 18
+     },
+     "objective": 312.3834648,
+     "bound_gap_points": 0.1520309375005695,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 17,
+      "bb": 19
+     },
+     "objective": 312.367748,
+     "bound_gap_points": 0.12981858332818774,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 18,
+      "bb": 19
+     },
+     "objective": 312.3340480000002,
+     "bound_gap_points": 0.1298185833337584,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 19,
+      "bb": 18
+     },
+     "objective": 312.2170648000008,
+     "bound_gap_points": 0.1447505625001213,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 18,
+      "bb": 17
+     },
+     "objective": 312.1791958,
+     "bound_gap_points": 0.08141057142978525,
+     "stage": 2
+    }
+   ],
+   "n_solved": 22,
+   "n_refined": 6
+  },
+  "wc": {
+   "completions_total": 12,
+   "screened_top": 12,
+   "additive_best": 22.826166400011175,
+   "additive_margin_to_last_kept": 0.5964690000005817,
+   "best_lower_bound": 313.0704124000001,
+   "upper_bound_of_solved_set": 313.2058884285681,
+   "upper_bound_with_screening_allowance": 314.7058884285681,
+   "best": {
+    "schedule": {
+     "tc": 16,
+     "bb": 19,
+     "wc": 15
+    },
+    "stage": 2,
+    "objective": 313.0704124000001,
+    "dual_bound": 313.2058884285706,
+    "bound_gap_points": 0.13547602856795038,
+    "optimality": "within_gap",
+    "wall": 37,
+    "weeks": [
+     {
+      "gw": 15,
+      "chip": "WC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [
+       "Tzolakis",
+       "Hill",
+       "Gro\u00df",
+       "Trafford",
+       "Barry",
+       "Ajer",
+       "Silva"
+      ],
+      "out": [
+       "Kinsky",
+       "Verbruggen",
+       "Diop",
+       "Thomas",
+       "Van Hecke",
+       "Tavernier",
+       "Evanilson"
+      ],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Wirtz",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Barnes",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Trafford",
+       "Barry",
+       "Ajer",
+       "Silva"
+      ],
+      "xp_lineup": 55.1566,
+      "free_transfers": 1,
+      "itb_after": 0.09999999999998438,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       127,
+       366,
+       124,
+       480,
+       453,
+       346,
+       411
+      ],
+      "bench_ids": [
+       385,
+       249,
+       87,
+       566
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 16,
+      "chip": "TC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Trafford",
+       "Silva",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Barnes",
+       "Wirtz",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Tzolakis",
+       "Gomez",
+       "Barry",
+       "Ajer"
+      ],
+      "xp_lineup": 62.8995,
+      "free_transfers": 1,
+      "itb_after": 0.09999999999998438,
+      "xi_ids": [
+       385,
+       566,
+       60,
+       115,
+       4,
+       453,
+       366,
+       124,
+       480,
+       346,
+       411
+      ],
+      "bench_ids": [
+       572,
+       127,
+       249,
+       87
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 17,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Wirtz",
+       "Barnes",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Trafford",
+       "Silva",
+       "Ajer",
+       "Gomez"
+      ],
+      "xp_lineup": 54.6983,
+      "free_transfers": 2,
+      "itb_after": 0.09999999999998438,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       124,
+       366,
+       453,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       385,
+       566,
+       87,
+       127
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 18,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Barnes",
+       "Wirtz",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Trafford",
+       "Silva",
+       "Ajer",
+       "Gomez"
+      ],
+      "xp_lineup": 53.9507,
+      "free_transfers": 3,
+      "itb_after": 0.09999999999998438,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       124,
+       453,
+       366,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       385,
+       566,
+       87,
+       127
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 19,
+      "chip": "BB",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Trafford",
+       "Tzolakis",
+       "Ajer",
+       "Silva",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Barnes",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Wirtz",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [],
+      "xp_lineup": 71.41290000000001,
+      "free_transfers": 4,
+      "itb_after": 0.09999999999998438,
+      "xi_ids": [
+       385,
+       572,
+       87,
+       566,
+       60,
+       115,
+       4,
+       127,
+       453,
+       124,
+       480,
+       366,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [],
+      "captain_id": 411,
+      "vice_id": 4
+     }
+    ]
+   },
+   "top5": [
+    {
+     "schedule": {
+      "tc": 16,
+      "bb": 19,
+      "wc": 15
+     },
+     "objective": 313.0704124000001,
+     "bound_gap_points": 0.13547602856795038,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "tc": 16,
+      "bb": 18,
+      "wc": 15
+     },
+     "objective": 313.05547800002915,
+     "bound_gap_points": 0.13334797637003248,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "tc": 17,
+      "bb": 16,
+      "wc": 15
+     },
+     "objective": 312.99863940000046,
+     "bound_gap_points": 0.14761495789321089,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "tc": 16,
+      "bb": 17,
+      "wc": 15
+     },
+     "objective": 312.9754518,
+     "bound_gap_points": 0.14786085517073388,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "tc": 18,
+      "bb": 16,
+      "wc": 15
+     },
+     "objective": 312.96493940000016,
+     "bound_gap_points": 0.14761495789355195,
+     "stage": 2
+    }
+   ],
+   "n_solved": 12,
+   "n_refined": 12
+  },
+  "tc": {
+   "completions_total": 16,
+   "screened_top": 16,
+   "additive_best": 21.053045400000087,
+   "additive_margin_to_last_kept": 3.0307040000000143,
+   "best_lower_bound": 312.79056480000025,
+   "upper_bound_of_solved_set": 312.93531536250083,
+   "upper_bound_with_screening_allowance": 314.43531536250083,
+   "best": {
+    "schedule": {
+     "wc": 16,
+     "bb": 18,
+     "tc": 15
+    },
+    "stage": 2,
+    "objective": 312.79056480000025,
+    "dual_bound": 312.93531536250185,
+    "bound_gap_points": 0.14475056250057605,
+    "optimality": "within_gap",
+    "wall": 7,
+    "weeks": [
+     {
+      "gw": 15,
+      "chip": "TC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Verbruggen",
+       "Van Hecke",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Wirtz",
+       "Gibbs-White",
+       "Barnes",
+       "Evanilson",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Kinsky",
+       "Tavernier",
+       "Thomas",
+       "Diop"
+      ],
+      "xp_lineup": 60.87679999999999,
+      "free_transfers": 1,
+      "itb_after": 2.4000000000000004,
+      "xi_ids": [
+       109,
+       112,
+       115,
+       4,
+       127,
+       366,
+       480,
+       453,
+       79,
+       346,
+       411
+      ],
+      "bench_ids": [
+       496,
+       68,
+       173,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 16,
+      "chip": "WC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [
+       "Hill",
+       "Gro\u00df",
+       "Tzolakis",
+       "Barry",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "out": [
+       "Kinsky",
+       "Diop",
+       "Thomas",
+       "Van Hecke",
+       "Gomez",
+       "Evanilson"
+      ],
+      "xi": [
+       "Verbruggen",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Barnes",
+       "Tavernier",
+       "Wirtz",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Tzolakis",
+       "Barry",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "xp_lineup": 56.95140000000001,
+      "free_transfers": 2,
+      "itb_after": 0.0,
+      "xi_ids": [
+       109,
+       60,
+       115,
+       4,
+       453,
+       68,
+       366,
+       124,
+       480,
+       346,
+       411
+      ],
+      "bench_ids": [
+       572,
+       249,
+       598,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 17,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Wirtz",
+       "Barnes",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Verbruggen",
+       "Tavernier",
+       "Elvedi",
+       "Ajayi"
+      ],
+      "xp_lineup": 54.6983,
+      "free_transfers": 2,
+      "itb_after": 0.0,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       124,
+       366,
+       453,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       109,
+       68,
+       598,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 18,
+      "chip": "BB",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Verbruggen",
+       "Tzolakis",
+       "Ajayi",
+       "Elvedi",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Tavernier",
+       "Barnes",
+       "Wirtz",
+       "Gibbs-White",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [],
+      "xp_lineup": 68.774,
+      "free_transfers": 3,
+      "itb_after": 0.0,
+      "xi_ids": [
+       109,
+       572,
+       279,
+       598,
+       60,
+       115,
+       4,
+       124,
+       68,
+       453,
+       366,
+       480,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 19,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Hill",
+       "De Cuyper",
+       "Gabriel",
+       "Tavernier",
+       "Barnes",
+       "Gro\u00df",
+       "Gibbs-White",
+       "Wirtz",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Verbruggen",
+       "Elvedi",
+       "Barry",
+       "Ajayi"
+      ],
+      "xp_lineup": 56.535,
+      "free_transfers": 4,
+      "itb_after": 0.0,
+      "xi_ids": [
+       572,
+       60,
+       115,
+       4,
+       68,
+       453,
+       124,
+       480,
+       366,
+       346,
+       411
+      ],
+      "bench_ids": [
+       109,
+       598,
+       249,
+       279
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     }
+    ]
+   },
+   "top5": [
+    {
+     "schedule": {
+      "wc": 16,
+      "bb": 18,
+      "tc": 15
+     },
+     "objective": 312.79056480000025,
+     "bound_gap_points": 0.14475056250057605,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "bb": 19,
+      "tc": 15
+     },
+     "objective": 312.774848,
+     "bound_gap_points": 0.12981858333137097,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "bb": 17,
+      "tc": 15
+     },
+     "objective": 312.6199958,
+     "bound_gap_points": 0.12121075540102311,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 17,
+      "bb": 19,
+      "tc": 15
+     },
+     "objective": 311.75384680000013,
+     "bound_gap_points": 0.2755621058825568,
+     "stage": 1
+    },
+    {
+     "schedule": {
+      "wc": 17,
+      "bb": 18,
+      "tc": 15
+     },
+     "objective": 311.61106540000003,
+     "bound_gap_points": 0.2898795274728627,
+     "stage": 1
+    }
+   ],
+   "n_solved": 16,
+   "n_refined": 3
+  },
+  "bb": {
+   "completions_total": 16,
+   "screened_top": 16,
+   "additive_best": 20.7590762000072,
+   "additive_margin_to_last_kept": 2.798069999999825,
+   "best_lower_bound": 311.64842020000003,
+   "upper_bound_of_solved_set": 311.79308173913205,
+   "upper_bound_with_screening_allowance": 313.29308173913205,
+   "best": {
+    "schedule": {
+     "wc": 16,
+     "tc": 17,
+     "bb": 15
+    },
+    "stage": 2,
+    "objective": 311.64842020000003,
+    "dual_bound": 311.79308173913046,
+    "bound_gap_points": 0.14466153913201651,
+    "optimality": "within_gap",
+    "wall": 14,
+    "weeks": [
+     {
+      "gw": 15,
+      "chip": "BB",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Kinsky",
+       "Verbruggen",
+       "Diop",
+       "Thomas",
+       "Van Hecke",
+       "De Cuyper",
+       "Gabriel",
+       "Tavernier",
+       "Gomez",
+       "Wirtz",
+       "Gibbs-White",
+       "Barnes",
+       "Evanilson",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [],
+      "xp_lineup": 66.92399999999999,
+      "free_transfers": 1,
+      "itb_after": 2.4000000000000004,
+      "xi_ids": [
+       496,
+       109,
+       259,
+       173,
+       112,
+       115,
+       4,
+       68,
+       127,
+       366,
+       480,
+       453,
+       79,
+       346,
+       411
+      ],
+      "bench_ids": [],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 16,
+      "chip": "WC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [
+       "Tzolakis",
+       "Silva",
+       "Gro\u00df",
+       "B.Fernandes",
+       "Dubravka",
+       "Barry",
+       "Hume"
+      ],
+      "out": [
+       "Kinsky",
+       "Verbruggen",
+       "Thomas",
+       "Van Hecke",
+       "Tavernier",
+       "Wirtz",
+       "Evanilson"
+      ],
+      "xi": [
+       "Tzolakis",
+       "Silva",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Barnes",
+       "Gro\u00df",
+       "Gibbs-White",
+       "B.Fernandes",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Dubravka",
+       "Barry",
+       "Hume",
+       "Diop"
+      ],
+      "xp_lineup": 56.771400000000014,
+      "free_transfers": 2,
+      "itb_after": 0.1000000000000026,
+      "xi_ids": [
+       572,
+       566,
+       115,
+       4,
+       127,
+       453,
+       124,
+       480,
+       426,
+       346,
+       411
+      ],
+      "bench_ids": [
+       497,
+       249,
+       534,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     },
+     {
+      "gw": 17,
+      "chip": "TC",
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "B.Fernandes",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Silva",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Barnes",
+       "Gibbs-White",
+       "B.Fernandes",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Dubravka",
+       "Gomez",
+       "Hume",
+       "Diop"
+      ],
+      "xp_lineup": 61.750499999999995,
+      "free_transfers": 2,
+      "itb_after": 0.1000000000000026,
+      "xi_ids": [
+       572,
+       566,
+       115,
+       4,
+       124,
+       453,
+       480,
+       426,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       497,
+       127,
+       534,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 426
+     },
+     {
+      "gw": 18,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "B.Fernandes",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Silva",
+       "De Cuyper",
+       "Gabriel",
+       "Gro\u00df",
+       "Barnes",
+       "Gibbs-White",
+       "B.Fernandes",
+       "Barry",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Dubravka",
+       "Gomez",
+       "Hume",
+       "Diop"
+      ],
+      "xp_lineup": 55.133799999999994,
+      "free_transfers": 3,
+      "itb_after": 0.1000000000000026,
+      "xi_ids": [
+       572,
+       566,
+       115,
+       4,
+       124,
+       453,
+       480,
+       426,
+       249,
+       346,
+       411
+      ],
+      "bench_ids": [
+       497,
+       127,
+       534,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 426
+     },
+     {
+      "gw": 19,
+      "chip": null,
+      "hits": 0,
+      "captain": "Haaland",
+      "vice": "Gabriel",
+      "in": [],
+      "out": [],
+      "xi": [
+       "Tzolakis",
+       "Silva",
+       "De Cuyper",
+       "Gabriel",
+       "Gomez",
+       "Barnes",
+       "Gro\u00df",
+       "Gibbs-White",
+       "B.Fernandes",
+       "Calvert-Lewin",
+       "Haaland"
+      ],
+      "bench": [
+       "Dubravka",
+       "Barry",
+       "Hume",
+       "Diop"
+      ],
+      "xp_lineup": 56.4291,
+      "free_transfers": 4,
+      "itb_after": 0.1000000000000026,
+      "xi_ids": [
+       572,
+       566,
+       115,
+       4,
+       127,
+       453,
+       124,
+       480,
+       426,
+       346,
+       411
+      ],
+      "bench_ids": [
+       497,
+       249,
+       534,
+       259
+      ],
+      "captain_id": 411,
+      "vice_id": 4
+     }
+    ]
+   },
+   "top5": [
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 17,
+      "bb": 15
+     },
+     "objective": 311.64842020000003,
+     "bound_gap_points": 0.14466153913201651,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 18,
+      "bb": 15
+     },
+     "objective": 311.61472020000275,
+     "bound_gap_points": 0.11885159642628196,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 16,
+      "tc": 19,
+      "bb": 15
+     },
+     "objective": 311.4820202,
+     "bound_gap_points": 0.15026513333737057,
+     "stage": 2
+    },
+    {
+     "schedule": {
+      "wc": 17,
+      "tc": 16,
+      "bb": 15
+     },
+     "objective": 311.1654742,
+     "bound_gap_points": 0.13990667998496065,
+     "stage": 1
+    },
+    {
+     "schedule": {
+      "wc": 17,
+      "tc": 18,
+      "bb": 15
+     },
+     "objective": 311.05620619999996,
+     "bound_gap_points": 0.13477975272928688,
+     "stage": 1
+    }
+   ],
+   "n_solved": 16,
+   "n_refined": 3
+  }
+ },
+ "separation_LB_minus_UB_solved_set": {
+  "none over wc": -0.8224236285680604,
+  "none over tc": -0.5518505625008174,
+  "none over bb": 0.5903830608679641,
+  "wc over none": 0.5349166624995405,
+  "wc over tc": 0.13509703749929258,
+  "wc over bb": 1.2773306608680741,
+  "tc over none": 0.2550690624996719,
+  "tc over wc": -0.415323628567819,
+  "tc over bb": 0.9974830608682055,
+  "bb over none": -0.8870755375005501,
+  "bb over wc": -1.557468228568041,
+  "bb over tc": -1.286895162500798
+ },
+ "w_struct": null,
+ "engine": "control",
+ "frozen": true,
+ "wall_seconds": 902
+}
