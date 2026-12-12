@@ -172,15 +172,13 @@ class _caffeinate:
             self.proc.terminate()
 
 
-def _decision_hook(event: int, stamp: str | None, timeout_s: float, notify: bool = False) -> dict:
-    """``python -m elitefpl.decision auto`` in its own process group with a hard timeout (the whole group is killed): reuse every unchanged stage, re-score stale plans, or do nothing, whichever is
-    sound in the time left. It writes only to ``ledger/decision/`` and never touches the standard recommendation files."""
+def _run_module(cmd: list[str], timeout_s: float) -> dict:
+    """``python -m <cmd>`` in its own process group with a hard timeout (the whole group is killed); the last JSON object it prints is returned."""
     import os
     import signal
     import sys
 
-    cmd = [sys.executable, "-m", "elitefpl.decision", "auto", "--event", str(event), *(["--stamp", stamp] if stamp else []), *(["--notify"] if notify else [])]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=str(config.PROJECT_ROOT), start_new_session=True)  # noqa: S603
+    proc = subprocess.Popen([sys.executable, *cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=str(config.PROJECT_ROOT), start_new_session=True)  # noqa: S603
     try:
         out, _ = proc.communicate(timeout=max(60.0, timeout_s))
     except subprocess.TimeoutExpired:
@@ -190,9 +188,26 @@ def _decision_hook(event: int, stamp: str | None, timeout_s: float, notify: bool
             pass
         return {"error": "decision reassessment timed out and was killed"}
     try:
-        return json.loads(out[out.index("{"):])
+        return json.loads(out[out.rindex("\n{") + 1 :] if "\n{" in out else out[out.index("{") :])
     except (ValueError, json.JSONDecodeError):
-        return {"returncode": proc.returncode, "tail": out[-300:]}
+        return {"returncode": proc.returncode, "tail": out[-300:], "error": "no result from the reassessment"}
+
+
+def _decision_hook(event: int, stamp: str | None, timeout_s: float, notify: bool = False) -> dict:
+    """Reassess the decision: the one-click engine (cached, inside its own time budget) when at least four minutes remain, else or on failure the legacy reassessment
+    (``decision auto``: reuse or stale re-score). Writes only to the ledger's engine/ and decision/ areas, never the standard recommendation files."""
+    import time as _time
+
+    t0 = _time.monotonic()
+    if timeout_s >= 240:
+        r = _run_module(["-m", "elitefpl.engine", "run", "--budget", str(int(min(600, timeout_s - 30)))], timeout_s)
+        if r.get("status") in ("verified", "qualified"):
+            return {"event": event, "path": "engine", "run_dir": r.get("run_dir"), "action": r.get("action"), "confidence": r.get("confidence")}
+        if r.get("state") == "already_running":
+            return {"event": event, "path": "engine_already_running"}
+    left = timeout_s - (_time.monotonic() - t0)
+    cmd = ["-m", "elitefpl.decision", "auto", "--event", str(event), *(["--stamp", stamp] if stamp else []), *(["--notify"] if notify else [])]
+    return _run_module(cmd, left)
 
 
 def _default_deps() -> Deps:

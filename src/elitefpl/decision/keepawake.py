@@ -81,8 +81,13 @@ def observe() -> dict:
             complete = False
     pct, ac = power_state()
     d = ledger_dir()
+    from elitefpl.engine import publish as PUB  # Stage 10: a published one-click recommendation counts as a complete run, and a running engine holds the Mac awake
+    from elitefpl.engine.run import engine_root, read_status
+
+    if PUB.latest(engine_root(), event=event) is not None:
+        complete = True
     return {"event": event, "deadline": deadline, "source": src, "have_complete_run": complete, "on_ac": ac, "battery_pct": pct,
-            "job_running": _lock_held(d / ".decision.lock") or _lock_held(d / ".predeadline.lock")}
+            "job_running": _lock_held(d / ".decision.lock") or _lock_held(d / ".predeadline.lock") or read_status().get("state") == "running"}
 
 
 def run_daemon(poll_s: float = 60.0, log_path: Path | None = None) -> None:

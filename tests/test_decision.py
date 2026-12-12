@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -177,12 +179,12 @@ def test_tick_is_idle_outside_the_window_and_without_mains_power(monkeypatch, tm
     now = datetime.now(UTC)
     fresh = now.isoformat()
     monkeypatch.setattr(L, "read_health", lambda: {"next_event": 15, "next_deadline": (now + timedelta(hours=50)).isoformat(), "last_success_at": fresh})
-    assert "idle" in O.tick(now)  # deadline too far away
+    assert "idle" in O.tick(now, legacy=True)  # deadline too far away
     monkeypatch.setattr(L, "read_health", lambda: {"next_event": 15, "next_deadline": (now + timedelta(hours=20)).isoformat(), "last_success_at": fresh})
     monkeypatch.setattr(O, "power_state", lambda: (12, False))
-    assert "waiting for mains power" in O.tick(now)["idle"]  # the battery safeguard
+    assert "waiting for mains power" in O.tick(now, legacy=True)["idle"]  # the battery safeguard
     monkeypatch.setattr(L, "read_health", lambda: {"next_event": 15, "next_deadline": (now + timedelta(hours=1)).isoformat(), "last_success_at": fresh})
-    assert "idle" in O.tick(now)  # too close: the scheduled pre-deadline job owns the last hours
+    assert "idle" in O.tick(now, legacy=True)  # too close: the scheduled pre-deadline job owns the last hours
 
 
 # ---------------------------------------------------------------------------------------------- keep-awake decision (pure function)
@@ -265,3 +267,27 @@ def test_schedule_is_derived_from_the_deadline_with_delivery_before_the_twenty_m
         s = O.schedule()
         assert "recommendation_delivery_target" in s and "(20 minutes before the deadline)" in s["recommendation_delivery_target"]
         assert s["predeadline_heavy_phase_first_tick"].endswith(f"({(dl - timedelta(minutes=125)).strftime('%H:%M')} UTC)")
+
+
+def test_auto_after_a_stale_run_compares_against_the_last_full_run(tmp_path, monkeypatch):
+    """GW15 verification failure: a stale run became the baseline, "nothing changed" then recomputed every heavy stage."""
+    import json as J
+
+    from elitefpl.decision import orchestrator as O
+
+    root = tmp_path / "decision" / "GW15"
+    full = {"run_id": "full1", "stale_plans": False, "baseline_run": None, "shadow_record": "A", "horizon": 5, "named": []}
+    stale = {"run_id": "stale1", "stale_plans": True, "baseline_run": "full1", "shadow_record": "B", "horizon": 5, "named": []}
+    for m in (full, stale):
+        (root / "runs" / m["run_id"]).mkdir(parents=True)
+        (root / "runs" / m["run_id"] / "manifest.json").write_text(J.dumps(m))
+    (root / "LATEST").write_text("stale1")
+    assert O.full_baseline(root, stale)["run_id"] == "full1" and O.full_baseline(root, full)["run_id"] == "full1"
+    seen = {}
+    now = datetime.now(UTC)
+    monkeypatch.setattr(O, "official_deadline", lambda max_age_h=2.5: (15, now + timedelta(minutes=45), "test"))
+    monkeypatch.setattr(O, "decision_root", lambda event: root)
+    monkeypatch.setattr(O, "material_change_since", lambda event, base: seen.setdefault("base", base["run_id"]) and [{"player": "x"}])
+    monkeypatch.setattr(O, "run", lambda *a, **k: seen.update(stale_from=(k.get("stale_from") or {}).get("run_id")) or {"run_id": "new", "complete": True})
+    out = O.auto(15)
+    assert seen["base"] == "full1" and out["path"] == "stale_plans_rescored" and seen["stale_from"] == "full1"

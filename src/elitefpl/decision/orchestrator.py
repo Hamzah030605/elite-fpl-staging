@@ -299,6 +299,16 @@ def official_deadline(max_age_h: float = 2.5) -> tuple[int, datetime, str]:
 MIN_FULL_MIN = 110.0  # minutes the full solver pipeline needs on this machine (two H2 studies, two enumerations, robustness); below this a full run cannot finish
 
 
+def full_baseline(root, base: dict | None) -> dict | None:
+    """The last run whose solver stages were computed on its own information. A stale run borrows them from an older one and seals none under its own frozen hash, so treating it as the
+    baseline made "nothing changed" recompute every heavy stage (the GW15 verification failure of 2026-12-12)."""
+    seen = set()
+    while base is not None and base.get("stale_plans") and base.get("baseline_run") and base["run_id"] not in seen:
+        seen.add(base["run_id"])
+        base = json.loads((root / "runs" / base["baseline_run"] / "manifest.json").read_text())
+    return base
+
+
 def auto(event: int | None = None, *, deadline: datetime | None = None, cutoff: datetime | None = None, workers: int = 3, stamp: str | None = None) -> dict:
     """Scheduled reassessment (called by the pre-deadline job, never raises). Chooses the cheapest sound path: (1) a complete baseline exists and nothing material changed -> reuse every stage;
     (2) a baseline exists, something changed, and there is not time for the solvers -> re-score the baseline plans under the new frozen set (stale plans, flagged); (3) no baseline and enough
@@ -312,6 +322,7 @@ def auto(event: int | None = None, *, deadline: datetime | None = None, cutoff: 
         left = (cutoff - datetime.now(UTC)) / timedelta(minutes=1)
         root = decision_root(event)
         base = json.loads((root / "runs" / (root / "LATEST").read_text().strip() / "manifest.json").read_text()) if (root / "LATEST").exists() else None
+        base = full_baseline(root, base)
         if base is not None:
             changes = material_change_since(event, base)
             if not changes:
@@ -331,12 +342,16 @@ def auto(event: int | None = None, *, deadline: datetime | None = None, cutoff: 
 WINDOW_MIN_H, WINDOW_MAX_H = 3.0, 30.0  # the full pipeline starts when the deadline is between these many hours away: early enough to finish, late enough for settled information
 
 
-def tick(now: datetime | None = None, *, workers: int = 3) -> dict:
+def tick(now: datetime | None = None, *, workers: int = 3, legacy: bool = False) -> dict:
     """Idempotent scheduler entry (never raises): start the weekly full pipeline when the next deadline is 3-30 hours away, no complete run exists for the latest frozen set, and the Mac
     is on mains power (or has at least ``min_battery`` percent). A fresh standard run (``shadow run`` + ``candidates run``) is made first if the latest valid shadow record is older than
     four hours. One run at a time (file lock). Heavy stages never start later than 150 minutes before the deadline, so the scheduled pre-deadline heavy phase is never contended."""
     from elitefpl.forward.ledger import SnapshotBusy
 
+    if not legacy:  # Stage 10: the scheduled background preparation is the one-click engine; the long evidence pipeline stays available as `elitefpl decide run`
+        from elitefpl.engine.tick import tick as engine_tick
+
+        return engine_tick(now)
     try:
         now = now or datetime.now(UTC)
         try:

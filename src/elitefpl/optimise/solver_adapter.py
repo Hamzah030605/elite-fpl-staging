@@ -130,7 +130,7 @@ def _player_pool(proj: Projection, squad: SquadState, gws: list[int], options: d
         evpp_all = w["total_ev"] / w["price"]
         for _, g in w.groupby("element_type"):
             sel |= set(g.nlargest(k_top, "total_ev").index) | set(evpp_all[g.index].nlargest(k_top).index)
-        return w[w.index.isin(sel)].copy()
+        return w[w.index.isin(sel) & ~(w.index.isin(set(options.get("pool_exclude", [])) - keep))].copy()
     xmin_lb = options.get("xmin_lb", 40 * len(gws))
     top_cut = w["total_ev"].quantile(1 - options.get("keep_top_ev_percent", 5) / 100)
     mask = (w["total_min"] >= xmin_lb) | w.index.isin(keep) | (w["total_ev"] >= top_cut)
@@ -138,7 +138,8 @@ def _player_pool(proj: Projection, squad: SquadState, gws: list[int], options: d
     evpp = pool["total_ev"] / pool["price"]
     cutoff = evpp.quantile(options.get("ev_per_price_cutoff", 30) / 100)
     pool = pool[(evpp > cutoff) | pool.index.isin(keep) | (pool["total_ev"] >= top_cut)]
-    return pool
+    drop = set(options.get("pool_exclude", [])) - keep  # Stage 10: dominance pruning chosen by the caller; owned, locked and booked players are never dropped
+    return pool[~pool.index.isin(drop)]
 
 
 def build_solver_data(proj: Projection, squad: SquadState, bootstrap: dict, gws: list[int], options: dict) -> dict:

@@ -83,6 +83,11 @@ def refresh_panel():
             st.warning(w)
 
 
+from elitefpl.app import oneclick_panel  # noqa: E402  (Stage 10: independent of the standard pipeline output)
+
+oneclick_panel.render()
+st.divider()
+
 if not (LATEST / "summary.json").exists():
     st.title("Elite FPL")
     st.warning("No pipeline output yet. Run `elitefpl run` (or press the button) to fetch data and optimise.")

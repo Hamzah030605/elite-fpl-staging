@@ -11,7 +11,6 @@ import pickle
 import time
 import warnings
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -123,6 +122,25 @@ def decide(args) -> dict:
             "realised_rebuild": reb_real, "realised_limited": lim_real, "transfers_rebuild": reb["transfers"], "seconds": time.time() - t0}
 
 
+def fresh_state(args) -> tuple:
+    """EXPLORATORY (not pre-registered): a squad optimised from scratch last week, then advanced one week - small rebuild margins, the situation the threshold is about."""
+    season, k = args
+    warnings.filterwarnings("ignore")
+    fc = fc_frame()
+    fcs = fc[fc.season == season]
+    sd = SeasonData(season)
+    squad = initial_squad(season, fcs, "ensemble", k - 1, horizon=5, secs=60)
+    snap = sd.snapshot(k - 1)
+    el = snap.players.set_index("id")
+    purchase = {p: int(el.at[p, "now_cost"]) for p in squad}
+    st = SquadState(entry_id=0, team_name="sim", manager_name="", next_event=k - 1, based_on_event=k - 2,
+                    picks=[Pick(element=p, element_type=int(el.at[p, "element_type"]), purchase_price=purchase[p], selling_price=purchase[p], now_cost=purchase[p], position=0, multiplier=1,
+                                is_captain=False, is_vice_captain=False) for p in squad], bank=1000 - sum(purchase.values()), bank_replayed=1000 - sum(purchase.values()), squad_value_sell=0,
+                    free_transfers=1, free_transfers_derived=True, overall_points=0, overall_rank=None, event_points=0, event_rank=None, chips=[], history=[])
+    snap2, el2, proj, plan = _step(sd, fcs, st, dict(purchase), k - 1, 3)
+    return season, k, _advance(sd, st, purchase, plan, snap2, el2, k - 1)
+
+
 def curse_ratio(fc: pd.DataFrame, seasons: list[str]) -> float:
     g = fc[fc.season.isin(seasons)].dropna(subset=["actual"]).groupby(["season", "k", "element_type", "player_id"]).agg(n=("lead", "size"), f=("ensemble", "sum"), a=("actual", "sum"), price=("price", "first")).reset_index()
     x0 = fc[fc.lead == 0][["season", "k", "player_id", "c_xmins"]]
@@ -174,7 +192,33 @@ def analyse(rows: list[dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--fresh", action="store_true", help="exploratory variant with fresh squads (small margins); no promotion decision")
     a = ap.parse_args()
+    global OUT
+    if a.fresh:
+        OUT = OUT / "exploratory_fresh"
+        OUT.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
+        with ProcessPoolExecutor(max_workers=a.workers) as ex:
+            jobs = list(ex.map(fresh_state, [(s_, k) for s_ in SEASONS for k in range(6, 34)]))
+        print("fresh states built", round(time.time() - t0), "s", flush=True)
+        rows = []
+        with ProcessPoolExecutor(max_workers=a.workers) as ex:
+            for i, f in enumerate(as_completed([ex.submit(decide, j) for j in jobs]), 1):
+                try:
+                    rows.append(f.result())
+                except Exception as err:  # noqa: BLE001
+                    print("decision failed:", type(err).__name__, str(err)[:200], flush=True)
+                if i % 8 == 0:
+                    json.dump(rows, open(OUT / "rebuild_rows.partial.json", "w"))
+                    print(f"{i}/{len(jobs)} decisions, {round(time.time() - t0)} s", flush=True)
+        json.dump(rows, open(OUT / "rebuild_rows.partial.json", "w"))
+        res = analyse(rows)
+        res["exploratory"] = True
+        res["promote_v2"] = False
+        (OUT / "rebuild_backtest.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps(res, indent=1), flush=True)
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=2) as ex:

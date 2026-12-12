@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 LIVE_MARKERS = (".LIVE_LEDGER", ".LIVE_STATE")
-LIVE_NAMES = ("elite-fpl-ledger", "elite-fpl-shadow-work")
+LIVE_NAMES = ("elite-fpl-ledger", "elite-fpl-shadow-work", "elite-fpl-engine")
 _REPO_DATA = Path(__file__).resolve().parents[2] / "data"
 
 
