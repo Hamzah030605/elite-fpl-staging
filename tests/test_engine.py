@@ -309,3 +309,12 @@ def test_a_hit_that_buys_nothing_is_removed():
     weeks = [{"chip": None, "in": [], "free_transfers": 1, "hits": 1}, {"chip": "WC", "in": [1, 2, 3], "free_transfers": 1, "hits": 0}, {"chip": None, "in": [1, 2], "free_transfers": 1, "hits": 1}]
     r = drop_wasted_hits({"objective": 306.0, "bound_gap_points": 4.1, "weeks": weeks})
     assert r["objective"] == 310.0 and r["wasted_hits_removed"] == 1 and [w["hits"] for w in r["weeks"]] == [0, 0, 1] and abs(r["bound_gap_points"] - 0.1) < 1e-9
+
+
+def test_a_nearly_empty_battery_on_mains_uses_fewer_workers(tmp_path, monkeypatch):
+    monkeypatch.setenv("ELITEFPL_LEDGER_DIR", str(tmp_path / "ledger"))
+    monkeypatch.setenv("ELITEFPL_ENGINE_HOME", str(tmp_path / "engine"))
+    monkeypatch.setattr(R, "power_state", lambda: (5, True))
+    with pytest.raises(Exception):  # noqa: B017 - the archived data directory is empty; only the power handling is under test
+        R.execute(replay=tmp_path / "nothing")
+    assert any("charger" in w for w in R.read_status()["warnings"])

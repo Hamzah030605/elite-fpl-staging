@@ -29,6 +29,7 @@ from elitefpl.engine import review as REV
 from elitefpl.engine.solver import Solver, code_sha
 from elitefpl.safety import check_state_dir, under_test
 
+LOW_ON_MAINS_PCT = 20  # below this a 30 W charger cannot be relied on to feed six solvers and keep the Mac up
 AFTER_SOLVES_S = 75  # held back for candidate evaluation, investigations and headlines (measured 19 s on three workers, plus at most 20 s of news)
 CURSE_RATIO_DEFAULT = 0.83  # forecast-advantage realisation of top-ranked selections, archive 2023-26 (95% CI 0.54-1.12), computed 2026-12-12
 STAGES = [("collect", 0.03), ("forecast", 0.04), ("screen", 0.40), ("confirm", 0.25), ("candidates", 0.13), ("evaluate", 0.10), ("review", 0.02), ("publish", 0.03)]
@@ -268,6 +269,9 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             raise RuntimeError(f"battery {pct}% and unplugged: not starting a heavy run (plug in). The last published recommendation is unchanged.")
         workers = max(2, min(workers, 3))
         pr.warn(f"Running on battery ({pct}%): {workers} workers to protect the charge.")
+    elif pct is not None and pct < LOW_ON_MAINS_PCT:
+        workers = max(2, min(workers, 3))
+        pr.warn(f"Battery {pct}% and charging: {workers} workers so the charger can keep up.")
 
     # ---- collect
     pr.stage("collect", "fetching live data" if not replay else "replaying archived data")

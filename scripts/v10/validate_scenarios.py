@@ -39,6 +39,24 @@ print("BENCH " + json.dumps(out))
 """
 
 
+def battery() -> tuple[int, bool]:
+    from elitefpl.decision.common import power_state
+
+    pct, ac = power_state()
+    return (100 if pct is None else pct), ac
+
+
+def wait_for_power(start_at: int = 30, floor: int = 15) -> None:
+    """Never start a heavy run unplugged or nearly empty: wait for mains, and once below ``floor`` wait until ``start_at``."""
+    pct, ac = battery()
+    if ac and pct >= floor:
+        return
+    print(f"waiting for power (battery {pct}%, mains {ac}) until {start_at}% on mains", flush=True)
+    while not (ac and pct >= start_at):
+        time.sleep(60)
+        pct, ac = battery()
+
+
 def data(frozen: Path, name: str):
     return json.loads((frozen / f"{name}.json").read_text())["data"]
 
@@ -158,12 +176,15 @@ def blank_double(frozen: Path, event: int, n: int = 4) -> dict:
 def run(a, name: str, source: str, frozen: Path, now: str, home: Path, overrides: dict | None, allowed: set[str] | None, phase: str, results: list, out: Path) -> dict:
     env = {**os.environ, "ELITEFPL_LEDGER_DIR": str(home / "ledger"), "ELITEFPL_ENGINE_HOME": str(home / "engine"), "PYTHONWARNINGS": "ignore"}
     arg = {"workers": a.workers, "budget": a.budget, "replay": str(frozen), "now": now, "overrides": overrides}
+    wait_for_power()
+    before = battery()
     t0 = time.time()
     p = subprocess.run([sys.executable, "-c", RUNNER, json.dumps(arg)], env=env, capture_output=True, text=True, timeout=a.budget + 600)  # noqa: S603
     wall = round(time.time() - t0, 1)
     line = next((x for x in reversed(p.stdout.splitlines()) if x.startswith("BENCH ")), None)
     res = json.loads(line[6:]) if line else {"state": "crashed", "tail": p.stdout[-500:] + p.stderr[-800:]}
-    row = {"source": source, "scenario": name, "phase": phase, "wall_s": wall, "within_budget": wall <= a.budget, "state": res["state"], "message": res.get("message"), "tail": res.get("tail")}
+    row = {"source": source, "scenario": name, "phase": phase, "wall_s": wall, "within_budget": wall <= a.budget, "state": res["state"], "message": res.get("message"), "tail": res.get("tail"),
+           "battery_before": before[0], "battery_after": battery()[0], "on_mains": battery()[1]}
     if res["state"] == "done":
         d = Path(res["run_dir"])
         row.update(run_dir=str(d), recommendation=check_recommendation(d, allowed), rules=check_plans(d, allowed))
