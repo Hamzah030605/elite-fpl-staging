@@ -109,23 +109,21 @@ def upper(r: dict) -> float:
 
 
 def merge_best(results: list[dict]) -> dict:
-    """Per id: the best feasible plan and the tightest bound, full-pool results overriding screened ones (screen bounds hold only for the pruned pool)."""
+    """Per id: the best plan found by any solve, with the bound proven on the full pool. A plan from the screen is a legal plan of the full problem (its players are a subset), so a full-pool solve
+    that was cut short must not replace a better one; a bound proven on the screen's pool, on the other hand, says nothing about the full problem."""
     out: dict = {}
     for r in results:
         if "objective" not in r:
             continue
-        rid = r["id"]
+        rid, full = r["id"], r.get("tier") == "full"
         cur = out.get(rid)
-        full = r.get("tier") == "full"
-        if cur is None or (full and cur["tier"] != "full"):
+        if cur is None:
             out[rid] = {**r, "LB": r["objective"], "UB": upper(r)}
             continue
-        if (cur["tier"] == "full") and not full:
-            continue
-        if r["objective"] > cur["LB"]:
-            out[rid] = {**r, "LB": r["objective"], "UB": min(cur["UB"], upper(r))}
-        else:
-            cur["UB"] = min(cur["UB"], upper(r))
+        cur_full = cur["tier"] == "full"
+        ub = upper(r) if full and not cur_full else cur["UB"] if cur_full and not full else min(cur["UB"], upper(r))
+        lb = max(cur["LB"], r["objective"])
+        out[rid] = {**(r if r["objective"] > cur["LB"] else cur), "tier": "full" if full or cur_full else cur["tier"], "LB": lb, "UB": max(ub, lb)}
     return out
 
 

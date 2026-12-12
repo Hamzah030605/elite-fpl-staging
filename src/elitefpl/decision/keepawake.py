@@ -81,7 +81,8 @@ def observe() -> dict:
             complete = False
     pct, ac = power_state()
     d = ledger_dir()
-    from elitefpl.engine import publish as PUB  # Stage 10: a published one-click recommendation counts as a complete run, and a running engine holds the Mac awake
+    # Stage 10: a published one-click recommendation counts as a complete run, and a running engine holds the Mac awake
+    from elitefpl.engine import publish as PUB
     from elitefpl.engine.run import engine_root, read_status
 
     if PUB.latest(engine_root(), event=event) is not None:

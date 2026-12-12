@@ -73,22 +73,42 @@ class SolveCache:
 _W: dict = {}
 
 
-def die_with_parent(poll_s: float = 2.0) -> None:
-    """Exit this worker if the run that started it is gone (killed or crashed), so no orphaned solver keeps memory or CPU."""
-    parent = os.getppid()
+def drop_wasted_hits(rec: dict, hit_cost: int = 4) -> dict:
+    """The model only requires hits >= transfers beyond the free ones, so a solve stopped early can report a deduction for nothing (seen on a solve cut to 7 s). Removing it leaves the same legal
+    plan and is strictly better; the free-transfer count does not depend on it."""
+    wasted = 0
+    for w in rec.get("weeks", []):
+        need = 0 if str(w.get("chip") or "").upper() in ("WC", "FH") else max(0, len(w["in"]) - w["free_transfers"])
+        if w["hits"] > need:
+            wasted += w["hits"] - need
+            w["hits"] = need
+    if wasted:
+        rec["objective"] += hit_cost * wasted
+        if rec.get("bound_gap_points") is not None:
+            rec["bound_gap_points"] = max(0.0, rec["bound_gap_points"] - hit_cost * wasted)
+        rec["wasted_hits_removed"] = wasted
+    return rec
+
+
+def die_with_parent(parent: int, poll_s: float = 2.0) -> None:
+    """Exit this worker if the run that started it is gone (killed or crashed), so no orphaned solver keeps memory or CPU. ``parent`` is passed in by the run itself: a worker that asked the
+    system after its imports would miss a run killed while it was still starting."""
 
     def watch() -> None:
-        while os.getppid() == parent:
+        while True:
+            try:
+                os.kill(parent, 0)
+            except OSError:
+                os._exit(1)
             time.sleep(poll_s)
-        os._exit(1)
 
     threading.Thread(target=watch, daemon=True).start()
 
 
-def _init(bundle_path: str, engines_dir: str, cache_dir: str | None) -> None:
+def _init(parent: int, bundle_path: str, engines_dir: str, cache_dir: str | None) -> None:
     from elitefpl.decision import solve as S
 
-    die_with_parent()
+    die_with_parent(parent)
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     S.init(bundle_path, engines_dir)
     _W.update(cache=SolveCache(Path(cache_dir) if cache_dir else None), code=code_sha(), drop={})
@@ -170,10 +190,11 @@ def _solve(job: dict) -> dict:
         key = _data_key(proj, state, boot, gws, ov)
         hit = _W["cache"].get(key, ov["gap"])
         if hit is not None:
-            return {**hit, **meta, "cached": True, "key": key, "seconds": round(time.time() - t0, 2)}
+            return {**drop_wasted_hits(hit), **meta, "cached": True, "key": key, "seconds": round(time.time() - t0, 2)}
         r = run_solver(proj, state, boot, horizon=len(gws), label=job["id"], overrides=ov)
         names = {e["id"]: e["web_name"] for e in boot["elements"]}
         rec = S.serialise(r, names)
+        drop_wasted_hits(rec)
         rec.update(mip_gap=r.diagnostics.get("mip_gap"), status=r.diagnostics.get("status"), pool=len(boot["elements"]) - len(ov.get("pool_exclude", [])), solve_seconds=round(float(r.solve_seconds), 2))
         _W["cache"].put(key, rec)
         return {**rec, **meta, "cached": False, "key": key, "seconds": round(time.time() - t0, 2)}
@@ -186,7 +207,7 @@ class Solver:
     """A pool of solver workers kept alive for the whole run (workers hold the bundle, so it is loaded once)."""
 
     def __init__(self, bundle: Path, engines_dir: Path, cache_dir: Path | None, workers: int):
-        self.args = (str(bundle), str(engines_dir), str(cache_dir) if cache_dir else None)
+        self.args = (os.getpid(), str(bundle), str(engines_dir), str(cache_dir) if cache_dir else None)
         self.workers = max(1, int(workers))
         self._ex: ProcessPoolExecutor | None = None
         self.stats = {"jobs": 0, "cache_hits": 0, "errors": 0, "solve_seconds": 0.0, "skipped_deadline": 0, "killed": 0}

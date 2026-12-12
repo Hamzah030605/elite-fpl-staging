@@ -20,12 +20,16 @@ from elitefpl.decision.common import power_state
 from elitefpl.engine import ENGINE_VERSION
 from elitefpl.engine import collect as COL
 from elitefpl.engine import evaluate as EV
+from elitefpl.engine import investigate as INV
+from elitefpl.engine import news as NEWS
 from elitefpl.engine import plan as P
+from elitefpl.engine import prospective as PR
 from elitefpl.engine import publish as PUB
 from elitefpl.engine import review as REV
 from elitefpl.engine.solver import Solver, code_sha
 from elitefpl.safety import check_state_dir, under_test
 
+AFTER_SOLVES_S = 75  # held back for candidate evaluation, investigations and headlines (measured 19 s on three workers, plus at most 20 s of news)
 CURSE_RATIO_DEFAULT = 0.83  # forecast-advantage realisation of top-ranked selections, archive 2023-26 (95% CI 0.54-1.12), computed 2026-12-12
 STAGES = [("collect", 0.03), ("forecast", 0.04), ("screen", 0.40), ("confirm", 0.25), ("candidates", 0.13), ("evaluate", 0.10), ("review", 0.02), ("publish", 0.03)]
 CHIP_LABEL = {None: "No chip", "tc": "Triple Captain", "bb": "Bench Boost", "wc": "Wildcard", "fh": "Free Hit"}
@@ -54,6 +58,11 @@ def engine_root() -> Path:
     d = ledger_root() / "engine"
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def record_root() -> Path:
+    """Prospective records (publications, the owner's choices, what was played, scores)."""
+    return engine_root() / "prospective"
 
 
 def engine_home() -> Path:
@@ -220,6 +229,8 @@ def _schedule_of(job_forced: dict) -> str:
 def execute(settings: P.Settings | None = None, *, replay: Path | None = None, now: datetime | None = None, mode: str = "full", cache: bool = True, overrides_boot: dict | None = None) -> dict:
     """Run the whole analysis. ``replay`` uses an archived frozen cache; ``overrides_boot`` mutates the frozen bootstrap (scenario benchmarks: price changes, injuries)."""
     st = settings or P.Settings()
+    if replay and ledger_root().resolve() == (Path.home() / "elite-fpl-ledger").resolve():
+        raise RuntimeError("a replay of archived data must not publish into the live ledger: set ELITEFPL_LEDGER_DIR to a scratch directory")
     t0 = time.monotonic()
     now = now or datetime.now(UTC)
     run_id = now.strftime("%Y%m%dT%H%M%SZ") + f"-{os.getpid()}"
@@ -270,6 +281,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
         pr.warn(w)
     event, deadline = freeze["event"], datetime.fromisoformat(freeze["deadline"])
     pr.set(event=event, deadline=freeze["deadline"], data_fetched_at=freeze["captured_at"])
+    previous = PUB.latest(engine_root(), event=event)
     run_dir = engine_root() / f"GW{event}" / run_id
     run_dir.mkdir(parents=True)
     lap("collect")
@@ -313,7 +325,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
 
     sched_total = len(sched)
     cache_dir = (engine_home() / "cache" / "solves") if cache else None
-    solve_deadline = t0 + st.budget_s - 130 - st.reserve_report_s
+    solve_deadline = t0 + st.budget_s - AFTER_SOLVES_S - st.reserve_report_s
     solver = Solver(bundle_path, fdir, cache_dir, workers)
     results: list[dict] = []
     try:
@@ -381,7 +393,8 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             cj(f"control|moves{k}:none", "control", none_s, num_transfers=k, weekly_hit_limit=max(1, k - 1))
         for a in ("tc", "bb"):
             if a in best_of:
-                cj(f"control|moves1:{a}", "control", best_of[a], num_transfers=1)
+                for k in (0, 1):
+                    cj(f"control|moves{k}:{a}", "control", best_of[a], num_transfers=k)
                 for eng in ("avg", "cons3"):
                     for k in (0, 1):
                         cj(f"{eng}|moves{k}:{a}", eng, best_of[a], num_transfers=k)
@@ -475,16 +488,29 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     ctx = {"action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
            "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "warnings": list(pr.base["warnings"])}
     rv = REV.review(ctx)
-    v2 = _policy_v2(cands, pick, alt, action)
+    v2, v2_pick = _policy_v2(cands, pick, action)
+    challenger = _challenger(v2, v2_pick, pick, sheet, es, gws, el, state, boot)
+    extras = _investigations(boot, state, proj, es, gws, cands, merged, fam_c, sched_info, pick, sheet, tc_timing, rows_in, fx, tmp_run / "data", previous)
+    if not replay:
+        try:
+            teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+            extras["news"] = NEWS.watch([{"name": el[i]["web_name"], "club": teams[el[i]["team"]]} for i in sorted(set(pick["ids"]) | set(pick["out_ids"]))], boot)
+        except Exception as err:  # noqa: BLE001 - optional information
+            extras["news"] = {"headlines": [], "feeds_read": 0, "feeds_failed": [f"{type(err).__name__}: {err}"]}
     lap("review")
 
     # ---- publish
     pr.stage("publish", "writing the recommendation")
     rec = _record(st, pr, run_id, run_dir, freeze, gws, es, boot, state, proj, cands, pick, ties, alt, sheet, legal, rv, v2, fam_c, fam_d, action, tied_c, margins, d4_text,
                   tc_timing, merged, results, solver.stats, sched_total, sched_info, reserve, rows_out, rows_in, live_notes, odds_info, mode, deadline)
+    rec.update(extras, challenger=challenger)
     rec["timings"] = {**timings, "total_s": round(time.monotonic() - t0, 1)}
     _archive(run_dir, frozen, fdir, results, bundle_path)
-    PUB.publish(run_dir, engine_root(), rec)
+    if PUB.publish(run_dir, engine_root(), rec) and not replay:
+        try:
+            PR.record_publication(record_root(), rec, run_dir)
+        except OSError as err:  # the recommendation is already published: say so rather than report the whole run as failed
+            pr.warn(f"Published, but the prospective record could not be written: {err}. Run again.")
     lap("publish")
     shutil.rmtree(tmp_run, ignore_errors=True)
     return rec
@@ -492,7 +518,13 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
 
 # ------------------------------------------------------------------------------------------------ helpers of the run
 def _apply_overrides(frozen: Path, overrides: dict) -> None:
-    """Scenario testing: {"elements": {player_id: {field: value}}, "events": {...}} applied to the frozen bootstrap."""
+    """Scenario testing: {"elements": {player_id: {field: value}}, "events": {...}} applied to the frozen bootstrap, {"fixtures": {fixture_id: {...}}} to the frozen fixtures (blank/double weeks)."""
+    if overrides.get("fixtures"):
+        f = frozen / "fixtures.json"
+        j = json.loads(f.read_text())
+        for row in j["data"]:
+            row.update(overrides["fixtures"].get(str(row["id"]), {}))
+        f.write_text(json.dumps(j))
     p = frozen / "bootstrap-static.json"
     j = json.loads(p.read_text())
     for e in j["data"]["elements"]:
@@ -623,23 +655,78 @@ def _bb_context(es, pick, gws, detail, merged, _g) -> dict:
     return {"now": rows[0][0], "bench_p_start": rows[0][1], "best_later": max((r[0] for r in rows[1:]), default=0.0)}
 
 
-def _policy_v2(cands, pick, alt, action) -> dict:
-    """Shadow curse-adjusted policy (docs/v10/PREREG_POLICY_BACKTEST.md): recorded for prospective evaluation, decides only if promoted."""
-    base = next((c for c in cands if c["family"] == "none" and not c["in_ids"] and "control" in c["gens"]), None) or next((c for c in cands if c["family"] == "none" and "control" in c["gens"]), None)
-    if base is None:
-        return {}
+def _policy_v2(cands, pick, action) -> tuple[dict, dict | None]:
+    """Shadow curse-adjusted policy (docs/v10/PREREG_POLICY_BACKTEST.md): recorded for prospective evaluation, decides only if promoted.
+    As pre-registered it is never more willing to rebuild than the incumbent: unless the incumbent plays a Wildcard or Free Hit, v2 has nothing to say and agrees."""
     r = CURSE_RATIO_DEFAULT
-    rows = []
+    adj = lambda c: c["pure_net_points"] - (1 - r) * c["new_player_gain"]  # noqa: E731
+    if action not in ("wc", "fh"):
+        return {"agrees_with_incumbent": True, "applies": False, "summary": "The curse-adjusted policy only questions Wildcard and Free Hit rebuilds; this week it has no separate view."}, None
+    others = [c for c in cands if c["family"] not in ("wc", "fh") and "control" in c["gens"] and c["eligible"]]
+    if not others:
+        return {}, None
+    best = max(others, key=adj)
+    lead, other = adj(pick), adj(best)
+    agrees = lead > other
+    return {"agrees_with_incumbent": bool(agrees), "applies": True, "choice": pick["family"] if agrees else best["family"], "choice_label": pick["label"] if agrees else best["label"],
+            "adjusted_points": round(max(lead, other), 2), "incumbent_adjusted_points": round(lead, 2), "best_without_rebuild": round(other, 2), "realisation_ratio": r,
+            "summary": f"Curse-adjusted pure points: the rebuild scores {lead:.2f}, the best plan without one {other:.2f}. "
+                       + ("The rebuild still pays: the two agree." if agrees else "The rebuild's edge does not survive the adjustment: the challenger keeps the squad.")}, None if agrees else best
+
+
+def _moves(out_ids, in_ids, el, es, gw, state) -> list[dict]:
+    v = es.vec("control", gw)
+    order = lambda ids: sorted(ids, key=lambda i: (el[i]["element_type"], -float(v.get(i, 0))))  # noqa: E731
+    sell = {p.element: p.selling_price for p in state.picks}
+    return [{"out": el[o]["web_name"], "in": el[i]["web_name"], "out_price": sell[o] / 10, "in_price": el[i]["now_cost"] / 10, "out_id": o, "in_id": i} for o, i in zip(order(out_ids), order(in_ids), strict=False)]
+
+
+def _person(i, el, teams, mu) -> dict:
+    return {"id": int(i), "name": el[i]["web_name"], "pos": EV.POS[el[i]["element_type"]], "club": teams[el[i]["team"]], "xp": round(float(mu.get(i, 0)), 2), "price": el[i]["now_cost"] / 10,
+            "status": el[i]["status"], "news": el[i].get("news") or ""}
+
+
+def _action_label(chip, n_moves: int, hits: int) -> str:
+    moves = f"{n_moves} transfer{'s' if n_moves != 1 else ''}" if n_moves else "roll the transfer"
+    return f"{CHIP_LABEL[chip]}, {moves}" + (f" (-{4 * hits})" if hits else "")
+
+
+def _challenger(v2, v2_pick, pick, sheet, es, gws, el, state, boot) -> dict:
+    """The uncertainty-aware view beside the mechanical recommendation, always with a complete team (identical to the recommendation when it has no different view)."""
+    teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+    mu = es.vec("control", gws[0])
+    c = v2_pick or pick
+    s = EV.team_sheet(c["ids"], es, gws[0], c["chip_play"]) if v2_pick else sheet
+    moves = _moves(c["out_ids"], c["in_ids"], el, es, gws[0], state)
+    legal = EV.legality(c["ids"], c["out_ids"], c["in_ids"], boot, state, c["chip"], c["hits"], state.free_transfers)
+    return {"agrees": v2_pick is None, "source": "curse-adjusted policy v2 (shadow: recorded, never decides)", "summary": v2.get("summary", ""), "chip": c["chip"], "hits": c["hits"], "transfers": moves,
+            "label": _action_label(c["chip"], len(moves), c["hits"]), "bank_after": legal["bank_after"], "legal": legal["ok"],
+            "team": {"xi": [_person(i, el, teams, mu) for i in s["xi"]], "bench": [_person(i, el, teams, mu) for i in s["bench"]], "captain": s["captain"], "vice": s["vice"], "formation": s["formation"]},
+            "expected_gw_points": s["expected_points_no_autosub"], "cumulative": EV.horizons(c["weeks"], es, "control", gws[0], gws[-1])}
+
+
+def _investigations(boot, state, proj, es, gws, cands, merged, fam_c, sched_info, pick, sheet, tc_timing, rows_in, fixtures, work_data, previous) -> dict:
+    """The questions the manual GW14/GW15 reviews asked, answered from this run's own solves (engine/investigate.py)."""
+    el = {e["id"]: e for e in boot["elements"]}
+    sell = {p.element: p.selling_price for p in state.picks}
+    base = merged[fam_c["none"]["best"]["id"]]["weeks"]
+    ids = set(pick["ids"])
     for c in cands:
-        if "control" not in c["gens"] and not c["eligible"]:
-            continue
-        adj = c["pure_net_points"] - (1 - r) * c["new_player_gain"]
-        rows.append((adj, c))
-    best_adj, best = max(rows, key=lambda t: t[0])
-    lead = next(a for a, c in rows if c is pick)
-    agrees = best is pick or lead >= best_adj - 0.3
-    return {"agrees_with_incumbent": bool(agrees), "choice": best["family"], "choice_label": best["label"], "adjusted_points": round(best_adj, 2), "incumbent_adjusted_points": round(lead, 2),
-            "summary": f"Curse-adjusted pure points: best is {best['family']} ({best['label']}) with {best_adj:.2f}; the published recommendation scores {lead:.2f}. " + ("The two agree." if agrees else "They disagree: recorded for prospective evaluation.")}
+        ids |= set(c["weeks"][0]["xi_ids"]) | set(c["weeks"][0]["bench_ids"])
+    v = es.vec("control", gws[0])
+    ids |= set(sorted(el, key=lambda i: -float(v.get(i, 0)))[:3])
+    scoring = boot["game_config"]["scoring"]
+    sims = INV.simulate(proj, list(ids), gws[0], scoring)
+    by_week = {gws[0]: sims}
+    for w in base:
+        if w["gw"] != gws[0]:
+            vv = es.vec("control", w["gw"])
+            by_week[w["gw"]] = INV.simulate(proj, sorted(w["xi_ids"] + w["bench_ids"], key=lambda i: -float(vv.get(i, 0)))[:2], w["gw"], scoring)
+    options = INV.options_table(cands, pick, es, gws, el, sell, sims, gws[-1])
+    captains = INV.captain_table(pick["ids"], es, gws[0], boot, fixtures, sims, INV.market_goals(work_data, boot, fixtures, gws[0]))
+    return {"options": options, "recovery": INV.recovery(options), "chip_weeks": INV.chip_weeks(merged, sched_info, gws), "week_table": INV.captain_weeks(base, es, proj, boot, fixtures, by_week),
+            "captains": captains, "thresholds": INV.thresholds(sheet, pick["chip"], captains, tc_timing, options, rows_in, boot),
+            "since_last": INV.since_last(previous, boot, state, pick, sheet, es, gws[0]), "news": None}
 
 
 def _live_recheck(boot, pick, squad_now, event) -> list[str]:
@@ -678,21 +765,16 @@ def _record(st, pr, run_id, run_dir, freeze, gws, es, boot, state, proj, cands, 
     el = {e["id"]: e for e in boot["elements"]}
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
     mu = es.vec("control", gws[0])
-    person = lambda i: {"id": int(i), "name": el[i]["web_name"], "pos": EV.POS[el[i]["element_type"]], "club": teams[el[i]["team"]], "xp": round(float(mu.get(i, 0)), 2), "price": el[i]["now_cost"] / 10}  # noqa: E731
+    person = lambda i: _person(i, el, teams, mu)  # noqa: E731
     pos_sorted = lambda ids: sorted(ids, key=lambda i: (el[i]["element_type"], -float(mu.get(i, 0))))  # noqa: E731
-    sell = {p.element: p.selling_price for p in state.picks}
-    moves = []
-    outs = pos_sorted(pick["out_ids"])
-    ins = pos_sorted(pick["in_ids"])
-    for o, i in zip(outs, ins, strict=False):
-        moves.append({"out": el[o]["web_name"], "in": el[i]["web_name"], "out_price": sell[o] / 10, "in_price": el[i]["now_cost"] / 10, "out_id": o, "in_id": i})
+    moves = _moves(pick["out_ids"], pick["in_ids"], el, es, gws[0], state)
     ft_next = pick["weeks"][1]["free_transfers"] if len(pick["weeks"]) > 1 else None
     u = {"objective": pick["weeks"] and pick["objective"], "pure_net_points": pick["pure_net_points"], "heuristic_utility": pick["objective"] - pick["pure_net_points"]}
     cum = EV.horizons(pick["weeks"], es, "control", gws[0], gws[-1])
     alt_rec = None
     if alt is not None:
         alt_rec = {"label": _label(alt), "chip": alt["chip"], "margin": round(alt["objective"] - pick["objective"], 3), "transfers": [f"{el[o]['web_name']} -> {el[i]['web_name']}" for o, i in zip(pos_sorted(alt["out_ids"]), pos_sorted(alt["in_ids"]), strict=False)],
-                   "cumulative": EV.horizons(alt["weeks"], es, "control", gws[0], gws[-1]), "team": {"xi": [person(i) for i in alt["weeks"][0]["xi_ids"]], "bench": [person(i) for i in alt["weeks"][0]["bench_ids"]], "captain": alt["weeks"][0]["captain"], "vice": alt["weeks"][0]["vice"]}}
+                   "cumulative": EV.horizons(alt["weeks"], es, "control", gws[0], gws[-1]), "team": {"xi": [person(i) for i in EV.split_xi(alt["weeks"][0], es)[0]], "bench": [person(i) for i in EV.split_xi(alt["weeks"][0], es)[1]], "captain": alt["weeks"][0]["captain"], "vice": alt["weeks"][0]["vice"]}}
     sched_text = "; ".join(f"{CHIP_LABEL[(w['chip'] or '').lower() or None] if (w['chip'] or '').lower() in CHIP_LABEL else w['chip']} GW{w['gw']}" + (f" ({el[w['captain']]['web_name']})" if (w['chip'] or '').upper() == 'TC' else "") for w in pick["weeks"] if w["chip"]) or "no chip in the optimisation window"
     chip_word = CHIP_LABEL[pick["chip"]]
     reasons = [f"{'Chip rule: ' + CHIP_LABEL[action if action != 'none' else None] + ' clears the no-chip bound' if action != 'none' else 'Chip rule: no chip beats the no-chip plans beyond the solver bounds'}"
@@ -729,7 +811,7 @@ def _record(st, pr, run_id, run_dir, freeze, gws, es, boot, state, proj, cands, 
     return {"run_id": run_id, "run_dir": str(run_dir), "engine_version": ENGINE_VERSION, "mode": mode, "generated_at": PUB.now_iso(), "data_fetched_at": freeze["captured_at"], "event": freeze["event"],
             "deadline": freeze["deadline"], "status": status, "warnings": warnings,
             "squad_now": [person(i) for i in state.element_ids], "bank_now": state.bank / 10, "free_transfers_now": state.free_transfers,
-            "chips_available": sorted(sched_info), "action": {"chip": pick["chip"], "family": action, "transfers": moves, "hits": pick["hits"], "points_deduction": 4 * pick["hits"]},
+            "chips_available": sorted(sched_info), "mechanical_label": _action_label(pick["chip"], len(moves), pick["hits"]), "action": {"chip": pick["chip"], "family": action, "transfers": moves, "hits": pick["hits"], "points_deduction": 4 * pick["hits"]},
             "team": {"xi": [person(i) for i in sheet["xi"]], "bench": [person(i) for i in sheet["bench"]], "captain": sheet["captain"], "vice": sheet["vice"], "formation": sheet["formation"]},
             "bank_after": legal["bank_after"], "free_transfers_next": ft_next, "expected_gw_points": sheet["expected_points_no_autosub"], "expected_gw_autosub": sheet["autosub_value"],
             "cumulative": cum, "utility_split": u, "chip_plan": sched_text + (f". Reservation values charged for chips that outlast the window: {reserve}" if reserve else ""),

@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import collections
 import json
+import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
-from elitefpl.decision.evalx import EngineSet, horizon_table, plan_values, week_value
+from elitefpl.decision.evalx import EngineSet, best_xi, horizon_table, plan_values, week_value
 
 ENGINES = ["control", "struct", "ridge", "a1", "d4", "d5", "d6", "avg", "cons3"]
 SCORE_ENGINES = ["control", "d4", "avg", "cons3"]
@@ -22,6 +23,15 @@ def load_engines(forecast_dir: Path) -> EngineSet:
     return EngineSet(*E.load(forecast_dir))
 
 
+def split_xi(week: dict, es: EngineSet) -> tuple[list[int], list[int]]:
+    """Starting XI and bench of a solved week. In a Bench Boost week the solver lists all fifteen as starters: they are split into the best legal XI and the rest."""
+    if week["bench_ids"]:
+        return list(week["xi_ids"]), list(week["bench_ids"])
+    v = es.vec("control", week["gw"])
+    xi = best_xi(week["xi_ids"], v, es.pos)[1]
+    return list(xi), sorted((i for i in week["xi_ids"] if i not in xi), key=lambda i: (es.pos[i] != 1, -float(v.get(i, 0))))
+
+
 def pure_points(weeks: list[dict]) -> float:
     return float(sum(w["xp_lineup"] - 4 * w["hits"] for w in weeks))
 
@@ -33,7 +43,7 @@ def split_utility(r: dict) -> dict:
 
 def horizons(weeks: list[dict], es: EngineSet, eng: str, first: int, window_end: int) -> dict:
     last = max(es.weeks)
-    hz = {f"GW{first}": first, f"GW{first}-{min(first + 2, last)}": min(first + 2, last), f"GW{first}-{window_end}": window_end}
+    hz = {f"GW{first}": first, f"GW{first}-{min(first + 1, last)}": min(first + 1, last), f"GW{first}-{min(first + 2, last)}": min(first + 2, last), f"GW{first}-{window_end}": window_end}
     ext = min(window_end + 5, last)
     if ext > window_end:
         hz[f"GW{first}-{ext} (squad held)"] = ext
@@ -54,12 +64,11 @@ def chip_neutral_gain(weeks: list[dict], es: EngineSet, current_ids: list[int]) 
 _A: dict = {}
 
 
-def _auto_init(forecast_dir: str, n: int) -> None:
+def _auto_init(parent: int, forecast_dir: str, n: int) -> None:
     from elitefpl.decision.evalx import AutoSub
     from elitefpl.engine.solver import die_with_parent
 
-    die_with_parent()
-
+    die_with_parent(parent)
     es = load_engines(Path(forecast_dir))
     _A.update(es=es, asub=AutoSub(es, seed=es.weeks[0], n=n))
 
@@ -79,7 +88,7 @@ class AutoSubPool:
     """Substitution-aware evaluations in parallel processes (each holds the engines once)."""
 
     def __init__(self, forecast_dir: Path, workers: int, n: int = 3000):
-        self.ex = ProcessPoolExecutor(max_workers=max(1, workers), initializer=_auto_init, initargs=(str(forecast_dir), n))
+        self.ex = ProcessPoolExecutor(max_workers=max(1, workers), initializer=_auto_init, initargs=(os.getpid(), str(forecast_dir), n))
         self.cache: dict = {}
 
     def full_many(self, requests: list[tuple], timeout: float) -> dict:
@@ -184,7 +193,9 @@ def player_rows(ids: list[int], es: EngineSet, boot: dict, detail, k: int, windo
                 if f.get("event") == g and e["team"] in (f["team_h"], f["team_a"]):
                     home = f["team_h"] == e["team"]
                     fx.append({"gw": g, "opp": teams[f["team_a"] if home else f["team_h"]], "home": home, "difficulty": f["team_h_difficulty" if home else "team_a_difficulty"]})
+        ext = min(window_end + 5, max(es.weeks))
         out.append({"id": int(i), "name": e["web_name"], "club": teams[e["team"]], "pos": POS[e["element_type"]], "price": e["now_cost"] / 10, "status": e["status"], "news": e["news"],
+                    "xp_ext": round(float(sum(es.vec("control", g).get(i, 0) for g in range(k, ext + 1) if g in es.weeks)), 2), "ext_gw": ext,
                     "xp_gw": round(float(es.vec("control", k).get(i, 0)), 2), "xp_window": round(float(sum(es.vec("control", g).get(i, 0) for g in range(k, window_end + 1))), 2),
                     "xmins": round(float(es.mins("control", k).get(i, 0))), "p_start": round(float(d.p_start_fx.sum()), 2) if len(d) else None,
                     "last6": {"starts": int(sum(h.get("starts", 0) for h in hist)), "games": len(hist), "points": int(sum(h["total_points"] for h in hist)),

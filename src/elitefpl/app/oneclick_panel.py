@@ -12,6 +12,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from elitefpl import config
+from elitefpl.engine import investigate as INV
+from elitefpl.engine import prospective as PR
 from elitefpl.engine import publish as PUB
 from elitefpl.engine import run as R
 
@@ -157,9 +159,8 @@ def _details(rec: dict) -> None:
         st.caption(f"Pure net forecast points {u['pure_net_points']:.2f}; heuristic utility {u['heuristic_utility']:.2f} (banked transfers, bank, bench and vice weights); solver objective {u['objective']:.2f}.")
     with st.expander("Automated adversarial review"):
         st.dataframe(pd.DataFrame([{"Check": c["check"].replace("_", " "), "Result": c["status"], "Detail": c["text"]} for c in rec["checks"]]), hide_index=True, width="stretch")
-        v2 = rec.get("policy_v2") or {}
-        if v2:
-            st.caption("Shadow policy v2 (recorded, not deciding): " + v2.get("summary", ""))
+        for t in rec.get("thresholds", []):
+            st.markdown(f"- {t}")
     if alt:
         with st.expander(f"Strongest alternative: {alt['label']} ({alt['margin']:+.2f} objective points)"):
             st.write(f"Chip: {CHIP[alt['chip']]}. Transfers: {', '.join(alt['transfers']) or 'none'}.")
@@ -167,7 +168,7 @@ def _details(rec: dict) -> None:
     if rec["players_in"]:
         with st.expander("Transfers in detail"):
             def rows(ps, tag):
-                return [{"": tag, "Player": p["name"], "Club": p["club"], "Price": p["price"], "xP this GW": p["xp_gw"], "xP window": p["xp_window"], "xMins": p["xmins"], "P(start)": p["p_start"],
+                return [{"": tag, "Player": p["name"], "Club": p["club"], "Price": p["price"], "xP this GW": p["xp_gw"], "xP window": p["xp_window"], "xP 5 weeks further": p.get("xp_ext"), "xMins": p["xmins"], "P(start)": p["p_start"],
                          "Last 6 pts": p["last6"]["points"], "Last 6 xGI": p["last6"]["xgi"], "Fixtures (FDR)": " ".join(f"{f['opp']}{'h' if f['home'] else 'a'}{f['difficulty']}" for f in p["fixtures"])} for p in ps]
             st.dataframe(pd.DataFrame(rows(rec["players_out"], "OUT") + rows(rec["players_in"], "IN")), hide_index=True, width="stretch")
     with st.expander("Every candidate and engine"):
@@ -175,6 +176,108 @@ def _details(rec: dict) -> None:
                      hide_index=True, width="stretch")
     with st.expander("Engine and solver status"):
         st.json({"solver": rec["solver"], "timings": rec["timings"], "families": rec["families"], "odds": rec.get("odds"), "run": rec["run_id"]})
+
+
+def _moves_text(moves: list[dict]) -> str:
+    return "; ".join(f"**{m['out']}** → **{m['in']}**" for m in moves) or "none (roll the free transfer)"
+
+
+def _challenger_view(rec: dict) -> None:
+    ch = rec.get("challenger")
+    st.caption("A second opinion that discounts forecast gains which rest on newly bought players. It is recorded and scored, but it never changes the recommendation.")
+    if not ch:
+        st.info("This recommendation was made by an earlier version without a challenger. Press the button again.")
+        return
+    if ch["agrees"]:
+        st.success(f"Agrees with the mechanical recommendation. {ch['summary']}")
+    else:
+        st.warning(f"Disagrees. {ch['summary']}")
+        st.markdown(f"### {ch['label']}\nTransfers: {_moves_text(ch['transfers'])}")
+        c = st.columns(3)
+        c[0].metric("Expected this GW", f"{ch['expected_gw_points']:.1f}", f"{ch['expected_gw_points'] - rec['expected_gw_points']:+.1f} vs recommendation")
+        last = list(rec["cumulative"])[-1]
+        c[1].metric(last, f"{ch['cumulative'][last]:.0f}", f"{ch['cumulative'][last] - rec['cumulative'][last]:+.1f}")
+        c[2].metric("Bank after", f"£{ch['bank_after']:.1f}m")
+        st.plotly_chart(pitch(ch["team"], f"Challenger · GW{rec['event']}"), width="stretch", key="pitch_challenger")
+        st.caption("Bench, in order: " + ", ".join(p["name"] for p in ch["team"]["bench"]))
+    alt = rec.get("alternative")
+    if rec.get("close_call") and alt:
+        st.info(f"Close call: '{alt['label']}' is within reach ({alt['margin']:+.2f} objective points). This is the closest alternative, not the challenger's claim.")
+
+
+def _decision_view(rec: dict) -> None:
+    root = R.record_root()
+    st.caption("Optional. What you actually play is read from your public team page after the deadline and recorded automatically; this only notes your intention and reason. Nothing is sent to FPL.")
+    past = PR.choices(root, rec["event"])
+    if past:
+        last = past[-1]
+        st.success(f"Recorded {last['recorded_at'][:16].replace('T', ' ')} UTC: {last['choice']}" + (f" ({last['note']})" if last["note"] else ""))
+    if _hours_to(rec["deadline"]) <= 0:
+        st.info("The deadline has passed; choices are closed.")
+        return
+    ch = rec.get("challenger")
+    options = {"mechanical": "I will follow the mechanical recommendation", **({"challenger": "I will follow the challenger"} if ch and not ch["agrees"] else {}), "other": "I will do something else"}
+    choice = st.radio("Your decision", list(options), format_func=options.get, key=f"owner_choice_{rec['run_id']}")
+    note = st.text_input("Why (optional)", key=f"owner_note_{rec['run_id']}", max_chars=500)
+    if st.button("Record my decision"):
+        PR.record_choice(root, rec["event"], rec["run_id"], choice, note)
+        st.rerun()
+
+
+def _investigation_views(rec: dict) -> None:
+    names = {p["id"]: p["name"] for p in rec["team"]["xi"] + rec["team"]["bench"]}
+    if rec.get("options"):
+        with st.expander("Plans compared (roll, chips, keeping established players)"):
+            st.dataframe(pd.DataFrame([{"Plan": " = ".join([o["title"], *o["also"]]), "Chip now": CHIP[o["chip"]], "Chips played": o.get("chips_played", ""), "Transfers": ", ".join(o["transfers"]) or "-", "vs recommendation": o["margin"], **o["cumulative"],
+                                        "Engines ahead/behind": f"{o['engines_ahead']}/{o['engines_behind']}", "Solver": o["bounds"], "GW p10": o.get("p10"), "GW p90": o.get("p90"), "Bank": o["bank_after"],
+                                        "Free transfers by week": " ".join(str(x) for x in o["ft_path"])} for o in rec["options"]]), hide_index=True, width="stretch")
+            st.caption("Cumulative columns are pure net forecast points. p10/p90 come from the structural simulator without automatic substitutions; real outcomes spread wider.")
+            if rec.get("recovery"):
+                st.markdown("**When points given up now come back** (cumulative lead of the recommendation)")
+                st.dataframe(pd.DataFrame([{"Against": r["against"], **{f"GW{w['gw']}": w["cumulative_lead"] for w in r["weeks"]}} for r in rec["recovery"]]), hide_index=True, width="stretch")
+    if rec.get("week_table"):
+        with st.expander("Captain and chips week by week"):
+            st.dataframe(pd.DataFrame([{"GW": w["gw"], "Best captains in squad": "; ".join(f"{c['name']} {c['xp']:.2f} v {c['fixture']}" for c in w["captains"]),
+                                        "Best any player": f"{w['best_any']['name']} {w['best_any']['xp']:.2f}", "Bench xP": w["bench_points"], "Bench start chance": w["bench_p_start"]} for w in rec["week_table"]]), hide_index=True, width="stretch")
+            for chip, rows in (rec.get("chip_weeks") or {}).items():
+                st.markdown(f"**{CHIP[chip]}, best solved plan by week:** " + "; ".join(f"GW{r['gw']} {r['objective']:.2f}{'' if r['full_pool'] else ' (screened)'}" for r in rows))
+    if rec.get("captains"):
+        with st.expander("Captain options this week, under every forecasting engine"):
+            st.dataframe(pd.DataFrame([{"Player": c["name"], "In squad": c["in_squad"], "Fixture": c["fixture"], **c["xp"], "Blank chance": c["p_blank"], "10+ chance": c["p_double_digits"],
+                                        "Market team goals": c["market_team_goals"]} for c in rec["captains"]]), hide_index=True, width="stretch")
+    sl = rec.get("since_last")
+    if sl:
+        with st.expander("What changed since the last recommendation"):
+            for x in sl["plan"] + sl["players"]:
+                st.markdown(f"- {x}")
+            if not sl["previous_squad_affordable"]:
+                st.markdown(f"- The previous squad is no longer affordable (short by £{sl['previous_squad_short_by']:.1f}m).")
+    flags = [p for p in rec["team"]["xi"] + rec["team"]["bench"] if p.get("status", "a") != "a" or p.get("news")]
+    news = rec.get("news")
+    with st.expander(f"Team news: {len(flags)} official flag(s), {len(news['headlines']) if news else 0} headline(s)", expanded=bool(flags or (news and news["headlines"]))):
+        for p in flags:
+            st.warning(f"{names.get(p['id'], p['name'])}: {p.get('news') or p.get('status')}")
+        if not flags:
+            st.markdown("No official FPL flag on anyone in the recommended squad. The forecasts use these flags.")
+        if news:
+            for h in news["headlines"]:
+                st.markdown(f"- **{h['player']}**: {h['title']} ({h['source']}, {h['published'][:10]})" + (f" [read]({h['link']})" if h["link"] else ""))
+            st.caption(f"Headlines from {news['feeds_read']} free feeds, matched by name. They are NOT used by the forecasts, and finding none does not show anyone is fit. Press conferences are not covered.")
+
+
+def _history_views() -> None:
+    rows = PR.summary(R.record_root())
+    with st.expander(f"Prospective record ({len(rows)} gameweek(s))"):
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        else:
+            st.caption("Fills in automatically: the team you played after each deadline, points once the gameweek is final.")
+        r = PR.realisation(R.record_root())
+        if r["pairs"]:
+            st.caption(f"Of the forecast differences between recorded plans ({r['pairs']} pairs, {r['forecast_difference']} points), {r['realised_difference']} points actually happened.")
+    with st.expander("What this does and does not do (every check the manual reviews made)"):
+        label = {INV.A: "automatic", INV.P: "partly", INV.U: "NOT supported"}
+        st.dataframe(pd.DataFrame([{"Ref": k, "Question": q, "Here": label[s_], "How / limit": w} for k, q, s_, w in INV.COVERAGE]), hide_index=True, width="stretch")
 
 
 def render() -> None:
@@ -192,5 +295,13 @@ def render() -> None:
     if rec is not None:
         if running:
             st.caption("Below: the last published recommendation (the new run replaces it only if it completes).")
-        _sheet(rec)
+        mech, chall, mine = st.tabs(["1 · Mechanical recommendation", "2 · Uncertainty-aware challenger" + (" (disagrees)" if rec.get("challenger") and not rec["challenger"]["agrees"] else ""), "3 · Your decision"])
+        with mech:
+            _sheet(rec)
+        with chall:
+            _challenger_view(rec)
+        with mine:
+            _decision_view(rec)
         _details(rec)
+        _investigation_views(rec)
+    _history_views()

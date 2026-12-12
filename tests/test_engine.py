@@ -291,3 +291,21 @@ def test_one_unsolved_schedule_does_not_cost_the_run_but_a_missing_family_does()
     assert R._unsolved([*ok, hard, other], GWS, pr) == [] and "not covered" in warnings[0]
     with pytest.raises(RuntimeError, match="cannot be made"):
         R._unsolved([*ok, hard], GWS, pr)  # no Wildcard-now schedule solved at all
+
+
+def test_a_worse_full_pool_solve_never_replaces_a_better_screened_plan():
+    screen = {"id": "d4|x", "tier": "screen", "objective": 310.16, "dual_bound": 310.28, "weeks": "screen plan"}
+    cut_short = {"id": "d4|x", "tier": "full", "objective": 306.16, "dual_bound": 310.30, "weeks": "poor plan"}
+    for order in ([screen, cut_short], [cut_short, screen]):
+        m = P.merge_best(order)["d4|x"]
+        assert m["LB"] == 310.16 and m["UB"] == 310.30 and m["weeks"] == "screen plan" and m["tier"] == "full"
+    better = {"id": "d4|x", "tier": "full", "objective": 310.20, "dual_bound": 310.21, "weeks": "full plan"}
+    assert P.merge_best([screen, better])["d4|x"]["weeks"] == "full plan" and P.merge_best([screen, better])["d4|x"]["UB"] == 310.21
+
+
+def test_a_hit_that_buys_nothing_is_removed():
+    from elitefpl.engine.solver import drop_wasted_hits
+
+    weeks = [{"chip": None, "in": [], "free_transfers": 1, "hits": 1}, {"chip": "WC", "in": [1, 2, 3], "free_transfers": 1, "hits": 0}, {"chip": None, "in": [1, 2], "free_transfers": 1, "hits": 1}]
+    r = drop_wasted_hits({"objective": 306.0, "bound_gap_points": 4.1, "weeks": weeks})
+    assert r["objective"] == 310.0 and r["wasted_hits_removed"] == 1 and [w["hits"] for w in r["weeks"]] == [0, 0, 1] and abs(r["bound_gap_points"] - 0.1) < 1e-9

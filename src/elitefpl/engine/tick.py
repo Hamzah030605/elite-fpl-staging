@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
+from elitefpl import config
 from elitefpl.decision.common import power_state
 from elitefpl.engine import publish as PUB
 from elitefpl.engine import run as R
@@ -43,12 +44,33 @@ def due(now: datetime, deadline: datetime, rec: dict | None, changes: list[str])
     return False, f"recommendation is current ({age:.1f} h old, no material change)"
 
 
+def housekeeping(now: datetime, client=None) -> dict:
+    """After a deadline: record what was actually played. Once a gameweek is final: score every recorded plan. Never raises."""
+    from elitefpl.data.fpl_client import FPLClient
+    from elitefpl.engine import prospective as PR
+
+    try:
+        root = R.record_root()
+        if not root.exists():
+            return {}
+        client = client or FPLClient(cache_dir=R.engine_home() / "work" / "record")
+        out = {"recorded_actual": PR.finalize(root, client, config.MANAGER_ID, now), "scored": PR.score(root, client)}
+        return {**out, **({"horizon_scored": hz} if (hz := PR.score_horizon(root, client)) else {})}
+    except Exception as err:  # noqa: BLE001 - scheduled code never raises
+        return {"record_error": f"{type(err).__name__}: {err}"}
+
+
 def tick(now: datetime | None = None, execute=None) -> dict:
+    now = now or datetime.now(UTC)
+    done = {k: v for k, v in housekeeping(now).items() if v}
+    return {**_prepare(now, execute), **done}
+
+
+def _prepare(now: datetime, execute=None) -> dict:
     try:
         from elitefpl.data.fpl_client import FPLClient
         from elitefpl.engine.collect import next_event
 
-        now = now or datetime.now(UTC)
         boot = FPLClient(cache_dir=R.engine_home() / "work" / "live").bootstrap(force=True)
         event, deadline = next_event(boot, now)
         rec = PUB.latest(R.engine_root(), event=event)
