@@ -151,18 +151,16 @@ def availability(natural: set[str], only: str | None) -> dict:
     return {"state": {"chips": {c: (SHORT[c] == only and SHORT[c] in natural) for c in CHIPS}}}
 
 
-def price_change(frozen: Path) -> dict:
+def price_change(frozen: Path, squad: set[int]) -> dict:
     """One squad player (the most expensive midfielder) rises by £0.1m: everything that depends on him must be solved again, the rest reused."""
     boot = data(frozen, "bootstrap-static")
-    squad = set(json.loads((frozen / "_freeze.json").read_text())["squad"])
     p = max((e for e in boot["elements"] if e["id"] in squad and e["element_type"] == 3), key=lambda e: e["now_cost"])
     return {"elements": {str(p["id"]): {"now_cost": p["now_cost"] + 1}}}
 
 
-def fringe_price_change(frozen: Path) -> dict:
+def fringe_price_change(frozen: Path, squad: set[int]) -> dict:
     """A price change of a player nobody would buy (no minutes this season): the reduced screening pool is unaffected, the full-pool solves are."""
     boot = data(frozen, "bootstrap-static")
-    squad = set(json.loads((frozen / "_freeze.json").read_text())["squad"])
     p = next(e for e in sorted(boot["elements"], key=lambda e: (e["now_cost"], e["id"])) if e["id"] not in squad and e["minutes"] == 0 and e["status"] == "a")
     return {"elements": {str(p["id"]): {"now_cost": p["now_cost"] + 1}}}
 
@@ -174,6 +172,9 @@ def blank_double(frozen: Path, event: int, n: int = 4) -> dict:
 
 
 def run(a, name: str, source: str, frozen: Path, now: str, home: Path, overrides: dict | None, allowed: set[str] | None, phase: str, results: list, out: Path) -> dict:
+    done = next((r for r in results if (r["source"], r["scenario"], r["phase"]) == (source, name, phase) and r["state"] == "done"), None)
+    if done:
+        return done  # resumed series: already measured
     env = {**os.environ, "ELITEFPL_LEDGER_DIR": str(home / "ledger"), "ELITEFPL_ENGINE_HOME": str(home / "engine"), "PYTHONWARNINGS": "ignore"}
     arg = {"workers": a.workers, "budget": a.budget, "replay": str(frozen), "now": now, "overrides": overrides}
     wait_for_power()
@@ -217,7 +218,7 @@ def main() -> int:
             continue
         home = a.home / source
         rebuilt = source.startswith("GW")
-        if "cold" in a.phases:
+        if "cold" in a.phases and not any(r["source"] == source and r["phase"] == "cold" and r["state"] == "done" for r in results):
             shutil.rmtree(home, ignore_errors=True)
         cold = run(a, "natural", source, frozen, now, home, None, None, "cold", results, out) if "cold" in a.phases else next(r for r in results if r["source"] == source and r["phase"] == "cold")
         if cold["state"] != "done":
@@ -227,8 +228,9 @@ def main() -> int:
         if "warm" in a.phases:
             run(a, "natural", source, frozen, now, home, None, None, "warm", results, out)
         if "partial" in a.phases:
-            run(a, "price_squad", source, frozen, now, home, price_change(frozen), None, "partial", results, out)
-            run(a, "price_fringe", source, frozen, now, home, fringe_price_change(frozen), None, "partial", results, out)
+            squad = {p["id"] for p in json.loads((Path(cold["run_dir"]) / "recommendation.json").read_text())["squad_now"]}
+            run(a, "price_squad", source, frozen, now, home, price_change(frozen, squad), None, "partial", results, out)
+            run(a, "price_fringe", source, frozen, now, home, fringe_price_change(frozen, squad), None, "partial", results, out)
         if "variants" in a.phases and rebuilt:
             for only in [c for c in ("fh", "wc", "tc", "bb") if c in natural] + [None]:
                 run(a, f"only_{only}" if only else "no_chips", source, frozen, now, home, availability(natural, only), {only} if only else set(), "variant", results, out)
