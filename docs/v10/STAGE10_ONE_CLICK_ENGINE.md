@@ -64,21 +64,38 @@ So the time was almost entirely repeated MILP solves, done with oversubscribed p
 | First attempt, cold | 453 s | **skipped 25 solves** to fit: the reason D4 moved to last and the screen pool was tightened |
 | Cold, final design | **359 s** | collect 0.2 (replay; about 3 s live), forecast 2, screen 72, confirm 119, candidates 78, D4 78, evaluation 8, review 2; 0 skipped |
 | Warm (nothing changed) | **15 s** | 163 of 163 solves cached; identical result |
-{{SCENARIO_TIMES}}
+| Changed inputs (price, injury, chips) | 107-441 s | the affected solves are redone |
+| One price change anywhere in the pool | about a cold run | the key includes every pooled player's price, so **overnight price changes mean the next run is cold** |
+
+Completed solving runs: **median 359 s, worst 441 s** (n = 5; with a sample this small the 95th percentile is the worst observed). Warm: 15 s. A live run adds about 5 s of data fetching.
 
 Median, 95th percentile and worst over the measured runs are in section 4. The sample is small (single runs per scenario), so the "95th percentile" is simply the worst observed.
 
 ## 4. Scenario tests (archived GW15 inputs, scratch ledger)
 
-{{SCENARIOS}}
+| Scenario | Outcome | Time |
+|---|---|---|
+| Cold, 12 Dec 11:25 freeze | Wildcard by the rule (close call); same squad and values as the exhaustive investigation | 359 s |
+| Warm, same inputs | identical; 163/163 solves cached | 15 s |
+| Cold, 11 Dec 17:12 freeze | **Triple Captain, roll, Haaland: the sealed decision**, chip values 313.070 / 312.791 / 312.384 / 311.648 exactly (one non-leading Wildcard schedule hit its 120 s limit, gap 0.85) | 441 s |
+| Price change: Groß +£0.2m | the old Wildcard squad became unaffordable: **re-optimised** (different defence), Wildcard 313.151 v Triple Captain 312.846, a 0.305 lead | 436 s |
+| Late injury: Haaland ruled out | captain moves to B.Fernandes | 236 s |
+| No chips left | roll, captain Haaland | 107 s |
+| Deadline moved into the past (rollover) | refused with "FPL is still rolling over"; nothing published | 1 s |
+| Free Hit available, four chips, four free transfers | **failed twice** (260 schedules solved one by one; then one screen solve timing out). Fixed: additive screen, one retry, carry on unless a whole first action is missing. **Re-run pending** (needs mains) | 446 s, 403 s |
+| Second button press during a run | refused ("already running"); the first run unaffected | - |
+| Run killed mid-way | published recommendation unchanged; a later fix makes workers exit with their parent | - |
+
+Two defects found by these scenarios and fixed: the squad tie rule crashed (`n_in` missing) on non-rebuild decisions, and the replay applied test changes after choosing the gameweek. Cache hit rates: cold 0%, warm 100%.
+Network failure, the post-deadline account outage (observed live: HTTP 503), low battery, cancellation, stale locks and failed publication are covered by tests. **All 274 tests pass.**
 
 Handled by unit tests (`tests/test_engine.py`, `tests/test_decision.py`): dominance rules and ties, the 80-schedule enumeration, the incumbent chip rule reproducing both GW15 outcomes, cache reuse rules, no job after the deadline, one run at a time and stale locks, failed or illegal results never replacing the published one, next event by deadline, review flags, scheduling rules, test isolation of the engine folder, unknown engine names refused, the verification defect.
 
 ## 5. Decision quality against the previous full pipeline
 
 * On the 2026-12-12 11:25 frozen inputs the engine reproduced the exhaustive results exactly: control Wildcard 313.557, Triple Captain 312.865, no chip 312.458, Bench Boost 311.843; D4 Wildcard 310.967, Triple Captain 310.843; and the same eight-transfer Wildcard squad that the manual investigation produced.
-* Largest proven gap among the deciding solves: 0.14 objective points (the pipeline's own refinement standard).
-* Missed superior alternatives found: none (no full-pool solve beat its screened bound; the background audit mode, `engine precompute`, checks all schedules on the full pool when idle).
+* Largest proven gap among the deciding solves: 0.15 objective points (the pipeline's own refinement standard).
+* Missed superior alternatives found: none so far (no full-pool solve beat its screened bound). The full audit of **every** schedule on the full pool (`engine precompute`) is queued for mains power; its result will be added here.
 * Not covered relative to the long pipeline: structural/ridge/D5/D6 squads and forced-out tests are not re-solved (they were never eligible to win), and no immutable 25-step coverage record is produced; `elitefpl decide run` still exists for that.
 
 ## 6. The 0.3-point threshold
@@ -96,7 +113,8 @@ The rule was tested against a **pre-registered** alternative (`PREREG_POLICY_BAC
 
 The sample could not answer the threshold question. Its descriptive finding is still a warning: forecast rebuild margins of this size were not reliably realised.
 
-{{EXPLORATORY}}
+An exploratory variant with fresh squads (small margins; no decision attached) is queued to run on mains power; its result will be added here.
+
 
 **Outcome: the incumbent rule is retained.** What changed instead, without touching the rule:
 
@@ -134,8 +152,8 @@ The sample could not answer the threshold question. Its descriptive finding is s
 | # | Criterion | Status |
 |---|---|---|
 | 1 | Open the dashboard and press one button | Met: **Run Full Gameweek Analysis** at the top of the dashboard |
-| 2 | Recommendation within 10 minutes, complete or explicitly qualified | Met on archived inputs (cold 359 s, changed inputs 236-446 s, warm 15 s). If time runs out, deciding solves come first and gaps are stated; nothing incomplete replaces a good result |
-| 3 | All relevant chip and transfer strategies | Met: every legal chip schedule (additive screen when four chips are available), transfers 0-3 with hits, consensus and alternative squads |
+| 2 | Recommendation within 10 minutes, complete or explicitly qualified | Met on archived inputs (cold 359-441 s, warm 15 s), except Free Hit weeks, pending re-test. If time runs out, deciding solves come first and gaps are stated; nothing incomplete replaces a good result |
+| 3 | All relevant chip and transfer strategies | Met (Free Hit path fixed, re-run pending): every legal chip schedule (additive screen when four chips are available), transfers 0-3 with hits, consensus and alternative squads |
 | 4 | Automated adversarial review challenges the leader | Met: sets confidence and the close-call label; counterargument published |
 | 5 | Live prices, legality, chip eligibility verified | Met: squad, bank, chips from the public account pages; legality computed; live prices/status re-checked before publishing |
 | 6 | Actionable team sheet | Met: transfers, chip, pitch, captain, vice, bench, checklist |
@@ -143,6 +161,6 @@ The sample could not answer the threshold question. Its descriptive finding is s
 | 8 | Failures never corrupt historical evidence | Met: per-run read-only records, atomic `LATEST`, failed runs never publish; tests |
 | 9 | No manual Claude interaction | Met: plain Python and launchd |
 | 10 | Benchmarked against the previous full pipeline | Met on one gameweek's archived inputs: identical chip values and squad |
-| 11 | Relevant tests pass | See section 4 |
-| 12 | Documented, committed, pushed, versioned checkpoint, rollback | See section 8 |
+| 11 | Relevant tests pass | Met: 274 of 274 |
+| 12 | Documented, committed, pushed, versioned checkpoint, rollback | Met: tags `stage10-oneclick-2026-12-12` and `pre-stage10-2026-12-12` |
 
