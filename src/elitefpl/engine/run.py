@@ -430,8 +430,8 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             cj(f"control|moves{k}:none", "control", none_s, num_transfers=k, weekly_hit_limit=max(1, k - 1))
         for a in ("tc", "bb"):
             if a in best_of:
-                for k in (0, 1, 2):
-                    cj(f"control|moves{k}:{a}", "control", best_of[a], num_transfers=k)
+                for k in (0, 1, 2, 3):
+                    cj(f"control|moves{k}:{a}", "control", best_of[a], num_transfers=k, **({'weekly_hit_limit': max(1, k - 1)} if k >= 2 else {}))
                 for eng in ("avg", "cons3"):
                     for k in (0, 1):
                         cj(f"{eng}|moves{k}:{a}", eng, best_of[a], num_transfers=k)

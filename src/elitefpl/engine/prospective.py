@@ -11,6 +11,8 @@ import stat
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
+
 CHIP_PICKS = {"3xc": "tc", "bboost": "bb", "wildcard": "wc", "freehit": "fh", None: None}
 CHOICES = ("mechanical", "challenger", "other")
 HORIZON = 5  # gameweeks a bought squad is judged over (docs/v10/PROSPECTIVE_POLICY_PROTOCOL.md)
@@ -236,3 +238,72 @@ def summary(root: Path) -> list[dict]:
             row[f"{k} 5-week squad points"] = (h.get(k) or {}).get("total")
         rows.append(row)
     return rows
+
+
+def _plan_from_week(w: dict, name: str) -> dict:
+    """A solver plan's first week in the form the official-rules scorer takes (a Bench Boost week lists all fifteen as starters: the order does not matter, every player scores)."""
+    chip = (w.get("chip") or "").lower() or None
+    ids = list(w["xi_ids"]) + list(w["bench_ids"])
+    return {"lineup": ids[:11], "bench": ids[11:], "captain": int(w["captain"]), "vice_captain": int(w["vice"]), "chip": {"bb": "bboost", "wc": "wildcard", "fh": "freehit", "tc": None}.get(chip, chip), "triple_captain": chip == "tc",
+            "hits": int(w.get("hits") or 0), "transfers_in": list(w.get("in") or []), "label": name}
+
+
+def score_candidates(root: Path, client) -> list[int]:
+    """Once a gameweek is final: EVERY first-week action in the last pre-deadline run's solved plans (not only the recommendation and its named alternatives) scored with official points. Written once; the original
+    records are never touched. Regret against the best preserved candidate is reported separately from regret against hindsight-only squads (which are never in this file)."""
+    from elitefpl.forward.shadow import _score_plan
+
+    done = []
+    for d in sorted(root.glob("GW*")):
+        out = d / "candidates_score.json"
+        if out.exists() or not (d / "final_record.json").exists() or not (d / "score.json").exists():
+            continue
+        rec = json.loads((d / "final_record.json").read_text())
+        run_dir = Path(rec["publication"]["run_dir"])
+        if not (run_dir / "solves.json").exists():
+            continue
+        event = int(d.name[2:])
+        boot = client.bootstrap(force=True)
+        et = {e["id"]: e["element_type"] for e in boot["elements"]}
+        live = {e["id"]: e["stats"] for e in client.event_live(event, force=True)["elements"]}
+        seen: dict[tuple, dict] = {}
+        for r in json.loads((run_dir / "solves.json").read_text()):
+            if "weeks" not in r or not r["weeks"] or r.get("optimality") == "time_limited":
+                continue
+            w = r["weeks"][0]
+            plan = _plan_from_week(w, r["id"])
+            key = (plan["chip"], frozenset(plan["lineup"] + plan["bench"]), plan["captain"], plan["hits"], bool(plan["triple_captain"]))
+            if key in seen:
+                seen[key]["also"].append(r["id"])
+                continue
+            sc = _score_plan(plan, live, et)
+            seen[key] = {"label": r["id"], "also": [], "chip": plan["chip"], "hits": plan["hits"], "transfers": len(plan["transfers_in"]), "gross": sc["gross"], "net": sc["net"], "expected_xi": w.get("xp_lineup"), "captain": plan["captain"]}
+        rows = sorted(seen.values(), key=lambda x: -x["net"])
+        actual = json.loads((d / "score.json").read_text())["actual"]
+        best = rows[0]["net"] if rows else None
+        out_obj = {"event": event, "scored_at": datetime.now(UTC).isoformat(timespec="seconds"), "n_candidates": len(rows), "actual_net": actual["net"] if actual else None, "best_candidate_net": best,
+                   "regret_vs_best_candidate": (best - actual["net"]) if (best is not None and actual) else None, "rank_of_actual": (1 + sum(r["net"] > actual["net"] for r in rows)) if actual else None,
+                   "median_candidate_net": float(np.median([r["net"] for r in rows])) if rows else None, "candidates": rows,
+                   "note": "candidates are the distinct first-week actions solved before the deadline; hindsight-optimal squads are deliberately excluded"}
+        _write_once(out, out_obj)
+        done.append(event)
+    return done
+
+
+def three_way(root: Path, event: int) -> dict | None:
+    """Mechanical vs challenger vs the owner's final judgement vs what was actually played, with regret against the best preserved candidate (needs score.json; candidates_score.json when available)."""
+    d = root / f"GW{event}"
+    if not (d / "score.json").exists():
+        return None
+    sc = json.loads((d / "score.json").read_text())
+    fin = json.loads((d / "final_record.json").read_text()) if (d / "final_record.json").exists() else {}
+    cs = json.loads((d / "candidates_score.json").read_text()) if (d / "candidates_score.json").exists() else {}
+    rows = {"mechanical": sc.get("mechanical"), "challenger": sc.get("challenger"), "actual (final judgement as played)": sc.get("actual")}
+    out = []
+    for k, v in rows.items():
+        out.append({"record": k, "net": v["net"] if v else None, "gross": v["gross"] if v else None, "chip": v.get("chip") if v else None, "transfers": v.get("transfers") if v else None})
+    best = cs.get("best_candidate_net")
+    for r in out:
+        r["regret_vs_best_preserved_candidate"] = (best - r["net"]) if (best is not None and r["net"] is not None) else None
+    return {"event": event, "rows": out, "owner_choice": sc.get("owner_choice"), "actual_matches": sc.get("actual_matches"), "best_preserved_candidate_net": best, "n_candidates": cs.get("n_candidates"), "median_candidate_net": cs.get("median_candidate_net"),
+            "alternatives": {k: (v or {}).get("net") for k, v in (sc.get("alternatives") or {}).items()}, "mechanical_equals_challenger": not sc.get("challenger_differs")}

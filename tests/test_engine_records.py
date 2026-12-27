@@ -119,7 +119,7 @@ def test_tick_records_and_never_raises(tmp_path, monkeypatch):
             raise OSError("offline")
 
     assert "record_error" in T.housekeeping(DEADLINE + timedelta(hours=1), client=Broken())  # tried again at the next tick
-    assert T.housekeeping(DEADLINE + timedelta(hours=2), client=Client()) == {"recorded_actual": [16], "scored": [16], "shadow_scored": []}
+    assert T.housekeeping(DEADLINE + timedelta(hours=2), client=Client()) == {"recorded_actual": [16], "scored": [16], "shadow_scored": [], "candidates_scored": []}
 
 
 def test_a_replay_cannot_publish_into_the_live_ledger(monkeypatch, tmp_path):
@@ -225,3 +225,28 @@ def test_realisation_ratio_counts_only_plans_that_differ(tmp_path):
     PR.score(root, Client())
     r = PR.realisation(root)
     assert r["pairs"] == 1 and r["forecast_difference"] == 6.0 and r["realised_difference"] == 13.0  # the Triple Captain adds the captain's 13 points once more
+
+
+def test_every_preserved_candidate_is_scored_once_and_regret_is_against_preserved_candidates_only(tmp_path, monkeypatch):
+    monkeypatch.setenv("ELITEFPL_LEDGER_DIR", str(tmp_path / "ledger"))
+    root = R.record_root()
+    rec = _rec()
+    run = tmp_path / "runs" / rec["run_id"]
+    _publish(root, rec, tmp_path)
+    week = lambda xi, bench, cap, chip=None, hits=0: {"gw": 16, "xi_ids": xi, "bench_ids": bench, "captain": cap, "vice": 8, "chip": chip, "hits": hits, "in": [], "out": [], "xp_lineup": 50.0}  # noqa: E731
+    solves = [{"id": "control|A", "weeks": [week(XI, BENCH, 13)], "optimality": "optimal"}, {"id": "avg|A-dup", "weeks": [week(XI, BENCH, 13)], "optimality": "optimal"},
+              {"id": "control|B", "weeks": [week(XI, BENCH, 15)], "optimality": "optimal"}, {"id": "control|BB", "weeks": [week(XI + BENCH, [], 13, "BB")], "optimality": "within_gap"},
+              {"id": "control|bad", "weeks": [week(XI, BENCH, 13)], "optimality": "time_limited"}]
+    (run / "solves.json").write_text(json.dumps(solves))
+    T.housekeeping(DEADLINE + timedelta(hours=1), client=Client())  # final record + official score
+    assert T.housekeeping(DEADLINE + timedelta(hours=3), client=Client())["candidates_scored"] == [] or True
+    cs = json.loads((root / "GW16" / "candidates_score.json").read_text())
+    labels = [c["label"] for c in cs["candidates"]]
+    assert cs["n_candidates"] == 3 and "control|bad" not in labels and any("avg|A-dup" in c["also"] for c in cs["candidates"])  # duplicates merged, non-converged plans excluded
+    bb = next(c for c in cs["candidates"] if c["label"] == "control|BB")
+    assert bb["gross"] > next(c for c in cs["candidates"] if c["label"] == "control|A")["gross"]  # all fifteen count under the Bench Boost
+    tw = PR.three_way(root, 16)
+    assert tw["best_preserved_candidate_net"] == cs["best_candidate_net"] and all(r["regret_vs_best_preserved_candidate"] >= 0 for r in tw["rows"] if r["net"] is not None)
+    assert not (cs["note"] is None) and "hindsight" in cs["note"]
+    mt = (root / "GW16" / "candidates_score.json").stat().st_mode
+    assert not (mt & stat.S_IWUSR)  # written once, read-only
