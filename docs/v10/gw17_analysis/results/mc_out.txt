@@ -1,0 +1,141 @@
+UNCALIBRATED paired simulation: gamma points from forecast xP and expected minutes, shared team-week shocks (sd 0.30), absences from xmins; XI/captain/bench by control xP; squads held after the plan ends (GW22-
+
+--- truth model: control; absence rate x1 ---
+  GW17-19: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     B 2T Fernandes, WC GW18, BB GW19              186.88 |  +0.15  9.26 0.52  -15.2  +15.0 | 12.61 |   155.3 | 0.23
+     B2 same, booked                               186.87 |  +0.14 13.38 0.50  -21.4  +21.9 | 12.62 |   154.9 | 0.26
+     A WC now (published)                          186.72 |  +0.00  0.00 0.00   +0.0   +0.0 | 12.77 |   154.9 | 0.26
+     A2 WC now (control-built)                     186.65 |  -0.08 10.13 0.49  -16.7  +16.8 | 12.84 |   153.9 | 0.28
+     E 1T, WC GW18, BB GW19                        186.62 |  -0.11 10.97 0.50  -17.5  +17.6 | 12.87 |   154.9 | 0.27
+     H WC GW17, BB GW18                            186.51 |  -0.22 11.78 0.50  -19.6  +19.0 | 12.98 |   154.3 | 0.29
+     D BB now + 2T (Silva,Barry), WC GW18          186.16 |  -0.57 15.66 0.49  -27.3  +24.5 | 13.33 |   153.9 | 0.28
+     F roll, WC GW18, BB GW19                      186.00 |  -0.72 10.94 0.48  -18.5  +16.8 | 13.49 |   154.2 | 0.21
+     C BB now + Diop>Jacquet, WC GW18              185.49 |  -1.23 16.09 0.47  -28.1  +24.8 | 14.00 |   153.7 | 0.26
+     D2 BB now + Fernandes 2T, WC GW18             182.17 |  -4.55 14.82 0.38  -29.6  +19.5 | 17.32 |   150.3 | 0.12
+  GW17-21: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     B2 same, booked                               303.29 |  +1.06 15.86 0.52  -25.0  +27.6 | 14.36 |   260.5 | 0.25
+     A2 WC now (control-built)                     303.07 |  +0.84 13.25 0.52  -20.5  +22.4 | 14.58 |   260.0 | 0.28
+     H WC GW17, BB GW18                            302.67 |  +0.44 13.71 0.52  -22.9  +21.8 | 14.98 |   260.4 | 0.28
+     D BB now + 2T (Silva,Barry), WC GW18          302.66 |  +0.43 18.13 0.52  -30.1  +28.8 | 14.99 |   260.5 | 0.28
+     B 2T Fernandes, WC GW18, BB GW19              302.38 |  +0.15  9.26 0.52  -15.2  +15.0 | 15.27 |   260.0 | 0.18
+     A WC now (published)                          302.23 |  +0.00  0.00 0.00   +0.0   +0.0 | 15.42 |   259.3 | 0.21
+     E 1T, WC GW18, BB GW19                        302.12 |  -0.11 10.97 0.50  -17.5  +17.6 | 15.53 |   259.4 | 0.22
+     C BB now + Diop>Jacquet, WC GW18              302.00 |  -0.23 18.45 0.51  -31.1  +29.5 | 15.65 |   260.4 | 0.25
+     F roll, WC GW18, BB GW19                      301.51 |  -0.72 10.94 0.48  -18.5  +16.8 | 16.14 |   259.3 | 0.18
+     D2 BB now + Fernandes 2T, WC GW18             298.68 |  -3.55 17.43 0.43  -33.0  +25.4 | 18.97 |   256.7 | 0.13
+  GW17-26: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     D BB now + 2T (Silva,Barry), WC GW18          593.80 |  +3.14 22.71 0.56  -35.2  +39.5 | 17.33 |   534.4 | 0.29
+     B2 same, booked                               593.61 |  +2.95 19.31 0.56  -28.9  +34.7 | 17.52 |   531.7 | 0.26
+     A2 WC now (control-built)                     593.39 |  +2.73 17.37 0.56  -25.5  +32.1 | 17.74 |   531.7 | 0.27
+     C BB now + Diop>Jacquet, WC GW18              593.14 |  +2.48 23.02 0.55  -34.8  +39.5 | 17.99 |   533.0 | 0.27
+     H WC GW17, BB GW18                            592.05 |  +1.39 17.39 0.54  -27.9  +29.0 | 19.08 |   530.9 | 0.25
+     B 2T Fernandes, WC GW18, BB GW19              590.81 |  +0.15  9.26 0.52  -15.2  +15.0 | 20.32 |   529.3 | 0.14
+     A WC now (published)                          590.66 |  +0.00  0.00 0.00   +0.0   +0.0 | 20.47 |   529.6 | 0.16
+     E 1T, WC GW18, BB GW19                        590.55 |  -0.11 10.97 0.50  -17.5  +17.6 | 20.58 |   529.0 | 0.17
+     F roll, WC GW18, BB GW19                      589.94 |  -0.72 10.94 0.48  -18.5  +16.8 | 21.20 |   528.8 | 0.14
+     D2 BB now + Fernandes 2T, WC GW18             589.82 |  -0.84 22.04 0.49  -37.9  +34.5 | 21.31 |   530.7 | 0.14
+
+--- truth model: control; absence rate x2 ---
+  GW17-19: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     E 1T, WC GW18, BB GW19                        190.08 |  +0.25 11.59 0.50  -18.1  +19.2 | 13.03 |   156.5 | 0.27
+     A2 WC now (control-built)                     190.07 |  +0.24 10.33 0.52  -16.6  +17.3 | 13.05 |   156.9 | 0.28
+     H WC GW17, BB GW18                            189.89 |  +0.06 12.72 0.49  -20.5  +21.1 | 13.22 |   156.5 | 0.31
+     A WC now (published)                          189.83 |  +0.00  0.00 0.00   +0.0   +0.0 | 13.29 |   157.0 | 0.24
+     B2 same, booked                               189.71 |  -0.12 13.79 0.48  -22.7  +22.5 | 13.41 |   155.9 | 0.23
+     B 2T Fernandes, WC GW18, BB GW19              189.65 |  -0.18 10.02 0.49  -16.2  +16.4 | 13.46 |   155.7 | 0.20
+     F roll, WC GW18, BB GW19                      189.22 |  -0.61 11.60 0.47  -19.2  +18.6 | 13.89 |   155.5 | 0.21
+     D BB now + 2T (Silva,Barry), WC GW18          188.70 |  -1.13 16.25 0.47  -27.6  +25.7 | 14.41 |   155.5 | 0.25
+     C BB now + Diop>Jacquet, WC GW18              188.17 |  -1.66 16.18 0.45  -28.0  +25.6 | 14.95 |   155.7 | 0.23
+     D2 BB now + Fernandes 2T, WC GW18             184.83 |  -5.00 15.34 0.36  -30.1  +19.9 | 18.29 |   152.3 | 0.10
+  GW17-21: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     A2 WC now (control-built)                     309.13 |  +1.59 13.08 0.55  -20.0  +22.6 | 14.21 |   268.2 | 0.29
+     B2 same, booked                               308.78 |  +1.24 16.06 0.53  -25.6  +27.5 | 14.56 |   268.2 | 0.24
+     H WC GW17, BB GW18                            308.28 |  +0.74 15.06 0.52  -24.3  +25.7 | 15.06 |   265.9 | 0.30
+     E 1T, WC GW18, BB GW19                        307.80 |  +0.25 11.59 0.50  -18.1  +19.2 | 15.55 |   265.0 | 0.22
+     A WC now (published)                          307.54 |  +0.00  0.00 0.00   +0.0   +0.0 | 15.80 |   264.9 | 0.20
+     B 2T Fernandes, WC GW18, BB GW19              307.36 |  -0.18 10.02 0.49  -16.2  +16.4 | 15.98 |   264.9 | 0.16
+     F roll, WC GW18, BB GW19                      306.93 |  -0.61 11.60 0.47  -19.2  +18.6 | 16.41 |   264.0 | 0.17
+     D BB now + 2T (Silva,Barry), WC GW18          306.49 |  -1.05 18.84 0.48  -31.4  +29.4 | 16.86 |   265.2 | 0.23
+     C BB now + Diop>Jacquet, WC GW18              305.95 |  -1.59 18.76 0.46  -31.8  +29.0 | 17.39 |   264.3 | 0.21
+     D2 BB now + Fernandes 2T, WC GW18             302.61 |  -4.93 18.14 0.38  -34.4  +24.5 | 20.73 |   261.3 | 0.11
+  GW17-26: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     A2 WC now (control-built)                     607.46 |  +4.51 17.47 0.61  -23.9  +32.4 | 16.57 |   547.8 | 0.29
+     B2 same, booked                               607.10 |  +4.15 19.81 0.60  -28.8  +36.9 | 16.93 |   547.7 | 0.26
+     H WC GW17, BB GW18                            604.81 |  +1.86 19.53 0.53  -29.7  +34.0 | 19.22 |   544.9 | 0.28
+     E 1T, WC GW18, BB GW19                        603.21 |  +0.25 11.59 0.50  -18.1  +19.2 | 20.82 |   542.0 | 0.17
+     A WC now (published)                          602.95 |  +0.00  0.00 0.00   +0.0   +0.0 | 21.08 |   542.5 | 0.16
+     D BB now + 2T (Silva,Barry), WC GW18          602.90 |  -0.06 23.97 0.50  -40.8  +38.5 | 21.13 |   541.8 | 0.23
+     B 2T Fernandes, WC GW18, BB GW19              602.78 |  -0.18 10.02 0.49  -16.2  +16.4 | 21.25 |   542.3 | 0.11
+     C BB now + Diop>Jacquet, WC GW18              602.36 |  -0.59 23.75 0.49  -40.4  +38.1 | 21.67 |   542.0 | 0.21
+     F roll, WC GW18, BB GW19                      602.35 |  -0.61 11.60 0.47  -19.2  +18.6 | 21.68 |   542.1 | 0.13
+     D2 BB now + Fernandes 2T, WC GW18             599.02 |  -3.93 23.29 0.44  -42.8  +34.3 | 25.01 |   539.8 | 0.11
+
+--- truth model: random native model per simulation; absence rate x1 ---
+  GW17-19: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     E 1T, WC GW18, BB GW19                        186.45 |  +0.54 10.97 0.52  -17.0  +19.0 | 12.20 |   155.0 | 0.29
+     B 2T Fernandes, WC GW18, BB GW19              186.13 |  +0.22  9.28 0.52  -14.8  +15.2 | 12.52 |   154.4 | 0.24
+     A WC now (published)                          185.91 |  +0.00  0.00 0.00   +0.0   +0.0 | 12.75 |   155.0 | 0.26
+     D BB now + 2T (Silva,Barry), WC GW18          185.58 |  -0.33 15.41 0.49  -24.9  +25.5 | 13.07 |   152.7 | 0.28
+     F roll, WC GW18, BB GW19                      185.53 |  -0.38 10.88 0.48  -18.2  +18.1 | 13.12 |   153.7 | 0.23
+     B2 same, booked                               185.47 |  -0.43 13.24 0.48  -22.1  +21.0 | 13.18 |   153.5 | 0.26
+     A2 WC now (control-built)                     185.28 |  -0.63 10.14 0.47  -17.7  +16.0 | 13.37 |   153.9 | 0.28
+     H WC GW17, BB GW18                            185.18 |  -0.73 11.49 0.47  -18.8  +18.3 | 13.47 |   152.8 | 0.28
+     C BB now + Diop>Jacquet, WC GW18              184.83 |  -1.07 15.90 0.47  -26.4  +25.6 | 13.82 |   151.9 | 0.26
+     D2 BB now + Fernandes 2T, WC GW18             181.17 |  -4.74 14.63 0.36  -28.2  +19.3 | 17.49 |   149.5 | 0.12
+  GW17-21: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     E 1T, WC GW18, BB GW19                        300.15 |  +0.54 10.97 0.52  -17.0  +19.0 | 14.50 |   258.2 | 0.25
+     B2 same, booked                               300.08 |  +0.47 15.66 0.51  -24.8  +26.0 | 14.57 |   259.0 | 0.25
+     D BB now + 2T (Silva,Barry), WC GW18          299.90 |  +0.30 17.36 0.51  -28.7  +28.5 | 14.75 |   258.6 | 0.27
+     A2 WC now (control-built)                     299.88 |  +0.28 13.21 0.51  -21.3  +22.3 | 14.77 |   257.8 | 0.28
+     B 2T Fernandes, WC GW18, BB GW19              299.83 |  +0.22  9.28 0.52  -14.8  +15.2 | 14.82 |   258.0 | 0.20
+     A WC now (published)                          299.61 |  +0.00  0.00 0.00   +0.0   +0.0 | 15.04 |   258.0 | 0.21
+     H WC GW17, BB GW18                            299.48 |  -0.13 13.41 0.49  -22.0  +21.6 | 15.17 |   257.1 | 0.27
+     F roll, WC GW18, BB GW19                      299.23 |  -0.38 10.88 0.48  -18.2  +18.1 | 15.42 |   257.6 | 0.19
+     C BB now + Diop>Jacquet, WC GW18              299.16 |  -0.45 17.91 0.49  -29.8  +29.1 | 15.49 |   257.5 | 0.25
+     D2 BB now + Fernandes 2T, WC GW18             295.49 |  -4.12 16.79 0.40  -31.3  +22.6 | 19.16 |   254.3 | 0.12
+  GW17-26: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     D BB now + 2T (Silva,Barry), WC GW18          590.03 |  +3.37 21.82 0.57  -32.2  +38.8 | 16.94 |   531.3 | 0.29
+     C BB now + Diop>Jacquet, WC GW18              589.29 |  +2.63 22.34 0.55  -33.6  +38.9 | 17.68 |   530.1 | 0.26
+     B2 same, booked                               588.89 |  +2.23 19.02 0.55  -28.6  +33.3 | 18.08 |   528.9 | 0.25
+     A2 WC now (control-built)                     588.69 |  +2.03 17.08 0.55  -25.6  +30.4 | 18.28 |   528.4 | 0.26
+     H WC GW17, BB GW18                            587.86 |  +1.20 17.19 0.52  -27.0  +29.5 | 19.11 |   527.1 | 0.25
+     E 1T, WC GW18, BB GW19                        587.20 |  +0.54 10.97 0.52  -17.0  +19.0 | 19.77 |   525.4 | 0.18
+     B 2T Fernandes, WC GW18, BB GW19              586.88 |  +0.22  9.28 0.52  -14.8  +15.2 | 20.09 |   527.0 | 0.15
+     A WC now (published)                          586.66 |  +0.00  0.00 0.00   +0.0   +0.0 | 20.31 |   526.3 | 0.15
+     F roll, WC GW18, BB GW19                      586.28 |  -0.38 10.88 0.48  -18.2  +18.1 | 20.69 |   525.3 | 0.14
+     D2 BB now + Fernandes 2T, WC GW18             585.62 |  -1.04 21.37 0.49  -35.0  +33.5 | 21.35 |   527.1 | 0.14
+
+--- truth model: random native model per simulation; absence rate x2 ---
+  GW17-19: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     E 1T, WC GW18, BB GW19                        189.45 |  +0.32 11.93 0.51  -19.6  +19.5 | 12.93 |   155.8 | 0.27
+     H WC GW17, BB GW18                            189.26 |  +0.13 12.90 0.50  -20.1  +20.9 | 13.13 |   156.7 | 0.31
+     B 2T Fernandes, WC GW18, BB GW19              189.19 |  +0.05 10.10 0.51  -16.1  +16.1 | 13.20 |   155.6 | 0.22
+     A2 WC now (control-built)                     189.14 |  +0.00 10.79 0.49  -16.9  +17.7 | 13.25 |   156.3 | 0.29
+     A WC now (published)                          189.13 |  +0.00  0.00 0.00   +0.0   +0.0 | 13.25 |   155.4 | 0.26
+     B2 same, booked                               188.96 |  -0.18 14.21 0.49  -23.2  +22.5 | 13.43 |   155.4 | 0.25
+     F roll, WC GW18, BB GW19                      188.60 |  -0.53 11.71 0.48  -19.6  +17.9 | 13.78 |   155.2 | 0.21
+     D BB now + 2T (Silva,Barry), WC GW18          188.19 |  -0.94 16.56 0.47  -28.6  +26.3 | 14.20 |   155.3 | 0.25
+     C BB now + Diop>Jacquet, WC GW18              187.48 |  -1.66 16.57 0.45  -28.7  +26.0 | 14.91 |   154.0 | 0.23
+     D2 BB now + Fernandes 2T, WC GW18             184.21 |  -4.92 15.57 0.37  -30.2  +20.0 | 18.18 |   151.9 | 0.10
+  GW17-21: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     A2 WC now (control-built)                     306.68 |  +1.42 13.78 0.55  -21.3  +23.4 | 14.39 |   264.5 | 0.30
+     B2 same, booked                               306.50 |  +1.24 16.53 0.53  -25.6  +27.7 | 14.57 |   263.4 | 0.26
+     H WC GW17, BB GW18                            306.06 |  +0.80 15.09 0.52  -23.2  +25.6 | 15.01 |   262.7 | 0.30
+     E 1T, WC GW18, BB GW19                        305.58 |  +0.32 11.93 0.51  -19.6  +19.5 | 15.49 |   262.3 | 0.23
+     B 2T Fernandes, WC GW18, BB GW19              305.32 |  +0.05 10.10 0.51  -16.1  +16.1 | 15.76 |   262.0 | 0.18
+     A WC now (published)                          305.26 |  +0.00  0.00 0.00   +0.0   +0.0 | 15.81 |   262.9 | 0.21
+     F roll, WC GW18, BB GW19                      304.73 |  -0.53 11.71 0.48  -19.6  +17.9 | 16.34 |   261.2 | 0.17
+     D BB now + 2T (Silva,Barry), WC GW18          304.59 |  -0.67 18.76 0.48  -31.6  +29.9 | 16.49 |   261.1 | 0.24
+     C BB now + Diop>Jacquet, WC GW18              303.87 |  -1.39 18.64 0.47  -31.5  +29.2 | 17.20 |   261.1 | 0.21
+     D2 BB now + Fernandes 2T, WC GW18             300.61 |  -4.65 17.84 0.40  -33.4  +24.5 | 20.46 |   258.1 | 0.11
+  GW17-26: strategy | mean | diff vs A WC now (published): mean, sd, P(better), p5, p95 | expected regret | p10 total | P(within 5 of best)
+     A2 WC now (control-built)                     605.07 |  +4.11 17.72 0.59  -24.0  +33.3 | 16.89 |   546.7 | 0.29
+     B2 same, booked                               604.89 |  +3.93 19.97 0.58  -28.8  +36.8 | 17.07 |   545.6 | 0.26
+     H WC GW17, BB GW18                            603.18 |  +2.22 19.57 0.54  -30.1  +34.3 | 18.78 |   544.1 | 0.28
+     D BB now + 2T (Silva,Barry), WC GW18          601.31 |  +0.34 24.04 0.50  -38.0  +39.6 | 20.65 |   542.7 | 0.24
+     E 1T, WC GW18, BB GW19                        601.29 |  +0.32 11.93 0.51  -19.6  +19.5 | 20.67 |   540.6 | 0.17
+     B 2T Fernandes, WC GW18, BB GW19              601.02 |  +0.05 10.10 0.51  -16.1  +16.1 | 20.94 |   540.2 | 0.14
+     A WC now (published)                          600.96 |  +0.00  0.00 0.00   +0.0   +0.0 | 20.99 |   541.1 | 0.16
+     C BB now + Diop>Jacquet, WC GW18              600.59 |  -0.37 23.90 0.49  -38.3  +39.2 | 21.37 |   542.9 | 0.21
+     F roll, WC GW18, BB GW19                      600.43 |  -0.53 11.71 0.48  -19.6  +17.9 | 21.52 |   540.5 | 0.13
+     D2 BB now + Fernandes 2T, WC GW18             597.33 |  -3.64 23.12 0.44  -40.8  +33.6 | 24.63 |   540.2 | 0.11

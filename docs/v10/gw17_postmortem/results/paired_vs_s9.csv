@@ -1,0 +1,13 @@
+alt,exp_diff_fin,real_diff_fin,sd,z,pending_exp_diff,pending,top
+"Original squad, no transfers",-4.221832305201591,5,6.8089711883528485,1.3543650061225234,3.462134904730876,"Gabriel,Gibbs-White,B.Fernandes","[('Verbruggen', 1, 7), ('Muharemović', -1, 1), ('Silva', -1, 2), ('Tavernier', 1, 2)]"
+G5 keep Gabriel,-3.8580717658230532,1,3.98189520704866,1.2200400847373898,4.554743221596667,Gabriel,"[('Muharemović', -1, 1), ('Trafford', -1, 2), ('Tzolakis', 1, 4)]"
+H5 keep Hill,0.1921185027016188,3,3.7572294153017745,0.7473276680585279,0.0,,"[('Muharemović', -1, 1), ('Hill', 1, 4)]"
+W5 seven-transfer,0.1921185027016188,3,3.7572294153017745,0.7473276680585279,0.0,,"[('Muharemović', -1, 1), ('Hill', 1, 4)]"
+N5 no Fernandes,-3.8220428302944445,-1,2.704526980803452,1.0434515352685005,3.462134904730876,"Gabriel,Gibbs-White,B.Fernandes","[('Muharemović', -1, 1)]"
+S1 (engine mechanical),0.0,0,0.0,,0.0,,[]
+S13 Petrovic variant,0.0,0,0.0,,0.0,,[]
+BB-now: d4|BB17 (+35),6.589194830167244,19,7.061693028558127,1.757482960480204,6.391029945873103,"Gabriel,Gibbs-White,B.Fernandes,Thomas","[('Kinsky', 1, 10), ('Verbruggen', 1, 7), ('Muharemović', -1, 1), ('Barry', 1, 2)]"
+BB-now: d4|WC18-BB17|PURE,6.445126691478128,20,8.180982952179933,1.6568758775997685,6.391029945873103,"Gabriel,Gibbs-White,B.Fernandes,Thomas","[('Kinsky', 1, 10), ('Verbruggen', 1, 7), ('Muharemović', -1, 1), ('Silva', -1, 2)]"
+no-chip: avg|WC18-BB19|PUREN2,-8.565548805985252,4,7.38546396832735,1.7013892234628394,9.169949473128781,"Gabriel,Gibbs-White","[('Verbruggen', 1, 7), ('Wirtz', -1, 1), ('Muharemović', -1, 1), ('Silva', -1, 2)]"
+no-chip: control|WC18-BB19|MISS19|waitN2 (+8),-8.565548805985252,4,7.38546396832735,1.7013892234628394,9.169949473128781,"Gabriel,Gibbs-White","[('Verbruggen', 1, 7), ('Wirtz', -1, 1), ('Muharemović', -1, 1), ('Silva', -1, 2)]"
+no-chip: control|WC18-BB19|N2 (+10),-4.221832305201591,5,6.8089711883528485,1.3543650061225234,4.554743221596667,Gabriel,"[('Verbruggen', 1, 7), ('Muharemović', -1, 1), ('Silva', -1, 2), ('Tavernier', 1, 2)]"

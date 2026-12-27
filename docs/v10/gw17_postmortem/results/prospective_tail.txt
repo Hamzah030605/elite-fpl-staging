@@ -1,0 +1,32 @@
+
+Correlation of deviations from control:
+                structural  ens_A1_global  ens_D4_stacked  ens_D5
+structural            1.00           0.18            0.44    0.45
+ens_A1_global         0.18           1.00            0.68    0.64
+ens_D4_stacked        0.44           0.68            1.00    0.99
+ens_D5                0.45           0.64            0.99    1.00
+
+Leave-one-GW-out: does regressing (actual - control) on model deviations reduce out-of-sample MSE?
+  +A1        OOS MSE gain per held-out GW: [np.float64(-0.0019), np.float64(-0.0081), np.float64(0.0007), np.float64(-0.0148)]  mean -0.0060  weights [-0.21]
+  +D4        OOS MSE gain per held-out GW: [np.float64(0.0308), np.float64(-0.0705), np.float64(0.0264), np.float64(0.0558)]  mean +0.0106  weights [0.42]
+  +struct    OOS MSE gain per held-out GW: [np.float64(-0.0062), np.float64(-0.0245), np.float64(-0.0052), np.float64(0.0038)]  mean -0.0080  weights [0.12]
+  +D5        OOS MSE gain per held-out GW: [np.float64(-0.0617), np.float64(0.0155), np.float64(0.0318)]  mean -0.0048  weights [0.21]
+  +A1+D4+D5  OOS MSE gain per held-out GW: [np.float64(-0.0986), np.float64(-0.0354), np.float64(0.0595)]  mean -0.0248  weights [-1.0, 3.07, -2.11]
+
+Bias (actual - control) by pre-deadline ownership %, GW13-16
+             n     fc    act   bias
+own                                
+(-1, 1]    876  1.623  1.834  0.211
+(1, 5]     355  2.548  2.879  0.330
+(5, 15]    154  3.021  3.357  0.336
+(15, 30]    62  3.810  3.935  0.125
+(30, 100]   40  4.270  4.300  0.030
+slope of error on ownership: 0.0057/pp (se 0.0082), p=0.4870
+
+Bias by position (archived pool GW13-16)
+       n     fc    act   bias
+pos                          
+DEF  510  2.175  2.359  0.183
+FWD  161  2.191  2.447  0.257
+GK    83  2.899  3.108  0.209
+MID  733  2.041  2.329  0.288

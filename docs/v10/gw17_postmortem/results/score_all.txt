@@ -1,0 +1,13 @@
+1-transfer legal moves 446 | 2-transfer legal moves 88539 | roll: held5 276.39 gw17 54.73
+368 scored rows; 198 distinct control-protocol rows
+
+NAMED SQUADS (control-XI protocol; pending players projected at pre-deadline control xP)
+                       label chip  n_tr  xp_pre  so_far  proj  hind     cap  note
+Original squad, no transfers    -     0    54.7      54  63.2  73.2 Haaland legal
+             G5 keep Gabriel   wc     7    56.2      50  60.3  80.4 Haaland legal
+                H5 keep Hill   wc     8    55.7      52  57.7  70.9 Haaland legal
+           W5 seven-transfer   wc     7    55.7      52  57.7  71.9 Haaland legal
+             N5 no Fernandes   wc     7    55.1      48  57.2  71.2 Haaland legal
+              S9 (submitted)   wc     8    55.5      49  54.7  82.7 Haaland legal
+      S1 (engine mechanical)   wc     9    55.5      49  54.7  63.0 Haaland legal
+        S13 Petrovic variant   wc     9    55.5      49  54.7  75.7 Haaland legal

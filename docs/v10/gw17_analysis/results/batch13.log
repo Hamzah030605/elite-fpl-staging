@@ -1,0 +1,20 @@
+18 jobs
+[     1s] 1/18 control|WC17-BB19|FC0H10: obj 602.74 gap 0.287 cached
+[     1s] 2/18 control|WC17-BB19|FC0H5: obj 311.88 gap 0.028 cached
+[     1s] 3/18 avg|WC17-BB19|FC0H5: obj 308.73 gap 0.000 cached
+[    12s] 4/18 avg|WC17-BB19|FC3H5: obj 307.67 gap 0.211 11s
+[    13s] 5/18 control|WC17-BB19|FC3H5: obj 310.95 gap 0.297 12s
+[    20s] 6/18 avg|WC17-BB19|FC5H5: obj 307.25 gap 0.293 7s
+[    27s] 7/18 control|WC17-BB19|FC5H5: obj 310.39 gap 0.302 15s
+[    27s] 8/18 control|WC17-BB19|FC10H5: obj 310.39 gap 0.045 cached
+[    27s] 9/18 avg|WC17-BB19|FC10H5: obj 307.25 gap 0.043 cached
+[   133s] 10/18 control|WC17-BB19|FC5H10: obj 599.71 gap 0.473 114s
+[   133s] 11/18 control|WC17-BB19|RkeepGabrielH5: obj 311.49 gap 0.137 cached
+[   163s] 12/18 control|WC17-BB19|FC3H10: obj 601.07 gap 0.275 162s
+[   163s] 13/18 control|WC17-BB19|RkeepHillH5: obj 311.83 gap 0.197 cached
+[   163s] 14/18 control|WC17-BB19|RkeepHillH10: obj 602.32 gap 0.332 cached
+[   163s] 15/18 control|WC17-BB19|RWCn7H5: obj 311.62 gap 0.090 cached
+[   163s] 16/18 control|WC17-BB19|RWCn7H10: obj 602.41 gap 0.361 cached
+[   254s] 17/18 control|WC17-BB19|FC10H10: obj 598.13 gap 0.397 227s
+[   440s] 18/18 control|WC17-BB19|RkeepGabrielH10: obj 601.67 gap 0.480 307s
+saved /private/tmp/claude-501/-Users-malikyousufadem-elite-fpl/66437bd0-a007-4dd9-8292-0e8d724e3494/scratchpad/s10/gw17b/res_batch13.json 18 results; stats {'jobs': 18, 'cache_hits': 10, 'errors': 0, 'solve_seconds': 854.6200000000001, 'skipped_deadline': 0, 'killed': 0, 'repeated_after_sleep': 0}

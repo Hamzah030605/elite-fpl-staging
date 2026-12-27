@@ -1,0 +1,58 @@
+HOW THE 86% WAS CALCULATED. Card rate per appearance p = (yellows + 12 x 0.13) / (appearances + 12) (a shrinkage to a 13% league prior with the weight of 12 appearances): De Cuyper 4 yellows in 16 apps -> p = 0.199, Groß 4 yellows in 16 apps -> p = 0.199, Silva 4 yellows in 16 apps -> p = 0.199
+A player on four yellows reaches five with ONE more card; matches GW17, GW18, GW19 count (official table: 'up to and including 19 Premier League matches'). P(at least one card in 3 matches) = 1-(1-p)^3 = 0.485; independence across the three players: 1-(1-0.486)^3 = 0.864. With the raw rate 0.25: 0.578 each, 0.925 combined; with a 2-match window 0.36 each, 0.74 combined.
+It is the probability that AT LEAST ONE is banned for AT LEAST ONE of GW18-20; it is NOT the probability of a ban in the Bench Boost week. Ban in a given week: GW18 = card in GW17 (p); GW19 = first card in GW18 ((1-p)p); GW20 = first card in GW19 ((1-p)^2 p).
+  per player: banned GW18 0.199, GW19 0.159, GW20 0.128, never in window 0.515
+  number of the trio suspended in GW18: 0 0.515  1 0.383  2 0.095  3 0.008   (P at least one 0.485, expected 0.60)
+  number of the trio suspended in GW19 (Bench Boost week): 0 0.595  1 0.338  2 0.064  3 0.004   (P at least one 0.405, expected 0.48)
+
+EXPECTED VALUE OF EACH SQUAD AND BENCH BOOST TIMING (pure expected points GW17-21, 6 models; 27 scenarios weighted by probability; the solver responds to bans known at each deadline using free transfers and the £0.1m/£0.2m bank). 'ignore' = keep the unsuspended plan and let the zeros fall where they may.
+  S9 with Bench Boost GW18: E[value] responding 291.27, ignoring bans 289.71, no-suspension plan 292.53  (27 scenarios)  -> expected cost of suspensions 1.26 after responding, 2.82 if ignored
+  S9 with Bench Boost GW19: E[value] responding 292.57, ignoring bans 290.90, no-suspension plan 293.51  (27 scenarios)  -> expected cost of suspensions 0.94 after responding, 2.61 if ignored
+  S1 with Bench Boost GW18: E[value] responding 291.41, ignoring bans 289.66, no-suspension plan 292.38  (27 scenarios)  -> expected cost of suspensions 0.97 after responding, 2.72 if ignored
+  S1 with Bench Boost GW19: E[value] responding 292.84, ignoring bans 291.32, no-suspension plan 293.93  (27 scenarios)  -> expected cost of suspensions 1.09 after responding, 2.62 if ignored
+
+SCENARIO TABLE (by how many of the trio are suspended in the Bench Boost week GW19 / in GW18), S9 vs S1, Bench Boost in GW19; value responding to the bans (pure GW17-21), loss vs no-suspension plan, gain from responding
+
+  S9: no-suspension plan 293.51
+  scenario (DC,G,SI)      prob    resp  ignore   gain  response (GW18 / GW19 transfers)
+  ccc                    0.265  293.51  293.51   0.00  no transfers
+  acc                    0.082  292.47  292.47   0.00  no transfers
+  cac                    0.082  293.29  293.29   0.00  no transfers
+  cca                    0.082  292.52  292.52   0.00  no transfers
+  bcc                    0.066  292.12  288.82   3.30  GW19: Jacquet <- De Cuyper
+  cbc                    0.066  292.48  288.77   3.71  GW19: O.Dango <- Groß
+  ccb                    0.066  293.08  289.44   3.64  GW19: Jacquet <- Silva
+  aca                    0.025  291.08  291.08   0.00  no transfers
+  caa                    0.025  292.30  292.30   0.00  no transfers
+  aac                    0.025  292.24  292.24   0.00  no transfers
+  acb                    0.020  292.04  288.39   3.64  GW19: Jacquet <- Silva
+  bca                    0.020  291.13  287.83   3.30  GW19: Jacquet <- De Cuyper
+  cab                    0.020  292.85  289.21   3.64  GW19: Jacquet <- Silva
+  cba                    0.020  291.49  287.78   3.71  GW19: O.Dango <- Groß
+  abc                    0.020  291.44  287.73   3.71  GW19: O.Dango <- Groß
+  bac                    0.020  291.89  288.59   3.30  GW19: Jacquet <- De Cuyper
+  bbc                    0.016  290.90  284.08   6.82  GW19: Hill,Lewis-Potter <- De Cuyper,Groß
+  bcb                    0.016  291.26  284.75   6.51  GW19: Vuskovic,Jacquet <- De Cuyper,Silva
+  cbb                    0.016  291.86  284.70   7.16  GW19: Hill,Lewis-Potter <- Silva,Groß
+
+  S1: no-suspension plan 293.93
+  scenario (DC,G,SI)      prob    resp  ignore   gain  response (GW18 / GW19 transfers)
+  ccc                    0.265  293.93  293.93   0.00  no transfers
+  acc                    0.082  293.08  293.08   0.00  no transfers
+  cac                    0.082  293.30  293.30   0.00  no transfers
+  cca                    0.082  293.14  293.14   0.00  no transfers
+  bcc                    0.066  292.41  289.24   3.17  GW19: Vuskovic <- De Cuyper
+  cbc                    0.066  292.35  289.19   3.16  GW19: Neto <- Groß
+  ccb                    0.066  292.78  289.86   2.92  GW19: Mukiele <- Silva
+  aca                    0.025  292.07  292.07   0.00  no transfers
+  caa                    0.025  292.42  292.42   0.00  no transfers
+  aac                    0.025  292.36  292.36   0.00  no transfers
+  acb                    0.020  291.93  289.01   2.92  GW19: Mukiele <- Silva
+  bca                    0.020  291.62  288.44   3.17  GW19: Vuskovic <- De Cuyper
+  cab                    0.020  292.15  289.23   2.92  GW19: Mukiele <- Silva
+  cba                    0.020  291.56  288.40   3.16  GW19: Neto <- Groß
+  abc                    0.020  291.50  288.35   3.16  GW19: Neto <- Groß
+  bac                    0.020  291.79  288.61   3.17  GW19: Vuskovic <- De Cuyper
+  bbc                    0.016  291.45  284.50   6.95  GW19: Mendy,Gibbs-White <- De Cuyper,Groß
+  bcb                    0.016  291.54  285.17   6.38  GW19: Ajer,Hill <- De Cuyper,Silva
+  cbb                    0.016  292.44  285.12   7.32  GW19: O'Nien,Gibbs-White <- Silva,Groß

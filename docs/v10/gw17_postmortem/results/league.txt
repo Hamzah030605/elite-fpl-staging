@@ -1,0 +1,15 @@
+static-squad projection: league total after GW17 completes (pending at pre-deadline xP) and expected GW18-22 points (control xP, XI re-chosen weekly, no transfers; Hamzah plays BB in GW19)
+  Steve   total now 1066  projected after GW17 1069.7  expected GW18-22 264.7  -> GW22 1334.4  sd 22.0
+  Hamzah  total now 1059  projected after GW17 1064.7  expected GW18-22 295.4  -> GW22 1360.1  sd 23.8
+  Louis   total now 1054  projected after GW17 1062.8  expected GW18-22 266.1  -> GW22 1328.9  sd 22.1
+  Cliff   total now 1039  projected after GW17 1047.6  expected GW18-22 264.9  -> GW22 1312.5  sd 21.9
+  Mark    total now 982  projected after GW17 987.7  expected GW18-22 261.5  -> GW22 1249.2  sd 21.9
+  Mason   total now 947  projected after GW17 955.7  expected GW18-22 268.9  -> GW22 1224.5  sd 22.6
+  Daniel  total now 944  projected after GW17 953.5  expected GW18-22 255.1  -> GW22 1208.6  sd 21.8
+  Chris   total now 765  projected after GW17 788.5  expected GW18-22 216.5  -> GW22 1005.0  sd 19.6
+
+P(Hamzah top of the 8-manager league after GW22) = 0.691;  P(Hamzah ahead of Steve after GW22) = 0.787  [approximation: static squads, independent player outcomes, rivals keep unused chips unplayed]
+Steve vs us, expected points per week GW18-22 (control xP): {18: (52.6, 56.2), 19: (54.4, 71.3), 20: (51.2, 55.0), 21: (54.2, 57.6), 22: (52.3, 55.4)}
+  inflating the difference sd x1.0: P(ahead of Steve) = 0.787
+  inflating the difference sd x1.3: P(ahead of Steve) = 0.730
+  inflating the difference sd x1.6: P(ahead of Steve) = 0.691

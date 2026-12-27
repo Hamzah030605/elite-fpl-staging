@@ -1,0 +1,27 @@
+plan,chip,n_in,hits,ins,outs,expected,actual,cap,resid
+d4|WC19-BB16 (+2 same),BB,2,0,"Muharemović,Hill","Diop,Van Hecke",69.47385024949378,126,Haaland,56.52614975050622
+control|BB16,BB,2,0,"Muharemović,Hill","Diop,Van Hecke",69.47385024949378,126,Haaland,56.52614975050622
+d4|WC17-BB16 (+1 same),BB,1,0,Hill,Diop,68.38122540383027,123,Haaland,54.61877459616973
+control|WC17-BB16 (+5 same),BB,1,0,Hill,Diop,68.38122540383027,123,Haaland,54.61877459616973
+avg|moves1:bb,BB,1,0,Hill,Diop,68.38122540383027,123,Haaland,54.61877459616973
+cons3|moves0:bb,BB,0,0,,,65.64681380615248,120,Haaland,54.35318619384752
+avg|moves0:bb,BB,0,0,,,65.64681380615248,120,Haaland,54.35318619384752
+control|WC16-BB19 (+1 same),WC,7,0,"Trafford,Muharemović,Hill,Groß,Tzolakis,Barry,Hume","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier,Evanilson",56.774160745222034,110,Haaland,53.225839254777966
+control|WC16-BB18 (+3 same),WC,7,0,"Trafford,Muharemović,Hill,Groß,Tzolakis,Barry,Ajayi","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier,Evanilson",56.774160745222034,110,Haaland,53.225839254777966
+control|wc:exclude:Hill,WC,7,0,"Trafford,Muharemović,Groß,N.Jackson,Tzolakis,Hume,Ajayi","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier,Evanilson",56.47023750439008,107,Haaland,50.52976249560992
+control|wc:exclude:Muharemović,WC,7,0,"Trafford,Hill,Groß,N.Jackson,Tzolakis,Hume,O'Nien","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier,Evanilson",56.75823482344281,106,Haaland,49.24176517655719
+control|wc:exclude:Groß,WC,7,0,"Trafford,Muharemović,Hill,Ødegaard,Tzolakis,Barry,Hume","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier,Evanilson",56.47062735791774,104,Haaland,47.52937264208226
+control|WC18-BB17 (+3 same),-,1,0,Hill,Diop,56.411511847031676,103,Haaland,46.588488152968324
+control|WC17-BB19 (+7 same),-,1,0,Hill,Van Hecke,56.411511847031676,103,Haaland,46.588488152968324
+d4|WC17-BB18 (+4 same),-,1,0,Hill,Van Hecke,56.411511847031676,103,Haaland,46.588488152968324
+avg|moves1:none,-,1,0,Hill,Van Hecke,56.411511847031676,103,Haaland,46.588488152968324
+control|moves0:none,-,0,0,,,55.03088968231543,101,Haaland,45.96911031768457
+cons3|wc:consensus,WC,6,0,"Tzolakis,Hill,Groß,Roefs,Muharemović,O'Nien","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Tavernier",56.615359316091464,100,Haaland,43.384640683908536
+control|wc:retain-established,WC,4,0,"Muharemović,Ødegaard,Groß,Barry","Diop,Gomez,Tavernier,Evanilson",56.0535427722478,95,Haaland,38.9464572277522
+control|moves2:none,-,2,0,"Hill,Groß","Van Hecke,Gomez",56.91348369888484,95,Haaland,38.08651630111516
+d4|WC16-BB17 (+1 same),WC,8,0,"Trafford,Muharemović,Hill,Ødegaard,Groß,Tzolakis,O'Nien,Barry","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Barnes,Tavernier,Evanilson",57.10265843360951,94,Haaland,36.89734156639049
+avg|wc:consensus,WC,7,0,"Trafford,Muharemović,Ødegaard,Groß,Tzolakis,Jacquet,O'Nien","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Barnes,Tavernier",56.835781649177015,91,Haaland,34.164218350822985
+d4|WC16-BB19 (+1 same),WC,7,0,"Trafford,Muharemović,Ødegaard,Groß,Tzolakis,Jacquet,O'Nien","Kinsky,Verbruggen,Diop,Thomas,Van Hecke,Barnes,Tavernier",56.835781649177015,91,Haaland,34.164218350822985
+control|BB18 (+1 same),-,2,0,"Muharemović,Hill","Diop,Van Hecke",56.564607905281505,91,Haaland,34.435392094718495
+control|moves3:none,-,3,1,"Hill,Groß,Gunter","Verbruggen,Van Hecke,Barnes",52.37891661141314,83,Haaland,30.62108338858686
+d4|WC16-BB18,WC,8,0,"Silva,Hill,Ødegaard,Groß,Thiago,Tzolakis,Muharemović,Barry","Kinsky,Diop,Thomas,Van Hecke,Barnes,Gomez,Evanilson,Haaland",53.13507920807944,74,Groß,20.86492079192056

@@ -1,0 +1,63 @@
+====================================================================================================================================================== 
+ITEM 1/2: SQUADS (first-week Wildcard; transfers; bank)
+S9 (control, H5)  [control|WC17-BB19]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'N.Jackson', 'Hume', "O'Nien"] out ['Verbruggen', 'Diop', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.1m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes', 'Kinsky']
+S1 published  [avg|WC17-BB19]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'Tzolakis', 'Jacquet', 'Delap', 'Hume'] out ['Kinsky', 'Verbruggen', 'Diop', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.2m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+S13 Petrović variant  [control|WC17-BB19|units4H5]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'Petrović', 'N.Jackson', 'Hume', "O'Nien"] out ['Kinsky', 'Verbruggen', 'Diop', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.1m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+G5 keep Gabriel (control H5)  [control|WC17-BB19|RkeepGabrielH5]
+    in ['Tzolakis', 'Silva', 'Groß', 'B.Fernandes', 'Hume', 'Thomas-Asante', "O'Nien"] out ['Verbruggen', 'Diop', 'Thomas', 'Hill', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.0m | Fernandes True | kept: ['Gabriel', 'De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes', 'Kinsky']
+G10 keep Gabriel (control H10)  [control|WC17-BB19|RkeepGabrielH10]
+    in ['Tzolakis', 'Silva', 'Groß', 'B.Fernandes', 'N.Jackson', 'Muharemović', "O'Nien", 'Crooks'] out ['Verbruggen', 'Diop', 'Thomas', 'Hill', 'Tavernier', 'Wirtz', 'Gibbs-White', 'Evanilson'] | bank £0.1m | Fernandes True | kept: ['Gabriel', 'De Cuyper', 'Gomez', 'Calvert-Lewin', 'Haaland', 'Barnes', 'Kinsky']
+H5 keep Hill (control H5)  [control|WC17-BB19|RkeepHillH5]
+    in ['Trafford', 'Silva', 'Groß', 'B.Fernandes', 'Tzolakis', 'Muharemović', 'Thomas-Asante', "O'Nien"] out ['Kinsky', 'Verbruggen', 'Diop', 'Thomas', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.1m | Fernandes True | kept: ['Hill', 'De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+H10 keep Hill (control H10)  [control|WC17-BB19|RkeepHillH10]
+    in ['Trafford', 'Silva', 'Groß', 'B.Fernandes', 'Tzolakis', 'Muharemović', 'Thomas-Asante'] out ['Kinsky', 'Verbruggen', 'Thomas', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.2m | Fernandes True | kept: ['Hill', 'De Cuyper', 'Gomez', 'Diop', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+W5 seven transfers (control H5)  [control|WC17-BB19|RWCn7H5]
+    in ['Trafford', 'Silva', 'Groß', 'B.Fernandes', 'Muharemović', 'Hume', 'Thomas-Asante'] out ['Verbruggen', 'Diop', 'Thomas', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.1m | Fernandes True | kept: ['Hill', 'De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes', 'Kinsky']
+W10 seven transfers (control H10)  [control|WC17-BB19|RWCn7H10]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'N.Jackson', 'Hume'] out ['Verbruggen', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.2m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Diop', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes', 'Kinsky']
+N5 no Fernandes (re-opt at 5% cut, H5)  [control|WC17-BB19|FC5H5] (also ['O10 H10 optimum at 10% cut'])
+    in ['Trafford', 'Silva', 'Groß', 'Tzolakis', 'N.Jackson', 'Bogle', 'Hume'] out ['Kinsky', 'Verbruggen', 'Diop', 'Thomas', 'Hill', 'Tavernier', 'Evanilson'] | bank £0.0m | Fernandes False | kept: ['Gabriel', 'De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes', 'Gibbs-White']
+N10 H10 optimum at 3% cut  [control|WC17-BB19|FC3H10]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'Tzolakis', 'N.Jackson', 'Hume'] out ['Kinsky', 'Verbruggen', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.0m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Diop', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+T10 H10 optimum at 0% (control)  [control|WC17-BB19|FC0H10]
+    in ['Trafford', 'Muharemović', 'Silva', 'Groß', 'B.Fernandes', 'Tzolakis', 'N.Jackson', 'Hume', 'van Ewijk'] out ['Kinsky', 'Verbruggen', 'Diop', 'Thomas', 'Hill', 'Gabriel', 'Tavernier', 'Gibbs-White', 'Evanilson'] | bank £0.0m | Fernandes True | kept: ['De Cuyper', 'Gomez', 'Calvert-Lewin', 'Wirtz', 'Haaland', 'Barnes']
+
+====================================================================================================================================================== 
+ITEM 1: VALUE UNDER FERNANDES FORECAST CUTS (substitution-aware control/struct/ridge x 2 no-play rates, GW17-26, BB19; cut applies to all weeks). Re-optimised squads vs S9 and S1.
+squad                                              0%      -3%      -5%     -10%      +5%
+S9 (control, H5)                               624.06   622.24   621.03   618.09   627.34
+S1 published                                   621.31   619.49   618.28   615.34   624.59
+S13 Petrović variant                           623.97   622.15   620.94   618.00   627.25
+G5 keep Gabriel (control H5)                   621.33   619.52   618.30   615.33   624.62
+G10 keep Gabriel (control H10)                 620.44   618.63   617.41   614.41   623.72
+H5 keep Hill (control H5)                      622.81   620.99   619.78   616.84   626.09
+H10 keep Hill (control H10)                    620.23   618.42   617.21   614.26   623.51
+W5 seven transfers (control H5)                622.61   620.79   619.58   616.64   625.89
+W10 seven transfers (control H10)              621.62   619.80   618.59   615.65   624.90
+N5 no Fernandes (re-opt at 5% cut, H5)         622.33   622.33   622.33   622.33   622.33
+N10 H10 optimum at 3% cut                      622.65   620.83   619.62   616.68   625.93
+T10 H10 optimum at 0% (control)                622.76   620.94   619.73   616.78   626.04
+   best at 0%: S9 (control, H5) (624.06); S9 is +0.00 from it; S1 -2.75
+   best at 3%: N5 no Fernandes (re-opt at 5% cut, H5) (622.33); S9 is -0.09 from it; S1 -2.84
+   best at 5%: N5 no Fernandes (re-opt at 5% cut, H5) (622.33); S9 is -1.30 from it; S1 -4.05
+   best at 10%: N5 no Fernandes (re-opt at 5% cut, H5) (622.33); S9 is -4.25 from it; S1 -7.00
+   best at +5%: S9 (control, H5) (627.34); S9 is +0.00 from it; S1 -2.75
+
+====================================================================================================================================================== 
+ITEM 2/8: ROBUSTNESS, BENCH RELIABILITY, SUSPENSION, FLEXIBILITY
+squad                                        sub17-21 sub17-26 netBB19 XI20-26  abs x2 bench xmins bench P(play) susp loss  bank  rise/fall buys
+S9 (control, H5)                               311.89   613.62   10.35   395.3   334.8          80          0.87      3.41   0.1       2/2        bench ['N.Jackson', 'Kinsky', 'Hume', "O'Nien"]
+S1 published                                   311.43   611.95   10.87   394.5   333.5          81          0.89      3.47   0.2       3/0        bench ['Delap', 'Jacquet', 'Hume', 'Tzolakis']
+S13 Petrović variant                           311.83   613.55   10.31   395.3   334.6          80          0.87      3.41   0.1       3/1        bench ['Petrović', 'N.Jackson', 'Hume', "O'Nien"]
+G5 keep Gabriel (control H5)                   311.04   611.75    9.57   395.9   332.7          77          0.87      3.90   0.0       2/1        bench ['Thomas-Asante', 'Kinsky', 'Hume', "O'Nien"]
+G10 keep Gabriel (control H10)                 310.02   611.19    8.90   395.8   330.3          76          0.85      3.27   0.1       1/2        bench ['N.Jackson', 'Crooks', 'Kinsky', "O'Nien"]
+H5 keep Hill (control H5)                      311.89   613.24   10.20   396.0   333.9          78          0.87      3.10   0.1       2/0        bench ['Thomas-Asante', "O'Nien", 'Silva', 'Tzolakis']
+H10 keep Hill (control H10)                    310.36   611.14    9.08   395.9   331.3          78          0.88      3.28   0.2       2/1        bench ['Thomas-Asante', 'Diop', 'Silva', 'Tzolakis']
+W5 seven transfers (control H5)                311.69   613.05   10.01   396.0   334.1          79          0.89      3.08   0.1       2/1        bench ['Thomas-Asante', 'Kinsky', 'Hume', 'Silva']
+W10 seven transfers (control H10)              310.37   611.64    9.19   395.3   332.0          81          0.88      3.59   0.2       2/3        bench ['N.Jackson', 'Diop', 'Kinsky', 'Hume']
+N5 no Fernandes (re-opt at 5% cut, H5)         311.06   610.99   11.47   391.0   335.0          81          0.88      2.94   0.0       3/2        bench ['N.Jackson', 'Bogle', 'Hume', 'Tzolakis']
+N10 H10 optimum at 3% cut                      311.14   612.66    9.74   395.4   332.9          81          0.88      3.59   0.0       3/2        bench ['N.Jackson', 'Diop', 'Hume', 'Tzolakis']
+T10 H10 optimum at 0% (control)                311.22   612.71    9.80   395.4   333.0          81          0.89      3.34   0.0       3/1        bench ['N.Jackson', 'van Ewijk', 'Hume', 'Tzolakis']

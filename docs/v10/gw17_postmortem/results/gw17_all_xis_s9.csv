@@ -1,0 +1,551 @@
+rank,form,xp_pre,so_far,proj,out,same_as_submitted
+1,3-5-2,55.48506754689734,49,54.70781456839791,"Kinsky,Hume,O'Nien,N.Jackson",True
+2,3-4-3,55.401375361416505,56,61.70781456839791,"Kinsky,Hume,O'Nien,Gomez",False
+3,3-4-3,55.13066074236935,55,60.70781456839791,"Kinsky,Hume,O'Nien,Groß",False
+4,3-4-3,55.09014993103312,57,62.70781456839791,"Kinsky,Hume,O'Nien,Wirtz",False
+5,3-5-2,55.02835995753343,57,62.70781456839791,"Trafford,Hume,O'Nien,N.Jackson",False
+6,3-5-2,55.01625976261543,53,58.70781456839791,"Kinsky,Muharemović,O'Nien,N.Jackson",False
+7,3-4-3,54.95858998840553,56,61.70781456839791,"Kinsky,Hume,O'Nien,Barnes",False
+8,3-5-2,54.948260873264125,56,61.70781456839791,"Kinsky,Hume,O'Nien,Calvert-Lewin",False
+9,3-5-2,54.945623974712426,52,57.70781456839791,"Kinsky,Silva,O'Nien,N.Jackson",False
+10,3-4-3,54.9446677720526,64,69.70781456839791,"Trafford,Hume,O'Nien,Gomez",False
+11,3-4-3,54.93256757713459,60,65.70781456839791,"Kinsky,Muharemović,O'Nien,Gomez",False
+12,3-4-3,54.86193178923159,59,64.70781456839791,"Kinsky,Silva,O'Nien,Gomez",False
+13,4-4-2,54.80581152250959,52,57.70781456839791,"Kinsky,O'Nien,Gomez,N.Jackson",False
+14,3-4-3,54.673953153005435,63,68.70781456839791,"Trafford,Hume,O'Nien,Groß",False
+15,3-4-3,54.66185295808743,59,64.70781456839791,"Kinsky,Muharemović,O'Nien,Groß",False
+16,3-4-3,54.63344234166921,65,70.70781456839791,"Trafford,Hume,O'Nien,Wirtz",False
+17,3-4-3,54.6213421467512,61,66.70781456839791,"Kinsky,Muharemović,O'Nien,Wirtz",False
+18,3-5-2,54.60587531545905,58,63.70781456839791,"Kinsky,Muharemović,Hume,N.Jackson",False
+19,3-4-3,54.59121717018443,58,63.70781456839791,"Kinsky,Silva,O'Nien,Groß",False
+20,3-5-2,54.55955217325151,61,66.70781456839791,"Trafford,Muharemović,O'Nien,N.Jackson",False
+21,3-4-3,54.5507063588482,60,65.70781456839791,"Kinsky,Silva,O'Nien,Wirtz",False
+22,3-5-2,54.53523952755605,57,62.70781456839791,"Kinsky,Silva,Hume,N.Jackson",False
+23,4-4-2,54.53509690346244,51,56.70781456839791,"Kinsky,O'Nien,Groß,N.Jackson",False
+24,3-4-3,54.52218312997822,65,70.70781456839791,"Kinsky,Muharemović,Hume,Gomez",False
+25,3-4-3,54.50188239904162,64,69.70781456839791,"Trafford,Hume,O'Nien,Barnes",False
+26,4-4-2,54.494586092126205,53,58.70781456839791,"Kinsky,O'Nien,Wirtz,N.Jackson",False
+27,3-5-2,54.49155328390022,64,69.70781456839791,"Trafford,Hume,O'Nien,Calvert-Lewin",False
+28,3-4-3,54.48978220412361,60,65.70781456839791,"Kinsky,Muharemović,O'Nien,Barnes",False
+29,3-5-2,54.48891638534851,60,65.70781456839791,"Trafford,Silva,O'Nien,N.Jackson",False
+30,3-5-2,54.47945308898221,60,65.70781456839791,"Kinsky,Muharemović,O'Nien,Calvert-Lewin",False
+31,3-4-3,54.475859987770676,68,73.70781456839791,"Trafford,Muharemović,O'Nien,Gomez",False
+32,3-4-3,54.451547342075216,64,69.70781456839791,"Kinsky,Silva,Hume,Gomez",False
+33,4-3-3,54.4514047179816,58,63.70781456839791,"Kinsky,O'Nien,Groß,Gomez",False
+34,3-4-3,54.419146416220606,59,64.70781456839791,"Kinsky,Silva,O'Nien,Barnes",False
+35,4-3-3,54.41089390664537,60,65.70781456839791,"Kinsky,O'Nien,Wirtz,Gomez",False
+36,3-5-2,54.40881730107921,59,64.70781456839791,"Kinsky,Silva,O'Nien,Calvert-Lewin",False
+37,3-4-3,54.405224199867675,67,72.70781456839791,"Trafford,Silva,O'Nien,Gomez",False
+38,4-4-2,54.395427075353226,57,62.70781456839791,"Kinsky,Hume,Gomez,N.Jackson",False
+39,4-4-2,54.363026149498616,52,57.70781456839791,"Kinsky,O'Nien,Barnes,N.Jackson",False
+40,4-5-1,54.35269703435722,52,57.70781456839791,"Kinsky,O'Nien,Calvert-Lewin,N.Jackson",False
+41,4-4-2,54.349103933145685,60,65.70781456839791,"Trafford,O'Nien,Gomez,N.Jackson",False
+42,3-5-2,54.3438583658531,44,49.70781456839791,"Kinsky,De Cuyper,O'Nien,N.Jackson",False
+43,4-3-3,54.27933396401778,59,64.70781456839791,"Kinsky,O'Nien,Barnes,Gomez",False
+44,4-4-2,54.269004848876385,59,64.70781456839791,"Kinsky,O'Nien,Gomez,Calvert-Lewin",False
+45,3-4-3,54.260166180372266,51,56.70781456839791,"Kinsky,De Cuyper,O'Nien,Gomez",False
+46,3-4-3,54.25146851093106,64,69.70781456839791,"Kinsky,Muharemović,Hume,Groß",False
+47,3-4-3,54.21095769959483,66,71.70781456839791,"Kinsky,Muharemović,Hume,Wirtz",False
+48,3-4-3,54.20514536872352,67,72.70781456839791,"Trafford,Muharemović,O'Nien,Groß",False
+49,3-4-3,54.18083272302806,63,68.70781456839791,"Kinsky,Silva,Hume,Groß",False
+50,3-4-3,54.16463455738729,69,74.70781456839791,"Trafford,Muharemović,O'Nien,Wirtz",False
+51,3-5-2,54.149167726095136,66,71.70781456839791,"Trafford,Muharemović,Hume,N.Jackson",False
+52,3-4-3,54.14032191169183,65,70.70781456839791,"Kinsky,Silva,Hume,Wirtz",False
+53,4-3-3,54.140179287598215,59,64.70781456839791,"Kinsky,O'Nien,Wirtz,Groß",False
+54,3-4-3,54.13450958082052,66,71.70781456839791,"Trafford,Silva,O'Nien,Groß",False
+55,4-4-2,54.124712456306064,56,61.70781456839791,"Kinsky,Hume,Groß,N.Jackson",False
+56,3-4-3,54.09399876948429,68,73.70781456839791,"Trafford,Silva,O'Nien,Wirtz",False
+57,4-4-2,54.08420164496984,58,63.70781456839791,"Kinsky,Hume,Wirtz,N.Jackson",False
+58,3-4-3,54.07939775696724,65,70.70781456839791,"Kinsky,Muharemović,Hume,Barnes",False
+59,3-5-2,54.078531938192135,65,70.70781456839791,"Trafford,Silva,Hume,N.Jackson",False
+60,4-4-2,54.07838931409852,59,64.70781456839791,"Trafford,O'Nien,Groß,N.Jackson",False
+61,3-5-2,54.06906864182584,65,70.70781456839791,"Kinsky,Muharemović,Hume,Calvert-Lewin",False
+62,3-5-2,54.06643174327413,61,66.70781456839791,"Kinsky,Silva,Muharemović,N.Jackson",False
+63,3-4-3,54.0654755406143,73,78.70781456839791,"Trafford,Muharemović,Hume,Gomez",False
+64,4-3-3,54.04102027082523,63,68.70781456839791,"Kinsky,Hume,Groß,Gomez",False
+65,4-4-2,54.0378785027623,61,66.70781456839791,"Trafford,O'Nien,Wirtz,N.Jackson",False
+66,3-4-3,54.0330746147597,68,73.70781456839791,"Trafford,Muharemović,O'Nien,Barnes",False
+67,3-5-2,54.022745499618296,68,73.70781456839791,"Trafford,Muharemović,O'Nien,Calvert-Lewin",False
+68,3-4-3,54.00876196906424,64,69.70781456839791,"Kinsky,Silva,Hume,Barnes",False
+69,4-3-3,54.008619344970626,58,63.70781456839791,"Kinsky,O'Nien,Barnes,Groß",False
+70,4-3-3,54.000509459489,65,70.70781456839791,"Kinsky,Hume,Wirtz,Gomez",False
+71,3-5-2,53.998432853922836,64,69.70781456839791,"Kinsky,Silva,Hume,Calvert-Lewin",False
+72,4-4-2,53.99829022982922,58,63.70781456839791,"Kinsky,O'Nien,Groß,Calvert-Lewin",False
+73,3-4-3,53.9948397527113,72,77.70781456839791,"Trafford,Silva,Hume,Gomez",False
+74,4-3-3,53.994697128617695,66,71.70781456839791,"Trafford,O'Nien,Groß,Gomez",False
+75,3-4-3,53.98945156132511,50,55.70781456839791,"Kinsky,De Cuyper,O'Nien,Groß",False
+76,3-4-3,53.982739557793295,68,73.70781456839791,"Kinsky,Silva,Muharemović,Gomez",False
+77,4-3-3,53.96810853363439,60,65.70781456839791,"Kinsky,O'Nien,Barnes,Wirtz",False
+78,3-4-3,53.9624388268567,67,72.70781456839791,"Trafford,Silva,O'Nien,Barnes",False
+79,4-4-2,53.957779418493,60,65.70781456839791,"Kinsky,O'Nien,Wirtz,Calvert-Lewin",False
+80,4-3-3,53.95418631728146,68,73.70781456839791,"Trafford,O'Nien,Wirtz,Gomez",False
+81,4-4-2,53.95264170234224,57,62.70781456839791,"Kinsky,Hume,Barnes,N.Jackson",False
+82,3-5-2,53.952109711715295,67,72.70781456839791,"Trafford,Silva,O'Nien,Calvert-Lewin",False
+83,3-4-3,53.94894074998888,52,57.70781456839791,"Kinsky,De Cuyper,O'Nien,Wirtz",False
+84,4-5-1,53.942312587200846,57,62.70781456839791,"Kinsky,Hume,Calvert-Lewin,N.Jackson",False
+85,4-4-2,53.93871948598931,65,70.70781456839791,"Trafford,Hume,Gomez,N.Jackson",False
+86,3-5-2,53.933473918696734,49,54.70781456839791,"Kinsky,De Cuyper,Hume,N.Jackson",False
+87,4-4-2,53.926619291071304,61,66.70781456839791,"Kinsky,Muharemović,Gomez,N.Jackson",False
+88,4-4-2,53.90631856013471,60,65.70781456839791,"Trafford,O'Nien,Barnes,N.Jackson",False
+89,4-5-1,53.895989444993305,60,65.70781456839791,"Trafford,O'Nien,Calvert-Lewin,N.Jackson",False
+90,3-5-2,53.88715077648919,52,57.70781456839791,"Trafford,De Cuyper,O'Nien,N.Jackson",False
+91,4-3-3,53.868949516861406,64,69.70781456839791,"Kinsky,Hume,Barnes,Gomez",False
+92,4-4-2,53.85862040172001,64,69.70781456839791,"Kinsky,Hume,Gomez,Calvert-Lewin",False
+93,4-4-2,53.855983503168304,60,65.70781456839791,"Kinsky,Silva,Gomez,N.Jackson",False
+94,3-4-3,53.8497817332159,56,61.70781456839791,"Kinsky,De Cuyper,Hume,Gomez",False
+95,4-4-2,53.8262194758654,59,64.70781456839791,"Kinsky,O'Nien,Barnes,Calvert-Lewin",False
+96,4-3-3,53.82262637465387,67,72.70781456839791,"Trafford,O'Nien,Barnes,Gomez",False
+97,3-4-3,53.81738080736129,51,56.70781456839791,"Kinsky,De Cuyper,O'Nien,Barnes",False
+98,4-4-2,53.81229725951247,67,72.70781456839791,"Trafford,O'Nien,Gomez,Calvert-Lewin",False
+99,3-5-2,53.80705169221989,51,56.70781456839791,"Kinsky,De Cuyper,O'Nien,Calvert-Lewin",False
+100,3-4-3,53.80345859100836,59,64.70781456839791,"Trafford,De Cuyper,O'Nien,Gomez",False
+101,3-4-3,53.794760921567146,72,77.70781456839791,"Trafford,Muharemović,Hume,Groß",False
+102,3-4-3,53.75425011023091,74,79.70781456839791,"Trafford,Muharemović,Hume,Wirtz",False
+103,4-3-3,53.72979484044184,64,69.70781456839791,"Kinsky,Hume,Wirtz,Groß",False
+104,3-4-3,53.726051863418874,58,58.0,"Kinsky,Hume,O'Nien,B.Fernandes",False
+105,3-4-3,53.724125133664145,71,76.70781456839791,"Trafford,Silva,Hume,Groß",False
+106,3-4-3,53.71202493874614,67,72.70781456839791,"Kinsky,Silva,Muharemović,Groß",False
+107,3-4-3,53.68361432232791,73,78.70781456839791,"Trafford,Silva,Hume,Wirtz",False
+108,4-3-3,53.68347169823431,67,72.70781456839791,"Trafford,O'Nien,Wirtz,Groß",False
+109,3-4-3,53.67151412740991,69,74.70781456839791,"Kinsky,Silva,Muharemović,Wirtz",False
+110,4-4-2,53.668004866942155,64,69.70781456839791,"Trafford,Hume,Groß,N.Jackson",False
+111,4-4-2,53.65590467202415,60,65.70781456839791,"Kinsky,Muharemović,Groß,N.Jackson",False
+112,4-4-2,53.62749405560592,66,71.70781456839791,"Trafford,Hume,Wirtz,N.Jackson",False
+113,3-4-3,53.622690167603324,73,78.70781456839791,"Trafford,Muharemović,Hume,Barnes",False
+114,4-4-2,53.61539386068792,62,67.70781456839791,"Kinsky,Muharemović,Wirtz,N.Jackson",False
+115,3-5-2,53.61236105246193,73,78.70781456839791,"Trafford,Muharemović,Hume,Calvert-Lewin",False
+116,3-5-2,53.60972415391022,69,74.70781456839791,"Trafford,Silva,Muharemović,N.Jackson",False
+117,4-3-3,53.59823489781425,63,68.70781456839791,"Kinsky,Hume,Barnes,Groß",False
+118,4-4-2,53.587905782672856,63,68.70781456839791,"Kinsky,Hume,Groß,Calvert-Lewin",False
+119,4-4-2,53.58526888412115,59,64.70781456839791,"Kinsky,Silva,Groß,N.Jackson",False
+120,4-3-3,53.58431268146132,71,76.70781456839791,"Trafford,Hume,Groß,Gomez",False
+121,3-4-3,53.57906711416874,55,60.70781456839791,"Kinsky,De Cuyper,Hume,Groß",False
+122,4-3-3,53.572212486543314,67,72.70781456839791,"Kinsky,Muharemović,Groß,Gomez",False
+123,4-3-3,53.55772408647802,65,70.70781456839791,"Kinsky,Hume,Barnes,Wirtz",False
+124,3-4-3,53.55205437970032,72,77.70781456839791,"Trafford,Silva,Hume,Barnes",False
+125,4-3-3,53.55191175560671,66,71.70781456839791,"Trafford,O'Nien,Barnes,Groß",False
+126,4-4-2,53.54739497133662,65,70.70781456839791,"Kinsky,Hume,Wirtz,Calvert-Lewin",False
+127,4-4-2,53.544758072784916,61,66.70781456839791,"Kinsky,Silva,Wirtz,N.Jackson",False
+128,4-3-3,53.54380187012509,73,78.70781456839791,"Trafford,Hume,Wirtz,Gomez",False
+129,3-5-2,53.54172526455893,72,77.70781456839791,"Trafford,Silva,Hume,Calvert-Lewin",False
+130,4-4-2,53.541582640465315,66,71.70781456839791,"Trafford,O'Nien,Groß,Calvert-Lewin",False
+131,3-4-3,53.53995418478232,68,73.70781456839791,"Kinsky,Silva,Muharemović,Barnes",False
+132,3-4-3,53.53855630283251,57,62.70781456839791,"Kinsky,De Cuyper,Hume,Wirtz",False
+133,3-4-3,53.5327439719612,58,63.70781456839791,"Trafford,De Cuyper,O'Nien,Groß",False
+134,4-3-3,53.53170167520708,69,74.70781456839791,"Kinsky,Muharemović,Wirtz,Gomez",False
+135,3-5-2,53.529625069640915,68,73.70781456839791,"Kinsky,Silva,Muharemović,Calvert-Lewin",False
+136,3-4-3,53.526031968429386,76,81.70781456839791,"Trafford,Silva,Muharemović,Gomez",False
+137,4-3-3,53.511400944270484,68,73.70781456839791,"Trafford,O'Nien,Barnes,Wirtz",False
+138,4-3-3,53.501576698640314,66,71.70781456839791,"Kinsky,Silva,Groß,Gomez",False
+139,4-4-2,53.50107182912908,68,73.70781456839791,"Trafford,O'Nien,Wirtz,Calvert-Lewin",False
+140,4-4-2,53.49593411297833,65,70.70781456839791,"Trafford,Hume,Barnes,N.Jackson",False
+141,3-4-3,53.49223316062497,60,65.70781456839791,"Trafford,De Cuyper,O'Nien,Wirtz",False
+142,4-5-1,53.48560499783693,65,70.70781456839791,"Trafford,Hume,Calvert-Lewin,N.Jackson",False
+143,4-4-2,53.48383391806033,61,66.70781456839791,"Kinsky,Muharemović,Barnes,N.Jackson",False
+144,3-5-2,53.47676632933282,57,62.70781456839791,"Trafford,De Cuyper,Hume,N.Jackson",False
+145,4-5-1,53.473504802918924,61,66.70781456839791,"Kinsky,Muharemović,Calvert-Lewin,N.Jackson",False
+146,4-4-2,53.46991170170739,69,74.70781456839791,"Trafford,Muharemović,Gomez,N.Jackson",False
+147,3-5-2,53.46466613441481,53,58.70781456839791,"Kinsky,De Cuyper,Muharemović,N.Jackson",False
+148,4-3-3,53.46106588730408,68,73.70781456839791,"Kinsky,Silva,Wirtz,Gomez",False
+149,5-3-2,53.445456431918316,59,64.70781456839791,"Kinsky,Groß,Gomez,N.Jackson",False
+150,4-4-2,53.41583502870903,64,69.70781456839791,"Kinsky,Hume,Barnes,Calvert-Lewin",False
+151,4-4-2,53.413198130157326,60,65.70781456839791,"Kinsky,Silva,Barnes,N.Jackson",False
+152,4-3-3,53.4122419274975,72,77.70781456839791,"Trafford,Hume,Barnes,Gomez",False
+153,3-4-3,53.40699636020492,56,61.70781456839791,"Kinsky,De Cuyper,Hume,Barnes",False
+154,5-3-2,53.40494562058209,61,66.70781456839791,"Kinsky,Wirtz,Gomez,N.Jackson",False
+155,4-5-1,53.40286901501592,60,65.70781456839791,"Kinsky,Silva,Calvert-Lewin,N.Jackson",False
+156,4-4-2,53.401912812356095,72,77.70781456839791,"Trafford,Hume,Gomez,Calvert-Lewin",False
+157,4-3-3,53.40014173257949,68,73.70781456839791,"Kinsky,Muharemović,Barnes,Gomez",False
+158,4-4-2,53.39927591380439,68,73.70781456839791,"Trafford,Silva,Gomez,N.Jackson",False
+159,3-5-2,53.39666724506352,56,61.70781456839791,"Kinsky,De Cuyper,Hume,Calvert-Lewin",False
+160,3-5-2,53.39403034651181,52,57.70781456839791,"Kinsky,Silva,De Cuyper,N.Jackson",False
+161,3-4-3,53.39307414385198,64,69.70781456839791,"Trafford,De Cuyper,Hume,Gomez",False
+162,4-4-2,53.38981261743809,68,73.70781456839791,"Kinsky,Muharemović,Gomez,Calvert-Lewin",False
+163,3-4-3,53.38097394893398,60,65.70781456839791,"Kinsky,De Cuyper,Muharemović,Gomez",False
+164,4-4-2,53.36951188650149,67,72.70781456839791,"Trafford,O'Nien,Barnes,Calvert-Lewin",False
+165,3-4-3,53.36067321799738,59,64.70781456839791,"Trafford,De Cuyper,O'Nien,Barnes",False
+166,3-5-2,53.35034410285598,59,64.70781456839791,"Trafford,De Cuyper,O'Nien,Calvert-Lewin",False
+167,4-3-3,53.32950594467649,67,72.70781456839791,"Kinsky,Silva,Barnes,Gomez",False
+168,4-4-2,53.31917682953509,67,72.70781456839791,"Kinsky,Silva,Gomez,Calvert-Lewin",False
+169,3-4-3,53.31033816103098,59,64.70781456839791,"Kinsky,Silva,De Cuyper,Gomez",False
+170,5-3-2,53.2733856779545,60,65.70781456839791,"Kinsky,Barnes,Gomez,N.Jackson",False
+171,4-3-3,53.27308725107793,72,77.70781456839791,"Trafford,Hume,Wirtz,Groß",False
+172,3-4-3,53.26934427405496,66,66.0,"Trafford,Hume,O'Nien,B.Fernandes",False
+173,5-4-1,53.2630565628131,60,65.70781456839791,"Kinsky,Gomez,Calvert-Lewin,N.Jackson",False
+174,4-3-3,53.26098705615993,68,73.70781456839791,"Kinsky,Muharemović,Wirtz,Groß",False
+175,3-4-3,53.25724407913695,62,62.0,"Kinsky,Muharemović,O'Nien,B.Fernandes",False
+176,3-4-3,53.255317349382224,75,80.70781456839791,"Trafford,Silva,Muharemović,Groß",False
+177,4-4-2,53.25421789430899,52,57.70781456839791,"Kinsky,De Cuyper,Gomez,N.Jackson",False
+178,3-4-3,53.214806538046,77,82.70781456839791,"Trafford,Silva,Muharemović,Wirtz",False
+179,4-4-2,53.199197082660234,68,73.70781456839791,"Trafford,Muharemović,Groß,N.Jackson",False
+180,4-3-3,53.190351268256926,67,72.70781456839791,"Kinsky,Silva,Wirtz,Groß",False
+181,3-4-3,53.18660829123395,61,61.0,"Kinsky,Silva,O'Nien,B.Fernandes",False
+182,4-4-2,53.158686271324,70,75.70781456839791,"Trafford,Muharemović,Wirtz,N.Jackson",False
+183,4-3-3,53.14152730845034,71,76.70781456839791,"Trafford,Hume,Barnes,Groß",False
+184,5-3-2,53.13423100153493,60,65.70781456839791,"Kinsky,Wirtz,Groß,N.Jackson",False
+185,4-4-2,53.13119819330894,71,76.70781456839791,"Trafford,Hume,Groß,Calvert-Lewin",False
+186,4-4-2,53.13048802451196,54,54.0,"Kinsky,O'Nien,B.Fernandes,N.Jackson",False
+187,4-3-3,53.12942711353234,67,72.70781456839791,"Kinsky,Muharemović,Barnes,Groß",False
+188,4-4-2,53.12856129475723,67,72.70781456839791,"Trafford,Silva,Groß,N.Jackson",False
+189,3-4-3,53.12235952480483,63,68.70781456839791,"Trafford,De Cuyper,Hume,Groß",False
+190,4-4-2,53.119097998390934,67,72.70781456839791,"Kinsky,Muharemović,Groß,Calvert-Lewin",False
+191,4-3-3,53.1155048971794,75,80.70781456839791,"Trafford,Muharemović,Groß,Gomez",False
+192,3-4-3,53.11025932988682,59,64.70781456839791,"Kinsky,De Cuyper,Muharemović,Groß",False
+193,4-3-3,53.10101649711411,73,78.70781456839791,"Trafford,Hume,Barnes,Wirtz",False
+194,4-4-2,53.09068738197271,73,78.70781456839791,"Trafford,Hume,Wirtz,Calvert-Lewin",False
+195,4-3-3,53.088916302196104,69,74.70781456839791,"Kinsky,Muharemović,Barnes,Wirtz",False
+196,4-4-2,53.088050483421,69,74.70781456839791,"Trafford,Silva,Wirtz,N.Jackson",False
+197,3-4-3,53.08324659541841,76,81.70781456839791,"Trafford,Silva,Muharemović,Barnes",False
+198,3-4-3,53.081848713468595,65,70.70781456839791,"Trafford,De Cuyper,Hume,Wirtz",False
+199,4-4-2,53.0785871870547,69,74.70781456839791,"Kinsky,Muharemović,Wirtz,Calvert-Lewin",False
+200,4-3-3,53.074994085843166,77,82.70781456839791,"Trafford,Muharemović,Wirtz,Gomez",False
+201,3-5-2,53.072917480277006,76,81.70781456839791,"Trafford,Silva,Muharemović,Calvert-Lewin",False
+202,3-4-3,53.06974851855059,61,66.70781456839791,"Kinsky,De Cuyper,Muharemović,Wirtz",False
+203,4-3-3,53.058791325629336,66,71.70781456839791,"Kinsky,Silva,Barnes,Groß",False
+204,5-2-3,53.05053881605409,67,72.70781456839791,"Kinsky,Wirtz,Groß,Gomez",False
+205,4-4-2,53.04846221048793,66,71.70781456839791,"Kinsky,Silva,Groß,Calvert-Lewin",False
+206,4-3-3,53.04679583903113,61,61.0,"Kinsky,O'Nien,B.Fernandes,Gomez",False
+207,4-3-3,53.0448691092764,74,79.70781456839791,"Trafford,Silva,Groß,Gomez",False
+208,3-4-3,53.03962354198382,58,63.70781456839791,"Kinsky,Silva,De Cuyper,Groß",False
+209,4-4-2,53.02712632869641,69,74.70781456839791,"Trafford,Muharemović,Barnes,N.Jackson",False
+210,4-3-3,53.0182805142931,68,73.70781456839791,"Kinsky,Silva,Barnes,Wirtz",False
+211,4-5-1,53.016797213555016,69,74.70781456839791,"Trafford,Muharemović,Calvert-Lewin,N.Jackson",False
+212,3-5-2,53.0079585450509,61,66.70781456839791,"Trafford,De Cuyper,Muharemović,N.Jackson",False
+213,4-4-2,53.0079513991517,68,73.70781456839791,"Kinsky,Silva,Wirtz,Calvert-Lewin",False
+214,4-3-3,53.004358297940165,76,81.70781456839791,"Trafford,Silva,Wirtz,Gomez",False
+215,5-3-2,53.00267105890734,59,64.70781456839791,"Kinsky,Barnes,Groß,N.Jackson",False
+216,3-4-3,52.99911273064759,60,65.70781456839791,"Kinsky,Silva,De Cuyper,Wirtz",False
+217,5-4-1,52.99234194376594,59,64.70781456839791,"Kinsky,Groß,Calvert-Lewin,N.Jackson",False
+218,5-3-2,52.98874884255441,67,72.70781456839791,"Trafford,Groß,Gomez,N.Jackson",False
+219,4-4-2,52.98350327526183,51,56.70781456839791,"Kinsky,De Cuyper,Groß,N.Jackson",False
+220,5-3-2,52.96216024757111,61,66.70781456839791,"Kinsky,Barnes,Wirtz,N.Jackson",False
+221,4-4-2,52.95912743934512,72,77.70781456839791,"Trafford,Hume,Barnes,Calvert-Lewin",False
+222,4-4-2,52.95649054079341,68,73.70781456839791,"Trafford,Silva,Barnes,N.Jackson",False
+223,5-4-1,52.95183113242971,61,66.70781456839791,"Kinsky,Wirtz,Calvert-Lewin,N.Jackson",False
+224,3-4-3,52.950288770841006,64,69.70781456839791,"Trafford,De Cuyper,Hume,Barnes",False
+225,5-3-2,52.948238031218175,69,74.70781456839791,"Trafford,Wirtz,Gomez,N.Jackson",False
+226,4-4-2,52.94702724442711,68,73.70781456839791,"Kinsky,Muharemović,Barnes,Calvert-Lewin",False
+227,4-5-1,52.946161425652015,68,73.70781456839791,"Trafford,Silva,Calvert-Lewin,N.Jackson",False
+228,4-3-3,52.943434143215576,76,81.70781456839791,"Trafford,Muharemović,Barnes,Gomez",False
+229,4-4-2,52.9429924639256,53,58.70781456839791,"Kinsky,De Cuyper,Wirtz,N.Jackson",False
+230,3-5-2,52.9399596556996,64,69.70781456839791,"Trafford,De Cuyper,Hume,Calvert-Lewin",False
+231,3-4-3,52.938188575923,60,65.70781456839791,"Kinsky,De Cuyper,Muharemović,Barnes",False
+232,3-5-2,52.9373227571479,60,65.70781456839791,"Trafford,Silva,De Cuyper,N.Jackson",False
+233,4-4-2,52.93310502807418,76,81.70781456839791,"Trafford,Muharemović,Gomez,Calvert-Lewin",False
+234,3-5-2,52.9278594607816,60,65.70781456839791,"Kinsky,De Cuyper,Muharemović,Calvert-Lewin",False
+235,3-4-3,52.92426635957006,68,73.70781456839791,"Trafford,De Cuyper,Muharemović,Gomez",False
+236,5-2-3,52.918978873426504,66,71.70781456839791,"Kinsky,Barnes,Groß,Gomez",False
+237,5-3-2,52.90864975828511,66,71.70781456839791,"Kinsky,Groß,Gomez,Calvert-Lewin",False
+238,4-3-3,52.89981108978099,58,63.70781456839791,"Kinsky,De Cuyper,Groß,Gomez",False
+239,5-2-3,52.87846806209027,68,73.70781456839791,"Kinsky,Barnes,Wirtz,Gomez",False
+240,4-4-2,52.87639145652411,67,72.70781456839791,"Kinsky,Silva,Barnes,Calvert-Lewin",False
+241,4-3-3,52.872798355312575,75,80.70781456839791,"Trafford,Silva,Barnes,Gomez",False
+242,5-3-2,52.868138946948875,68,73.70781456839791,"Kinsky,Wirtz,Gomez,Calvert-Lewin",False
+243,3-4-3,52.86755278802,59,64.70781456839791,"Kinsky,Silva,De Cuyper,Barnes",False
+244,4-4-2,52.86246924017118,75,80.70781456839791,"Trafford,Silva,Gomez,Calvert-Lewin",False
+245,4-3-3,52.85930027844476,60,65.70781456839791,"Kinsky,De Cuyper,Wirtz,Gomez",False
+246,3-5-2,52.8572236728786,59,64.70781456839791,"Kinsky,Silva,De Cuyper,Calvert-Lewin",False
+247,3-4-3,52.85363057166706,67,72.70781456839791,"Trafford,Silva,De Cuyper,Gomez",False
+248,3-4-3,52.84685963198058,67,67.0,"Kinsky,Muharemović,Hume,B.Fernandes",False
+249,5-4-1,52.82027118980212,60,65.70781456839791,"Kinsky,Barnes,Calvert-Lewin,N.Jackson",False
+250,5-3-2,52.816678088590585,68,73.70781456839791,"Trafford,Barnes,Gomez,N.Jackson",False
+251,4-4-2,52.81143252129801,52,57.70781456839791,"Kinsky,De Cuyper,Barnes,N.Jackson",False
+252,5-4-1,52.80634897344918,68,73.70781456839791,"Trafford,Gomez,Calvert-Lewin,N.Jackson",False
+253,4-3-3,52.80427946679601,76,81.70781456839791,"Trafford,Muharemović,Wirtz,Groß",False
+254,4-5-1,52.80110340615661,52,57.70781456839791,"Kinsky,De Cuyper,Calvert-Lewin,N.Jackson",False
+255,3-4-3,52.800536489773044,70,70.0,"Trafford,Muharemović,O'Nien,B.Fernandes",False
+256,4-4-2,52.79751030494507,60,65.70781456839791,"Trafford,De Cuyper,Gomez,N.Jackson",False
+257,3-4-3,52.776223844077585,66,66.0,"Kinsky,Silva,Hume,B.Fernandes",False
+258,4-3-3,52.77608121998397,60,60.0,"Kinsky,O'Nien,B.Fernandes,Groß",False
+259,5-3-2,52.736579004321285,67,72.70781456839791,"Kinsky,Barnes,Gomez,Calvert-Lewin",False
+260,4-3-3,52.73557040864774,62,62.0,"Kinsky,O'Nien,B.Fernandes,Wirtz",False
+261,4-3-3,52.73364367889301,75,80.70781456839791,"Trafford,Silva,Wirtz,Groß",False
+262,3-4-3,52.729900701870044,69,69.0,"Trafford,Silva,O'Nien,B.Fernandes",False
+263,4-3-3,52.727740335817174,59,64.70781456839791,"Kinsky,De Cuyper,Barnes,Gomez",False
+264,4-4-2,52.72010357735559,59,59.0,"Kinsky,Hume,B.Fernandes,N.Jackson",False
+265,4-4-2,52.71741122067577,59,64.70781456839791,"Kinsky,De Cuyper,Gomez,Calvert-Lewin",False
+266,3-5-2,52.71624354011382,34,45.415629136795815,"Kinsky,Hume,O'Nien,Haaland",False
+267,5-3-2,52.67752341217102,68,73.70781456839791,"Trafford,Wirtz,Groß,N.Jackson",False
+268,4-4-2,52.673780435148046,62,62.0,"Trafford,O'Nien,B.Fernandes,N.Jackson",False
+269,4-3-3,52.67271952416842,75,80.70781456839791,"Trafford,Muharemović,Barnes,Groß",False
+270,4-4-2,52.66239040902702,75,80.70781456839791,"Trafford,Muharemović,Groß,Calvert-Lewin",False
+271,3-4-3,52.65355174052291,67,72.70781456839791,"Trafford,De Cuyper,Muharemović,Groß",False
+272,4-3-3,52.63641139187475,66,66.0,"Kinsky,Hume,B.Fernandes,Gomez",False
+273,4-3-3,52.63220871283219,77,82.70781456839791,"Trafford,Muharemović,Barnes,Wirtz",False
+274,4-4-2,52.62187959769079,77,82.70781456839791,"Trafford,Muharemović,Wirtz,Calvert-Lewin",False
+275,3-4-3,52.613040929186674,69,74.70781456839791,"Trafford,De Cuyper,Muharemović,Wirtz",False
+276,5-2-3,52.607753443043116,67,72.70781456839791,"Kinsky,Barnes,Wirtz,Groß",False
+277,4-3-3,52.60401046602015,61,61.0,"Kinsky,O'Nien,B.Fernandes,Barnes",False
+278,4-3-3,52.60208373626542,74,79.70781456839791,"Trafford,Silva,Barnes,Groß",False
+279,5-3-2,52.59742432790172,67,72.70781456839791,"Kinsky,Wirtz,Groß,Calvert-Lewin",False
+280,5-2-3,52.593831226690185,75,80.70781456839791,"Trafford,Wirtz,Groß,Gomez",False
+281,4-4-2,52.59368135087875,61,61.0,"Kinsky,O'Nien,B.Fernandes,Calvert-Lewin",False
+282,4-4-2,52.59175462112402,74,79.70781456839791,"Trafford,Silva,Groß,Calvert-Lewin",False
+283,4-3-3,52.59008824966721,69,69.0,"Trafford,O'Nien,B.Fernandes,Gomez",False
+284,4-3-3,52.5885856593976,59,64.70781456839791,"Kinsky,De Cuyper,Wirtz,Groß",False
+285,3-4-3,52.584842682374635,53,53.0,"Kinsky,De Cuyper,O'Nien,B.Fernandes",False
+286,3-4-3,52.582915952619906,66,71.70781456839791,"Trafford,Silva,De Cuyper,Groß",False
+287,4-3-3,52.56157292492919,76,81.70781456839791,"Trafford,Silva,Barnes,Wirtz",False
+288,4-4-2,52.55124380978779,76,81.70781456839791,"Trafford,Silva,Wirtz,Calvert-Lewin",False
+289,5-3-2,52.54596346954343,67,72.70781456839791,"Trafford,Barnes,Groß,N.Jackson",False
+290,3-4-3,52.54240514128367,68,73.70781456839791,"Trafford,Silva,De Cuyper,Wirtz",False
+291,5-4-1,52.53563435440203,67,72.70781456839791,"Trafford,Groß,Calvert-Lewin,N.Jackson",False
+292,4-4-2,52.526795685897916,59,64.70781456839791,"Trafford,De Cuyper,Groß,N.Jackson",False
+293,5-3-2,52.5054526582072,69,74.70781456839791,"Trafford,Barnes,Wirtz,N.Jackson",False
+294,5-4-1,52.495123543065795,69,74.70781456839791,"Trafford,Wirtz,Calvert-Lewin,N.Jackson",False
+295,4-4-2,52.490319655063196,76,81.70781456839791,"Trafford,Muharemović,Barnes,Calvert-Lewin",False
+296,4-4-2,52.48628487456168,61,66.70781456839791,"Trafford,De Cuyper,Wirtz,N.Jackson",False
+297,3-4-3,52.481480986559085,68,73.70781456839791,"Trafford,De Cuyper,Muharemović,Barnes",False
+298,3-5-2,52.47115187141769,68,73.70781456839791,"Trafford,De Cuyper,Muharemović,Calvert-Lewin",False
+299,5-3-2,52.46586438527412,66,71.70781456839791,"Kinsky,Barnes,Groß,Calvert-Lewin",False
+300,5-2-3,52.462271284062595,74,79.70781456839791,"Trafford,Barnes,Groß,Gomez",False
+301,4-3-3,52.45702571677001,58,63.70781456839791,"Kinsky,De Cuyper,Barnes,Groß",False
+302,5-3-2,52.45194216892119,74,79.70781456839791,"Trafford,Groß,Gomez,Calvert-Lewin",False
+303,4-4-2,52.44669660162862,58,63.70781456839791,"Kinsky,De Cuyper,Groß,Calvert-Lewin",False
+304,4-3-3,52.44310350041708,66,71.70781456839791,"Trafford,De Cuyper,Groß,Gomez",False
+305,5-3-2,52.4253535739379,68,73.70781456839791,"Kinsky,Barnes,Wirtz,Calvert-Lewin",False
+306,5-2-3,52.42176047272636,76,81.70781456839791,"Trafford,Barnes,Wirtz,Gomez",False
+307,4-4-2,52.419683867160195,75,80.70781456839791,"Trafford,Silva,Barnes,Calvert-Lewin",False
+308,4-3-3,52.416514905433786,60,65.70781456839791,"Kinsky,De Cuyper,Barnes,Wirtz",False
+309,5-3-2,52.41143135758496,76,81.70781456839791,"Trafford,Wirtz,Gomez,Calvert-Lewin",False
+310,3-4-3,52.410845198656084,67,72.70781456839791,"Trafford,Silva,De Cuyper,Barnes",False
+311,4-4-2,52.40618579029238,60,65.70781456839791,"Kinsky,De Cuyper,Wirtz,Calvert-Lewin",False
+312,4-3-3,52.40259268908085,68,73.70781456839791,"Trafford,De Cuyper,Wirtz,Gomez",False
+313,3-5-2,52.40051608351469,67,72.70781456839791,"Trafford,Silva,De Cuyper,Calvert-Lewin",False
+314,3-4-3,52.39015204261667,75,75.0,"Trafford,Muharemović,Hume,B.Fernandes",False
+315,4-3-3,52.3656967728276,65,65.0,"Kinsky,Hume,B.Fernandes,Groß",False
+316,5-4-1,52.363563600438205,68,73.70781456839791,"Trafford,Barnes,Calvert-Lewin,N.Jackson",False
+317,4-4-2,52.35472493193409,60,65.70781456839791,"Trafford,De Cuyper,Barnes,N.Jackson",False
+318,4-5-1,52.34439581679269,60,65.70781456839791,"Trafford,De Cuyper,Calvert-Lewin,N.Jackson",False
+319,4-3-3,52.325185961491364,67,67.0,"Kinsky,Hume,B.Fernandes,Wirtz",False
+320,3-4-3,52.31951625471367,74,74.0,"Trafford,Silva,Hume,B.Fernandes",False
+321,4-3-3,52.319373630620056,68,68.0,"Trafford,O'Nien,B.Fernandes,Groß",False
+322,3-4-3,52.30741605979566,70,70.0,"Kinsky,Silva,Muharemović,B.Fernandes",False
+323,5-3-2,52.27987141495737,75,80.70781456839791,"Trafford,Barnes,Gomez,Calvert-Lewin",False
+324,4-3-3,52.27886281928382,70,70.0,"Trafford,O'Nien,B.Fernandes,Wirtz",False
+325,4-4-2,52.274625847664794,59,64.70781456839791,"Kinsky,De Cuyper,Barnes,Calvert-Lewin",False
+326,4-3-3,52.27103274645326,67,72.70781456839791,"Trafford,De Cuyper,Barnes,Gomez",False
+327,4-4-2,52.26339598799168,67,67.0,"Trafford,Hume,B.Fernandes,N.Jackson",False
+328,4-4-2,52.260703631311856,67,72.70781456839791,"Trafford,De Cuyper,Gomez,Calvert-Lewin",False
+329,3-5-2,52.25953595074991,42,53.415629136795815,"Trafford,Hume,O'Nien,Haaland",False
+330,4-4-2,52.25129579307367,63,63.0,"Kinsky,Muharemović,B.Fernandes,N.Jackson",False
+331,3-5-2,52.2474357558319,38,49.415629136795815,"Kinsky,Muharemović,O'Nien,Haaland",False
+332,4-3-3,52.193626018863775,66,66.0,"Kinsky,Hume,B.Fernandes,Barnes",False
+333,4-4-2,52.18329690372237,66,66.0,"Kinsky,Hume,B.Fernandes,Calvert-Lewin",False
+334,4-4-2,52.18066000517067,62,62.0,"Kinsky,Silva,B.Fernandes,N.Jackson",False
+335,4-3-3,52.17970380251084,74,74.0,"Trafford,Hume,B.Fernandes,Gomez",False
+336,3-5-2,52.1767999679289,37,48.415629136795815,"Kinsky,Silva,O'Nien,Haaland",False
+337,3-4-3,52.17445823521826,58,58.0,"Kinsky,De Cuyper,Hume,B.Fernandes",False
+338,4-3-3,52.16760360759283,70,70.0,"Kinsky,Muharemović,B.Fernandes,Gomez",False
+339,5-2-3,52.15104585367921,75,80.70781456839791,"Trafford,Barnes,Wirtz,Groß",False
+340,4-3-3,52.147302876656234,69,69.0,"Trafford,O'Nien,B.Fernandes,Barnes",False
+341,5-3-2,52.140716738537805,75,80.70781456839791,"Trafford,Wirtz,Groß,Calvert-Lewin",False
+342,4-4-2,52.13697376151484,69,69.0,"Trafford,O'Nien,B.Fernandes,Calvert-Lewin",False
+343,4-3-3,52.13187807003369,67,72.70781456839791,"Trafford,De Cuyper,Wirtz,Groß",False
+344,3-4-3,52.12813509301072,61,61.0,"Trafford,De Cuyper,O'Nien,B.Fernandes",False
+345,4-5-1,52.12067970120691,30,41.415629136795815,"Kinsky,O'Nien,Haaland,N.Jackson",False
+346,4-3-3,52.09696781968984,69,69.0,"Kinsky,Silva,B.Fernandes,Gomez",False
+347,5-3-2,52.04084755296784,62,62.0,"Kinsky,B.Fernandes,Gomez,N.Jackson",False
+348,4-4-2,52.036987515726075,37,48.415629136795815,"Kinsky,O'Nien,Gomez,Haaland",False
+349,5-3-2,52.009156795910215,74,79.70781456839791,"Trafford,Barnes,Groß,Calvert-Lewin",False
+350,4-3-3,52.0003181274061,66,71.70781456839791,"Trafford,De Cuyper,Barnes,Groß",False
+351,4-4-2,51.9899890122647,66,71.70781456839791,"Trafford,De Cuyper,Groß,Calvert-Lewin",False
+352,5-3-2,51.96864598457398,76,81.70781456839791,"Trafford,Barnes,Wirtz,Calvert-Lewin",False
+353,4-3-3,51.95980731606987,68,73.70781456839791,"Trafford,De Cuyper,Barnes,Wirtz",False
+354,4-4-2,51.94947820092847,68,73.70781456839791,"Trafford,De Cuyper,Wirtz,Calvert-Lewin",False
+355,4-3-3,51.90898918346368,73,73.0,"Trafford,Hume,B.Fernandes,Groß",False
+356,4-3-3,51.896888988545676,69,69.0,"Kinsky,Muharemović,B.Fernandes,Groß",False
+357,4-3-3,51.868478372127456,75,75.0,"Trafford,Hume,B.Fernandes,Wirtz",False
+358,4-3-3,51.85637817720944,71,71.0,"Kinsky,Muharemović,B.Fernandes,Wirtz",False
+359,3-4-3,51.85070847043175,78,78.0,"Trafford,Silva,Muharemović,B.Fernandes",False
+360,3-5-2,51.83705130867553,43,54.415629136795815,"Kinsky,Muharemović,Hume,Haaland",False
+361,4-3-3,51.826253200642675,68,68.0,"Kinsky,Silva,B.Fernandes,Groß",False
+362,4-4-2,51.81791825830088,67,72.70781456839791,"Trafford,De Cuyper,Barnes,Calvert-Lewin",False
+363,4-4-2,51.79458820370976,71,71.0,"Trafford,Muharemović,B.Fernandes,N.Jackson",False
+364,3-5-2,51.790728166467986,46,57.415629136795815,"Trafford,Muharemović,O'Nien,Haaland",False
+365,4-3-3,51.78574238930645,70,70.0,"Kinsky,Silva,B.Fernandes,Wirtz",False
+366,5-3-2,51.770132933920685,61,61.0,"Kinsky,B.Fernandes,Groß,N.Jackson",False
+367,3-5-2,51.766415520772526,42,53.415629136795815,"Kinsky,Silva,Hume,Haaland",False
+368,4-4-2,51.76627289667892,36,47.415629136795815,"Kinsky,O'Nien,Groß,Haaland",False
+369,4-3-3,51.73691842949986,74,74.0,"Trafford,Hume,B.Fernandes,Barnes",False
+370,5-3-2,51.72962212258445,63,63.0,"Kinsky,B.Fernandes,Wirtz,N.Jackson",False
+371,4-4-2,51.72658931435846,74,74.0,"Trafford,Hume,B.Fernandes,Calvert-Lewin",False
+372,4-4-2,51.72576208534269,38,49.415629136795815,"Kinsky,O'Nien,Wirtz,Haaland",False
+373,4-3-3,51.72481823458185,70,70.0,"Kinsky,Muharemović,B.Fernandes,Barnes",False
+374,4-4-2,51.72395241580676,70,70.0,"Trafford,Silva,B.Fernandes,N.Jackson",False
+375,3-5-2,51.72009237856499,45,56.415629136795815,"Trafford,Silva,O'Nien,Haaland",False
+376,3-4-3,51.71775064585435,66,66.0,"Trafford,De Cuyper,Hume,B.Fernandes",False
+377,4-4-2,51.71448911944046,70,70.0,"Kinsky,Muharemović,B.Fernandes,Calvert-Lewin",False
+378,4-3-3,51.71089601822892,78,78.0,"Trafford,Muharemović,B.Fernandes,Gomez",False
+379,4-5-1,51.710295254050536,35,46.415629136795815,"Kinsky,Hume,Haaland,N.Jackson",False
+380,3-4-3,51.705650450936346,62,62.0,"Kinsky,De Cuyper,Muharemović,B.Fernandes",False
+381,5-2-3,51.68644074843985,68,68.0,"Kinsky,B.Fernandes,Groß,Gomez",False
+382,4-5-1,51.663972111842995,38,49.415629136795815,"Trafford,O'Nien,Haaland,N.Jackson",False
+383,4-3-3,51.65418244667885,69,69.0,"Kinsky,Silva,B.Fernandes,Barnes",False
+384,5-2-3,51.64592993710362,70,70.0,"Kinsky,B.Fernandes,Wirtz,Gomez",False
+385,4-4-2,51.64385333153746,69,69.0,"Kinsky,Silva,B.Fernandes,Calvert-Lewin",False
+386,4-3-3,51.64026023032592,77,77.0,"Trafford,Silva,B.Fernandes,Gomez",False
+387,3-4-3,51.635014663033346,61,61.0,"Kinsky,Silva,De Cuyper,B.Fernandes",False
+388,4-4-2,51.6266030685697,42,53.415629136795815,"Kinsky,Hume,Gomez,Haaland",False
+389,5-3-2,51.59806217995686,62,62.0,"Kinsky,B.Fernandes,Barnes,N.Jackson",False
+390,4-4-2,51.5942021427151,37,48.415629136795815,"Kinsky,O'Nien,Barnes,Haaland",False
+391,5-4-1,51.58773306481546,62,62.0,"Kinsky,B.Fernandes,Calvert-Lewin,N.Jackson",False
+392,5-3-2,51.58413996360393,70,70.0,"Trafford,B.Fernandes,Gomez,N.Jackson",False
+393,4-5-1,51.583873027573695,37,48.415629136795815,"Kinsky,O'Nien,Haaland,Calvert-Lewin",False
+394,4-4-2,51.58027992636216,45,56.415629136795815,"Trafford,O'Nien,Gomez,Haaland",False
+395,4-4-2,51.57889439631135,54,54.0,"Kinsky,De Cuyper,B.Fernandes,N.Jackson",False
+396,3-5-2,51.57503435906958,29,40.415629136795815,"Kinsky,De Cuyper,O'Nien,Haaland",False
+397,5-2-3,51.51436999447603,69,69.0,"Kinsky,B.Fernandes,Barnes,Gomez",False
+398,5-3-2,51.50404087933463,69,69.0,"Kinsky,B.Fernandes,Gomez,Calvert-Lewin",False
+399,4-3-3,51.49520221083051,61,61.0,"Kinsky,De Cuyper,B.Fernandes,Gomez",False
+400,4-3-3,51.44018139918177,77,77.0,"Trafford,Muharemović,B.Fernandes,Groß",False
+401,4-3-3,51.399670587845534,79,79.0,"Trafford,Muharemović,B.Fernandes,Wirtz",False
+402,3-5-2,51.38034371931162,51,62.415629136795815,"Trafford,Muharemović,Hume,Haaland",False
+403,5-2-3,51.37521531805646,69,69.0,"Kinsky,B.Fernandes,Wirtz,Groß",False
+404,4-3-3,51.36954561127877,76,76.0,"Trafford,Silva,B.Fernandes,Groß",False
+405,4-4-2,51.355888449522546,41,52.415629136795815,"Kinsky,Hume,Groß,Haaland",False
+406,4-3-3,51.329034799942534,78,78.0,"Trafford,Silva,B.Fernandes,Wirtz",False
+407,4-4-2,51.31537763818631,43,54.415629136795815,"Kinsky,Hume,Wirtz,Haaland",False
+408,5-3-2,51.31342534455677,69,69.0,"Trafford,B.Fernandes,Groß,N.Jackson",False
+409,3-5-2,51.30970793140862,50,61.415629136795815,"Trafford,Silva,Hume,Haaland",False
+410,4-4-2,51.309565307315005,44,55.415629136795815,"Trafford,O'Nien,Groß,Haaland",False
+411,3-5-2,51.29760773649061,46,57.415629136795815,"Kinsky,Silva,Muharemović,Haaland",False
+412,5-3-2,51.27291453322054,71,71.0,"Trafford,B.Fernandes,Wirtz,N.Jackson",False
+413,4-4-2,51.26905449597877,46,57.415629136795815,"Trafford,O'Nien,Wirtz,Haaland",False
+414,4-3-3,51.268110645217945,78,78.0,"Trafford,Muharemović,B.Fernandes,Barnes",False
+415,4-4-2,51.25778153007654,78,78.0,"Trafford,Muharemović,B.Fernandes,Calvert-Lewin",False
+416,4-5-1,51.25358766468662,43,54.415629136795815,"Trafford,Hume,Haaland,N.Jackson",False
+417,3-4-3,51.24894286157243,70,70.0,"Trafford,De Cuyper,Muharemović,B.Fernandes",False
+418,5-2-3,51.24365537542887,68,68.0,"Kinsky,B.Fernandes,Barnes,Groß",False
+419,4-5-1,51.241487469768614,39,50.415629136795815,"Kinsky,Muharemović,Haaland,N.Jackson",False
+420,5-3-2,51.23332626028747,68,68.0,"Kinsky,B.Fernandes,Groß,Calvert-Lewin",False
+421,5-2-3,51.229733159075934,76,76.0,"Trafford,B.Fernandes,Groß,Gomez",False
+422,4-3-3,51.22448759178336,60,60.0,"Kinsky,De Cuyper,B.Fernandes,Groß",False
+423,5-2-3,51.20314456409264,70,70.0,"Kinsky,B.Fernandes,Barnes,Wirtz",False
+424,4-3-3,51.197474857314944,77,77.0,"Trafford,Silva,B.Fernandes,Barnes",False
+425,5-3-2,51.192815448951244,70,70.0,"Kinsky,B.Fernandes,Wirtz,Calvert-Lewin",False
+426,5-2-3,51.18922234773971,78,78.0,"Trafford,B.Fernandes,Wirtz,Gomez",False
+427,4-4-2,51.18714574217354,77,77.0,"Trafford,Silva,B.Fernandes,Calvert-Lewin",False
+428,4-3-3,51.183976780447125,62,62.0,"Kinsky,De Cuyper,B.Fernandes,Wirtz",False
+429,4-4-2,51.18381769555872,42,53.415629136795815,"Kinsky,Hume,Barnes,Haaland",False
+430,3-4-3,51.17830707366943,69,69.0,"Trafford,Silva,De Cuyper,B.Fernandes",False
+431,4-5-1,51.17348858041732,42,53.415629136795815,"Kinsky,Hume,Haaland,Calvert-Lewin",False
+432,4-5-1,51.170851681865614,38,49.415629136795815,"Kinsky,Silva,Haaland,N.Jackson",False
+433,4-4-2,51.16989547920579,50,61.415629136795815,"Trafford,Hume,Gomez,Haaland",False
+434,3-5-2,51.16464991191321,34,45.415629136795815,"Kinsky,De Cuyper,Hume,Haaland",False
+435,4-4-2,51.15779528428778,46,57.415629136795815,"Kinsky,Muharemović,Gomez,Haaland",False
+436,5-3-2,51.141354590592954,70,70.0,"Trafford,B.Fernandes,Barnes,N.Jackson",False
+437,4-4-2,51.13749455335118,45,56.415629136795815,"Trafford,O'Nien,Barnes,Haaland",False
+438,5-4-1,51.13102547545155,70,70.0,"Trafford,B.Fernandes,Calvert-Lewin,N.Jackson",False
+439,4-5-1,51.127165438209786,45,56.415629136795815,"Trafford,O'Nien,Haaland,Calvert-Lewin",False
+440,4-4-2,51.12218680694744,62,62.0,"Trafford,De Cuyper,B.Fernandes,N.Jackson",False
+441,3-5-2,51.11832676970567,37,48.415629136795815,"Trafford,De Cuyper,O'Nien,Haaland",False
+442,4-4-2,51.08715949638478,45,56.415629136795815,"Kinsky,Silva,Gomez,Haaland",False
+443,5-3-2,51.06125550632365,69,69.0,"Kinsky,B.Fernandes,Barnes,Calvert-Lewin",False
+444,5-2-3,51.05766240511212,77,77.0,"Trafford,B.Fernandes,Barnes,Gomez",False
+445,4-3-3,51.052416837819536,61,61.0,"Kinsky,De Cuyper,B.Fernandes,Barnes",False
+446,5-3-2,51.047333289970716,77,77.0,"Trafford,B.Fernandes,Gomez,Calvert-Lewin",False
+447,4-4-2,51.04208772267814,61,61.0,"Kinsky,De Cuyper,B.Fernandes,Calvert-Lewin",False
+448,4-3-3,51.038494621466604,69,69.0,"Trafford,De Cuyper,B.Fernandes,Gomez",False
+449,5-4-1,51.03103922966279,38,49.415629136795815,"Kinsky,Gomez,Haaland,N.Jackson",False
+450,5-2-3,50.918507728692546,77,77.0,"Trafford,B.Fernandes,Wirtz,Groß",False
+451,4-4-2,50.89918086015863,49,60.415629136795815,"Trafford,Hume,Groß,Haaland",False
+452,4-4-2,50.887080665240624,45,56.415629136795815,"Kinsky,Muharemović,Groß,Haaland",False
+453,4-4-2,50.858670048822404,51,62.415629136795815,"Trafford,Hume,Wirtz,Haaland",False
+454,4-4-2,50.84656985390439,47,58.415629136795815,"Kinsky,Muharemović,Wirtz,Haaland",False
+455,3-5-2,50.840900147126696,54,65.41562913679581,"Trafford,Silva,Muharemović,Haaland",False
+456,4-4-2,50.816444877337624,44,55.415629136795815,"Kinsky,Silva,Groß,Haaland",False
+457,5-2-3,50.78694778606496,76,76.0,"Trafford,B.Fernandes,Barnes,Groß",False
+458,4-5-1,50.784779880404706,47,58.415629136795815,"Trafford,Muharemović,Haaland,N.Jackson",False
+459,5-3-2,50.77661867092356,76,76.0,"Trafford,B.Fernandes,Groß,Calvert-Lewin",False
+460,4-4-2,50.77593406600139,46,57.415629136795815,"Kinsky,Silva,Wirtz,Haaland",False
+461,4-3-3,50.76778000241945,68,68.0,"Trafford,De Cuyper,B.Fernandes,Groß",False
+462,5-4-1,50.76032461061563,37,48.415629136795815,"Kinsky,Groß,Haaland,N.Jackson",False
+463,5-2-3,50.74643697472873,78,78.0,"Trafford,B.Fernandes,Barnes,Wirtz",False
+464,5-3-2,50.73610785958733,78,78.0,"Trafford,B.Fernandes,Wirtz,Calvert-Lewin",False
+465,4-3-3,50.72726919108322,70,70.0,"Trafford,De Cuyper,B.Fernandes,Wirtz",False
+466,4-4-2,50.72711010619481,50,61.415629136795815,"Trafford,Hume,Barnes,Haaland",False
+467,5-4-1,50.7198137992794,39,50.415629136795815,"Kinsky,Wirtz,Haaland,N.Jackson",False
+468,4-5-1,50.71678099105341,50,61.415629136795815,"Trafford,Hume,Haaland,Calvert-Lewin",False
+469,4-4-2,50.7150099112768,46,57.415629136795815,"Kinsky,Muharemović,Barnes,Haaland",False
+470,4-5-1,50.714144092501705,46,57.415629136795815,"Trafford,Silva,Haaland,N.Jackson",False
+471,3-5-2,50.7079423225493,42,53.415629136795815,"Trafford,De Cuyper,Hume,Haaland",False
+472,4-5-1,50.704680796135406,46,57.415629136795815,"Kinsky,Muharemović,Haaland,Calvert-Lewin",False
+473,4-4-2,50.70108769492387,54,65.41562913679581,"Trafford,Muharemović,Gomez,Haaland",False
+474,3-5-2,50.695842127631295,38,49.415629136795815,"Kinsky,De Cuyper,Muharemović,Haaland",False
+475,5-3-2,50.6766324251348,44,55.415629136795815,"Kinsky,Groß,Gomez,Haaland",False
+476,4-4-2,50.6443741233738,45,56.415629136795815,"Kinsky,Silva,Barnes,Haaland",False
+477,5-3-2,50.636121613798565,46,57.415629136795815,"Kinsky,Wirtz,Gomez,Haaland",False
+478,4-5-1,50.634045008232405,45,56.415629136795815,"Kinsky,Silva,Haaland,Calvert-Lewin",False
+479,4-4-2,50.63045190702087,53,64.41562913679581,"Trafford,Silva,Gomez,Haaland",False
+480,3-5-2,50.625206339728294,37,48.415629136795815,"Kinsky,Silva,De Cuyper,Haaland",False
+481,5-3-2,50.60454791695974,77,77.0,"Trafford,B.Fernandes,Barnes,Calvert-Lewin",False
+482,4-3-3,50.59570924845563,69,69.0,"Trafford,De Cuyper,B.Fernandes,Barnes",False
+483,5-4-1,50.58825385665181,38,49.415629136795815,"Kinsky,Barnes,Haaland,N.Jackson",False
+484,4-4-2,50.585380133314224,69,69.0,"Trafford,De Cuyper,B.Fernandes,Calvert-Lewin",False
+485,5-4-1,50.57433164029888,46,57.415629136795815,"Trafford,Gomez,Haaland,N.Jackson",False
+486,4-5-1,50.5690860730063,30,41.415629136795815,"Kinsky,De Cuyper,Haaland,N.Jackson",False
+487,5-3-2,50.504561671170976,45,56.415629136795815,"Kinsky,Barnes,Gomez,Haaland",False
+488,5-4-1,50.49423255602957,45,56.415629136795815,"Kinsky,Gomez,Haaland,Calvert-Lewin",False
+489,4-4-2,50.48539388752546,37,48.415629136795815,"Kinsky,De Cuyper,Gomez,Haaland",False
+490,4-4-2,50.430373075876716,53,64.41562913679581,"Trafford,Muharemović,Groß,Haaland",False
+491,4-4-2,50.38986226454048,55,66.41562913679581,"Trafford,Muharemović,Wirtz,Haaland",False
+492,5-3-2,50.36540699475141,45,56.415629136795815,"Kinsky,Wirtz,Groß,Haaland",False
+493,4-4-2,50.359737287973715,52,63.415629136795815,"Trafford,Silva,Groß,Haaland",False
+494,4-4-2,50.31922647663748,54,65.41562913679581,"Trafford,Silva,Wirtz,Haaland",False
+495,5-4-1,50.30361702125172,45,56.415629136795815,"Trafford,Groß,Haaland,N.Jackson",False
+496,5-4-1,50.26310620991549,47,58.415629136795815,"Trafford,Wirtz,Haaland,N.Jackson",False
+497,4-4-2,50.25830232191289,54,65.41562913679581,"Trafford,Muharemović,Barnes,Haaland",False
+498,4-5-1,50.24797320677149,54,65.41562913679581,"Trafford,Muharemović,Haaland,Calvert-Lewin",False
+499,3-5-2,50.23913453826738,46,57.415629136795815,"Trafford,De Cuyper,Muharemović,Haaland",False
+500,5-3-2,50.23384705212382,44,55.415629136795815,"Kinsky,Barnes,Groß,Haaland",False
+501,5-4-1,50.22351793698242,44,55.415629136795815,"Kinsky,Groß,Haaland,Calvert-Lewin",False
+502,5-3-2,50.21992483577088,52,63.415629136795815,"Trafford,Groß,Gomez,Haaland",False
+503,4-4-2,50.21467926847831,36,47.415629136795815,"Kinsky,De Cuyper,Groß,Haaland",False
+504,5-3-2,50.19333624078759,46,57.415629136795815,"Kinsky,Barnes,Wirtz,Haaland",False
+505,4-4-2,50.18766653400989,53,64.41562913679581,"Trafford,Silva,Barnes,Haaland",False
+506,5-4-1,50.183007125646185,46,57.415629136795815,"Kinsky,Wirtz,Haaland,Calvert-Lewin",False
+507,5-3-2,50.17941402443466,54,65.41562913679581,"Trafford,Wirtz,Gomez,Haaland",False
+508,4-5-1,50.17733741886849,53,64.41562913679581,"Trafford,Silva,Haaland,Calvert-Lewin",False
+509,4-4-2,50.17416845714207,38,49.415629136795815,"Kinsky,De Cuyper,Wirtz,Haaland",False
+510,3-5-2,50.16849875036438,45,56.415629136795815,"Trafford,Silva,De Cuyper,Haaland",False
+511,5-4-1,50.131546267287895,46,57.415629136795815,"Trafford,Barnes,Haaland,N.Jackson",False
+512,4-5-1,50.11237848364239,38,49.415629136795815,"Trafford,De Cuyper,Haaland,N.Jackson",False
+513,5-4-1,50.051447183018595,45,56.415629136795815,"Kinsky,Barnes,Haaland,Calvert-Lewin",False
+514,5-3-2,50.04785408180706,53,64.41562913679581,"Trafford,Barnes,Gomez,Haaland",False
+515,4-4-2,50.042608514514484,37,48.415629136795815,"Kinsky,De Cuyper,Barnes,Haaland",False
+516,5-4-1,50.037524966665664,53,64.41562913679581,"Trafford,Gomez,Haaland,Calvert-Lewin",False
+517,4-5-1,50.03227939937308,37,48.415629136795815,"Kinsky,De Cuyper,Haaland,Calvert-Lewin",False
+518,4-4-2,50.02868629816155,45,56.415629136795815,"Trafford,De Cuyper,Gomez,Haaland",False
+519,5-3-2,49.908699405387495,53,64.41562913679581,"Trafford,Wirtz,Groß,Haaland",False
+520,5-3-2,49.777139462759905,52,63.415629136795815,"Trafford,Barnes,Groß,Haaland",False
+521,5-4-1,49.76681034761851,52,63.415629136795815,"Trafford,Groß,Haaland,Calvert-Lewin",False
+522,4-4-2,49.75797167911439,44,55.415629136795815,"Trafford,De Cuyper,Groß,Haaland",False
+523,5-3-2,49.73662865142367,54,65.41562913679581,"Trafford,Barnes,Wirtz,Haaland",False
+524,5-4-1,49.726299536282276,54,65.41562913679581,"Trafford,Wirtz,Haaland,Calvert-Lewin",False
+525,4-4-2,49.717460867778165,46,57.415629136795815,"Trafford,De Cuyper,Wirtz,Haaland",False
+526,5-4-1,49.59473959365469,53,64.41562913679581,"Trafford,Barnes,Haaland,Calvert-Lewin",False
+527,4-4-2,49.585900925150575,45,56.415629136795815,"Trafford,De Cuyper,Barnes,Haaland",False
+528,4-5-1,49.57557181000917,45,56.415629136795815,"Trafford,De Cuyper,Haaland,Calvert-Lewin",False
+529,4-4-2,49.14829367638729,49,49.0,"Kinsky,O'Nien,B.Fernandes,Haaland",False
+530,4-4-2,48.73790922923092,54,54.0,"Kinsky,Hume,B.Fernandes,Haaland",False
+531,4-4-2,48.69158608702338,57,57.0,"Trafford,O'Nien,B.Fernandes,Haaland",False
+532,4-4-2,48.28120163986701,62,62.0,"Trafford,Hume,B.Fernandes,Haaland",False
+533,4-4-2,48.269101444949,58,58.0,"Kinsky,Muharemović,B.Fernandes,Haaland",False
+534,4-4-2,48.198465657046,57,57.0,"Kinsky,Silva,B.Fernandes,Haaland",False
+535,5-4-1,48.14234539032401,50,50.0,"Kinsky,B.Fernandes,Haaland,N.Jackson",False
+536,5-3-2,48.058653204843175,57,57.0,"Kinsky,B.Fernandes,Gomez,Haaland",False
+537,4-4-2,47.812393855585086,66,66.0,"Trafford,Muharemović,B.Fernandes,Haaland",False
+538,5-3-2,47.78793858579601,56,56.0,"Kinsky,B.Fernandes,Groß,Haaland",False
+539,5-3-2,47.74742777445979,58,58.0,"Kinsky,B.Fernandes,Wirtz,Haaland",False
+540,4-4-2,47.741758067682085,65,65.0,"Trafford,Silva,B.Fernandes,Haaland",False
+541,5-4-1,47.685637800960095,58,58.0,"Trafford,B.Fernandes,Haaland,N.Jackson",False
+542,5-3-2,47.6158678318322,57,57.0,"Kinsky,B.Fernandes,Barnes,Haaland",False
+543,5-4-1,47.605538716690795,57,57.0,"Kinsky,B.Fernandes,Haaland,Calvert-Lewin",False
+544,5-3-2,47.60194561547926,65,65.0,"Trafford,B.Fernandes,Gomez,Haaland",False
+545,4-4-2,47.58786137968257,41,41.0,"Kinsky,De Cuyper,B.Fernandes,Haaland",False
+546,5-3-2,47.331230996432105,64,64.0,"Trafford,B.Fernandes,Groß,Haaland",False
+547,5-3-2,47.29072018509587,66,66.0,"Trafford,B.Fernandes,Wirtz,Haaland",False
+548,5-3-2,47.15916024246828,65,65.0,"Trafford,B.Fernandes,Barnes,Haaland",False
+549,5-4-1,47.14883112732688,65,65.0,"Trafford,B.Fernandes,Haaland,Calvert-Lewin",False
+550,4-4-2,47.131153790318656,49,49.0,"Trafford,De Cuyper,B.Fernandes,Haaland",False

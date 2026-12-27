@@ -1,0 +1,35 @@
+/private/tmp/claude-501/-Users-malikyousufadem-elite-fpl/66437bd0-a007-4dd9-8292-0e8d724e3494/scratchpad/s10/gw17pm/tools/integrity.py:28: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  c = d.join(prev, rsuffix="_p", how="inner"); ch = c[(c.event != c.event_p) | (c.kickoff_time != c.kickoff_time_p)]
+/private/tmp/claude-501/-Users-malikyousufadem-elite-fpl/66437bd0-a007-4dd9-8292-0e8d724e3494/scratchpad/s10/gw17pm/tools/integrity.py:28: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  c = d.join(prev, rsuffix="_p", how="inner"); ch = c[(c.event != c.event_p) | (c.kickoff_time != c.kickoff_time_p)]
+/private/tmp/claude-501/-Users-malikyousufadem-elite-fpl/66437bd0-a007-4dd9-8292-0e8d724e3494/scratchpad/s10/gw17pm/tools/integrity.py:28: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  c = d.join(prev, rsuffix="_p", how="inner"); ch = c[(c.event != c.event_p) | (c.kickoff_time != c.kickoff_time_p)]
+E1 fixtures: frozen 09:31 vs official now: 380 fixtures; 0 differences []
+E1 opponent/home-away mapping: 686 GW17 player rows checked against official fixtures; mismatches 0
+E2 ledger snapshot 20261205T161824 vs previous: fixtures changed event/kickoff: 1
+E2 ledger snapshot 20261211T185321 vs previous: fixtures changed event/kickoff: 0
+E2 ledger snapshot 20261222T182154 vs previous: fixtures changed event/kickoff: 26
+E3 status/news differences squad players (09:31 vs now): []
+E4 bank after Wildcard official: 0.1 vs engine prediction 0.1; team value official 101.7
+E5 GW17 minutes (finished, xmins>=30, n=172): expected 67.0, actual 69.5, bias +2.5; share with <1 min: 0.076 vs expected non-appearance 0.207
+
+G1 accuracy by forecast lead (archived pre-deadline captures GW13-16 scored on completed gameweeks <=16)
+  lead 0: n=1487 rmse control 2.723 struct 2.731 D4 2.720 A1 2.739 naive 2.856 | bias control +0.24
+  lead 1: n=1115 rmse control 2.811 struct 2.820 D4 2.813 A1 2.813 naive 2.873 | bias control +0.16
+  lead 2: n= 745 rmse control 2.843 struct 2.848 D4 2.846 A1 2.843 naive 2.873 | bias control +0.11
+  lead 3: n= 372 rmse control 2.793 struct 2.805 D4 2.799 A1 2.796 naive 2.876 | bias control +0.06
+
+G2 ridge/struct/control/D4/A1/D5 on full engine pools (players with forecast xmins>=30)
+  GW16 (complete) n=265: control rmse 3.107 bias +0.35 rho 0.364 | struct rmse 3.104 bias +0.22 rho 0.365 | ridge rmse 3.138 bias +0.48 rho 0.334 | d4 rmse 3.077 bias +0.28 rho 0.385 | a1 rmse 3.108 bias +0.35 rho 0.362 | d5 rmse 3.086 bias +0.27 rho 0.386
+  GW17 (finished fixtures) n=172: control rmse 3.096 bias +0.54 rho 0.276 | struct rmse 3.080 bias +0.44 rho 0.280 | ridge rmse 3.127 bias +0.64 rho 0.242 | d4 rmse 3.075 bias +0.47 rho 0.292 | a1 rmse 3.096 bias +0.54 rho 0.275 | d5 rmse 3.075 bias +0.47 rho 0.292
+
+G3 ridge forecasts are identical across GW17-21 for 583 of 686 players (no fixture signal)
+
+G4 P(start) calibration (walk-forward GW6-16):
+                n   pred  actual   xmins  minutes
+pb                                               
+(0.0, 0.3]    922  0.160   0.187  18.442   19.183
+(0.3, 0.6]    657  0.451   0.455  40.772   41.085
+(0.6, 0.8]    533  0.702   0.642  59.522   54.604
+(0.8, 0.9]    346  0.851   0.731  70.340   62.561
+(0.9, 0.95]  1511  0.947   0.833  79.975   71.893

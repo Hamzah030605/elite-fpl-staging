@@ -1,0 +1,27 @@
+                                                                                              record chip  xp_pre  so_far  projected                    pending
+                                                     Mechanical S1 (engine, avg objective): Wildcard   wc   55.49      49       54.7          B.Fernandes,Delap
+                                                            Final judgement S9 = SUBMITTED: Wildcard   wc   55.49      49       54.7                B.Fernandes
+                   Challenger (shadow staging 09:09): no chip, Tavernier+Gibbs-White>Fernandes+Ahoka    -   55.50      53       63.3 Gabriel,B.Fernandes,Thomas
+Challenger policy_v2 (05:47 run): no chip, Gibbs-White>Fernandes + Evanilson>Kusi-Asare (control XI)    -   55.82      54       64.3 Gabriel,B.Fernandes,Thomas
+                                                                  No transfers, no chip (control XI)    -   54.73      54       63.2 Gabriel,Gibbs-White,Thomas
+
+GW1-16 final averages: [50, 81, 51, 69, 48, 58, 59, 45, 47, 55, 35, 46, 43, 48, 55, 68] mean 53.6 | GW17 average right now (provisional): 42 | fixtures:  {'done': 7, 'live': 1, 'pending': 2}
+our GW1-16 mean 63.4 | mean margin over average 9.8
+
+Squad now (official, includes provisional GW17 cards):
+  Trafford       status a chance None yellows 0 (GW17 +0) price 5.2 -> 5.2 news ''
+  Kinsky         status a chance None yellows 0 (GW17 +0) price 4.5 -> 4.5 news ''
+  Silva          status a chance None yellows 4 (GW17 +0) price 5.3 -> 5.3 news ''
+  De Cuyper      status a chance None yellows 4 (GW17 +0) price 5.8 -> 5.8 news ''
+  Muharemović    status a chance None yellows 1 (GW17 +0) price 5.5 -> 5.5 news ''
+  Hume           status a chance None yellows 4 (GW17 +1) price 4.1 -> 4.2 news ''
+  O'Nien         status a chance None yellows 3 (GW17 +0) price 3.9 -> 3.9 news ''
+  B.Fernandes    status a chance 100 yellows 3 (GW17 +0) price 11.7 -> 11.7 news ''
+  Barnes         status a chance None yellows 1 (GW17 +0) price 6.6 -> 6.6 news ''
+  Wirtz          status a chance 100 yellows 1 (GW17 +0) price 8.1 -> 8.1 news ''
+  Groß           status a chance None yellows 4 (GW17 +0) price 6.4 -> 6.4 news ''
+  Gomez          status a chance None yellows 1 (GW17 +1) price 5.1 -> 5.1 news ''
+  Haaland        status a chance 100 yellows 0 (GW17 +0) price 15.9 -> 15.9 news ''
+  Calvert-Lewin  status a chance 100 yellows 3 (GW17 +0) price 6.5 -> 6.5 news ''
+  N.Jackson      status a chance None yellows 2 (GW17 +0) price 7.0 -> 7.0 news ''
+price changes league-wide since 09:31 pre-deadline snapshot: 18

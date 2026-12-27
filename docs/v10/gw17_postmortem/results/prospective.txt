@@ -1,0 +1,119 @@
+archives: {13: '20261201T165949Z', 14: '20261205T090903Z', 15: '20261212T114331Z', 16: '20261219T101158Z', 17: '20261226T091035Z'}
+rows per event: {13: 372, 14: 373, 15: 370, 16: 372, 17: 263} (GW17 = finished fixtures only: provisional)
+
+GW13 (n=372)
+                      n   bias    mae   rmse    rho
+control_ensemble  372.0  0.208  1.625  2.417  0.491
+structural        372.0  0.157  1.649  2.432  0.483
+ens_A1_global     372.0  0.133  1.698  2.434  0.461
+ens_D4_stacked    372.0  0.106  1.672  2.411  0.487
+ens_D5            372.0    NaN    NaN    NaN    NaN
+naive_ppg         372.0 -0.002  1.929  2.669  0.305
+shrunk_ppg        372.0  0.128  1.847  2.598  0.312
+
+GW14 (n=373)
+                      n   bias    mae   rmse    rho
+control_ensemble  373.0  0.233  1.863  2.771  0.466
+structural        373.0  0.185  1.905  2.791  0.442
+ens_A1_global     373.0  0.188  1.922  2.797  0.434
+ens_D4_stacked    373.0  0.152  1.919  2.785  0.447
+ens_D5            373.0  0.151  1.918  2.782  0.450
+naive_ppg         373.0  0.087  2.052  2.920  0.359
+shrunk_ppg        373.0  0.209  1.974  2.858  0.365
+
+GW15 (n=370)
+                      n   bias    mae   rmse    rho
+control_ensemble  370.0  0.269  1.923  2.899  0.526
+structural        370.0  0.222  1.932  2.891  0.512
+ens_A1_global     370.0  0.209  1.983  2.914  0.499
+ens_D4_stacked    370.0  0.185  1.954  2.895  0.524
+ens_D5            370.0  0.186  1.953  2.897  0.522
+naive_ppg         370.0  0.116  2.073  2.963  0.407
+shrunk_ppg        370.0  0.228  2.059  2.994  0.394
+
+GW16 (n=372)
+                      n   bias    mae   rmse    rho
+control_ensemble  372.0  0.267  1.794  2.783  0.564
+structural        372.0  0.218  1.787  2.789  0.557
+ens_A1_global     372.0  0.220  1.845  2.788  0.541
+ens_D4_stacked    372.0  0.188  1.824  2.766  0.562
+ens_D5            372.0  0.188  1.821  2.765  0.565
+naive_ppg         372.0  0.109  1.953  2.863  0.438
+shrunk_ppg        372.0  0.213  1.930  2.864  0.436
+
+GW17 (n=263)
+                      n   bias    mae   rmse    rho
+control_ensemble  263.0  0.362  1.716  2.613  0.608
+structural        263.0  0.343  1.715  2.600  0.608
+ens_A1_global     263.0  0.286  1.798  2.632  0.580
+ens_D4_stacked    263.0  0.289  1.755  2.598  0.610
+ens_D5            263.0  0.293  1.750  2.596  0.611
+naive_ppg         263.0  0.047  2.029  2.815  0.389
+shrunk_ppg        263.0  0.167  1.993  2.813  0.365
+
+POOLED GW13-16 (4 complete gameweeks, prospective)
+                       n   bias    mae   rmse    rho
+control_ensemble  1487.0  0.244  1.801  2.723  0.512
+structural        1487.0  0.196  1.818  2.731  0.500
+ens_A1_global     1487.0  0.187  1.862  2.739  0.484
+ens_D4_stacked    1487.0  0.158  1.842  2.720  0.506
+ens_D5            1487.0  0.175  1.897  2.815    NaN
+naive_ppg         1487.0  0.077  2.002  2.856  0.377
+shrunk_ppg        1487.0  0.194  1.952  2.832  0.377
+
+POOLED GW13-17 incl. provisional GW17 finished fixtures
+                       n   bias    mae   rmse    rho
+control_ensemble  1750.0  0.262  1.789  2.707  0.527
+structural        1750.0  0.218  1.803  2.712  0.517
+ens_A1_global     1750.0  0.202  1.852  2.723  0.499
+ens_D4_stacked    1750.0  0.177  1.829  2.702  0.523
+ens_D5            1750.0  0.198  1.869  2.775    NaN
+naive_ppg         1750.0  0.073  2.006  2.850  0.379
+shrunk_ppg        1750.0  0.190  1.958  2.829  0.376
+
+Paired squared-error difference vs control (negative = model better), GW13-16, bootstrap CI over player-weeks:
+  structural         mean dSE +0.0432  95% CI [-0.0338, +0.1207]  per-GW [np.float64(0.074), np.float64(0.112), np.float64(-0.047), np.float64(0.033)]
+  ens_A1_global      mean dSE +0.0854  95% CI [+0.0432, +0.1262]  per-GW [np.float64(0.081), np.float64(0.145), np.float64(0.089), np.float64(0.026)]
+  ens_D4_stacked     mean dSE -0.0178  95% CI [-0.0764, +0.0411]  per-GW [np.float64(-0.029), np.float64(0.076), np.float64(-0.025), np.float64(-0.093)]
+  ens_D5             mean dSE +nan  95% CI [+nan, +nan]  per-GW [np.float64(nan), np.float64(0.061), np.float64(-0.009), np.float64(-0.099)]
+  naive_ppg          mean dSE +0.7397  95% CI [+0.4958, +0.9795]  per-GW [np.float64(1.282), np.float64(0.849), np.float64(0.377), np.float64(0.448)]
+  shrunk_ppg         mean dSE +0.6028  95% CI [+0.4198, +0.7810]  per-GW [np.float64(0.909), np.float64(0.491), np.float64(0.557), np.float64(0.455)]
+
+GW13-16, players forecast >=3.0 by control (n=358)
+                      n   bias    mae   rmse    rho
+control_ensemble  358.0  0.236  2.596  3.421  0.185
+structural        358.0  0.048  2.637  3.417  0.157
+ens_A1_global     358.0  0.223  2.598  3.422  0.154
+ens_D4_stacked    358.0  0.150  2.620  3.426  0.135
+ens_D5            358.0  0.322  2.760  3.614    NaN
+naive_ppg         358.0 -0.299  2.802  3.482  0.143
+shrunk_ppg        358.0  0.048  2.681  3.455  0.147
+
+Forecast-level correlation GW13-16:
+                  control_ensemble  structural  ens_A1_global  ens_D4_stacked  ens_D5
+control_ensemble             1.000       0.985          0.972           0.983   0.983
+structural                   0.985       1.000          0.974           0.985   0.985
+ens_A1_global                0.972       0.974          1.000           0.986   0.985
+ens_D4_stacked               0.983       0.985          0.986           1.000   1.000
+ens_D5                       0.983       0.985          0.985           1.000   1.000
+
+Correlation of deviations from control:
+                structural  ens_A1_global  ens_D4_stacked  ens_D5
+structural            1.00           0.18            0.44    0.45
+ens_A1_global         0.18           1.00            0.68    0.64
+ens_D4_stacked        0.44           0.68            1.00    0.99
+ens_D5                0.45           0.64            0.99    1.00
+
+Leave-one-GW-out: does regressing (actual - control) on model deviations reduce out-of-sample MSE?
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-malikyousufadem-elite-fpl/66437bd0-a007-4dd9-8292-0e8d724e3494/scratchpad/s10/gw17pm/tools/prospective.py", line 49, in <module>
+    w = lstsq(Xtr, ytr, rcond=None)[0]; Xte = te[cols].sub(te["control_ensemble"], axis=0).to_numpy()
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/malikyousufadem/elite-fpl-staging-2/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/malikyousufadem/elite-fpl-staging-2/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares

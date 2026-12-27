@@ -1,0 +1,143 @@
+==================================================================================================================================
+A. WC now (published squad; avg/d4-built) [avg|WC17-BB19]
+   first week: chip WC | transfers in: Trafford, Muharemović, Silva, Groß, B.Fernandes, Tzolakis, Jacquet, Delap, Hume | out: Kinsky, Verbruggen, Diop, Thomas, Hill, Gabriel, Tavernier, Gibbs-White, Evanilson | hits 0 | bank after £0.2m | FT next week 2
+   chips by week GW17-21: ['WC', '-', 'BB', '-', '-'] | transfers by week [9, 0, 0, 0, 0] | FT at start of GW17-21: [2, 2, 3, 4, 5] -> GW22 5
+   XI ['Trafford', 'De Cuyper', 'Silva', 'Muharemović', 'B.Fernandes', 'Barnes', 'Groß', 'Wirtz', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Tzolakis', 'Delap', 'Jacquet', 'Hume']
+   GW17 expected points: 55.5 before / 59.8 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.21 | 17-19 182.76 | 17-21 293.93 | 17-26 (3 models, squad held after GW21) 578.15
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.2|0.0|-0|55.2  GW17-18: 110.6|0.0|-0|110.6  GW17-19: 168.1|14.6|-0|182.8  GW17-21: 279.3|14.6|-0|293.9  GW17-26: 563.9|14.3|-0|578.1
+   solver objective 308.73 = pure control 292.69 + heuristic utility +16.03 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.41; NET after normal autosubstitutions 9.70 (all-15 72.35 vs normal XI+subs 62.66) at the archive no-play rate; 11.95 at half the rate
+==================================================================================================================================
+A2. WC now (control-built) [control|WC17-BB19]
+   first week: chip WC | transfers in: Trafford, Muharemović, Silva, Groß, B.Fernandes, N.Jackson, Hume, O'Nien | out: Verbruggen, Diop, Thomas, Hill, Gabriel, Tavernier, Gibbs-White, Evanilson | hits 0 | bank after £0.1m | FT next week 2
+   chips by week GW17-21: ['WC', '-', 'BB', '-', '-'] | transfers by week [8, 0, 0, 0, 0] | FT at start of GW17-21: [2, 2, 3, 4, 5] -> GW22 5
+   XI ['Trafford', 'De Cuyper', 'Silva', 'Muharemović', 'B.Fernandes', 'Barnes', 'Wirtz', 'Groß', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Kinsky', 'N.Jackson', 'Hume', "O'Nien"]
+   GW17 expected points: 55.5 before / 59.7 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.18 | 17-19 181.92 | 17-21 293.51 | 17-26 (3 models, squad held after GW21) 578.46
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.2|0.0|-0|55.2  GW17-18: 110.9|0.0|-0|110.9  GW17-19: 168.3|13.7|-0|181.9  GW17-21: 279.8|13.7|-0|293.5  GW17-26: 564.8|13.7|-0|578.5
+   solver objective 311.88 = pure control 295.54 + heuristic utility +16.34 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 13.71; NET after normal autosubstitutions 8.98 (all-15 71.67 vs normal XI+subs 62.70) at the archive no-play rate; 11.28 at half the rate
+==================================================================================================================================
+B. 2T Fernandes now, WC GW18, BB GW19 (challenger) [avg|WC18-BB19|N2]
+   first week: chip none | transfers in: B.Fernandes, Kusi-Asare | out: Gibbs-White, Evanilson | hits 0 | bank after £0.2m | FT next week 1
+   chips by week GW17-21: ['-', 'WC', 'BB', '-', '-'] | transfers by week [2, 8, 0, 0, 0] | FT at start of GW17-21: [2, 1, 1, 2, 3] -> GW22 4
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'B.Fernandes', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Kinsky', 'Thomas', 'Diop', 'Kusi-Asare']
+   GW17 expected points: 55.8 before / 58.8 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.53 | 17-19 183.02 | 17-21 294.19 | 17-26 (3 models, squad held after GW21) 578.43
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.5|0.0|-0|55.5  GW17-18: 110.9|0.0|-0|110.9  GW17-19: 168.4|14.6|-0|183.0  GW17-21: 279.6|14.6|-0|294.2  GW17-26: 564.2|14.3|-0|578.4
+   solver objective 305.94 = pure control 292.97 + heuristic utility +12.97 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.41; NET after normal autosubstitutions 9.70 (all-15 72.35 vs normal XI+subs 62.66) at the archive no-play rate; 11.95 at half the rate
+==================================================================================================================================
+B2. same, booked exactly Gibbs-White>Fernandes + Evanilson>Kusi-Asare [control|WC18-BB19|CH2]
+   first week: chip none | transfers in: B.Fernandes, Kusi-Asare | out: Gibbs-White, Evanilson | hits 0 | bank after £0.2m | FT next week 1
+   chips by week GW17-21: ['-', 'WC', 'BB', '-', '-'] | transfers by week [2, 7, 0, 0, 0] | FT at start of GW17-21: [2, 1, 1, 2, 3] -> GW22 4
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'B.Fernandes', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Kinsky', 'Thomas', 'Diop', 'Kusi-Asare']
+   GW17 expected points: 55.8 before / 58.8 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.53 | 17-19 182.21 | 17-21 293.80 | 17-26 (3 models, squad held after GW21) 578.80
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.5|0.0|-0|55.5  GW17-18: 111.1|0.0|-0|111.1  GW17-19: 168.5|13.7|-0|182.2  GW17-21: 280.1|13.7|-0|293.8  GW17-26: 565.1|13.7|-0|578.8
+   solver objective 309.13 = pure control 295.87 + heuristic utility +13.26 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 13.71; NET after normal autosubstitutions 8.98 (all-15 71.67 vs normal XI+subs 62.70) at the archive no-play rate; 11.28 at half the rate
+==================================================================================================================================
+C. BB now + Diop>Jacquet, WC GW18 [control|WC18-BB17|N1]
+   first week: chip BB | transfers in: Jacquet | out: Diop | hits 0 | bank after £0.1m | FT next week 2
+   chips by week GW17-21: ['BB', 'WC', '-', '-', '-'] | transfers by week [1, 8, 0, 0, 0] | FT at start of GW17-21: [2, 2, 2, 3, 4] -> GW22 5
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice Gibbs-White bench ['Kinsky', 'Thomas', 'Jacquet', 'Evanilson']
+   GW17 expected points: 67.7 before / 68.1 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 67.49 | 17-19 181.65 | 17-21 293.74 | 17-26 (3 models, squad held after GW21) 581.06
+   decomposition (xi points | BB bench | hits | net):  GW17: 54.5|13.0|-0|67.5  GW17-18: 110.5|13.0|-0|123.5  GW17-19: 168.7|13.0|-0|181.6  GW17-21: 280.7|13.0|-0|293.7  GW17-26: 568.2|12.9|-0|581.1
+   solver objective 310.00 = pure control 295.61 + heuristic utility +14.40 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW17: gross bench points 13.02; NET after normal autosubstitutions 8.34 (all-15 68.01 vs normal XI+subs 59.68) at the archive no-play rate; 10.57 at half the rate
+==================================================================================================================================
+D. BB now + Diop,Evanilson>Silva,Barry, WC GW18 [control|WC18-BB17|N2]
+   first week: chip BB | transfers in: Silva, Barry | out: Diop, Evanilson | hits 0 | bank after £0.9m | FT next week 1
+   chips by week GW17-21: ['BB', 'WC', '-', '-', '-'] | transfers by week [2, 7, 0, 0, 0] | FT at start of GW17-21: [2, 1, 1, 2, 3] -> GW22 4
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'Silva', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [4, 4, 2]
+   captain Haaland vice Gibbs-White bench ['Kinsky', 'Thomas', 'Tavernier', 'Barry']
+   GW17 expected points: 68.5 before / 68.9 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 68.30 | 17-19 182.51 | 17-21 294.60 | 17-26 (3 models, squad held after GW21) 581.78
+   decomposition (xi points | BB bench | hits | net):  GW17: 54.8|13.5|-0|68.3  GW17-18: 110.8|13.6|-0|124.4  GW17-19: 168.9|13.6|-0|182.5  GW17-21: 281.0|13.6|-0|294.6  GW17-26: 568.3|13.4|-0|581.8
+   solver objective 309.29 = pure control 296.33 + heuristic utility +12.96 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW17: gross bench points 13.57; NET after normal autosubstitutions 8.62 (all-15 68.73 vs normal XI+subs 60.10) at the archive no-play rate; 11.03 at half the rate
+==================================================================================================================================
+D2. BB now + Fernandes 2T (booked), WC GW18 [control|WC18-BB17|CH2]
+   first week: chip BB | transfers in: B.Fernandes, Kusi-Asare | out: Gibbs-White, Evanilson | hits 0 | bank after £0.2m | FT next week 1
+   chips by week GW17-21: ['BB', 'WC', '-', '-', '-'] | transfers by week [2, 6, 0, 0, 0] | FT at start of GW17-21: [2, 1, 1, 2, 3] -> GW22 4
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'B.Fernandes', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Kinsky', 'Diop', 'Thomas', 'Kusi-Asare']
+   GW17 expected points: 64.2 before / 64.6 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 64.03 | 17-19 178.19 | 17-21 290.28 | 17-26 (3 models, squad held after GW21) 577.63
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.5|8.5|-0|64.0  GW17-18: 111.5|8.5|-0|120.0  GW17-19: 169.6|8.5|-0|178.2  GW17-21: 281.7|8.5|-0|290.3  GW17-26: 569.2|8.4|-0|577.6
+   solver objective 305.11 = pure control 292.09 + heuristic utility +13.02 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW17: gross bench points 8.42; NET after normal autosubstitutions 5.14 (all-15 64.64 vs normal XI+subs 59.51) at the archive no-play rate; 6.55 at half the rate
+==================================================================================================================================
+E. 1T Evanilson>Thiago, WC GW18, BB GW19 [d4|WC18-BB19|N1]
+   first week: chip none | transfers in: Thiago | out: Evanilson | hits 0 | bank after £0.2m | FT next week 2
+   chips by week GW17-21: ['-', 'WC', 'BB', '-', '-'] | transfers by week [1, 9, 0, 0, 0] | FT at start of GW17-21: [2, 2, 2, 3, 4] -> GW22 5
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Haaland', 'Calvert-Lewin', 'Thiago'] formation [3, 4, 3]
+   captain Haaland vice Gibbs-White bench ['Kinsky', 'Tavernier', 'Thomas', 'Diop']
+   GW17 expected points: 55.2 before / 59.2 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.02 | 17-19 182.59 | 17-21 293.76 | 17-26 (3 models, squad held after GW21) 577.72
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.0|0.0|-0|55.0  GW17-18: 110.4|0.0|-0|110.4  GW17-19: 167.9|14.6|-0|182.6  GW17-21: 279.1|14.6|-0|293.8  GW17-26: 563.5|14.3|-0|577.7
+   solver objective 304.91 = pure control 290.34 + heuristic utility +14.57 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.41; NET after normal autosubstitutions 9.70 (all-15 72.35 vs normal XI+subs 62.66) at the archive no-play rate; 11.95 at half the rate
+==================================================================================================================================
+F. Roll, WC GW18, BB GW19 [d4|WC18-BB19|N0]
+   first week: chip none | transfers in: - | out: - | hits 0 | bank after £1.6m | FT next week 3
+   chips by week GW17-21: ['-', 'WC', 'BB', '-', '-'] | transfers by week [0, 9, 0, 0, 0] | FT at start of GW17-21: [2, 3, 3, 4, 5] -> GW22 5
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice Gibbs-White bench ['Kinsky', 'Evanilson', 'Thomas', 'Diop']
+   GW17 expected points: 54.7 before / 58.4 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 54.44 | 17-19 181.97 | 17-21 293.14 | 17-26 (3 models, squad held after GW21) 577.26
+   decomposition (xi points | BB bench | hits | net):  GW17: 54.4|0.0|-0|54.4  GW17-18: 109.8|0.0|-0|109.8  GW17-19: 167.3|14.6|-0|182.0  GW17-21: 278.5|14.6|-0|293.1  GW17-26: 563.0|14.3|-0|577.3
+   solver objective 305.41 = pure control 289.52 + heuristic utility +15.89 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.41; NET after normal autosubstitutions 9.70 (all-15 72.35 vs normal XI+subs 62.66) at the archive no-play rate; 11.95 at half the rate
+==================================================================================================================================
+G. WC GW19 (roll), BB GW18 [control|WC19-BB18|N0]
+   first week: chip none | transfers in: - | out: - | hits 0 | bank after £1.6m | FT next week 3
+   chips by week GW17-21: ['-', 'BB', 'WC', '-', '-'] | transfers by week [0, 1, 8, 0, 0] | FT at start of GW17-21: [2, 3, 3, 3, 4] -> GW22 5
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Hill', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Tavernier', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice Gibbs-White bench ['Kinsky', 'Evanilson', 'Thomas', 'Diop']
+   GW17 expected points: 54.7 before / 58.4 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 54.44 | 17-19 180.23 | 17-21 292.32 | 17-26 (3 models, squad held after GW21) 579.53
+   decomposition (xi points | BB bench | hits | net):  GW17: 54.4|0.0|-0|54.4  GW17-18: 108.8|13.3|-0|122.1  GW17-19: 166.9|13.3|-0|180.2  GW17-21: 279.0|13.3|-0|292.3  GW17-26: 566.2|13.3|-0|579.5
+   solver objective 308.79 = pure control 294.37 + heuristic utility +14.42 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW18: gross bench points 13.43; NET after normal autosubstitutions 8.39 (all-15 68.51 vs normal XI+subs 60.12) at the archive no-play rate; 10.80 at half the rate
+==================================================================================================================================
+H. WC now then BB GW18 [control|WC17-BB18]
+   first week: chip WC | transfers in: Trafford, Silva, Groß, B.Fernandes, Tzolakis, Muharemović, Thomas-Asante, Egan | out: Kinsky, Verbruggen, Diop, Thomas, Gabriel, Tavernier, Gibbs-White, Evanilson | hits 0 | bank after £0.1m | FT next week 2
+   chips by week GW17-21: ['WC', 'BB', '-', '-', '-'] | transfers by week [8, 0, 0, 0, 0] | FT at start of GW17-21: [2, 2, 3, 4, 5] -> GW22 5
+   XI ['Trafford', 'De Cuyper', 'Hill', 'Silva', 'B.Fernandes', 'Barnes', 'Wirtz', 'Groß', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Tzolakis', 'Muharemović', 'Thomas-Asante', 'Egan']
+   GW17 expected points: 55.7 before / 59.9 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.37 | 17-19 181.94 | 17-21 293.50 | 17-26 (3 models, squad held after GW21) 579.29
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.4|0.0|-0|55.4  GW17-18: 111.2|13.3|-0|124.5  GW17-19: 168.6|13.3|-0|181.9  GW17-21: 280.2|13.3|-0|293.5  GW17-26: 566.0|13.3|-0|579.3
+   solver objective 311.69 = pure control 295.42 + heuristic utility +16.27 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW18: gross bench points 13.49; NET after normal autosubstitutions 9.03 (all-15 70.11 vs normal XI+subs 61.08) at the archive no-play rate; 11.20 at half the rate
+==================================================================================================================================
+I. 3 transfers (-4), WC GW18 [d4|WC18-BB19|N3]
+   first week: chip none | transfers in: Ajer, B.Fernandes, Kusi-Asare | out: Hill, Tavernier, Evanilson | hits 1 | bank after £0.0m | FT next week 1
+   chips by week GW17-21: ['-', 'WC', 'BB', '-', '-'] | transfers by week [3, 8, 0, 0, 0] | FT at start of GW17-21: [2, 1, 1, 2, 3] -> GW22 4
+   XI ['Verbruggen', 'Gabriel', 'De Cuyper', 'Ajer', 'B.Fernandes', 'Gibbs-White', 'Barnes', 'Wirtz', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Kinsky', 'Thomas', 'Diop', 'Kusi-Asare']
+   GW17 expected points: 56.1 before / 59.3 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 52.03 | 17-19 179.56 | 17-21 290.73 | 17-26 (3 models, squad held after GW21) 574.71
+   decomposition (xi points | BB bench | hits | net):  GW17: 56.0|0.0|-4|52.0  GW17-18: 111.4|0.0|-4|107.4  GW17-19: 168.9|14.6|-4|179.6  GW17-21: 280.1|14.6|-4|290.7  GW17-26: 564.4|14.3|-4|574.7
+   solver objective 300.08 = pure control 287.32 + heuristic utility +12.76 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.41; NET after normal autosubstitutions 9.70 (all-15 72.35 vs normal XI+subs 62.66) at the archive no-play rate; 11.95 at half the rate
+==================================================================================================================================
+A3. WC now, keep Hill (sell Gabriel only of the pair) [avg|WC17-BB19|keepHill]
+   first week: chip WC | transfers in: Trafford, Silva, Groß, B.Fernandes, Tzolakis, Delap, Bogle, Hume | out: Kinsky, Verbruggen, Diop, Thomas, Gabriel, Tavernier, Gibbs-White, Evanilson | hits 0 | bank after £0.2m | FT next week 2
+   chips by week GW17-21: ['WC', '-', 'BB', '-', '-'] | transfers by week [8, 0, 0, 0, 0] | FT at start of GW17-21: [2, 2, 3, 4, 5] -> GW22 5
+   XI ['Trafford', 'De Cuyper', 'Silva', 'Hill', 'B.Fernandes', 'Barnes', 'Groß', 'Wirtz', 'Gomez', 'Haaland', 'Calvert-Lewin'] formation [3, 5, 2]
+   captain Haaland vice B.Fernandes bench ['Tzolakis', 'Delap', 'Bogle', 'Hume']
+   GW17 expected points: 55.7 before / 59.8 with automatic substitutions (control+D4 mean, both no-play rates)
+   pure net points (6-model mean): GW17 55.37 | 17-19 182.66 | 17-21 293.80 | 17-26 (3 models, squad held after GW21) 578.27
+   decomposition (xi points | BB bench | hits | net):  GW17: 55.4|0.0|-0|55.4  GW17-18: 110.8|0.0|-0|110.8  GW17-19: 168.0|14.6|-0|182.7  GW17-21: 279.2|14.6|-0|293.8  GW17-26: 563.9|14.4|-0|578.3
+   solver objective 308.53 = pure control 292.48 + heuristic utility +16.05 (banked FT/bank terms; not forecast-backed)
+   BENCH BOOST in GW19: gross bench points 14.43; NET after normal autosubstitutions 9.60 (all-15 72.16 vs normal XI+subs 62.55) at the archive no-play rate; 11.93 at half the rate

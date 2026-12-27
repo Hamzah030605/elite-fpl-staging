@@ -1,0 +1,26 @@
+PRE-DEADLINE expected value of S9 minus unchanged squad (static hold, pure XI points):
+  control  GW17: +0.76  GW17-19: +2.70  GW17-21: +5.45  GW17-26: +10.79
+  struct   GW17: +1.17  GW17-19: +3.79  GW17-21: +8.65  GW17-26: +17.62
+  ridge    GW17: +0.59  GW17-19: +1.76  GW17-21: +2.94  GW17-26: +5.88
+  d4       GW17: +0.69  GW17-19: +2.37  GW17-21: +5.60
+  a1       GW17: +0.69  GW17-19: +2.23  GW17-21: +4.96
+  d5       GW17: +0.71  GW17-19: +2.41  GW17-21: +5.65
+
+S1 XI == S9 XI: True | S1 bench ['Tzolakis', 'Jacquet', 'Hume', 'Delap'] [4, 2, 5, 0] sum 11 | S9 bench ['Kinsky', 'N.Jackson', 'Hume', "O'Nien"] [10, 9, 5, 10] sum 34
+
+engine runs: 9
+  20261225T225341Z-88228 gen 2026-12-25T22:57 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T000530Z-90649 gen 2026-12-26T00:08 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T013623Z-98587 gen 2026-12-26T01:39 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T062814Z-4215  gen 2026-12-26T06:30 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T081817Z-6490  gen 2026-12-26T08:22 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T090224Z-8655  gen 2026-12-26T09:06 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261226T093157Z-10368 gen 2026-12-26T09:34 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+  20261225T053310Z-82746 gen 2026-12-25T09:20 status qualified  chip None n_tr 0 ins [] conf low close_call True
+  20261226T054706Z-3465  gen 2026-12-26T05:49 status verified   chip wc n_tr 9 ins ['B.Fernandes', 'Delap', 'Groß', 'Hume', 'Jacquet', 'Muharemović', 'Silva', 'Trafford', 'Tzolakis'] conf low close_call True
+
+09:31 run: confidence low | close_call true
+  checks: [('solver_uncertainty', 'warn'), ('model_agreement', 'ok'), ('optimisers_curse', 'fail'), ('minutes_stress', 'ok'), ('simpler_alternative', 'warn'), ('single_player_dependence', 'warn'), ('funding_moves', 'warn'), ('price_knife_edge', 'ok'), ('value_of_waiting', 'warn'), ('irreversibility', 'info')]
+family wc : n=120  spearman(xp_pre, projected realised) = +0.496; top-10% by xp_pre: mean xp 56.2, mean realised 60.7; family mean realised 57.6
+family -  : n=38  spearman(xp_pre, projected realised) = +0.617; top-10% by xp_pre: mean xp 55.8, mean realised 65.2; family mean realised 62.6
+family bb : n=19  spearman(xp_pre, projected realised) = -0.253; top-10% by xp_pre: mean xp 68.5, mean realised 78.3; family mean realised 82.1
