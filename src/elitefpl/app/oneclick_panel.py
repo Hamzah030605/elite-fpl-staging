@@ -292,6 +292,13 @@ def _history_views() -> None:
         r = PR.realisation(R.record_root())
         if r["pairs"]:
             st.caption(f"Of the forecast differences between recorded plans ({r['pairs']} pairs, {r['forecast_difference']} points), {r['realised_difference']} points actually happened.")
+    tw = [x for x in (PR.three_way(R.record_root(), int(d.name[2:])) for d in sorted(R.record_root().glob("GW*")) if d.name[2:].isdigit()) if x]
+    if tw:
+        with st.expander(f"Mechanical vs challenger vs final judgement, scored with official points ({len(tw)} gameweek(s))"):
+            for x in tw:
+                st.markdown(f"**GW{x['event']}**: {x['n_candidates'] or 0} preserved candidates scored; best {x['best_preserved_candidate_net']}, median {x['median_candidate_net']}. Mechanical equals challenger: {x['mechanical_equals_challenger']}.")
+                st.dataframe(pd.DataFrame(x["rows"]), hide_index=True, width="stretch")
+            st.caption("Regret is measured only against candidates that were solved and preserved before the deadline (hindsight-only squads and time-limited solves are excluded). One gameweek does not judge a policy.")
     with st.expander("What this does and does not do (every check the manual reviews made)"):
         label = {INV.A: "automatic", INV.P: "partly", INV.U: "NOT supported", INV.R_: "redundant", INV.V_: "not validated: not automated"}
         st.dataframe(pd.DataFrame([{"Ref": k, "Question": q, "Here": label[s_], "How / limit": w} for k, q, s_, w in INV.COVERAGE]), hide_index=True, width="stretch")

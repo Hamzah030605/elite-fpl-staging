@@ -143,7 +143,7 @@ with right:
     if st.button("🔄 Refresh data & re-optimise", use_container_width=True, disabled=RF.is_running()):
         run_pipeline()
     if age_h > 6:
-        st.warning("Projections are over 6 hours old - refresh before the deadline.")
+        st.warning("The older tabs below use a model run that is over 6 hours old. The decision banner at the top (one-click analysis) is judged separately by its own state and age; refresh these tabs only if you use them.")
 refresh_panel()
 
 tabs = st.tabs(["Overview", "Optimal XI", "Transfers", "Player rankings", "Captaincy", "5-GW planner",
