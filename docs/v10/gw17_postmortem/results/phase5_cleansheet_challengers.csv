@@ -1,0 +1,6 @@
+method,n,brier,logloss,ece,auc,brier_95%
+current Poisson exp(-lambda),80,0.1782,0.5367,0.1216,0.5376,"[0.1474, 0.2099]"
+shrink lambda toward its mean (fitted),80,0.174,0.5312,0.1308,0.5323,"[0.1455, 0.2030]"
+Platt on the model probability,80,0.1769,0.5386,0.087,0.5278,"[0.1518, 0.2015]"
+logistic on fixture features,80,0.1832,0.5519,0.0831,0.5125,"[0.1515, 0.2113]"
+league base rate only,80,0.1779,0.5423,0.0963,0.4642,"[0.1556, 0.2025]"

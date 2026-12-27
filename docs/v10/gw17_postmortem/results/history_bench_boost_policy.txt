@@ -1,0 +1,37 @@
+20400 squad-weeks: 400 squads x {'2023-24': 17, '2024-25': 17, '2025-26': 17} weeks per season
+weekly net Bench Boost value (realised): mean 7.59, sd 5.59; gross bench points mean 10.39; forecast bench total mean 10.22
+within-squad correlation across weeks between forecast bench total and realised net Bench Boost value: mean 0.038 (sd across squads 0.253); across all squad-weeks 0.080
+week-level (average over squads): correlation of forecast and realised 0.153 over 51 gameweeks; sd of weekly realised mean 1.74
+
+mean realised net Bench Boost points by policy and window start (window end GW19):
+window start                                                                                          4      6      8      10     12
+policy                                                                                                                              
+play immediately (first week of window)                                                             8.46   6.67   8.51   8.17   7.82
+play in the last eligible week (GW19)                                                               5.90   5.90   5.90   5.90   5.90
+wait for the highest forecast bench total (whole window known)                                      8.08   8.04   7.73   7.89   7.63
+first week whose forecast beats the window's median forecast                                        8.50   8.22   8.67   8.38   7.84
+first week with forecast bench total >= 7 (about the 75th percentile)                               8.46   6.67   8.51   8.17   7.82
+adaptive: observe the first third, then take the first week beating all seen                        7.01   7.28   6.84   6.96   6.78
+minutes-aware: highest forecast among weeks where every bench player has start probability >= 0.4   8.01   8.00   7.69   7.86   7.63
+oracle (best realised week; not available)                                                         19.18  18.77  18.00  17.34  16.20
+
+paired difference vs 'play immediately' with 95% bootstrap interval over squads (note: squads in the same gameweek share outcomes, so the interval is optimistic; the 3-season, ~16-week windows are the real sample):
+  start GW4: play in the last eligible week (GW19)                                          -2.57 [-2.97, -2.16]
+  start GW4: wait for the highest forecast bench total (whole window known)                 -0.38 [-0.81, +0.05]
+  start GW4: first week whose forecast beats the window's median forecast                   +0.03 [-0.34, +0.43]
+  start GW4: first week with forecast bench total >= 7 (about the 75th percentile)          +0.00 [+0.00, +0.00]
+  start GW4: adaptive: observe the first third, then take the first week beating all seen   -1.45 [-1.84, -1.09]
+  start GW4: minutes-aware: highest forecast among weeks where every bench player has start -0.45 [-0.92, -0.03]
+  start GW8: play in the last eligible week (GW19)                                          -2.61 [-3.01, -2.24]
+  start GW8: wait for the highest forecast bench total (whole window known)                 -0.78 [-1.15, -0.41]
+  start GW8: first week whose forecast beats the window's median forecast                   +0.16 [-0.08, +0.41]
+  start GW8: first week with forecast bench total >= 7 (about the 75th percentile)          +0.00 [+0.00, +0.00]
+  start GW8: adaptive: observe the first third, then take the first week beating all seen   -1.67 [-2.11, -1.25]
+  start GW8: minutes-aware: highest forecast among weeks where every bench player has start -0.82 [-1.23, -0.41]
+
+by season, window start GW4: mean realised net BB points
+  2023-24 {'play immediately (first week of window)': np.float64(7.28), 'play in the last eligible week (GW19)': np.float64(5.37), 'wait for the highest forecast bench tota': np.float64(6.93), 'first week whose forecast beats the wind': np.float64(7.18), 'first week with forecast bench total >= ': np.float64(7.28), 'adaptive: observe the first third, then ': np.float64(5.79), 'minutes-aware: highest forecast among we': np.float64(6.84), 'oracle (best realised week; not availabl': np.float64(17.93)}
+  2024-25 {'play immediately (first week of window)': np.float64(8.1), 'play in the last eligible week (GW19)': np.float64(5.32), 'wait for the highest forecast bench tota': np.float64(8.13), 'first week whose forecast beats the wind': np.float64(9.2), 'first week with forecast bench total >= ': np.float64(8.1), 'adaptive: observe the first third, then ': np.float64(6.53), 'minutes-aware: highest forecast among we': np.float64(8.07), 'oracle (best realised week; not availabl': np.float64(19.78)}
+  2025-26 {'play immediately (first week of window)': np.float64(10.02), 'play in the last eligible week (GW19)': np.float64(7.0), 'wait for the highest forecast bench tota': np.float64(9.19), 'first week whose forecast beats the wind': np.float64(9.11), 'first week with forecast bench total >= ': np.float64(10.02), 'adaptive: observe the first third, then ': np.float64(8.71), 'minutes-aware: highest forecast among we': np.float64(9.12), 'oracle (best realised week; not availabl': np.float64(19.82)}
+
+within-squad slope of realised net Bench Boost value on forecast bench total: 0.370 (95% bootstrap over season-gameweek clusters [-0.205, 1.072]): a forecast gap of 2 points between two weeks is worth about 0.74 realised points

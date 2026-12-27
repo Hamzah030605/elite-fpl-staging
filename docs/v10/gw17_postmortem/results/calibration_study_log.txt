@@ -1,0 +1,117 @@
+PHASE 4  sample: 3991 player-gameweeks, GW6-16, 418 players (single-fixture gameweeks, model start probability > 0.05)
+regular starter (as-of definition): model start probability >= 0.90: n=1511 (37.9% of rows); 32.5% of all rows sit exactly on the model's 0.95 cap
+definition B: started >= 4 of the previous 5 matches: n=1921; predicted 0.904, actual 0.827
+current model, all: {'n': 3991, 'brier': 0.18, 'logloss': 0.5632, 'ece': 0.0682, 'mean_pred': 0.6376, 'mean_actual': 0.5826, 'auc': 0.801}
+reliability (current):
+                n  predicted  actual
+bin                                 
+[0.0, 0.1)    209      0.073   0.163
+[0.1, 0.3)    735      0.183   0.188
+[0.3, 0.5)    433      0.397   0.418
+[0.5, 0.7)    476      0.605   0.555
+[0.7, 0.8)    281      0.748   0.698
+[0.8, 0.9)    346      0.851   0.731
+[0.9, 0.95)   217      0.926   0.747
+[0.95, 1.0)  1294      0.950   0.848
+regulars (>=0.9): predicted 0.947 actual 0.833; expected minutes 80.0 actual 71.9; started-and-60+: actual 0.800 vs model p60 0.878
+regulars by position:
+       n  predicted  actual    gap
+pos                               
+DEF  633      0.947   0.818 -0.129
+FWD  132      0.947   0.826 -0.121
+GK   197      0.948   0.970  0.022
+MID  549      0.946   0.803 -0.143
+regulars by price:
+               n  predicted  actual    gap
+pb                                        
+(0.0, 4.5]   380      0.947   0.818 -0.129
+(4.5, 5.5]   704      0.946   0.837 -0.109
+(5.5, 7.0]   290      0.947   0.845 -0.102
+(7.0, 9.0]    88      0.948   0.807 -0.141
+(9.0, 20.0]   49      0.950   0.878 -0.072
+regulars by congestion (matches in previous 14 days):
+                    n  predicted  actual    gap
+cong                                           
+<=1 match in 14d  847      0.946   0.815 -0.131
+2 matches         515      0.948   0.854 -0.094
+3+ matches        149      0.946   0.866 -0.080
+regulars by missed previous match:
+                n  predicted  actual    gap
+missed_prev                                
+0.0          1356      0.947   0.889 -0.058
+1.0           155      0.945   0.342 -0.603
+regulars by club (n>=15): 20 clubs; gap actual-predicted mean -0.117, sd 0.068, clubs with gap <= -0.05: 16
+regulars by gameweek:
+event           6        7        8        9        10       11       12       13       14       15       16
+n          150.000  155.000  147.000  142.000  143.000  140.000  136.000  130.000  124.000  120.000  124.000
+predicted    0.947    0.946    0.947    0.947    0.946    0.947    0.946    0.947    0.946    0.946    0.946
+actual       0.807    0.832    0.803    0.831    0.888    0.814    0.831    0.785    0.847    0.867    0.871
+PROSPECTIVE (frozen pre-deadline shadow records GW13-16, live availability matrix on): n=1454; regulars n=498: predicted 0.946 actual 0.841; expected minutes 74.8 actual 72.6
+prospective metrics: {'n': 1454, 'brier': 0.1841, 'logloss': 0.5695, 'ece': 0.0729, 'mean_pred': 0.6336, 'mean_actual': 0.5901, 'auc': 0.7916}
+rolling-origin out-of-sample (GW8-16, n=3299):
+                                                               method    n  brier  logloss    ece    auc        brier_95%  regulars_pred  regulars_actual
+                                                        current model 3299 0.1815   0.5650 0.0687 0.8000 [0.1710, 0.1924]          0.947            0.837
+subtract 10.5pp from everyone (the shortcut we were told not to take) 3299 0.1806   0.5606 0.0637 0.8007 [0.1699, 0.1914]          0.842            0.837
+                                                  isotonic on model p 3299 0.1749   0.5296 0.0217 0.7978 [0.1661, 0.1831]          0.829            0.837
+                                          Platt (logistic on logit p) 3299 0.1759   0.5318 0.0330 0.7988 [0.1673, 0.1846]          0.842            0.837
+                                            logistic + as-of features 3299 0.1551   0.4803 0.0303 0.8488 [0.1414, 0.1659]          0.842            0.837
+                                   gradient boosting + as-of features 3299 0.1513   0.4646 0.0220 0.8555 [0.1368, 0.1633]          0.835            0.837
+  paired Brier difference vs current: isotonic on model p: -0.00654; improves in 9 of 9 gameweeks
+  paired Brier difference vs current: Platt (logistic on logit p): -0.00556; improves in 9 of 9 gameweeks
+  paired Brier difference vs current: logistic + as-of features: -0.02636; improves in 9 of 9 gameweeks
+  paired Brier difference vs current: gradient boosting + as-of features: -0.03018; improves in 9 of 9 gameweeks
+reliability, current vs logistic+features (regular and non-regular bands), out of sample:
+            current                  logistic+features                 
+                  n predicted actual                 n predicted actual
+bin                                                                    
+[0.0, 0.1)      164     0.073  0.171               363     0.061  0.107
+[0.1, 0.3)      623     0.184  0.196               421     0.196  0.223
+[0.3, 0.5)      380     0.399  0.416               551     0.394  0.359
+[0.5, 0.7)      398     0.607  0.555               482     0.606  0.620
+[0.7, 0.8)      237     0.749  0.696               307     0.754  0.779
+[0.8, 0.9)      291     0.852  0.722               818     0.865  0.864
+[0.9, 0.95)     167     0.926  0.743               337     0.914  0.944
+[0.95, 1.0)    1039     0.950  0.852                20     0.966  0.950
+effect on expected points: the calibrated start probability is on average 0.990 x the model's; for regulars 0.889 x; a regular forecast at 4.5 xP becomes about 4.00 (minutes-driven components scale with it)
+ranking effect: Spearman correlation between model and calibrated start probability among players with p_start>0.05: 0.880
+
+PHASE 5  team clean-sheet sample: 280 team-matches, GW3-16; realised rate 0.271; model mean 0.250
+team clean-sheet reliability (model exp(-lambda_against)):
+              n  predicted  actual
+bin                               
+[0.0, 0.15)  48      0.111   0.188
+[0.15, 0.2)  44      0.176   0.318
+[0.2, 0.25)  65      0.224   0.292
+[0.25, 0.3)  40      0.273   0.225
+[0.3, 0.35)  36      0.325   0.250
+[0.35, 0.4)  24      0.374   0.250
+[0.4, 0.5)   18      0.436   0.278
+[0.5, 1.0)    5      0.576   1.000
+metrics (current): {'n': 280, 'brier': 0.1984, 'logloss': 0.594, 'ece': 0.0822, 'mean_pred': 0.2501, 'mean_actual': 0.2714, 'auc': 0.5491}
+calibration slope on logit scale (1.0 = calibrated, <1 = over-dispersed): 0.368, intercept -0.563
+player-level clean sheets (GK/DEF, xmins>=30, n=1376):
+  comparing realised CS with the TEAM probability only (what I did before: wrong, ignores the 60-minute rule): predicted 0.268, actual 0.200
+  comparing with the model's PLAYER probability p60 x p_cs: predicted 0.204, actual 0.200
+player-level reliability (p60 x p_cs):
+               n  predicted  actual
+bin                                
+[0.0, 0.1)   174      0.073   0.086
+[0.1, 0.15)  223      0.124   0.170
+[0.15, 0.2)  298      0.175   0.171
+[0.2, 0.25)  285      0.223   0.214
+[0.25, 0.3)  173      0.271   0.243
+[0.3, 0.4)   199      0.341   0.271
+[0.4, 1.0)    24      0.432   0.583
+player-level calibration slope 0.736, intercept -0.368
+team clean-sheet challengers, rolling origin (GW6-16):
+                                method  n  brier  logloss    ece    auc        brier_95%
+          current Poisson exp(-lambda) 80 0.1782   0.5367 0.1216 0.5376 [0.1474, 0.2099]
+shrink lambda toward its mean (fitted) 80 0.1740   0.5312 0.1308 0.5323 [0.1455, 0.2030]
+        Platt on the model probability 80 0.1769   0.5386 0.0870 0.5278 [0.1518, 0.2015]
+          logistic on fixture features 80 0.1832   0.5519 0.0831 0.5125 [0.1515, 0.2113]
+                 league base rate only 80 0.1779   0.5423 0.0963 0.4642 [0.1556, 0.2025]
+  clean-sheet rate by is_home: correlation with outcome +0.016 (model lambda_against correlation +0.083)
+  clean-sheet rate by rest_days: correlation with outcome -0.020 (model lambda_against correlation +0.083)
+  clean-sheet rate by cs_last5: correlation with outcome +0.095 (model lambda_against correlation +0.083)
+  clean-sheet rate by ga_last5: correlation with outcome -0.102 (model lambda_against correlation +0.083)
+  clean-sheet rate by m14: correlation with outcome +0.032 (model lambda_against correlation +0.083)

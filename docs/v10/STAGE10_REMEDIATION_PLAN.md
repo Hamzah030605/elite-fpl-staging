@@ -1,6 +1,6 @@
 # Stage 10 remediation plan (2026-12-27)
 
-Basis: `GW17_POSTMORTEM.md` and `ROOT_CAUSE_REGISTER.md`. **Evidence first, remediation second:** this plan only proposes; nothing here has been implemented, deployed or promoted. Production stays untouched; every change is developed in staging; models change only as **new versions** (never retrained in place); nothing is tuned to GW17.
+Basis: `GW17_POSTMORTEM.md` and `ROOT_CAUSE_REGISTER.md`. **Status 2026-12-27 (after the owner's authorisation): P0 items 1-5 and the escalation/state/finite-number work are implemented, tested and deployed to staging-2 only; results, evidence and open items are in `STAGE10_REMEDIATION_RESULTS.md`.** Original text follows; items marked DONE below. Production stays untouched; every change is developed in staging; models change only as **new versions** (never retrained in place); nothing is tuned to GW17.
 
 ## 1. Why Stage 10 still needed hours of manual work
 
@@ -32,7 +32,9 @@ The target was a one-click, ten-minute decision. In practice, for GW17:
 | 4 | Fresh, complete backup with a restore test (second copy) | restore into scratch dir, diff against ledger hashes | ENG-03 |
 | 5 | Dashboard button end-to-end test on mains and on battery | button completes ≤10 min on mains; on battery returns a *qualified, non-chip-changing* result with a clear banner | ENG-01, 05 |
 
-**Approvals required (none given yet):** deploy the fixes to staging-2 and create the backup. I will not do either without an explicit yes.
+**Approvals:** given on 27 Dec for staging-2 deployment, restarting the staging dashboard and scheduler, and the backup; DONE. Production deployment and any model promotion still require explicit approval.
+
+P0 status: item 1 DONE (809ad6a..e3fab96), item 2 DONE on a scratch ledger and with the real launchd tick (full replay of every scheduled tick since 18 Dec not run: the original failing runs are in the backup), item 3 DONE (non-finite guard; curse check kept), item 4 DONE (restore-verified), item 5 DONE for the button (live data) and the scheduled path; battery path covered by unit tests only.
 
 ### P1 — make decisions stop when more analysis cannot help (process; staging only)
 

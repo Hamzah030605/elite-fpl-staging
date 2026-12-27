@@ -24,6 +24,8 @@ CHIPS = ("wildcard", "freehit", "3xc", "bboost")
 SHORT = {"wildcard": "wc", "freehit": "fh", "3xc": "tc", "bboost": "bb"}
 FIXED = {"dec12": (H / "elite-fpl-shadow-work/GW15_20261212T112505Z/frozen_cache", "2026-12-12T11:30:00+00:00"),
          "dec11": (H / "elite-fpl-shadow-work/GW15_20261211T171200Z/frozen_cache", "2026-12-11T18:00:00+00:00")}
+for _k, (_p, _t) in json.loads(os.environ.get("V10_EXTRA_SOURCES", "{}")).items():  # extra frozen sources: {"name": ["<frozen dir>", "<ISO time of the freeze>"]} (the GW15 shadow-work folders were cleaned up)
+    FIXED[_k] = (Path(_p), _t)
 RUNNER = """
 import json, sys
 from datetime import datetime

@@ -1,0 +1,6 @@
+method,n,brier,logloss,ece,auc
+current Poisson exp(-lambda),600,0.1807,0.5437,0.033,0.6165
+league base rate only,600,0.1874,0.5625,0.0413,0.4687
+Platt on the model probability,600,0.1805,0.5435,0.0281,0.6151
+shrink lambda toward its mean (fitted),600,0.1806,0.5437,0.0294,0.6163
+"logistic on lambda, opponent attack, home",600,0.1794,0.5399,0.0262,0.635

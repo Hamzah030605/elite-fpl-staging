@@ -1,0 +1,7 @@
+method,n,brier,logloss,ece,auc,regulars_pred,regulars_actual
+current model,9964,0.2015,0.6143,0.0917,0.7414,0.945,0.829
+subtract 10.5pp from everyone,9964,0.204,0.6204,0.076,0.7414,0.84,0.829
+isotonic on model p,9964,0.1924,0.5696,0.0187,0.7384,0.831,0.829
+Platt (logistic on logit p),9964,0.1924,0.5696,0.0152,0.7402,0.842,0.829
+logistic + as-of features,9964,0.17,0.5132,0.0233,0.8078,0.827,0.829
+gradient boosting + as-of features,9964,0.1678,0.5075,0.0057,0.8119,0.835,0.829

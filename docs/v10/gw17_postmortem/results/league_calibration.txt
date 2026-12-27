@@ -1,0 +1,30 @@
+manager-weeks: 112 (8 managers, GW3-16)
+single-manager score: forecast mean 50.9 vs actual 56.2 (bias +5.31); z = (actual-forecast)/model sd: mean +0.45, sd 1.31
+
+PAIRWISE WEEKS: 392 (28 pairs x 14 gameweeks); the pairs within a gameweek share players, so the effective sample is smaller
+              n  predicted  actual
+bin                               
+(0.0, 0.3]   54      0.222   0.204
+(0.3, 0.4]   58      0.353   0.267
+(0.4, 0.5]  123      0.457   0.561
+(0.5, 0.6]  127      0.541   0.598
+(0.6, 0.7]   28      0.645   0.607
+(0.7, 1.0]    2      0.773   1.000
+Brier 0.2259 vs always-50% 0.2468; log loss 0.6491 vs 0.6931
+standardised score difference z: mean +0.066, sd 1.066 (1.00 means the stated variances are right; larger means the model understates spread because player outcomes are positively correlated within a gameweek)
+by gameweek, sd of z: min 0.61, median 0.94, max 1.61
+1-gameweek windows (392 overlapping): sd of standardised difference 1.065, mean +0.066
+3-gameweek windows (336 overlapping): sd of standardised difference 0.991, mean +0.120
+5-gameweek windows (280 overlapping): sd of standardised difference 0.919, mean +0.084
+
+with the variance inflated by the empirical factor 1.07: Brier 0.2262 (uninflated 0.2259); reliability:
+              n  predicted  actual
+bin2                              
+(0.0, 0.3]   46      0.224   0.217
+(0.3, 0.4]   59      0.349   0.263
+(0.4, 0.5]  130      0.457   0.538
+(0.5, 0.6]  128      0.539   0.594
+(0.6, 0.7]   27      0.638   0.630
+(0.7, 1.0]    2      0.759   1.000
+
+variance inflation factor to use for league projections: 1.07 on the weekly score difference (a lower bound on the uncertainty of a multi-week projection, which also depends on future transfers, chips and injuries that were not modelled).

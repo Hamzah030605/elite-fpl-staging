@@ -1,0 +1,164 @@
+joined forecasts and outcomes: 38810 single-fixture player-gameweeks, 3 seasons, 793 players
+
+== START PROBABILITY: n=34144 player-gameweeks with model start probability > 0.05; 0.0% of rows above 0.95
+reliability, all three seasons:
+                 n  predicted  actual
+bin                                  
+[0.0, 0.1)    1162      0.074   0.189
+[0.1, 0.3)    4692      0.205   0.282
+[0.3, 0.5)    4102      0.398   0.459
+[0.5, 0.7)    4727      0.602   0.603
+[0.7, 0.8)    3010      0.751   0.666
+[0.8, 0.9)    3698      0.852   0.747
+[0.9, 0.95)   2589      0.926   0.772
+[0.95, 1.0)  10164      0.950   0.844
+regular starters (p>=0.9): n=12753; predicted 0.945, actual start 0.829; model expected minutes 80.4, actual 72.0; actual 60+ 0.795 vs model p60 0.881
+regulars by season:
+            n  predicted  actual
+season                          
+2023-24  4115      0.945   0.819
+2024-25  4437      0.945   0.836
+2025-26  4201      0.945   0.832
+regulars by position:
+        n  predicted  actual
+pos                         
+DEF  5224      0.945   0.824
+FWD  1041      0.944   0.825
+GK   1653      0.947   0.887
+MID  4835      0.944   0.816
+regulars by price:
+                n  predicted  actual
+pb                                  
+(0.0, 4.5]   3531      0.945   0.812
+(4.5, 5.5]   5596      0.945   0.836
+(5.5, 7.0]   2305      0.945   0.826
+(7.0, 9.0]   1018      0.946   0.851
+(9.0, 20.0]   303      0.947   0.855
+regulars by recent minutes (missed = under 30 minutes in the last three matches):
+            n  predicted  actual
+missed                          
+0       12716      0.945   0.831
+1          37      0.943   0.135
+regulars by point in the season:
+             n  predicted  actual
+t                                
+(0, 8]    2239      0.945   0.840
+(8, 16]   3168      0.946   0.831
+(16, 24]  2884      0.945   0.816
+(24, 32]  2643      0.945   0.826
+(32, 38]  1819      0.944   0.839
+
+forward out-of-sample, 2025-26 GW8-38 (fitted only on earlier data):
+                            method    n  brier  logloss    ece    auc  regulars_pred  regulars_actual
+                     current model 9964 0.2015   0.6143 0.0917 0.7414          0.945            0.829
+     subtract 10.5pp from everyone 9964 0.2040   0.6204 0.0760 0.7414          0.840            0.829
+               isotonic on model p 9964 0.1924   0.5696 0.0187 0.7384          0.831            0.829
+       Platt (logistic on logit p) 9964 0.1924   0.5696 0.0152 0.7402          0.842            0.829
+         logistic + as-of features 9964 0.1700   0.5132 0.0233 0.8078          0.827            0.829
+gradient boosting + as-of features 9964 0.1678   0.5075 0.0057 0.8119          0.835            0.829
+  paired Brier vs current, isotonic: -0.00920; better in 26 of 31 gameweeks
+  paired Brier vs current, platt: -0.00910; better in 25 of 31 gameweeks
+  paired Brier vs current, logistic: -0.03155; better in 31 of 31 gameweeks
+  paired Brier vs current, gbm: -0.03376; better in 31 of 31 gameweeks
+calibrated (logistic+features) reliability by band, forward:
+            current                  logistic+features                 
+                  n predicted actual                 n predicted actual
+bin                                                                    
+[0.0, 0.1)      309     0.074  0.210               NaN       NaN    NaN
+[0.1, 0.3)     1387     0.207  0.293            1728.0     0.214  0.236
+[0.3, 0.5)     1240     0.400  0.477            1682.0     0.390  0.432
+[0.5, 0.7)     1483     0.604  0.589            1597.0     0.611  0.572
+[0.7, 0.8)      897     0.750  0.669            1050.0     0.751  0.720
+[0.8, 0.9)     1077     0.852  0.732            2812.0     0.859  0.876
+[0.9, 0.95)     726     0.926  0.778             896.0     0.918  0.929
+[0.95, 1.0)    2845     0.950  0.843             199.0     0.964  0.955
+effect on expected points: calibrated/model start probability: all 1.046, regulars 0.875; bench-type players (0.3-0.7) 1.012
+captain candidates (price >= 10m, n=121): model start prob 0.771, calibrated 0.751, actual 0.711
+autosub-relevant players (model start prob 0.3-0.7, n=2723): model 0.511, calibrated 0.511, actual 0.538
+
+== CLEAN SHEETS, team level: 2076 team-matches over three seasons: realised rate 0.227, model mean 0.251; Brier 0.1684, AUC 0.646
+reliability:
+               n  predicted  actual
+bin                                
+[0.0, 0.1)   109      0.077   0.083
+[0.1, 0.15)  231      0.127   0.100
+[0.15, 0.2)  344      0.177   0.172
+[0.2, 0.25)  397      0.224   0.186
+[0.25, 0.3)  391      0.275   0.263
+[0.3, 0.35)  260      0.323   0.296
+[0.35, 0.4)  170      0.372   0.341
+[0.4, 0.5)   149      0.439   0.389
+[0.5, 1.0)    25      0.549   0.440
+calibration slope on the logit scale 0.949 (1 = calibrated); AUC of the model probability 0.646; by season AUC: 2023-24 0.674, 2024-25 0.644, 2025-26 0.618
+by home/away: away predicted 0.223 actual 0.212; home predicted 0.279 actual 0.243
+player level (GK/DEF, expected minutes >= 30, n=12625): model p60 x p_cs predicted 0.201, realised clean sheets 0.169; AUC 0.658
+player-level reliability:
+                n  predicted  actual
+bin                                 
+[0.0, 0.1)   1799      0.074   0.061
+[0.1, 0.15)  2380      0.125   0.108
+[0.15, 0.2)  2587      0.175   0.141
+[0.2, 0.25)  2214      0.224   0.195
+[0.25, 0.3)  1730      0.273   0.224
+[0.3, 0.35)  1005      0.323   0.253
+[0.35, 0.4)   542      0.372   0.312
+[0.4, 0.5)    340      0.435   0.432
+[0.5, 1.0)     28      0.532   0.321
+player-level calibration slope 0.967
+
+team clean-sheet challengers, forward on 2025-26:
+                                   method   n  brier  logloss    ece    auc
+             current Poisson exp(-lambda) 600 0.1807   0.5437 0.0330 0.6165
+                    league base rate only 600 0.1874   0.5625 0.0413 0.4687
+           Platt on the model probability 600 0.1805   0.5435 0.0281 0.6151
+   shrink lambda toward its mean (fitted) 600 0.1806   0.5437 0.0294 0.6163
+logistic on lambda, opponent attack, home 600 0.1794   0.5399 0.0262 0.6350
+  paired Brier vs current, platt: -0.00018; better in 14 of 31 gameweek blocks
+  paired Brier vs current, shrink: -0.00010; better in 18 of 31 gameweek blocks
+  paired Brier vs current, feat: -0.00125; better in 17 of 31 gameweek blocks
+  paired Brier vs current, base rate: +0.00672; better in 14 of 31 gameweek blocks
+
+== ENGINES on three seasons (lead 0), rows with both structural and ridge: 38556
+2025-26 (out-of-sample season):
+        model     n  bias    MAE   RMSE  spearman
+   structural 13390 0.148 1.8952 2.7855    0.4132
+        ridge 13390 0.175 1.8745 2.7638    0.4498
+     ensemble 13390 0.162 1.8745 2.7602    0.4407
+   ridge_plus 13390 0.160 1.8801 2.7585    0.4443
+       hybrid 13390 0.004 1.9190 2.7560    0.4461
+ensemble_plus 13390 0.154 1.8770 2.7587    0.4379
+ ensemble_mkt 13390 0.159 1.8730 2.7573    0.4427
+          ppg 13390 0.234 1.8962 2.8253    0.3987
+all three seasons:
+        model     n   bias    MAE   RMSE  spearman
+   structural 38556  0.066 1.8225 2.7266    0.4417
+        ridge 38556  0.106 1.8097 2.7203    0.4679
+     ensemble 38556  0.086 1.8052 2.7072    0.4661
+   ridge_plus 38556  0.100 1.8111 2.7128    0.4661
+       hybrid 38556 -0.022 1.8399 2.7169    0.4678
+ensemble_plus 38556  0.083 1.8046 2.7043    0.4654
+ ensemble_mkt 38556  0.081 1.8040 2.7039    0.4676
+          ppg 38556  0.214 1.8068 2.7708    0.4247
+  GK: structural RMSE 2.644, ridge RMSE 2.654, ensemble RMSE 2.632, ridge_plus RMSE 2.642, ppg RMSE 2.741
+  DEF: structural RMSE 2.899, ridge RMSE 2.894, ensemble RMSE 2.881, ridge_plus RMSE 2.885, ppg RMSE 2.955
+  MID: structural RMSE 2.686, ridge RMSE 2.647, ensemble RMSE 2.654, ridge_plus RMSE 2.645, ppg RMSE 2.706
+  FWD: structural RMSE 2.892, ridge RMSE 2.869, ensemble RMSE 2.865, ridge_plus RMSE 2.868, ppg RMSE 2.930
+
+historically validated blend weight w (forecast = w x structural + (1-w) x ridge), fitted on seasons before the test season only (all positions, then by position):
+  all positions: best w on training seasons 0.50; test RMSE at w=0.50: 2.7602; at 0.50 (control): 2.7602; structural only 2.7855; ridge only 2.7638
+  GK: best w 0.50; test RMSE 2.6325 vs 0.50 2.6325 (n=820)
+  DEF: best w 0.50; test RMSE 2.8808 vs 0.50 2.8808 (n=4719)
+  MID: best w 0.50; test RMSE 2.6536 vs 0.50 2.6536 (n=6233)
+  FWD: best w 0.60; test RMSE 2.8683 vs 0.50 2.8653 (n=1618)
+  calibrated structural (isotonic, forward): RMSE 2.8019 vs structural 2.8064 vs control-type ensemble 2.7806
+
+pairwise ranking accuracy on the test season (same position and gameweek, both expected to play >=45 minutes): how often does the higher forecast score MORE?
+                n  higher_forecast_wins     se
+bin                                           
+(0.0, 0.25]  6729                 0.520  0.006
+(0.25, 0.5]  6206                 0.561  0.006
+(0.5, 1.0]   9259                 0.592  0.005
+(1.0, 1.5]   5400                 0.640  0.007
+(1.5, 2.5]   3563                 0.667  0.008
+(2.5, 20.0]   935                 0.745  0.014
+by position, gap < 0.5: DEF: 0.536 (n=5276); FWD: 0.542 (n=1011); GK: 0.543 (n=1482); MID: 0.542 (n=5166)
