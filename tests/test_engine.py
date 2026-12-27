@@ -185,6 +185,9 @@ def test_scheduled_tick_only_runs_when_due():
     assert T.due(dl - timedelta(hours=5), dl, rec, ["X price 5.0 -> 5.1"])[0]  # material change
     assert T.due(dl - timedelta(hours=2), dl, rec, [])[0]  # close to the deadline, older than 2 h
     assert not T.due(dl - timedelta(minutes=30), dl, rec, [])[0]  # too late: the button and verification own the last minutes
+    cut_short = {**rec, "solver": {"skipped_deadline": 13}}
+    assert T.due(dl - timedelta(hours=5), dl, cut_short, [])[0]  # current, but the time budget cut solves: finish them from the cache
+    assert not T.due(dl - timedelta(hours=5), dl, {**rec, "solver": {"skipped_deadline": 0}}, [])[0]
 
 
 class _Client:
@@ -232,6 +235,41 @@ def test_account_page_outage_reuses_the_previous_squad_and_says_so(tmp_path, mon
     assert rec["squad_verified"] is False and "NOT re-verified" in rec["warnings"][0] and calls == [True, False]
     with pytest.raises(COL.CollectError, match="no previous squad"):
         COL.collect(tmp_path / "g", previous=None, client=_Client(), now=datetime(2026, 12, 15, tzinfo=UTC))
+
+
+def test_a_later_run_can_borrow_from_a_sealed_earlier_run(tmp_path, monkeypatch):
+    """Found by pressing the button twice on live data: published runs are read-only, and copying their permissions made the next run fail."""
+    from types import SimpleNamespace
+
+    from elitefpl.data.fpl_client import FPLAPIError
+    from elitefpl.engine import publish as PUB
+
+    boot = {"events": [{"id": 16, "deadline_time": "2026-12-19T11:00:00Z", "is_next": True}], "teams": [],
+            "elements": [{"id": 1, "team": 1, "minutes": 90, "total_points": 5, "event_points": 5, "starts": 1}]}
+    prev = tmp_path / "prev"
+    prev.mkdir()
+    (prev / "_freeze.json").write_text(json.dumps({"captured_at": "2026-12-14T09:00:00+00:00"}))
+    (prev / "bootstrap-static.json").write_text(json.dumps({"data": boot}))
+    (prev / "element-summary_1.json").write_text(json.dumps({"data": {"history": []}, "fetched_at": time.time()}))
+    (prev / "entry_5804101.json").write_text("{}")
+
+    def load(entry, client, bootstrap=None, force=False):
+        if force:
+            raise FPLAPIError("503 updating")  # the account-page fallback copies the earlier squad files too
+        return SimpleNamespace(free_transfers=1, bank=24, element_ids=[1])
+
+    class Client(_Client):
+        def element_summaries(self, ids, force=False):
+            return {i: {} for i in ids}
+
+    monkeypatch.setattr(COL, "load_squad_state", load)
+    monkeypatch.setattr(COL, "players_frame", lambda b: pd.DataFrame({"id": [1]}))
+    for name, source in (("second", prev), ("third", tmp_path / "second")):
+        PUB.seal(source)
+        rec = COL.collect(tmp_path / name, previous=source, client=Client(boot=boot), now=datetime(2026, 12, 15, tzinfo=UTC))
+        assert rec["summaries_reused"] == 1
+        assert all(os.access(p, os.W_OK) for p in (tmp_path / name).glob("*.json"))
+        (tmp_path / name / "bootstrap-static.json").write_text(json.dumps({"data": boot}))  # the real client saves it here
 
 
 def test_flat_battery_refuses_a_heavy_run_and_keeps_the_last_recommendation(tmp_path, monkeypatch):
@@ -318,3 +356,58 @@ def test_a_nearly_empty_battery_on_mains_uses_fewer_workers(tmp_path, monkeypatc
     with pytest.raises(Exception):  # noqa: B017 - the archived data directory is empty; only the power handling is under test
         R.execute(replay=tmp_path / "nothing")
     assert any("charger" in w for w in R.read_status()["warnings"])
+
+
+@pytest.mark.parametrize(("asleep", "first_gap", "calls"), [(0, 0.2, 1), (900, 0.2, 2), (900, 0.001, 1)])
+def test_a_solve_frozen_by_sleep_is_repeated_once(monkeypatch, asleep, first_gap, calls):
+    from types import SimpleNamespace
+
+    from elitefpl.engine import solver as S
+
+    clock = {"wall": 0.0, "mono": 0.0}
+    monkeypatch.setattr(S, "time", SimpleNamespace(time=lambda: clock["wall"], monotonic=lambda: clock["mono"]))
+    seen = []
+
+    def solve():
+        clock["mono"] += 10
+        clock["wall"] += 10 + (asleep if not seen else 0)  # the first attempt is the one the Mac sleeps through
+        seen.append(1)
+        return SimpleNamespace(diagnostics={"mip_gap": first_gap if len(seen) == 1 else 0.001})
+
+    res, repeats = S.solve_through_sleep(solve, 0.005)
+    assert len(seen) == calls and repeats == calls - 1
+    assert res.diagnostics["mip_gap"] <= 0.2
+
+
+def test_a_solve_that_found_nothing_because_the_mac_slept_is_repeated(monkeypatch):
+    from types import SimpleNamespace
+
+    from elitefpl.engine import solver as S
+
+    clock = {"wall": 0.0}
+    monkeypatch.setattr(S, "time", SimpleNamespace(time=lambda: clock["wall"], monotonic=lambda: 0.0))
+    seen = []
+
+    def solve():
+        seen.append(1)
+        if len(seen) == 1:
+            clock["wall"] += 900
+            raise RuntimeError("no feasible solution within 25s")
+        return SimpleNamespace(diagnostics={"mip_gap": 0.0})
+
+    assert S.solve_through_sleep(solve, 0.005)[1] == 1
+    with pytest.raises(RuntimeError):  # without sleep a failure is a failure
+        seen.clear()
+        S.solve_through_sleep(lambda: (_ for _ in ()).throw(RuntimeError("infeasible")), 0.005)
+
+
+@pytest.mark.parametrize(("power", "held"), [((80, True), True), ((60, False), True), ((10, False), False), ((5, True), True)])
+def test_a_run_holds_the_mac_awake_only_for_its_own_lifetime(monkeypatch, power, held):
+    from elitefpl.engine import run as R
+
+    started = []
+    monkeypatch.setattr(R, "power_state", lambda: power)
+    monkeypatch.setattr(R.subprocess, "Popen", lambda cmd, **_: started.append(cmd) or "proc")
+    assert (R.hold_awake() == "proc") is held
+    if held:
+        assert started[0] == ["caffeinate", "-i", "-s", "-w", str(os.getpid())]

@@ -7,7 +7,10 @@
 # MODIFICATIONS by elite-fpl (Apache-2.0 s.4(b) notice):
 #   * replaced repo-local imports (dev.data_parser, utils) with local shims;
 #   * return an empty-solution marker instead of raising when no incumbent exists;
-#   * removed nothing from the MILP formulation in solve_multi_period_fpl().
+#   * removed nothing from the MILP formulation in solve_multi_period_fpl();
+#   * corrected the Free Hit budget constraint (2026-12-12): a player whose selling price differs from the buying price is now
+#     valued at the selling price only while the original holding is unsold. Upstream kept the old selling price for ever, so a
+#     plan that sold a risen player could buy them back below the current price in a later Free Hit.
 # The upstream licence notice states the solver is free for personal,
 # educational and non-commercial use; commercial users need a licence from
 # info@fploptimized.com.
@@ -436,7 +439,6 @@ def solve_multi_period_fpl(data, options):
         )
         for w in gws
     }
-    fh_sell_price = {p: sell_price[p] if p in price_modified_players else buy_price[p] for p in players}
     bought_amount = {w: sum_(buy_price[p] * transfer_in[p, w] for p in players) for w in gws}
     pts_by_week = {w: merged_data[f"{w}_Pts"].to_dict() for w in gws}
     xmins_by_week = {w: merged_data[f"{w}_xMins"].to_dict() for w in gws}
@@ -499,9 +501,17 @@ def solve_multi_period_fpl(data, options):
             for w in gws
         ]
     )
+    # Free Hit budget: everyone is valued at the buying price, less the discount on an original holding that has not been sold.
+    discount = {p: buy_price[p] - sell_price[p] for p in price_modified_players}
+    held = {(p, w): 1 - sum_(transfer_out_first[p, v] for v in gws if v < w) for p in price_modified_players for w in gws}
+    fh_kept = bin_vars(price_modified_players, gws, name="fh_kept")  # the unsold original holding is also in this week's Free Hit squad
+    m.addConstrs([fh_kept[p, w] <= squad_fh[p, w] for p in price_modified_players for w in gws])
+    m.addConstrs([fh_kept[p, w] <= held[p, w] for p in price_modified_players for w in gws])
+    m.addConstrs([fh_kept[p, w] >= squad_fh[p, w] + held[p, w] - 1 for p in price_modified_players for w in gws])
     m.addConstrs(
         [
-            sum_(fh_sell_price[p] * squad[p, w - 1] for p in players) + in_the_bank[w - 1] >= sum_(fh_sell_price[p] * squad_fh[p, w] for p in players)
+            sum_(buy_price[p] * squad[p, w - 1] for p in players) - sum_(discount[p] * held[p, w] for p in price_modified_players) + in_the_bank[w - 1]
+            >= sum_(buy_price[p] * squad_fh[p, w] for p in players) - sum_(discount[p] * fh_kept[p, w] for p in price_modified_players)
             for w in gws
         ]
     )

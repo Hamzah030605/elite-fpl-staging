@@ -61,10 +61,8 @@ def _reusable_summaries(prev: Path | None, frozen: Path, bootstrap: dict, fixtur
         payload = _read(src)
         if not payload or time.time() - payload.get("fetched_at", 0) > MAX_SUMMARY_AGE_H * 3600:
             continue
-        dst = frozen / src.name
-        shutil.copy2(src, dst)
         payload["fetched_at"] = time.time()  # still current: verified unchanged against today's bootstrap
-        dst.write_text(json.dumps(payload))
+        (frozen / src.name).write_text(json.dumps(payload))  # a new file: the previous run's copy is sealed read-only, and carrying its mode over would block this write
         n += 1
     return n
 
@@ -102,7 +100,7 @@ def collect(frozen: Path, previous: Path | None = None, entry_id: int | None = N
         if previous is None or not previous.exists():
             raise CollectError(f"account pages unavailable and no previous squad to fall back on: {err}") from err
         for p in previous.glob("entry_*.json"):
-            shutil.copy2(p, frozen / p.name)
+            shutil.copyfile(p, frozen / p.name)  # contents only: a sealed file's read-only mode must not follow it into the new freeze
         state = load_squad_state(entry_id, FPLClient(cache_dir=frozen, offline=True), bootstrap=bootstrap, force=False)
         squad_verified = False
         warnings.append(f"Squad NOT re-verified: FPL account pages unavailable ({str(err)[:80]}); using the squad from the previous freeze.")

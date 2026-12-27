@@ -39,6 +39,8 @@ def due(now: datetime, deadline: datetime, rec: dict | None, changes: list[str])
     age = (now - datetime.fromisoformat(rec["data_fetched_at"])) / timedelta(hours=1)
     if changes:
         return True, "material change: " + "; ".join(changes[:4])
+    if rec.get("solver", {}).get("skipped_deadline"):  # finished solves are cached, so the repeat computes only what was cut
+        return True, "the last run ran out of time before every solve finished"
     if age > MAX_AGE_H or (left_h < 3 and age > 2):
         return True, f"recommendation is {age:.1f} h old"
     return False, f"recommendation is current ({age:.1f} h old, no material change)"

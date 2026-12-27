@@ -155,6 +155,9 @@ def check_plan(plan, state: SquadState, bootstrap: dict, check_rules: bool = Tru
             errs += [f"GW{gp.gw} FH: {e}" for e in check_squad(new_squad, elements, rules, types)]
             errs += [f"GW{gp.gw} FH: {e}" for e in check_lineup(gp.lineup, gp.bench, new_squad, gp.captain,
                                                                  gp.vice_captain, elements, types)]
+            over = sum(sell[p] if p in squad else elements[p]["now_cost"] for p in new_squad) - bank - sum(sell.get(p, elements[p]["now_cost"]) for p in squad)
+            if over > 0:  # affordable from the permanent squad's selling value plus the bank; anyone not owned costs the current price
+                errs.append(f"GW{gp.gw} FH: budget exceeded by {over / 10:.1f}m")
             continue  # FH squad reverts; real squad and bank unchanged
         t_errs, bank = check_transfers(squad, new_squad, gp.transfers_in, gp.transfers_out, bank, sell, elements)
         errs += [f"GW{gp.gw}: {e}" for e in t_errs]

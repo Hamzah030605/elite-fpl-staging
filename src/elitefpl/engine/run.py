@@ -223,6 +223,21 @@ def _replay_freeze(src: Path, dst: Path, now: datetime, overrides: dict | None =
 
 
 # ------------------------------------------------------------------------------------------------ the run
+NO_HOLD_PCT = 15  # on battery at or below this the Mac is left free to sleep and keep its charge (the keep-awake daemon's own limit)
+
+
+def hold_awake() -> subprocess.Popen | None:
+    """Keep the Mac from sleeping while this run is alive. ``-s`` takes effect on mains power only and also covers a closed lid; ``-i`` (idle sleep) is what applies on battery.
+    ``-w`` ends the hold with the run however it ends, so nothing is left behind after a kill."""
+    pct, ac = power_state()
+    if not ac and pct is not None and pct <= NO_HOLD_PCT:
+        return None
+    try:
+        return subprocess.Popen(["caffeinate", "-i", "-s", "-w", str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # noqa: S603, S607
+    except OSError:
+        return None
+
+
 def _schedule_of(job_forced: dict) -> str:
     return P.schedule_id(job_forced)
 
@@ -240,6 +255,7 @@ def execute(settings: P.Settings | None = None, *, replay: Path | None = None, n
         tmp_log = engine_home() / "logs"
         tmp_log.mkdir(exist_ok=True)
         pr = Progress(run_id, t0, st.budget_s, tmp_log / f"{run_id}.log")
+        awake = hold_awake()
         try:
             rec = _run(st, pr, run_id, t0, now, replay=replay, mode=mode, cache=cache, overrides_boot=overrides_boot)
             pr.set(state="done", stage="done", progress=1.0, message=f"{rec['status']} recommendation published", result=rec["run_dir"], event=rec["event"])
@@ -251,6 +267,9 @@ def execute(settings: P.Settings | None = None, *, replay: Path | None = None, n
             pr.log(traceback.format_exc())
             pr.set(state="failed", message=f"{type(err).__name__}: {err} - the last published recommendation is unchanged")
             raise
+        finally:
+            if awake is not None:
+                awake.terminate()
 
 
 def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *, replay, mode, cache, overrides_boot) -> dict:
@@ -420,7 +439,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             results += solver.run(d4_conf, deadline=solve_deadline, on_result=lambda r, i, n: pr.within(i, n, f"D4 confirm {i}/{n}: {r['id']}"))
             d4_missed = sum("error" in r for r in results if r.get("engine") == "d4")
             if d4_missed:
-                pr.warn(f"D4 corroboration incomplete: {d4_missed} D4 solves did not fit the time budget.")
+                pr.warn(f"D4 corroboration incomplete: {d4_missed} D4 solves did not fit the time budget. Running the analysis again finishes it.")
         missed = [r for r in results if "error" in r and r.get("engine") != "d4"]
         if missed:
             pr.warn(f"{len(missed)} candidate solves did not finish inside the budget: {', '.join(r['id'] for r in missed[:4])}.")
@@ -806,6 +825,8 @@ def _record(st, pr, run_id, run_dir, freeze, gws, es, boot, state, proj, cands, 
     screened = {r["id"]: r for r in results if r.get("tier") == "screen" and "objective" in r}
     losses = [max(0.0, r["objective"] - P.upper(screened[r["id"]])) for r in results if r.get("tier") == "full" and r.get("id") in screened and "objective" in r]  # proven pruning loss: beyond the screened bound
     warnings = list(pr.base["warnings"])
+    if stats.get("repeated_after_sleep"):
+        warnings.append(f"The Mac slept during this run; {stats['repeated_after_sleep']} solve(s) were repeated. Keep the lid open while a run is in progress.")
     status = "verified"
     if not freeze.get("squad_verified", True) or any("Run again" in n for n in live_notes) or any("error" in r for r in results) or freeze.get("replay"):
         status = "qualified"

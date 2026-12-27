@@ -62,6 +62,17 @@ def data(frozen: Path, name: str):
 
 
 # ------------------------------------------------------------------------------------------------ independent rule check
+def squad_state(frozen: Path):
+    """Bank and selling prices derived from the frozen account data (offline)."""
+    from elitefpl import config
+    from elitefpl.data.fpl_client import FPLClient
+    from elitefpl.data.myteam import load_squad_state
+
+    client = FPLClient(cache_dir=frozen, offline=True)
+    return load_squad_state(config.MANAGER_ID, client, bootstrap=client.bootstrap(), force=False)
+
+
+
 def check_plans(run_dir: Path, allowed_chips: set[str] | None) -> dict:
     """Re-check every solved plan of a run against the FPL rules from the frozen data alone (not the engine's own legality function)."""
     frozen = run_dir / "frozen"
@@ -69,6 +80,8 @@ def check_plans(run_dir: Path, allowed_chips: set[str] | None) -> dict:
     el = {e["id"]: e for e in boot["elements"]}
     freeze = json.loads((frozen / "_freeze.json").read_text())
     squad0 = set(freeze["squad"])
+    state = squad_state(frozen)
+    price = {i: e["now_cost"] for i, e in el.items()}
     results = [r for r in json.loads((run_dir / "solves.json").read_text()) if "weeks" in r]
     bad: Counter = Counter()
     examples: dict[str, str] = {}
@@ -80,6 +93,7 @@ def check_plans(run_dir: Path, allowed_chips: set[str] | None) -> dict:
 
     for r in results:
         permanent, prev = set(squad0), None
+        bank, sell = state.bank, {p.element: p.selling_price for p in state.picks}  # tenths of a million, carried week by week
         used: Counter = Counter()
         for w in r["weeks"]:
             ids = w["xi_ids"] + w["bench_ids"]
@@ -99,8 +113,21 @@ def check_plans(run_dir: Path, allowed_chips: set[str] | None) -> dict:
                 fail("captaincy", where)
             if w["itb_after"] < -1e-6:
                 fail("budget", where)
-            if squad != (permanent - set(w["out"])) | set(w["in"]):
-                fail("transfer_bookkeeping" if prev is None or prev[0] != "fh" else "free_hit_reversion", where)
+            if chip == "fh":  # a temporary squad: nothing permanent changes, and it must be affordable from the permanent squad's selling value plus bank
+                if w["in"] or w["out"]:
+                    fail("free_hit_permanent_transfer", where)
+                if sum(sell[i] if i in permanent else price[i] for i in squad) > bank + sum(sell[i] for i in permanent):
+                    fail("free_hit_budget", where)
+            else:
+                if squad != (permanent - set(w["out"])) | set(w["in"]):
+                    fail("transfer_bookkeeping" if prev is None or prev[0] != "fh" else "free_hit_reversion", where)
+                bank += sum(sell.get(i, price[i]) for i in w["out"]) - sum(price[i] for i in w["in"])
+                for i in w["in"]:
+                    sell[i] = price[i]  # no price changes inside the forecast
+                if bank < 0:
+                    fail("budget_arithmetic", f"{where}: bank {bank / 10:.1f}")
+                elif abs(bank / 10 - w["itb_after"]) > 0.05:
+                    fail("bank_mismatch", f"{where}: computed {bank / 10:.1f}, solver {w['itb_after']:.1f}")
             if chip:
                 used[chip] += 1
                 plans_with[chip] += 1
@@ -177,14 +204,26 @@ def run(a, name: str, source: str, frozen: Path, now: str, home: Path, overrides
         return done  # resumed series: already measured
     env = {**os.environ, "ELITEFPL_LEDGER_DIR": str(home / "ledger"), "ELITEFPL_ENGINE_HOME": str(home / "engine"), "PYTHONWARNINGS": "ignore"}
     arg = {"workers": a.workers, "budget": a.budget, "replay": str(frozen), "now": now, "overrides": overrides}
-    wait_for_power()
-    before = battery()
-    t0 = time.time()
-    p = subprocess.run([sys.executable, "-c", RUNNER, json.dumps(arg)], env=env, capture_output=True, text=True, timeout=a.budget + 600)  # noqa: S603
-    wall = round(time.time() - t0, 1)
+    cache, attempts = home / "engine" / "cache", 0
+    while True:
+        wait_for_power()
+        before = battery()
+        t0, mono = time.time(), time.monotonic()
+        p = subprocess.run([sys.executable, "-c", RUNNER, json.dumps(arg)], env=env, capture_output=True, text=True, timeout=a.budget + 600)  # noqa: S603
+        wall = round(time.time() - t0, 1)
+        slept = round(wall - (time.monotonic() - mono), 1)  # the monotonic clock stops while the Mac sleeps
+        if slept <= 5:
+            break
+        attempts += 1
+        removed = [f for f in cache.rglob("*.json") if f.stat().st_mtime >= t0]
+        for f in removed:  # restore the cache this run started from, so the repeat measures the same thing
+            f.unlink()
+        print(f"{source:6s} {name:14s} {phase}: the Mac slept {slept:.0f}s during the run; discarding it ({len(removed)} cache entries removed)", flush=True)
+        if attempts >= 3:
+            break
     line = next((x for x in reversed(p.stdout.splitlines()) if x.startswith("BENCH ")), None)
     res = json.loads(line[6:]) if line else {"state": "crashed", "tail": p.stdout[-500:] + p.stderr[-800:]}
-    row = {"source": source, "scenario": name, "phase": phase, "wall_s": wall, "within_budget": wall <= a.budget, "state": res["state"], "message": res.get("message"), "tail": res.get("tail"),
+    row = {"source": source, "scenario": name, "phase": phase, "slept_s": max(0.0, slept), "repeats_after_sleep": attempts, "wall_s": wall, "within_budget": wall <= a.budget, "state": res["state"], "message": res.get("message"), "tail": res.get("tail"),
            "battery_before": before[0], "battery_after": battery()[0], "on_mains": battery()[1]}
     if res["state"] == "done":
         d = Path(res["run_dir"])
@@ -205,10 +244,19 @@ def main() -> int:
     ap.add_argument("--phases", nargs="*", default=["cold", "warm", "partial", "variants"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--budget", type=float, default=600.0)
+    ap.add_argument("--recheck", action="store_true", help="re-apply the rule and recommendation checks to the finished runs (no solving)")
     a = ap.parse_args()
     a.home.mkdir(parents=True, exist_ok=True)
     out = a.home / "scenarios.json"
     results = json.loads(out.read_text()) if out.exists() else []
+    if a.recheck:
+        for row in results:
+            if row.get("run_dir"):
+                allowed = set() if row["scenario"] == "no_chips" else {row["scenario"][5:]} if row["scenario"].startswith("only_") else {"fh"} if row["scenario"] == "blank_double" else None
+                row.update(recommendation=check_recommendation(Path(row["run_dir"]), allowed), rules=check_plans(Path(row["run_dir"]), allowed))
+                print(f"{row['source']:6s} {row['scenario']:14s} {row['phase']:8s} plans={row['rules']['plans_checked']} violations={row['rules']['violations']} problems={row['recommendation']['problems']}")
+        out.write_text(json.dumps(results, indent=1))
+        return 0
     sources = dict(FIXED)
     for d in sorted(a.replays.glob("GW*"), key=lambda p: int(p.name[2:])):
         info = json.loads((d / "_reconstruction.json").read_text())

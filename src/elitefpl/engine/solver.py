@@ -69,6 +69,29 @@ class SolveCache:
         tmp.replace(p)
 
 
+SLEEP_S = 5.0  # the wall clock running this far ahead of the monotonic clock means the Mac slept (macOS stops the monotonic clock in sleep)
+
+
+def solve_through_sleep(solve: Callable, gap: float) -> tuple:
+    """Run ``solve`` and repeat it once if the Mac slept while it ran and it did not reach the requested gap. The solver's own time limit counts time asleep, so a solve frozen part-way stops
+    on waking with whatever it had. Returns (result, repeats)."""
+    for attempt in (0, 1):
+        wall, mono = time.time(), time.monotonic()
+
+        def slept() -> bool:
+            return (time.time() - wall) - (time.monotonic() - mono) > SLEEP_S  # noqa: B023 - read before the loop moves on
+
+        try:
+            res = solve()
+        except Exception:
+            if attempt == 0 and slept():
+                continue
+            raise
+        got = res.diagnostics.get("mip_gap")
+        if attempt == 1 or not slept() or (got is not None and got <= gap * 1.0001 + 1e-9):
+            return res, attempt
+
+
 # ------------------------------------------------------------------------------------------------ worker side
 _W: dict = {}
 
@@ -191,12 +214,14 @@ def _solve(job: dict) -> dict:
         hit = _W["cache"].get(key, ov["gap"])
         if hit is not None:
             return {**drop_wasted_hits(hit), **meta, "cached": True, "key": key, "seconds": round(time.time() - t0, 2)}
-        r = run_solver(proj, state, boot, horizon=len(gws), label=job["id"], overrides=ov)
+        r, repeats = solve_through_sleep(lambda: run_solver(proj, state, boot, horizon=len(gws), label=job["id"], overrides=ov), ov["gap"])
         names = {e["id"]: e["web_name"] for e in boot["elements"]}
         rec = S.serialise(r, names)
         drop_wasted_hits(rec)
         rec.update(mip_gap=r.diagnostics.get("mip_gap"), status=r.diagnostics.get("status"), pool=len(boot["elements"]) - len(ov.get("pool_exclude", [])), solve_seconds=round(float(r.solve_seconds), 2))
         _W["cache"].put(key, rec)
+        if repeats:
+            meta["repeated_after_sleep"] = repeats
         return {**rec, **meta, "cached": False, "key": key, "seconds": round(time.time() - t0, 2)}
     except Exception as err:  # noqa: BLE001 - a failed job is reported, never fatal
         return {**meta, "error": f"{type(err).__name__}: {str(err)[:300]}", "seconds": round(time.time() - t0, 2)}
@@ -210,7 +235,7 @@ class Solver:
         self.args = (os.getpid(), str(bundle), str(engines_dir), str(cache_dir) if cache_dir else None)
         self.workers = max(1, int(workers))
         self._ex: ProcessPoolExecutor | None = None
-        self.stats = {"jobs": 0, "cache_hits": 0, "errors": 0, "solve_seconds": 0.0, "skipped_deadline": 0, "killed": 0}
+        self.stats = {"jobs": 0, "cache_hits": 0, "errors": 0, "solve_seconds": 0.0, "skipped_deadline": 0, "killed": 0, "repeated_after_sleep": 0}
 
     def _pool(self) -> ProcessPoolExecutor:
         if self._ex is None:
@@ -255,6 +280,7 @@ class Solver:
                         r = {"id": job["id"], "engine": job["engine"], "tier": job.get("tier"), "forced": job.get("forced"), "tags": job.get("tags"), "error": f"worker died: {err}"}
                         self.close(kill=True)
                     self.stats["jobs"] += 1
+                    self.stats["repeated_after_sleep"] += r.get("repeated_after_sleep", 0)
                     if r.get("cached"):
                         self.stats["cache_hits"] += 1
                     elif "error" in r:
