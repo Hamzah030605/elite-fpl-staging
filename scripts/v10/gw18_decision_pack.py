@@ -38,6 +38,18 @@ def official_bootstrap() -> dict:
         return FPLClient(cache_dir=Path(d)).bootstrap(force=True)
 
 
+def extract(text: str, header: str) -> list[str]:
+    """The header line and the contiguous non-blank lines after it (every table in the study is printed without blank lines)."""
+    ls = text.splitlines()
+    for i, ln in enumerate(ls):
+        if ln.startswith(header):
+            j = i + 1
+            while j < len(ls) and ls[j].strip():
+                j += 1
+            return ls[i:j]
+    return []
+
+
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -146,7 +158,16 @@ def main() -> int:
         lines += [f"## {title}", "", "```", json.dumps(v, indent=1, default=str)[:3500] if v is not None else "(not present in this record)", "```", ""]
     st = out / "study" / "gw18_bb_study.txt"
     if st.exists():
-        lines += ["## Bench Boost GW18 vs GW19: every credible strategy", "", "```", st.read_text()[:14000], "```", ""]
+        txt = st.read_text()
+        head = ["## Bench Boost GW18 vs GW19: decision summary (extracted from the full study below, same numbers)", ""]
+        for h in ("DETERMINISTIC COMPARISON", "RESPONSE-TREE SUMMARY", "PAIRED MONTE CARLO", "PAIRED DIFFERENCES", "WAITING, three ways"):
+            blk = extract(txt, h)
+            if blk:
+                head += ["```", *blk, "```", ""]
+            else:
+                notes.append(f"study section missing: {h}")
+        lines[lines.index("## Mechanical recommendation"):lines.index("## Mechanical recommendation")] = head
+        lines += ["## Bench Boost GW18 vs GW19: full study output (nothing truncated)", "", "```", txt, "```", ""]
     lines += ["## Limitations detected by the pack", ""] + ([f"- {n}" for n in notes] or ["- none beyond the standing list in docs/v10/STAGE10_REMEDIATION_RESULTS.md"])
     (out / "PACK.md").write_text("\n".join(lines))
     manifest = {p.name if p.parent == out else f"{p.parent.name}/{p.name}": sha(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name != "MANIFEST.json"}

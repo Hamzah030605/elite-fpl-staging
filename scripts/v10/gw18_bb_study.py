@@ -124,7 +124,8 @@ def main() -> int:
         P(pl.to_string(index=False))
         pl.to_csv(a.out / f"gw18_minutes_{lab.replace(' ', '_').replace(',', '')}.csv", index=False)
     P("\nGW19 RESPONSE TREES (every combination of the at-risk players being booked in GW18; best response with the free transfers left; value = that week's expected points)")
-    for lab in ("Roll, BB19", "BB18, no transfers", "1 transfer, BB19"):
+    tree_rows = []
+    for lab in [x[0] for x in strat]:
         r_ = [x for x in strat if x[0] == lab]
         if not r_:
             continue
@@ -135,9 +136,14 @@ def main() -> int:
             continue
         tr = ST.tree(ids19, risk, es.vec("control", G0 + 1), es.pos, team, price, sell, int(round(float(p["weeks"][0]["itb_after"]) * 10)), max(0, int(w1.get("free_transfers", 1)) - len(w1.get("in", []))),
                      [i for i, e in el.items() if e["status"] in ("a", "d") and float(es.vec("control", G0 + 1).get(i, 0)) > 1.0], "bb" if str(w1.get("chip") or "").lower() == "bb" else None, {i: name(i) for i in ids19})
+        tree_rows.append({"strategy": lab, "at risk": len(risk), "P(nobody banned)": round(tr["p_no_ban"], 3), "expected GW19 value with best response": round(tr["expected_with_response"], 2), "without response": round(tr["expected_no_response"], 2), "response gain": round(tr["expected_with_response"] - tr["expected_no_response"], 2)})
         P(f"  {lab}: at risk {[(r['name'], r['p_booked_within'][0]) for r in risk]}; P(nobody banned) {tr['p_no_ban']:.2f}; by number banned {tr['p_by_number_banned']}; expected week value {tr['expected_with_response']:.2f} with the best response vs {tr['expected_no_response']:.2f} without")
         for sc in tr["scenarios"][:7]:
             P(f"     banned {', '.join(sc['banned_names']) or 'nobody':34s} p={sc['probability']:.3f}  response {'; '.join(f'{name(o)} -> {name(i)}' for o, i in sc['moves']) or 'none':40s} hit {sc['hits']}  value {sc['value_with_response']:.1f} (without {sc['value_no_response']:.1f})")
+    if tree_rows:
+        P("\nRESPONSE-TREE SUMMARY, every strategy on the same footing (GW19 expected points of the squad after GW18 bookings, with and without the best legal response):")
+        P(pd.DataFrame(tree_rows).to_string(index=False))
+        pd.DataFrame(tree_rows).to_csv(a.out / "gw18_response_tree_summary.csv", index=False)
     for lab, pid, p in strat:
         w0 = p["weeks"][0]
         P(f"  {lab}: GW18 moves {', '.join(f'{name(o)} -> {name(i)}' for o, i in zip(w0['out'], w0['in'])) or 'none'}")
@@ -253,15 +259,25 @@ def main() -> int:
     P(W.to_string(index=False))
     P("Evidence status: the historical slope of realised on forecast Bench Boost gaps between weeks is 0.37 (95% interval -0.21 to 1.07, three seasons): 0.37 is the VALIDATED point estimate, 0 and 1 are the bounds the data cannot rule out; "
       "0.2 and 0.6 are experimental sensitivities. The paired Monte Carlo above already contains the BANK/BAN/INJURY side of waiting but is built on the SAME forecasts, so it does not discount the forecast gap itself: apply the shrink to its advantage.")
+    P("WAITING, three ways to measure the forecast advantage that the validated shrinkage applies to (the 0.37 slope was measured on the weekly net Bench Boost value, basis A; B and C are the plan-level gaps):")
+    wait_out = []
     for tag, b18, b19 in pairs:
         if b18 in M and b19 in M:
             d = M[b19] - M[b18]
-            fc_gap = (T[T.strategy == b19].iloc[0]["GW18-22"] - T[T.strategy == b18].iloc[0]["GW18-22"])
-            # the MC two-week gap contains the forecast gap in weeks 18-19 only; decompose: after-shrink = s * (two-week forecast gap) - (risk side already inside the MC)
-            two_w = (T[T.strategy == b19].iloc[0]["GW18-19"] - T[T.strategy == b18].iloc[0]["GW18-19"])
-            risk_side = d.mean() - two_w
-            P(f"  {tag}: two-week forecast gap {two_w:+.2f}; bookings/injuries/response side of waiting {risk_side:+.2f}; so waiting is worth s x {two_w:+.2f} {risk_side:+.2f} over two weeks -> break-even s = {(-risk_side / two_w) if two_w else float('nan'):.2f}; "
-              f"at s=0.37: {0.37 * two_w + risk_side:+.2f}; at s=1: {two_w + risk_side:+.2f}; at s=0: {risk_side:+.2f}")
+            r18, r19 = T[T.strategy == b18].iloc[0], T[T.strategy == b19].iloc[0]
+            two_w = r19["GW18-19"] - r18["GW18-19"]
+            risk_side = d.mean() - two_w  # bookings, bans, injuries and the best response: the part of waiting the forecast gap does not contain
+            for basis, gap in (("A net Bench Boost value", r19["net BB value"] - r18["net BB value"]), ("B two-week plan points", two_w), ("C five-week plan points", r19["GW18-22"] - r18["GW18-22"])):
+                be = (-risk_side / gap) if gap > 1e-9 else float("inf")
+                row = {"pair": tag, "basis": basis, "forecast advantage of waiting": round(gap, 2), "risk side of waiting": round(risk_side, 2), "break-even s": round(be, 2) if np.isfinite(be) else "never (advantage <= 0)",
+                       "worth at s=0": round(risk_side, 2), "worth at s=0.37 (validated)": round(0.37 * gap + risk_side, 2), "worth at s=1 (bound)": round(gap + risk_side, 2)}
+                wait_out.append(row)
+    if wait_out:
+        Wd = pd.DataFrame(wait_out)
+        P(Wd.to_string(index=False))
+        Wd.to_csv(a.out / "gw18_bb_waiting_bases.csv", index=False)
+        pos_ = Wd[(Wd["worth at s=1 (bound)"] > 0)]
+        P("VERDICT (mechanical): waiting is worth a positive amount at s=1 on {} of {} pair/basis combinations; at the validated s=0.37 on {} of {}. Simulation noise on each figure is about 0.15-0.5 points at n=3,000.".format(len(pos_), len(Wd), int((Wd["worth at s=0.37 (validated)"] > 0).sum()), len(Wd)))
     S.to_csv(a.out / "gw18_bb_monte_carlo.csv", index=False); shown.to_csv(a.out / "gw18_bb_deterministic.csv", index=False); W.to_csv(a.out / "gw18_bb_waiting.csv", index=False)
     (a.out / "gw18_bb_study.txt").write_text("\n".join(log))
     P(f"\nfinished in {time.time() - t0:.0f} s")
