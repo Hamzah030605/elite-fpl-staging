@@ -56,7 +56,9 @@ def housekeeping(now: datetime, client=None) -> dict:
         if not root.exists():
             return {}
         client = client or FPLClient(cache_dir=R.engine_home() / "work" / "record")
-        out = {"recorded_actual": PR.finalize(root, client, config.MANAGER_ID, now), "scored": PR.score(root, client)}
+        from elitefpl.engine import shadow as SH
+
+        out = {"recorded_actual": PR.finalize(root, client, config.MANAGER_ID, now), "scored": PR.score(root, client), "shadow_scored": SH.score(root, client)}
         return {**out, **({"horizon_scored": hz} if (hz := PR.score_horizon(root, client)) else {})}
     except Exception as err:  # noqa: BLE001 - scheduled code never raises
         return {"record_error": f"{type(err).__name__}: {err}"}

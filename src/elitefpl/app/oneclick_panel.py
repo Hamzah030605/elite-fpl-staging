@@ -297,6 +297,37 @@ def _history_views() -> None:
         st.dataframe(pd.DataFrame([{"Ref": k, "Question": q, "Here": label[s_], "How / limit": w} for k, q, s_, w in INV.COVERAGE]), hide_index=True, width="stretch")
 
 
+def _decision_features(rec: dict) -> None:
+    sr = rec.get("statistical_resolution")
+    if sr and sr.get("rows"):
+        with st.expander("Statistical resolution: can the evidence tell the recommendation from its alternatives?", expanded=bool(sr.get("stop"))):
+            (st.warning if sr.get("stop") else st.info)(sr["advice"])
+            st.dataframe(pd.DataFrame([{"Alternative": r["alternative"], "Pure-point lead of the recommendation": r["delta_pure"], "sd": r["sd"], "P(recommendation better)": r["p_pick_better"], "Verdict": r["category"]} for r in sr["rows"]]), hide_index=True, width="stretch")
+            st.caption(f"Verdicts follow the historical win rate of the forecast's choice (indistinguishable below 55%, lean 55-65%, clear above); spread inflated by {sr['inflation']} as measured on this league. No tie-break rule has been shown to beat the forecast.")
+    srv = rec.get("strategy_reviews")
+    if srv:
+        with st.expander("Equal review of every leading strategy"):
+            st.dataframe(pd.DataFrame([{"Strategy": x["label"] + (" (recommended)" if x.get("recommended") else ""), "Chip": CHIP.get(x.get("chip")), "Transfers": x.get("transfers"), "Hits": x.get("hits"), "Legal": x.get("legal"), "XI verified": x.get("xi_ok"),
+                                        "Confidence": x.get("confidence"), "Close call": x.get("close_call"), "Not ok": ", ".join(f"{k}: {v}" for k, v in (x.get("checks") or {}).items() if v in ("warn", "fail")) or x.get("error", "-")} for x in srv]), hide_index=True, width="stretch")
+            st.caption("The same checks, the same code, for each of the five strongest plans by pure expected points. Single-player-dependence and 'simpler alternative' re-solves exist only for the recommendation.")
+    t = rec.get("suspension_tree")
+    if t:
+        with st.expander(f"Suspension response: GW{t['week']} with {t['free_transfers']} free transfer(s)" + (" and the Bench Boost" if t.get("chip") == "bb" else "")):
+            st.markdown(f"At risk (one booking from a ban): " + ", ".join(f"{a['name']} ({a['p']:.0%})" for a in t["at_risk"]) + f". P(nobody banned) **{t['p_no_ban']:.0%}**; by number banned: {t['p_by_number_banned']}. Expected value of the week **{t['expected_with_response']:.1f}** with the best response, {t['expected_no_response']:.1f} without.")
+            st.dataframe(pd.DataFrame([{"Banned": ", ".join(x["banned_names"]) or "nobody", "Probability": round(x["probability"], 3), "Best response": "; ".join(f"{a} -> {b}" for a, b in x.get("move_names", [])) or "none", "Hit": x["hits"], "Gain": round(x["gain"], 2)} for x in t["scenarios"]]), hide_index=True, width="stretch")
+    sh = rec.get("shadow_minutes")
+    if sh:
+        with st.expander("Shadow: minutes challenger M1 (recorded, never used)"):
+            if not sh.get("ok"):
+                st.warning(f"Not recorded this run: {sh.get('error')}")
+            else:
+                im = sh["impact"]
+                names = {p["id"]: p["name"] for p in rec["team"]["xi"] + rec["team"]["bench"]}
+                st.markdown(f"Model {sh['model']} (sha {str(sh['sha256'])[:8]}). With its start probabilities the XI would change by {len(im['xi_changes'])} player(s) {[names.get(i, i) for i in im['xi_changes']]}; captain {names.get(im['captain_model'])} vs {names.get(im['captain_challenger'])}; "
+                            f"bench total {im['bench_total_model']} vs {im['bench_total_challenger']}; chance every XI player starts {im['p_all_xi_start_model']:.0%} (model) vs {im['p_all_xi_start_challenger']:.0%} (challenger).")
+                st.dataframe(pd.DataFrame([{"Player": names.get(p["id"], p["id"]), "P(start) model": p["p_model"], "P(start) challenger": p["p_challenger"], "Ratio": p["ratio"]} for p in im["players"]]), hide_index=True, width="stretch")
+
+
 def _body(rec: dict, cls: dict, running: bool) -> None:
     if running:
         st.caption("Below: the last published recommendation (the new run replaces it only if it completes).")
@@ -308,6 +339,7 @@ def _body(rec: dict, cls: dict, running: bool) -> None:
     with mine:
         _decision_view(rec)
     _details(rec)
+    _decision_features(rec)
     _investigation_views(rec)
 
 

@@ -194,6 +194,13 @@ def fringe_price_change(frozen: Path, squad: set[int]) -> dict:
     return {"elements": {str(p["id"]): {"now_cost": p["now_cost"] + 1}}}
 
 
+def late_injury(frozen: Path, squad: set[int]) -> dict:
+    """A late injury to the squad's most expensive player (a certain starter and captain candidate): official flag 'out', no chance of playing. The run must replace him and say why."""
+    boot = data(frozen, "bootstrap-static")
+    p = max((e for e in boot["elements"] if e["id"] in squad), key=lambda e: e["now_cost"])
+    return {"elements": {str(p["id"]): {"status": "i", "chance_of_playing_next_round": 0, "chance_of_playing_this_round": 0, "news": "Late injury (scenario)"}}}
+
+
 def blank_double(frozen: Path, event: int, n: int = 4) -> dict:
     """Move ``n`` of this gameweek's fixtures to the next one: eight clubs blank now and play twice next week."""
     fx = sorted((f for f in data(frozen, "fixtures") if f.get("event") == event), key=lambda f: f["id"])[:n]
@@ -281,6 +288,7 @@ def main() -> int:
             squad = {p["id"] for p in json.loads((Path(cold["run_dir"]) / "recommendation.json").read_text())["squad_now"]}
             run(a, "price_squad", source, frozen, now, home, price_change(frozen, squad), None, "partial", results, out)
             run(a, "price_fringe", source, frozen, now, home, fringe_price_change(frozen, squad), None, "partial", results, out)
+            run(a, "late_injury", source, frozen, now, home, late_injury(frozen, squad), None, "partial", results, out)
         if "variants" in a.phases and rebuilt:
             for only in [c for c in ("fh", "wc", "tc", "bb") if c in natural] + [None]:
                 run(a, f"only_{only}" if only else "no_chips", source, frozen, now, home, availability(natural, only), {only} if only else set(), "variant", results, out)

@@ -28,6 +28,10 @@ from elitefpl.engine import plan as P
 from elitefpl.engine import prospective as PR
 from elitefpl.engine import publish as PUB
 from elitefpl.engine import review as REV
+from elitefpl.engine import shadow as SHADOW
+from elitefpl.engine import sufficiency as SUFF
+from elitefpl.engine import suspension_tree as STREE
+from elitefpl.engine import verify as VER
 from elitefpl.engine.solver import Solver, code_sha
 from elitefpl.safety import check_state_dir, under_test
 
@@ -426,7 +430,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             cj(f"control|moves{k}:none", "control", none_s, num_transfers=k, weekly_hit_limit=max(1, k - 1))
         for a in ("tc", "bb"):
             if a in best_of:
-                for k in (0, 1):
+                for k in (0, 1, 2):
                     cj(f"control|moves{k}:{a}", "control", best_of[a], num_transfers=k)
                 for eng in ("avg", "cons3"):
                     for k in (0, 1):
@@ -518,9 +522,18 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     pick["funding_moves"] = REV.funding_moves(rows_out, rows_in)
     pick["bank_after"] = legal["bank_after"]
     bb = _bb_context(es, pick, gws, proj.detail, merged, gws)
-    ctx = {"action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "unit_diffs": EV.unit_diffs(pick["weeks"], alt["weeks"], es) if alt else None, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
-           "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "suspension": INV.suspension_exposure(pick["ids"], el, fx), "warnings": list(pr.base["warnings"])}
+    from elitefpl.decision.evalx import best_xi as _bx
+
+    xi_ver = VER.verify_xi(pick["ids"], sheet["xi"], sheet["captain"], {"control": es.vec("control", gws[0]), "d4": es.vec("d4", gws[0])}, es.pos, "bb" if pick["chip_play"] == "bb" else None)
+    var = {(int(i), int(g)): float(v) for (i, g), v in proj.detail.groupby(["player_id", "event"]).xp_var.sum().items()}
+    others_ = sorted((c for c in cands if c is not pick and c["eligible"] and c["pure_net_points"] == c["pure_net_points"]), key=lambda c: -c["pure_net_points"])[:6]
+    suff = SUFF.assess(pick, others_, es, var, _bx, label=_label)
+    susp = INV.suspension_exposure(pick["ids"], el, fx)
+    stree = _suspension_tree(pick, susp, es, el, state, gws) if susp else None
+    ctx = {"xi_check": xi_ver, "sufficiency": suff, "suspension_tree": stree, "action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "unit_diffs": EV.unit_diffs(pick["weeks"], alt["weeks"], es) if alt else None, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
+           "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "suspension": susp, "warnings": list(pr.base["warnings"])}
     rv = REV.review(ctx)
+    strategy_reviews = _strategy_reviews(cands, pick, es, boot, state, gws, fx, proj, frozen, var, ctx, _bx)
     v2, v2_pick = _policy_v2(cands, pick, action)
     challenger = _challenger(v2, v2_pick, pick, sheet, es, gws, el, state, boot)
     extras = _investigations(boot, state, proj, es, gws, cands, merged, fam_c, sched_info, pick, sheet, tc_timing, rows_in, fx, tmp_run / "data", previous)
@@ -530,6 +543,8 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
             extras["news"] = NEWS.watch([{"name": el[i]["web_name"], "club": teams[el[i]["team"]]} for i in sorted(set(pick["ids"]) | set(pick["out_ids"]))], boot)
         except Exception as err:  # noqa: BLE001 - optional information
             extras["news"] = {"headlines": [], "feeds_read": 0, "feeds_failed": [f"{type(err).__name__}: {err}"]}
+    extras.update(xi_verification=xi_ver, statistical_resolution=suff, suspension_tree=stree, strategy_reviews=strategy_reviews)
+    extras["shadow_minutes"] = _shadow_minutes(fdir, run_dir, pick, es, gws, _bx)
     lap("review")
 
     # ---- publish
@@ -542,6 +557,8 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     if PUB.publish(run_dir, engine_root(), rec) and not replay:
         try:
             PR.record_publication(record_root(), rec, run_dir)
+            if (run_dir / SHADOW.FILE).exists():  # kept per run so the scorer can use the file of the last run before the deadline
+                shutil.copyfile(run_dir / SHADOW.FILE, record_root() / f"GW{rec['event']}" / f"shadow_minutes_M1__{rec['run_id']}.parquet")
         except OSError as err:  # the recommendation is already published: say so rather than report the whole run as failed
             pr.warn(f"Published, but the prospective record could not be written: {err}. Run again.")
     lap("publish")
@@ -654,6 +671,93 @@ def _candidates(results, merged, fam_c, fam_d, gws, es, squad_now, el, state) ->
             c["objective_own"] = c["objective"]  # finite, on the generating engine's own scale; never compared with a control objective
             c["objective"] = c["LB"] = c["UB"] = float("-inf")  # internal sentinel only: it keeps these plans out of objective-based choices and is never published (see _finite)
     return out
+
+
+def _suspension_tree(pick: dict, susp: list[dict], es, el: dict, state, gws: list[int]) -> dict | None:
+    """Best response to every combination of bans in the gameweek after the first (a booking in the first gameweek bans a player in the second), with the plan's own free transfers and bank."""
+    if len(gws) < 2 or len(susp) > 6:
+        return None
+    w1 = pick["weeks"][1] if len(pick["weeks"]) > 1 else None
+    if w1 is None:
+        return None
+    ids = w1["xi_ids"] + w1["bench_ids"]
+    sell_now = {p.element: p.selling_price for p in state.picks}
+    price = {i: e["now_cost"] for i, e in el.items()}
+    sell = {i: sell_now.get(i, price[i]) for i in ids}
+    vec = es.vec("control", gws[1])
+    pool = [i for i, e in el.items() if e["status"] in ("a", "d") and float(vec.get(i, 0.0)) > 1.0]
+    chip = "bb" if str(w1.get("chip") or "").lower() == "bb" else None
+    free = max(0, int(w1.get("free_transfers", 1)))
+    risk = [r for r in susp if r["id"] in ids]
+    if not risk:
+        return None
+    t = STREE.tree(ids, risk, vec, es.pos, {i: e["team"] for i, e in el.items()}, price, sell, int(round(float(pick["weeks"][0]["itb_after"]) * 10)), free, pool, chip, {i: el[i]["web_name"] for i in ids})
+    t["scenarios"] = t["scenarios"][:12]
+    for sc in t["scenarios"]:
+        sc["move_names"] = [[el[o]["web_name"], el[i]["web_name"]] for o, i in sc["moves"]]
+    t.update(week=gws[1], chip=chip, free_transfers=free, at_risk=[{"name": r["name"], "p": r["p_booked_within"][0]} for r in risk])
+    return t
+
+
+def _strategy_reviews(cands, pick, es, boot, state, gws, fx, proj, frozen, var, ctx, best_xi) -> list[dict]:
+    """The same adversarial review, run on every leading strategy (not only the recommendation): legality, funding moves, curse, independent units, minutes stress, price knife-edge, suspension exposure,
+    independent XI check and statistical resolution against the others."""
+    el = {e["id"]: e for e in boot["elements"]}
+    ranked = [pick] + sorted((c for c in cands if c is not pick and c["eligible"] and c["pure_net_points"] == c["pure_net_points"]), key=lambda c: -c["pure_net_points"])
+    top, seen = [], set()
+    for c in ranked:
+        key = (c.get("chip"), tuple(sorted(c["ids"])))
+        if key not in seen:
+            seen.add(key)
+            top.append(c)
+        if len(top) == 5:
+            break
+    out = []
+    for c in top:
+        try:
+            others = [x for x in top if x is not c]
+            alt = max(others, key=lambda x: x["pure_net_points"]) if others else None
+            legal = EV.legality(c["ids"], c["out_ids"], c["in_ids"], boot, state, c["chip"], c["hits"], state.free_transfers)
+            ro = EV.player_rows(c["out_ids"], es, boot, proj.detail, gws[0], gws[-1], frozen, fx)
+            ri = EV.player_rows(c["in_ids"], es, boot, proj.detail, gws[0], gws[-1], frozen, fx)
+            c2 = {**c, "funding_moves": REV.funding_moves(ro, ri), "bank_after": legal["bank_after"]}
+            xi0, bench0 = EV.split_xi(c["weeks"][0], es)
+            ver = VER.verify_xi(c["ids"], xi0, best_xi(c["ids"], es.vec("control", gws[0]), es.pos)[3], {"control": es.vec("control", gws[0])}, es.pos, "bb" if c["chip"] == "bb" else None)
+            sres = SUFF.assess(c, [x for x in others], es, var, best_xi, label=_label)["rows"]
+            cx = {**ctx, "pick": c2, "alternative": alt, "unit_diffs": EV.unit_diffs(c["weeks"], alt["weeks"], es) if alt else None, "simpler": None, "without_top_incoming": None, "action": c["family"], "chip": c["chip"],
+                  "suspension": INV.suspension_exposure(c["ids"], el, fx), "xi_check": ver, "sufficiency": {"rows": sres, "stop": False}, "suspension_tree": None}
+            rv = REV.review(cx)
+            out.append({"label": _label(c), "recommended": c is pick, "family": c["family"], "chip": c["chip"], "transfers": len(c["in_ids"]), "hits": c["hits"], "legal": bool(legal["ok"]), "bank_after": legal["bank_after"],
+                        "pure_net_points": round(float(c["pure_net_points"]), 3), "xi_ok": ver["ok"], "xi_gap": ver["max_gap"], "checks": {k["check"]: k["status"] for k in rv["checks"]}, "confidence": rv["confidence"], "close_call": rv["close_call"],
+                        "vs_others": [{k: r[k] for k in ("alternative", "delta_pure", "p_pick_better", "category")} for r in sres[:4]]})
+        except Exception as err:  # noqa: BLE001 - one strategy's review must not cost the run
+            out.append({"label": _label(c), "recommended": c is pick, "error": f"{type(err).__name__}: {str(err)[:160]}"})
+    return out
+
+
+def _shadow_minutes(fdir: Path, run_dir: Path, pick: dict, es, gws: list[int], best_xi) -> dict:
+    """Challenger start probabilities recorded beside the model's (shadow only: nothing here changes the recommendation)."""
+    try:  # a shadow model must NEVER cost a run: any failure here is recorded as 'not recorded' and the run goes on
+        f = fdir / SHADOW.FILE
+        if not f.exists():
+            err = fdir / "shadow_minutes_M1.error.json"
+            return {"ok": False, "error": json.loads(err.read_text())["error"] if err.exists() else "not produced"}
+        import shutil
+
+        import pandas as pd
+
+        shutil.copyfile(f, run_dir / SHADOW.FILE)
+        s = pd.read_parquet(f)
+        from elitefpl.models import minutes_challenger as M1
+
+        try:
+            man = json.loads((SHADOW.models_dir() / f"challenger_{M1.VERSION}.pkl.frozen.json").read_text())
+        except OSError:
+            man = {}
+        imp = SHADOW.impact(s, pick, pick["ids"], {i: float(v) for i, v in es.vec("control", gws[0]).items()}, es.pos, best_xi)
+        return {"ok": True, "model": M1.VERSION, "sha256": man.get("sha256"), "rows": int(len(s)), "impact": imp, "note": "shadow only: no forecast, XI or recommendation uses it"}
+    except Exception as err:  # noqa: BLE001
+        return {"ok": False, "error": f"{type(err).__name__}: {str(err)[:200]}"}
 
 
 def _tc_timing(es, cands, gws) -> dict | None:

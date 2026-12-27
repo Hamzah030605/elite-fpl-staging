@@ -43,7 +43,10 @@ def main(argv: list[str]) -> int:
     out = Path(argv[0])
     t0 = time.time()
     meta = E.build(out, bundle_path=out / "bundle.pkl")
-    (out / "forecast_ok.json").write_text(json.dumps({"seconds": round(time.time() - t0, 1), "event": meta["event"], "rows": meta["rows"], "odds": meta.get("odds")}))
+    from elitefpl.engine import shadow
+
+    sh = shadow.build(out)  # challenger models recorded beside the validated forecasts: never an input to anything
+    (out / "forecast_ok.json").write_text(json.dumps({"seconds": round(time.time() - t0, 1), "event": meta["event"], "rows": meta["rows"], "odds": meta.get("odds"), "shadow": sh}))
     shutil.rmtree(out / "__pycache__", ignore_errors=True)
     return 0
 

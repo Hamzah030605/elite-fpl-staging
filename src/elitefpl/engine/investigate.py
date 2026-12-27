@@ -14,7 +14,7 @@ SIMS = 5000
 CHIP_NAME = {None: "no chip", "tc": "Triple Captain", "bb": "Bench Boost", "wc": "Wildcard", "fh": "Free Hit"}
 # (key, title, candidate label). Every one present is shown side by side with the recommendation.
 OPTIONS = [("roll", "Roll, no chip", "control|moves0:none"), ("one", "One transfer, no chip", "control|moves1:none"), ("two", "Two transfers, no chip", "control|moves2:none"),
-           ("three", "Three transfers, no chip", "control|moves3:none"), ("roll_tc", "Roll + Triple Captain", "control|moves0:tc"), ("roll_bb", "Roll + Bench Boost", "control|moves0:bb"),
+           ("three", "Three transfers, no chip", "control|moves3:none"), ("roll_tc", "Roll + Triple Captain", "control|moves0:tc"), ("roll_bb", "Roll + Bench Boost", "control|moves0:bb"), ("one_bb", "One transfer + Bench Boost", "control|moves1:bb"), ("two_bb", "Two transfers + Bench Boost", "control|moves2:bb"),
            ("none", "Best plan without a chip now", "control:best none"), ("tc", "Best Triple Captain plan", "control:best tc"), ("bb", "Best Bench Boost plan", "control:best bb"),
            ("wc", "Best Wildcard", "control:best wc"), ("wc_keep", "Wildcard keeping established players", "control|wc:retain-established"),
            ("fh", "Best Free Hit", "control:best fh"), ("fh_keep", "Free Hit keeping established players", "control|fh:retain-established")]

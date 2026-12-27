@@ -118,6 +118,18 @@ def review(ctx: dict) -> dict:
                              f"Playing the {'Wildcard' if chip == 'wc' else 'Free Hit'} now beats the best plan that waits by {gap:+.2f} objective points. Waiting also buys next week's injuries, line-ups and prices, which the fixed-schedule solver cannot credit.", gap=gap))
     if n_in >= 4 or chip in ("wc", "fh"):
         checks.append(_c("irreversibility", "info", f"Permanent change: {n_in} transfers" + (" and a chip that cannot be taken back." if chip else "."), transfers=n_in))
+    xc = ctx.get("xi_check")
+    if xc is not None:
+        checks.append(_c("xi_independent_check", "ok" if xc["ok"] else "fail", f"Exhaustive enumeration of every legal XI (independent code) finds the published XI and captain within {xc['max_gap']:.2f} expected points of the optimum "
+                         f"({', '.join(f'{e} {v.get('gap', 0):.2f}' for e, v in xc['engines'].items())}); legal: {xc['legal']}. The team sheet is chosen for substitution-aware value, so a small gap is by design.", gap=xc["max_gap"], legal=xc["legal"]))
+    su = ctx.get("sufficiency")
+    if su and su.get("rows"):
+        cats = ", ".join(f"{r['alternative']}: {r['category']} (P {r['p_pick_better']:.2f}, {r['delta_pure']:+.1f} ± {r['sd']:.1f})" for r in su["rows"][:3])
+        checks.append(_c("statistical_resolution", "info", ("STOP: " if su.get("stop") else "") + f"Against its closest alternatives the recommendation is {cats}. " + su.get("advice", ""), stop=bool(su.get("stop")), rows=su["rows"][:6]))
+    st = ctx.get("suspension_tree")
+    if st:
+        checks.append(_c("suspension_response", "info", f"If the at-risk players are booked, the best response with {st.get('free_transfers')} free transfer(s) in GW{st.get('week')} recovers expected value from {st['expected_no_response']:.1f} to {st['expected_with_response']:.1f} "
+                         f"(P(nobody banned) {st['p_no_ban']:.0%}; banned: {st['p_by_number_banned']}).", expected_with=st["expected_with_response"], expected_without=st["expected_no_response"]))
     for p in ctx.get("warnings", []):
         checks.append(_c("data", "warn", p))
 
