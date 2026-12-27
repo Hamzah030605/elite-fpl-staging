@@ -32,6 +32,13 @@ def start_run() -> None:
     subprocess.Popen([sys.executable, "-m", "elitefpl.engine", "run", "--quiet"], cwd=str(config.PROJECT_ROOT), stdout=out, stderr=subprocess.STDOUT, start_new_session=True, env=env)  # noqa: S603
 
 
+def _signed(x, none: str = "not comparable") -> str:
+    """Records written before 2026-12-27 can carry infinity or nothing here; the page never prints it as a number."""
+    import math
+
+    return none if x is None or not isinstance(x, (int, float)) or not math.isfinite(x) else f"{x:+.2f}"
+
+
 def _hours_to(deadline: str) -> float:
     return (datetime.fromisoformat(deadline) - datetime.now(UTC)).total_seconds() / 3600
 
@@ -172,7 +179,7 @@ def _details(rec: dict) -> None:
         for t in rec.get("thresholds", []):
             st.markdown(f"- {t}")
     if alt:
-        with st.expander(f"Strongest alternative: {alt['label']} ({alt['margin']:+.2f} objective points)"):
+        with st.expander(f"Strongest alternative: {alt['label']} ({_signed(alt['margin'])} objective points; {_signed(alt.get('margin_pure'))} pure points)"):
             st.write(f"Chip: {CHIP[alt['chip']]}. Transfers: {', '.join(alt['transfers']) or 'none'}.")
             st.plotly_chart(pitch({**alt["team"], "formation": []}, "Alternative team"), width="stretch")
     if rec["players_in"]:
@@ -212,7 +219,7 @@ def _challenger_view(rec: dict) -> None:
         st.caption("Bench, in order: " + ", ".join(p["name"] for p in ch["team"]["bench"]))
     alt = rec.get("alternative")
     if rec.get("close_call") and alt:
-        st.info(f"Close call: '{alt['label']}' is within reach ({alt['margin']:+.2f} objective points). This is the closest alternative, not the challenger's claim.")
+        st.info(f"Close call: '{alt['label']}' is within reach ({_signed(alt['margin'])} objective points; {_signed(alt.get('margin_pure'))} pure points). This is the closest alternative, not the challenger's claim.")
 
 
 def _decision_view(rec: dict) -> None:
@@ -238,7 +245,7 @@ def _investigation_views(rec: dict) -> None:
     names = {p["id"]: p["name"] for p in rec["team"]["xi"] + rec["team"]["bench"]}
     if rec.get("options"):
         with st.expander("Plans compared (roll, chips, keeping established players)"):
-            st.dataframe(pd.DataFrame([{"Plan": " = ".join([o["title"], *o["also"]]), "Chip now": CHIP[o["chip"]], "Chips played": o.get("chips_played", ""), "Transfers": ", ".join(o["transfers"]) or "-", "vs recommendation": o["margin"], **o["cumulative"],
+            st.dataframe(pd.DataFrame([{"Plan": " = ".join([o["title"], *o["also"]]), "Chip now": CHIP[o["chip"]], "Chips played": o.get("chips_played", ""), "Transfers": ", ".join(o["transfers"]) or "-", "vs recommendation": (o["margin"] if o["margin"] is not None and abs(o["margin"]) != float("inf") and o["margin"] == o["margin"] else None), **o["cumulative"],
                                         "Engines ahead/behind": f"{o['engines_ahead']}/{o['engines_behind']}", "Solver": o["bounds"], "GW p10": o.get("p10"), "GW p90": o.get("p90"), "Bank": o["bank_after"],
                                         "Free transfers by week": " ".join(str(x) for x in o["ft_path"])} for o in rec["options"]]), hide_index=True, width="stretch")
             st.caption("Cumulative columns are pure net forecast points. p10/p90 come from the structural simulator without automatic substitutions; real outcomes spread wider.")
