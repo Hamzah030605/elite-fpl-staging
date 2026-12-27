@@ -146,7 +146,7 @@ def test_every_manual_investigation_is_classified():
     refs = [r[0] for r in INV.COVERAGE]
     assert len(refs) == len(set(refs))
     assert {f"Q{i}" for i in range(1, 24)} <= set(refs) and {f"S{i}" for i in range(1, 23)} <= set(refs)
-    assert all(r[2] in (INV.A, INV.P, INV.U) and r[3] for r in INV.COVERAGE)
+    assert all(r[2] in (INV.A, INV.P, INV.U, INV.R_, INV.V_) and r[3] for r in INV.COVERAGE)
 
 
 def test_recovery_reports_when_a_sacrifice_comes_back():

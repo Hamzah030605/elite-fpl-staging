@@ -519,7 +519,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     pick["bank_after"] = legal["bank_after"]
     bb = _bb_context(es, pick, gws, proj.detail, merged, gws)
     ctx = {"action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "unit_diffs": EV.unit_diffs(pick["weeks"], alt["weeks"], es) if alt else None, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
-           "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "warnings": list(pr.base["warnings"])}
+           "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "suspension": INV.suspension_exposure(pick["ids"], el, fx), "warnings": list(pr.base["warnings"])}
     rv = REV.review(ctx)
     v2, v2_pick = _policy_v2(cands, pick, action)
     challenger = _challenger(v2, v2_pick, pick, sheet, es, gws, el, state, boot)

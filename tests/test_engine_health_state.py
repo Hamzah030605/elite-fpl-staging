@@ -244,3 +244,37 @@ def test_a_failed_publication_never_moves_the_pointer_and_a_good_one_moves_it_la
     assert PUB.publishable(rec) is False and (runs / "LATEST").read_text() == "previous"
     assert PUB.publishable({**rec, "status": "qualified", "legality": {"ok": False}}) is False
     assert PUB.publishable({**rec, "status": "verified"}) is True
+
+
+def test_suspension_exposure_uses_the_five_caution_rule_and_its_nineteen_match_cutoff():
+    from elitefpl.engine import investigate as INV
+
+    el = {1: {"web_name": "A", "team": 1, "yellow_cards": 4, "starts": 16, "minutes": 1400}, 2: {"web_name": "B", "team": 1, "yellow_cards": 3, "starts": 16, "minutes": 1400},
+          3: {"web_name": "C", "team": 2, "yellow_cards": 4, "starts": 16, "minutes": 1400}, 4: {"web_name": "D", "team": 1, "yellow_cards": 9, "starts": 16, "minutes": 1400}}
+    fx = [{"team_h": 1, "team_a": 2, "finished": True} for _ in range(17)] + [{"team_h": 1, "team_a": 3, "finished": False}]
+    out = INV.suspension_exposure([1, 2, 3, 4], el, fx)
+    assert [r["id"] for r in out] == [1, 3, 4] or [r["id"] for r in out] == [4, 1, 3] or {r["id"] for r in out} == {1, 3, 4}  # 4 yellows (5th is a ban), 9 yellows (10th is a two-match ban)
+    assert 2 not in {r["id"] for r in out}  # three yellows is two short
+    late = INV.suspension_exposure([1], el, [{"team_h": 1, "team_a": 2, "finished": True} for _ in range(19)])
+    assert late == []  # after the club's 19th match the five-caution rule no longer applies
+    r = out[0]
+    assert 0 < r["p_booked_per_match"] < 0.5 and r["p_booked_within"][2] > r["p_booked_within"][0]
+
+
+def test_every_inventory_entry_has_a_valid_status_and_the_gw17_work_is_inventoried():
+    from elitefpl.engine import investigate as INV
+
+    valid = {INV.A, INV.P, INV.U, INV.R_, INV.V_}
+    assert all(row[2] in valid for row in INV.COVERAGE) and len({row[0] for row in INV.COVERAGE}) == len(INV.COVERAGE)
+    assert {"G17-3", "G17-4", "G17-5", "G17-9"} <= {row[0] for row in INV.COVERAGE}
+
+
+def test_the_review_reports_suspension_exposure_and_the_bench_boost_timing_evidence():
+    pick, alt = _plan("bb", 300.0, 295.0, ["control"]), _plan("roll", 299.0, 294.0, ["control"])
+    ctx = {"pick": pick, "alternative": alt, "families": {"control": {"bb": {"LB": 1.0}, "none": {"LB": 0.5}}}, "action": "bb", "chip": "bb", "curse_ratio": 0.83, "warnings": [],
+           "bb": {"now": 9.0, "best_later": 11.0, "bench_p_start": 0.9},
+           "suspension": [{"id": 1, "name": "Silva", "yellows": 4, "club_matches_played": 17, "p_booked_per_match": 0.2, "p_booked_within": [0.2, 0.36, 0.49]},
+                          {"id": 2, "name": "Groß", "yellows": 4, "club_matches_played": 17, "p_booked_per_match": 0.2, "p_booked_within": [0.2, 0.36, 0.49]}]}
+    by = {c["check"]: c for c in REV.review(ctx)["checks"]}
+    assert by["suspension_exposure"]["status"] == "warn" and "one booking from a one-match ban" in by["suspension_exposure"]["text"] and 0.35 < by["suspension_exposure"]["numbers"]["p_any_next"] < 0.37
+    assert "worth about 0.74 realised points" in by["chip_opportunity_cost"]["text"] and "interval -0.21 to 1.07" in by["chip_opportunity_cost"]["text"]

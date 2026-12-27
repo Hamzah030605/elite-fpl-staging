@@ -7,8 +7,13 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
+
 from elitefpl.engine.plan import MATERIAL, TIE
 
+BB_SLOPE = 0.37  # realised net Bench Boost points per forecast point of difference between weeks (3 seasons, squads renewed weekly; 95% interval -0.21 to 1.07: unproven, not zero)
+BB_EVIDENCE = ("Historically (2023-26, 51 gameweeks) a forecast bench total explained little of which week was best: the within-squad slope of realised net Bench Boost points on forecast is 0.37, "
+               "interval -0.21 to 1.07, so differences of a point or two between weeks are not distinguishable from noise.")
 INDEPENDENCE_NOTE = ("The engines are not independent evidence: D4/D5 share a design, average and consensus are blends of the others, A1/D6 share inputs, and ridge has no fixture signal. "
                      "Agreement means the finding does not depend on one model's quirk, not that nine judges agree.")
 
@@ -93,7 +98,17 @@ def review(ctx: dict) -> dict:
             checks.append(_c("chip_opportunity_cost", "ok" if tt["now"] >= later - TIE else "warn", f"Triple Captain is worth {tt['now']:.2f} now ({tt['captain_now']}); best later week GW{tt['later_gw']} {later:.2f} ({tt['captain_later']}).", now=tt["now"], later=later))
     if chip == "bb":
         bb = ctx.get("bb") or {}
-        checks.append(_c("chip_opportunity_cost", "ok" if bb.get("now", 0) >= bb.get("best_later", 0) - TIE else "warn", f"Bench Boost adds {bb.get('now', 0):.2f} now (bench start chance {bb.get('bench_p_start', 0):.0%}); best later week {bb.get('best_later', 0):.2f}.", **bb))
+        gap = bb.get("best_later", 0) - bb.get("now", 0)
+        real = gap * BB_SLOPE
+        checks.append(_c("chip_opportunity_cost", "ok" if bb.get("now", 0) >= bb.get("best_later", 0) - TIE else "warn", f"Bench Boost adds {bb.get('now', 0):.2f} now (bench start chance {bb.get('bench_p_start', 0):.0%}); best later week {bb.get('best_later', 0):.2f}. "
+                         f"{BB_EVIDENCE}" + (f" A forecast advantage of {gap:.2f} for waiting is therefore worth about {real:.2f} realised points." if gap > 0 else ""), **bb))
+    if ctx.get("suspension"):
+        names = ", ".join(f"{r['name']} ({r['p_booked_per_match']:.0%} a match)" for r in ctx["suspension"])
+        worst = max(ctx["suspension"], key=lambda r: r["p_booked_per_match"])
+        later = 1 - float(np.prod([1 - r["p_booked_within"][0] for r in ctx["suspension"]]))
+        checks.append(_c("suspension_exposure", "warn" if len(ctx["suspension"]) >= 2 else "info",
+                         f"{len(ctx['suspension'])} squad player(s) are one booking from a one-match ban: {names}. Chance that at least one is booked in the next gameweek: {later:.0%}; "
+                         f"a ban lands in the following gameweek (the Bench Boost week if it is next), so a free transfer should stay available.", players=ctx["suspension"], p_any_next=later))
     if chip in ("wc", "fh"):
         later = [f for a, f in fams.items() if a != chip]
         if later:

@@ -286,7 +286,7 @@ def _history_views() -> None:
         if r["pairs"]:
             st.caption(f"Of the forecast differences between recorded plans ({r['pairs']} pairs, {r['forecast_difference']} points), {r['realised_difference']} points actually happened.")
     with st.expander("What this does and does not do (every check the manual reviews made)"):
-        label = {INV.A: "automatic", INV.P: "partly", INV.U: "NOT supported"}
+        label = {INV.A: "automatic", INV.P: "partly", INV.U: "NOT supported", INV.R_: "redundant", INV.V_: "not validated: not automated"}
         st.dataframe(pd.DataFrame([{"Ref": k, "Question": q, "Here": label[s_], "How / limit": w} for k, q, s_, w in INV.COVERAGE]), hide_index=True, width="stretch")
 
 

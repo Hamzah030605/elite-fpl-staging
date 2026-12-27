@@ -262,8 +262,34 @@ def since_last(prev: dict | None, boot: dict, state, pick: dict, sheet: dict, es
             "previous_squad_affordable": short <= 0, "previous_squad_short_by": round(max(0.0, short), 1)}
 
 
+# ------------------------------------------------------------------------------------------------ suspension exposure
+CAUTION_LIMIT, CAUTION_CUTOFF = 5, 19  # Premier League handbook 2026-27: five cautions up to and including the club's 19th league match = a one-match ban (ten up to the 32nd = two)
+CARD_PRIOR_N, CARD_PRIOR_RATE = 12, 0.13  # shrink a player's booking rate toward the league rate
+
+
+def suspension_exposure(ids: list[int], el: dict, fixtures: list[dict], horizon: int = 3) -> list[dict]:
+    """Players one booking short of a ban while the cut-off still applies, with the chance of being booked in each of the next gameweeks and the cumulative chance (independent matches)."""
+    played: dict[int, int] = {}
+    for f in fixtures:
+        if f.get("finished") or f.get("finished_provisional"):
+            for t in (f["team_h"], f["team_a"]):
+                played[t] = played.get(t, 0) + 1
+    out = []
+    for i in ids:
+        e = el[i]
+        y = int(e.get("yellow_cards") or 0)
+        m = played.get(e["team"], 0)
+        if y % CAUTION_LIMIT != CAUTION_LIMIT - 1 or m >= (CAUTION_CUTOFF if y < 9 else 32):
+            continue
+        apps = max(1, int(e.get("starts") or 0) + (1 if (e.get("minutes") or 0) > 0 and not e.get("starts") else 0))
+        p = (y + CARD_PRIOR_N * CARD_PRIOR_RATE) / (apps + CARD_PRIOR_N)
+        out.append({"id": i, "name": e["web_name"], "yellows": y, "club_matches_played": m, "p_booked_per_match": round(p, 3), "p_booked_within": [round(1 - (1 - p) ** k, 3) for k in range(1, horizon + 1)]})
+    return sorted(out, key=lambda r: -r["p_booked_per_match"])
+
+
 # ------------------------------------------------------------------------------------------------ coverage of the manual work
 A, P, U = "auto", "partial", "unsupported"
+R_, V_ = "redundant", "not validated"
 COVERAGE: list[tuple[str, str, str, str]] = [
     # GW15 challenge before the Wildcard (23 questions)
     ("Q1", "Why does this outweigh the case for waiting; what changed since the last answer?", A, "'What changed since the last recommendation' and the value-of-waiting check."),
@@ -289,6 +315,20 @@ COVERAGE: list[tuple[str, str, str, str]] = [
     ("Q21", "Quantify the optimiser's curse", A, "Optimiser's-curse check and the curse-adjusted challenger (ratio from archive data, wide interval)."),
     ("Q22", "Why did price changes move the squad?", P, "Lists the changes and whether the previous squad is still affordable. No counterfactual re-solve at old prices."),
     ("Q23", "Verify transfers, prices, budget, club limit, chips, free transfers live", P, "Legality check and final live re-check. Selling prices are derived: the public API cannot show them; check the transfers page."),
+    # GW16 and GW17 investigations, inventoried honestly on 2026-12-27 (status: auto / partial / unsupported / redundant / not validated)
+    ("G16-1", "Score every archived pre-deadline candidate with final outcomes after each gameweek", P, "The published recommendation and the owner's choice are scored automatically; the full candidate archive is scored by scripts/v10 + docs/v10/gw17_postmortem tools, not yet by the tick."),
+    ("G16-2", "Bench Boost valued net of normal automatic substitutions (not gross bench points)", A, "Candidate score uses the calibrated automatic-substitution model."),
+    ("G16-3", "Only models that natively cover the horizon; copies of control are not evidence", A, "Model agreement counts four independent units over natively forecast weeks (EngineSet.native_weeks, evaluate.unit_diffs)."),
+    ("G17-1", "Squad variants: keep Gabriel/Hill, seven-transfer Wildcard, Fernandes-free, Petrovic swap", P, "Options table keeps established players and re-solves without the three largest incoming players; named keep-X variants and forecast-haircut grids are not generated."),
+    ("G17-2", "Player verification cards (minutes, starts, competition for the place, underlying vs actual returns)", P, "Transfers-in detail shows start chance, minutes, recent numbers and fixtures; competition for the place and underlying-vs-actual are not computed."),
+    ("G17-3", "Suspension rule and ban scenarios for the Bench Boost week", P, "suspension_exposure(): players one booking from a ban (5 cautions up to the club's 19th league match) with booking probabilities by week; the full ban-response transfer tree is not generated."),
+    ("G17-4", "Bench Boost timing, this week against later weeks", A, "Chip-by-week table and the opportunity-cost check, which now states how much of a between-week forecast gap has historically been real (slope 0.37, interval -0.21 to 1.07)."),
+    ("G17-5", "Minimax regret across forecast, haircut, suspension and absence scenarios", V_, "The scenario set omitted gameweek-wide outcome shocks and the simulations were never calibrated: not automated until validated."),
+    ("G17-6", "Overnight price, flag and news watch with re-runs", A, "The scheduled tick re-runs on a material change and escalates repeated failures."),
+    ("G17-7", "Repeated identical full runs through the night", R_, "A re-run with no material change returns the identical recommendation (eight of nine GW17 runs did); the tick no longer repeats them."),
+    ("G17-8", "Forecast-haircut break-even for one player (Fernandes 3%)", V_, "A single-player haircut has no validated size; the calibration slope (0.89) is reported instead."),
+    ("G17-9", "Mini-league projections and the chance of regaining first place", V_, "Pairwise weekly win probabilities can be calibrated (docs/v10); multi-week league standings cannot: not shown as a probability."),
+    ("G17-10", "Independent exhaustive check of the starting XI", A, "All 1,365 subsets of fifteen are enumerated by an independent routine in the post-mortem tools; the engine's formation search matched it on 453 comparisons."),
     # GW14 pipeline (22 steps)
     ("S1", "Hourly ledger snapshots", A, "Existing scheduler."), ("S2", "External capture (odds, ep_next)", A, "Existing scheduler."),
     ("S3", "One frozen information set for every model", A, "Freeze at the start of each run."), ("S4", "Candidate forecasts archive", A, "Engines archived with each run."),
