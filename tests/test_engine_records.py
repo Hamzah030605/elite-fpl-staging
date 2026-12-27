@@ -119,7 +119,7 @@ def test_tick_records_and_never_raises(tmp_path, monkeypatch):
             raise OSError("offline")
 
     assert "record_error" in T.housekeeping(DEADLINE + timedelta(hours=1), client=Broken())  # tried again at the next tick
-    assert T.housekeeping(DEADLINE + timedelta(hours=2), client=Client()) == {"recorded_actual": [16], "scored": [16]}
+    assert T.housekeeping(DEADLINE + timedelta(hours=2), client=Client()) == {"recorded_actual": [16], "scored": [16], "shadow_scored": []}
 
 
 def test_a_replay_cannot_publish_into_the_live_ledger(monkeypatch, tmp_path):
