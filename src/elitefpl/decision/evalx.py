@@ -36,6 +36,17 @@ class EngineSet:
             v = g[eng].astype(float).fillna(g["control"]) if eng in g else g["control"].astype(float)
         return v.fillna(0.0).clip(lower=0.0)
 
+    def native_weeks(self, eng: str) -> set[int]:
+        """Weeks in which ``eng`` forecasts something of its own. A column that is empty, or identical to control for every player, carries control's value (it is a copy, not evidence)."""
+        if eng in DERIVED or eng == "control" or eng not in self.frame.columns:
+            return set(self.weeks) if eng == "control" else set()
+        out = set()
+        for t, g in self._by_t.items():
+            col = g[eng].astype(float)
+            if col.notna().any() and (col - g["control"].astype(float)).abs().max() > 1e-9:
+                out.add(int(t))
+        return out
+
     def mins(self, eng: str, t: int) -> pd.Series:
         g = self._by_t[int(t)]
         m = g["xmins_d4"] if eng in ("d4", "d5", "d6", "a1", "avg", "cons3") and "xmins_d4" in g else g["xmins"]

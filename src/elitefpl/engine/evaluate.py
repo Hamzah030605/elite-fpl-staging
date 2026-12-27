@@ -55,6 +55,20 @@ def cross_engine(weeks: list[dict], es: EngineSet) -> dict:
     return {e: round(plan_values(weeks, es, e)["net"], 3) for e in ENGINES}
 
 
+UNITS = {"structural": "struct", "ridge": "ridge", "D4/D5/D6 (one design)": "d4", "A1": "a1"}  # independent information units; control, avg and cons3 are blends of these and are not counted
+
+
+def unit_diffs(pick_weeks: list[dict], alt_weeks: list[dict], es: EngineSet) -> dict:
+    """Pure net points of the pick minus the alternative under each independent unit, over the weeks that unit forecasts natively (never a copy of control's value)."""
+    out: dict = {}
+    for unit, eng in UNITS.items():
+        nat = es.native_weeks(eng)
+        a, b = [w for w in pick_weeks if w["gw"] in nat], [w for w in alt_weeks if w["gw"] in nat]
+        if a and b and len(a) == len(b):
+            out[unit] = {"diff": round(plan_values(a, es, eng)["net"] - plan_values(b, es, eng)["net"], 3), "weeks": [w["gw"] for w in a]}
+    return out
+
+
 def chip_neutral_gain(weeks: list[dict], es: EngineSet, current_ids: list[int]) -> float:
     """Window points the plan's squads add over keeping today's squad, chips switched off: the part of a forecast advantage that rests on newly bought players."""
     return float(sum(week_value(w["xi_ids"] + w["bench_ids"], es.vec("control", w["gw"]), es.pos) - week_value(current_ids, es.vec("control", w["gw"]), es.pos) for w in weeks))

@@ -5,6 +5,7 @@ Nothing here talks to the FPL account: public endpoints only, output is a recomm
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -20,6 +21,7 @@ from elitefpl.decision.common import power_state
 from elitefpl.engine import ENGINE_VERSION
 from elitefpl.engine import collect as COL
 from elitefpl.engine import evaluate as EV
+from elitefpl.engine import health as HEALTH
 from elitefpl.engine import investigate as INV
 from elitefpl.engine import news as NEWS
 from elitefpl.engine import plan as P
@@ -259,6 +261,8 @@ def execute(settings: P.Settings | None = None, *, replay: Path | None = None, n
         try:
             rec = _run(st, pr, run_id, t0, now, replay=replay, mode=mode, cache=cache, overrides_boot=overrides_boot)
             pr.set(state="done", stage="done", progress=1.0, message=f"{rec['status']} recommendation published", result=rec["run_dir"], event=rec["event"])
+            if not replay:
+                HEALTH.record_success(event=rec["event"], status=rec["status"], now=now)
             return rec
         except Cancelled as err:
             pr.set(state="cancelled", message=str(err))
@@ -266,6 +270,9 @@ def execute(settings: P.Settings | None = None, *, replay: Path | None = None, n
         except Exception as err:  # noqa: BLE001 - recorded, then re-raised to the caller
             pr.log(traceback.format_exc())
             pr.set(state="failed", message=f"{type(err).__name__}: {err} - the last published recommendation is unchanged")
+            if not replay:
+                err.health_recorded = True  # the scheduler must not count the same failure twice
+                HEALTH.record_failure(f"{type(err).__name__}: {err}", event=pr.base.get("event"), now=now)
             raise
         finally:
             if awake is not None:
@@ -299,7 +306,10 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     if replay:  # scenario overrides are applied before anything (gameweek, deadline) is derived from the data
         freeze = _replay_freeze(Path(replay), frozen, now, overrides_boot)
     else:
-        freeze = COL.collect(frozen, previous=_previous_freeze(), now=now)
+        cold = bool(st.extra.get("cold"))
+        if cold:
+            pr.warn("Cold collection after repeated identical failures: nothing is borrowed from earlier runs, every summary is fetched fresh.")
+        freeze = COL.collect(frozen, previous=None if cold else _previous_freeze(), now=now)
     for w in freeze.get("warnings", []):
         pr.warn(w)
     event, deadline = freeze["event"], datetime.fromisoformat(freeze["deadline"])
@@ -508,7 +518,7 @@ def _run(st: P.Settings, pr: Progress, run_id: str, t0: float, now: datetime, *,
     pick["funding_moves"] = REV.funding_moves(rows_out, rows_in)
     pick["bank_after"] = legal["bank_after"]
     bb = _bb_context(es, pick, gws, proj.detail, merged, gws)
-    ctx = {"action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
+    ctx = {"action": action, "chip": pick["chip"], "pick": pick, "alternative": alt, "unit_diffs": EV.unit_diffs(pick["weeks"], alt["weeks"], es) if alt else None, "families": {"control": fam_c, "d4": fam_d}, "curse_ratio": CURSE_RATIO_DEFAULT,
            "simpler": simpler if len(pick["in_ids"]) >= 2 else None, "without_top_incoming": without, "tc_timing": tc_timing, "bb": bb, "warnings": list(pr.base["warnings"])}
     rv = REV.review(ctx)
     v2, v2_pick = _policy_v2(cands, pick, action)
@@ -641,7 +651,8 @@ def _candidates(results, merged, fam_c, fam_d, gws, es, squad_now, el, state) ->
     for c in out:
         if "control" not in c["gens"]:
             c["objective_engine"] = c["gens"][0]
-            c["objective"] = c["LB"] = c["UB"] = float("-inf")
+            c["objective_own"] = c["objective"]  # finite, on the generating engine's own scale; never compared with a control objective
+            c["objective"] = c["LB"] = c["UB"] = float("-inf")  # internal sentinel only: it keeps these plans out of objective-based choices and is never published (see _finite)
     return out
 
 
@@ -792,11 +803,14 @@ def _record(st, pr, run_id, run_dir, freeze, gws, es, boot, state, proj, cands, 
     pos_sorted = lambda ids: sorted(ids, key=lambda i: (el[i]["element_type"], -float(mu.get(i, 0))))  # noqa: E731
     moves = _moves(pick["out_ids"], pick["in_ids"], el, es, gws[0], state)
     ft_next = pick["weeks"][1]["free_transfers"] if len(pick["weeks"]) > 1 else None
-    u = {"objective": pick["weeks"] and pick["objective"], "pure_net_points": pick["pure_net_points"], "heuristic_utility": pick["objective"] - pick["pure_net_points"]}
+    comparable = "control" in pick["gens"]
+    obj = pick["objective"] if comparable else pick.get("objective_own")
+    u = {"objective": obj, "objective_engine": "control" if comparable else pick.get("objective_engine"), "comparable": comparable, "pure_net_points": pick["pure_net_points"],
+         "heuristic_utility": (obj - pick["pure_net_points"]) if obj is not None else None}
     cum = EV.horizons(pick["weeks"], es, "control", gws[0], gws[-1])
     alt_rec = None
     if alt is not None:
-        alt_rec = {"label": _label(alt), "chip": alt["chip"], "margin": round(alt["objective"] - pick["objective"], 3), "transfers": [f"{el[o]['web_name']} -> {el[i]['web_name']}" for o, i in zip(pos_sorted(alt["out_ids"]), pos_sorted(alt["in_ids"]), strict=False)],
+        alt_rec = {"label": _label(alt), "chip": alt["chip"], "margin": round(alt["objective"] - pick["objective"], 3) if math.isfinite(alt["objective"] - pick["objective"]) else None, "margin_pure": round(alt["pure_net_points"] - pick["pure_net_points"], 3), "transfers": [f"{el[o]['web_name']} -> {el[i]['web_name']}" for o, i in zip(pos_sorted(alt["out_ids"]), pos_sorted(alt["in_ids"]), strict=False)],
                    "cumulative": EV.horizons(alt["weeks"], es, "control", gws[0], gws[-1]), "team": {"xi": [person(i) for i in EV.split_xi(alt["weeks"][0], es)[0]], "bench": [person(i) for i in EV.split_xi(alt["weeks"][0], es)[1]], "captain": alt["weeks"][0]["captain"], "vice": alt["weeks"][0]["vice"]}}
     sched_text = "; ".join(f"{CHIP_LABEL[(w['chip'] or '').lower() or None] if (w['chip'] or '').lower() in CHIP_LABEL else w['chip']} GW{w['gw']}" + (f" ({el[w['captain']]['web_name']})" if (w['chip'] or '').upper() == 'TC' else "") for w in pick["weeks"] if w["chip"]) or "no chip in the optimisation window"
     chip_word = CHIP_LABEL[pick["chip"]]

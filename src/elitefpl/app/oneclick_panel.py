@@ -12,10 +12,12 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from elitefpl import config
+from elitefpl.engine import health as HEALTH
 from elitefpl.engine import investigate as INV
 from elitefpl.engine import prospective as PR
 from elitefpl.engine import publish as PUB
 from elitefpl.engine import run as R
+from elitefpl.engine import state as STATE
 
 CHIP = {None: "No chip", "tc": "Triple Captain", "bb": "Bench Boost", "wc": "Wildcard", "fh": "Free Hit"}
 STAGE_TEXT = {"starting": "Starting", "collect": "Collecting live data", "forecast": "Forecasting", "screen": "Screening chip schedules", "confirm": "Confirming the leaders on all players",
@@ -108,16 +110,24 @@ def _header(rec: dict | None) -> None:
     c[4].metric("Data age", f"{age:.1f} h")
     with st.expander("Current squad"):
         st.write(", ".join(f"{p['name']} ({p['pos']})" for p in rec["squad_now"]))
-    if hrs <= 0:
-        st.error(f"This recommendation is for GW{rec['event']}, whose deadline has passed. Run the analysis again for the next gameweek.")
-    elif age > 6:
-        st.warning(f"STALE: the data are {age:.1f} hours old. Press the button to refresh before the deadline.")
 
 
-def _sheet(rec: dict) -> None:
+
+ICON = {"verified": "✅", "provisional": "🟠", "incomplete": "⚠️", "stale": "⏳", "failed": "❌", "none": "ℹ️"}
+SHOW = {"verified": "success", "provisional": "warning", "incomplete": "warning", "stale": "error", "failed": "error", "none": "info"}
+
+
+def status_banner(cls: dict) -> None:
+    """The one place that says what the owner may believe. Failed and stale recommendations are never shown as current."""
+    getattr(st, SHOW[cls["state"]])(f"{ICON[cls['state']]} **{cls['label']}**" + ("" if cls["actionable"] else " · do not act on the recommendation below") + "\n\n" + "\n\n".join(f"- {r}" for r in cls["reasons"]))
+    for a in HEALTH.open_alerts():
+        (st.error if a["level"] == "critical" else st.warning)(f"**{a['title']}** ({a['at'][:16]} UTC): {a['text']}")
+
+
+def _sheet(rec: dict, cls: dict | None = None) -> None:
     a = rec["action"]
-    status = {"verified": ("✅ VERIFIED", st.success), "qualified": ("⚠️ QUALIFIED", st.warning), "failed": ("❌ FAILED", st.error)}[rec["status"]]
-    status[1](f"{status[0]} recommendation for GW{rec['event']} · confidence {rec['confidence']}" + (" · close call" if rec["close_call"] else ""))
+    cls = cls or STATE.classify(rec, R.read_status(), HEALTH.read(), datetime.now(UTC))
+    getattr(st, SHOW[cls["state"]])(f"{ICON[cls['state']]} {cls['label']} recommendation for GW{rec['event']} · confidence {rec['confidence']}" + (" · close call" if rec["close_call"] else ""))
     for w in rec["warnings"]:
         st.warning(w)
     moves = "; ".join(f"**{m['out']}** → **{m['in']}**" for m in a["transfers"]) or "none (roll the free transfer)"
@@ -280,12 +290,29 @@ def _history_views() -> None:
         st.dataframe(pd.DataFrame([{"Ref": k, "Question": q, "Here": label[s_], "How / limit": w} for k, q, s_, w in INV.COVERAGE]), hide_index=True, width="stretch")
 
 
+def _body(rec: dict, cls: dict, running: bool) -> None:
+    if running:
+        st.caption("Below: the last published recommendation (the new run replaces it only if it completes).")
+    mech, chall, mine = st.tabs(["1 · Mechanical recommendation", "2 · Uncertainty-aware challenger" + (" (disagrees)" if rec.get("challenger") and not rec["challenger"]["agrees"] else ""), "3 · Your decision"])
+    with mech:
+        _sheet(rec, cls)
+    with chall:
+        _challenger_view(rec)
+    with mine:
+        _decision_view(rec)
+    _details(rec)
+    _investigation_views(rec)
+
+
 def render() -> None:
     st.header("Full gameweek analysis")
     s = R.read_status()
     running = s.get("state") == "running"
     rec = PUB.latest(R.engine_root())
     _header(rec)
+    nd = _next_deadline()
+    cls = STATE.classify(rec, s, HEALTH.read(), datetime.now(UTC), next_event=nd[0] if nd else None)
+    status_banner(cls)
     if st.button("▶ Run Full Gameweek Analysis", type="primary", disabled=running, width="stretch"):
         start_run()
         st.session_state["_engine_state"] = "running"
@@ -293,15 +320,9 @@ def render() -> None:
     _progress()
     rec = PUB.latest(R.engine_root())
     if rec is not None:
-        if running:
-            st.caption("Below: the last published recommendation (the new run replaces it only if it completes).")
-        mech, chall, mine = st.tabs(["1 · Mechanical recommendation", "2 · Uncertainty-aware challenger" + (" (disagrees)" if rec.get("challenger") and not rec["challenger"]["agrees"] else ""), "3 · Your decision"])
-        with mech:
-            _sheet(rec)
-        with chall:
-            _challenger_view(rec)
-        with mine:
-            _decision_view(rec)
-        _details(rec)
-        _investigation_views(rec)
+        if cls["state"] in ("failed", "stale"):  # never shown as if current: it sits behind a label that says so
+            with st.expander(f"Previous recommendation for GW{rec['event']}: NOT CURRENT, do not act on it", expanded=False):
+                _body(rec, cls, running)
+        else:
+            _body(rec, cls, running)
     _history_views()

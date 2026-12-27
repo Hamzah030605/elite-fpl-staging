@@ -62,29 +62,86 @@ def housekeeping(now: datetime, client=None) -> dict:
         return {"record_error": f"{type(err).__name__}: {err}"}
 
 
+def prune_work(now: datetime, max_age_h: float = 36.0) -> int:
+    """Remove scratch folders left behind by interrupted runs (a finished run deletes its own). Never touches the folder of a run that is alive."""
+    import shutil
+    import stat
+
+    try:
+        work = R.engine_home() / "work"
+        live = R.read_status()
+        keep = {live.get("run_id")} if live.get("state") == "running" else set()
+        n = 0
+        for d in work.glob("20*Z-*"):
+            if d.name in keep or (now.timestamp() - d.stat().st_mtime) / 3600 < max_age_h:
+                continue
+            for p in [d, *d.rglob("*")]:
+                try:
+                    p.chmod(p.stat().st_mode | stat.S_IWUSR | (stat.S_IXUSR if p.is_dir() else 0))
+                except OSError:
+                    pass
+            shutil.rmtree(d, ignore_errors=True)
+            n += 1
+        return n
+    except Exception:  # noqa: BLE001 - scheduled code never raises
+        return 0
+
+
 def tick(now: datetime | None = None, execute=None) -> dict:
     now = now or datetime.now(UTC)
     done = {k: v for k, v in housekeeping(now).items() if v}
+    if (pruned := prune_work(now)):
+        done["pruned_scratch_runs"] = pruned
     return {**_prepare(now, execute), **done}
 
 
+HUNG_FACTOR = 3.0  # a run alive for this many times its budget is hung: ask it to stop (it exits at its next checkpoint) and say so
+
+
 def _prepare(now: datetime, execute=None) -> dict:
+    event, hours_left = None, None
     try:
         from elitefpl.data.fpl_client import FPLClient
+        from elitefpl.engine import health as H
+        from elitefpl.engine import plan as P
         from elitefpl.engine.collect import next_event
 
         boot = FPLClient(cache_dir=R.engine_home() / "work" / "live").bootstrap(force=True)
         event, deadline = next_event(boot, now)
+        hours_left = (deadline - now) / timedelta(hours=1)
         rec = PUB.latest(R.engine_root(), event=event)
+        health = H.read()
         go, why = due(now, deadline, rec, material_changes(rec, boot) if rec else [])
+        if not go and health.get("state") == "failing" and WINDOW_H[0] <= hours_left <= WINDOW_H[1]:
+            go, why = True, f"the last run failed ({health.get('consecutive_failures')} in a row): the recommendation on screen is not current"
         if not go:
             return {"idle": why, "event": event}
+        status = R.read_status()
+        if status.get("state") == "running":
+            if float(status.get("elapsed_s", 0)) > HUNG_FACTOR * float(status.get("budget_s", 600)):
+                (R.engine_home() / "cancel").write_text(str(status.get("run_id")))
+                H.record_failure(f"the run {status.get('run_id')} was still running after {status.get('elapsed_s')} s (budget {status.get('budget_s')} s): asked it to stop", event=event, now=now, hours_left=hours_left)
+                return {"idle": "a hung run was asked to stop", "event": event}
+            return {"idle": "a run is already in progress", "event": event}
         pct, ac = power_state()
         if not ac and (pct is None or pct < MIN_BATTERY):
-            return {"idle": f"due ({why}) but waiting for mains power (battery {pct}%)", "event": event}
-        if R.read_status().get("state") == "running":
-            return {"idle": "a run is already in progress", "event": event}
-        rec = (execute or R.execute)()
-        return {"ran": why, "event": event, "status": rec["status"], "seconds": rec["timings"]["total_s"]}
+            reason = f"due ({why}) but waiting for mains power (battery {pct}%)"
+            H.record_waiting(reason, event=event, now=now, hours_left=hours_left)
+            return {"idle": reason, "event": event}
+        H.clear_waiting()
+        ok, why_not = H.retry_allowed(health, now, hours_left)
+        if not ok:
+            return {"idle": why_not, "event": event}
+        cold = H.strategy(health) == "cold"
+        rec = (execute or R.execute)(P.Settings(extra={"cold": True})) if cold else (execute or R.execute)()
+        return {"ran": why, "event": event, "status": rec["status"], "seconds": rec["timings"]["total_s"], **({"strategy": "cold"} if cold else {})}
     except Exception as err:  # noqa: BLE001 - scheduled code never raises
-        return {"error": f"{type(err).__name__}: {err}"}
+        if getattr(err, "health_recorded", False):  # execute() has already counted it
+            from elitefpl.engine import health as H
+
+            n = H.read().get("consecutive_failures")
+        else:
+            from elitefpl.engine import health as H
+
+            n = H.record_failure(f"{type(err).__name__}: {err}", event=event, now=now, hours_left=hours_left).get("consecutive_failures")
+        return {"error": f"{type(err).__name__}: {err}", "consecutive_failures": n, "event": event}

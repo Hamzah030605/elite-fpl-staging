@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import stat
 from datetime import UTC, datetime
@@ -32,7 +33,28 @@ def latest(root: Path, event: int | None = None) -> dict | None:
     return rec
 
 
+def finite(o, path: str = "", found: list | None = None):
+    """Copy of ``o`` with every non-finite float replaced by None, and the paths where that happened. ±infinity is not valid JSON and never a meaningful number on a decision page."""
+    found = [] if found is None else found
+    if isinstance(o, float) and not math.isfinite(o):
+        found.append(path or "/")
+        return None, found
+    if isinstance(o, dict):
+        return {k: finite(v, f"{path}/{k}", found)[0] for k, v in o.items()}, found
+    if isinstance(o, (list, tuple)):
+        return [finite(v, f"{path}[{i}]", found)[0] for i, v in enumerate(o)], found
+    return o, found
+
+
+def _n(x, spec: str = ".2f", none: str = "n/a") -> str:
+    return none if x is None else format(x, spec)
+
+
 def publish(run_dir: Path, root: Path, rec: dict) -> bool:
+    rec, bad = finite(rec)
+    if bad:
+        rec.setdefault("warnings", []).append(f"{len(bad)} value(s) were not finite and are shown as n/a: {', '.join(bad[:3])}.")
+        rec["non_finite_removed"] = bad
     atomic_write(run_dir / "recommendation.json", json.dumps(rec, indent=1, default=str))
     atomic_write(run_dir / "report.md", report_md(rec))
     ok = publishable(rec)
@@ -74,14 +96,14 @@ def report_md(rec: dict) -> str:
           "## Why, and the case against", "", *[f"- {r}" for r in rec["reasons"]], "", f"**Strongest counterargument:** {rec['counterargument']}", ""]
     alt = rec.get("alternative")
     if alt:
-        L += [f"**Strongest alternative:** {alt['label']} ({alt['margin']:+.2f} objective points relative to the recommendation; chip {alt['chip'] or 'none'}; "
+        L += [f"**Strongest alternative:** {alt['label']} ({_n(alt['margin'], '+.2f')} objective points relative to the recommendation ({_n(alt.get('margin_pure'), '+.2f')} pure points); chip {alt['chip'] or 'none'}; "
               f"transfers {', '.join(alt['transfers']) or 'none'}).", ""]
     L += ["## Conditions that would reverse it", "", *[f"- {c}" for c in rec["reverse_if"]], "",
           "## Expected net points (pure forecast points, no heuristic terms)", "", "| Horizon | Recommendation | Alternative |", "|---|---|---|"]
     for k, v in rec["cumulative"].items():
         L.append(f"| {k} | {v:.1f} | {alt['cumulative'].get(k, float('nan')):.1f} |" if alt else f"| {k} | {v:.1f} | - |")
     u = rec["utility_split"]
-    L += ["", f"Solver objective {u['objective']:.2f} = pure net points {u['pure_net_points']:.2f} + heuristic utility {u['heuristic_utility']:.2f} (banked transfers, bank, bench and vice weights).", "",
+    L += ["", f"Solver objective {_n(u['objective'])}{'' if u.get('comparable', True) else ' (on the ' + str(u.get('objective_engine')) + ' scale: not comparable with control objectives)'} = pure net points {u['pure_net_points']:.2f} + heuristic utility {_n(u['heuristic_utility'])} (banked transfers, bank, bench and vice weights).", "",
           "## Remaining chip plan (re-planned every week)", "", rec["chip_plan"], "", "## Adversarial review", "", "| Check | Result | Detail |", "|---|---|---|"]
     for c in rec["checks"]:
         L.append(f"| {c['check'].replace('_', ' ')} | {c['status']} | {c['text']} |")
@@ -106,7 +128,7 @@ def _investigation_md(rec: dict) -> list[str]:
         for o in rec["options"]:
             spread = f"{o['p10']:.0f}-{o['p90']:.0f}" if "p10" in o else "-"
             L.append(f"| {' = '.join([o['title'], *o['also']])} | {o['chips_played']} | " + " | ".join(f"{o['cumulative'].get(k, float('nan')):.1f}" for k in hz)
-                     + f" | {o['margin']:+.2f} | {o['engines_ahead']}/{o['engines_behind']} | {spread} | £{o['bank_after']:.1f}m | {' '.join(str(x) for x in o['ft_path'])} |")
+                     + f" | {_n(o['margin'], '+.2f')} | {o['engines_ahead']}/{o['engines_behind']} | {spread} | £{o['bank_after']:.1f}m | {' '.join(str(x) for x in o['ft_path'])} |")
     if rec.get("recovery"):
         L += ["", "## When points given up now come back (cumulative lead of the recommendation)", "", "| Against | " + " | ".join(f"GW{w['gw']}" for w in rec["recovery"][0]["weeks"]) + " |",
               "|---|" + "---|" * len(rec["recovery"][0]["weeks"])]

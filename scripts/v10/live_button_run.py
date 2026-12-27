@@ -81,11 +81,11 @@ def main() -> int:
                 data_age_at_publish_s=round((datetime.fromisoformat(rec["generated_at"].replace("Z", "+00:00")) - datetime.fromisoformat(rec["data_fetched_at"].replace("Z", "+00:00"))).total_seconds()),
                 timings=rec["timings"], solver=rec["solver"], warnings=rec["warnings"], news_headlines=len((rec.get("news") or {}).get("headlines", [])), news_feeds_read=(rec.get("news") or {}).get("feeds_read"), news_feeds_failed=(rec.get("news") or {}).get("feeds_failed"),
                 challenger_agrees=(rec.get("challenger") or {}).get("agrees"), publication_recorded=pubs.exists() and rec["run_id"] in pubs.read_text(),
-                tabs=[t.label for t in after.tabs], expanders=[e.label for e in after.expander], page_exceptions=[str(e.value)[:300] for e in after.exception])
+                banners=[x.value[:140] for x in [*after.success, *after.warning, *after.error, *after.info]], tabs=[t.label for t in after.tabs], expanders=[e.label for e in after.expander], page_exceptions=[str(e.value)[:300] for e in after.exception])
         results.append(row)
         (home / "live.json").write_text(json.dumps({"ran_at": datetime.now(UTC).isoformat(), "presses": results}, indent=1, default=str))
         print(json.dumps({k: row.get(k) for k in ("press", "kind", "state", "click_to_published_s", "slept_s", "status", "action", "captain", "confidence", "legal", "publication_recorded",
-                                                    "button_disabled_while_running", "page_exceptions", "message")}, default=str), flush=True)
+                                                    "button_disabled_while_running", "banners", "page_exceptions", "message")}, default=str), flush=True)
     return 0 if all(r["state"] == "done" for r in results[first - 1:]) else 1
 
 
