@@ -1,0 +1,52 @@
+sample: 34144 single-fixture player-gameweeks with model start probability > 0.05; seasons {'2023-24': 11087, '2024-25': 11496, '2025-26': 11561}
+evaluation: 2025-26 GW8-38 in 11 blocks of 3 gameweeks; n=9964; training rows before each block 24180..33799; every block's training data end before its first gameweek (asserted)
+current model: {'n': 9964, 'brier': 0.2015, 'logloss': 0.6143, 'ece': 0.0917, 'pred': 0.669, 'actual': 0.631, 'auc': 0.7414}
+M1 challenger: {'n': 9964, 'brier': 0.1682, 'logloss': 0.5085, 'ece': 0.0153, 'pred': 0.6301, 'actual': 0.631, 'auc': 0.8115}
+paired Brier difference (M1 - current): -0.03331, 95% interval over gameweeks [-0.03907, -0.02718]; better in 31 of 31 gameweeks
+paired log-loss difference -0.1058; better in 31 of 31 gameweeks
+
+BY POSITION
+          n  actual  model     M1  brier_model  brier_M1
+g                                                       
+DEF  3675.0   0.649  0.695  0.648        0.205     0.169
+FWD  1096.0   0.580  0.602  0.578        0.194     0.176
+GK    677.0   0.843  0.848  0.833        0.123     0.092
+MID  4516.0   0.597  0.638  0.598        0.213     0.177
+
+BY ROLE
+                             n  actual  model     M1  brier_model  brier_M1
+g                                                                          
+fringe (<0.5)           2936.0   0.362  0.275  0.336        0.226     0.209
+regular (model p>=0.9)  3571.0   0.829  0.945  0.837        0.154     0.115
+rotation (0.5-0.9)      3457.0   0.654  0.719  0.666        0.229     0.189
+
+BY PRICE
+                  n  actual  model     M1  brier_model  brier_M1
+g                                                               
+(0.0, 4.5]   2643.0   0.601  0.639  0.603        0.212     0.175
+(4.5, 5.5]   4305.0   0.627  0.662  0.622        0.196     0.163
+(5.5, 7.0]   2192.0   0.635  0.676  0.638        0.210     0.176
+(7.0, 9.0]    670.0   0.746  0.783  0.741        0.173     0.144
+(9.0, 20.0]   154.0   0.688  0.777  0.727        0.200     0.184
+
+FIXTURE CONGESTION (days since the player's previous gameweek match)
+                                          n  actual  model     M1  brier_model  brier_M1
+g                                                                                       
+normal rest                          7539.0   0.630  0.670  0.630        0.197     0.167
+short rest (<=4.5 days: congestion)  1963.0   0.643  0.692  0.651        0.212     0.169
+unknown                               462.0   0.591  0.561  0.542        0.224     0.189
+
+NEWLY TRANSFERRED / PROMOTED PROXY (fewer than six matches in this season's data)
+                                                                 n  actual  model     M1  brier_model  brier_M1
+g                                                                                                              
+established                                                 9879.0   0.631  0.670  0.630        0.202     0.168
+new to the data (<6 matches: promoted club or new signing)    85.0   0.612  0.598  0.579        0.162     0.146
+
+BY CLUB (n>=60 rows, 20 clubs): mean |actual - predicted| model 0.038, M1 0.010; clubs where M1 is closer: 19 of 20
+
+DECISIONS (random plausible squads, forecast xP scaled by challenger/model start probability for minutes-driven value):
+6200 squad-weeks; XI differs in 90.4% and captain in 31.9% of squads
+realised XI+captain points: existing minutes 44.246, challenger minutes 44.347; paired difference +0.1008, 95% interval over gameweeks [-0.2182, +0.4326] (n gameweeks=31)
+squads where the XI changes (n=5604): paired difference +0.100
+autosub risk (chance at least one XI player does not start): model 0.763, challenger 0.894, actual 0.889; Brier model 0.1200 vs challenger 0.0939
+Bench Boost: forecast bench total vs realised bench points: correlation model 0.083, challenger 0.210; mean forecast 9.96 -> 9.36 vs actual 10.25

@@ -1,0 +1,9 @@
+WILDCARD TRACKING (A = Wildcard squad held, B = original squad held; static; forecasts archived 20261226T091035Z UTC before the GW17 deadline)
+ gw  finished  data_checked  expected_A_minus_B    sd  A_points  B_points  realised_A_minus_B   z
+ 17     False         False                0.76  9.81       NaN       NaN                 NaN NaN
+ 18     False         False                1.34 10.92       NaN       NaN                 NaN NaN
+ 19     False         False                0.61 10.34       NaN       NaN                 NaN NaN
+ 20     False         False                1.29 10.62       NaN       NaN                 NaN NaN
+ 21     False         False                1.45 11.35       NaN       NaN                 NaN NaN
+
+No gameweek is final yet (data_checked): nothing to report. The expected values above are the pre-registered comparison.

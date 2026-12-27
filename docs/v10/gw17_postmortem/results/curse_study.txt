@@ -1,0 +1,34 @@
+decision gameweeks: 78 (3 seasons x GW8-33); 40 random plausible squads each
+squad-decisions: 3120; mean forecast gain of the best swap 6.48, realised 5.83
+
+(2) RELIABILITY OF FORECAST GAIN BY RANK OF THE SWAP (realised / forecast, ratio of sums) and CUMULATIVE BY NUMBER OF CHANGES
+  swap #1: forecast 6.48, realised 5.83, ratio 0.90 [0.68, 1.13]  | first 1 changes together: ratio 0.90 [0.71, 1.12]
+  swap #2: forecast 4.74, realised 4.38, ratio 0.92 [0.72, 1.14]  | first 2 changes together: ratio 0.91 [0.72, 1.11]
+  swap #3: forecast 3.78, realised 3.71, ratio 0.98 [0.71, 1.24]  | first 3 changes together: ratio 0.93 [0.75, 1.10]
+  swap #4: forecast 2.99, realised 2.29, ratio 0.77 [0.44, 1.07]  | first 4 changes together: ratio 0.90 [0.72, 1.10]
+  swap #5: forecast 2.25, realised 2.03, ratio 0.90 [0.56, 1.30]  | first 5 changes together: ratio 0.90 [0.70, 1.12]
+  swap #6: forecast 1.53, realised 1.37, ratio 0.90 [0.33, 1.55]  | first 6 changes together: ratio 0.90 [0.69, 1.12]
+  swap #7: forecast 0.83, realised 0.92, ratio 1.11 [0.46, 1.62]  | first 7 changes together: ratio 0.91 [0.67, 1.12]
+  swap #8: forecast 0.34, realised 0.18, ratio 0.53 [-0.31, 1.45]  | first 8 changes together: ratio 0.90 [0.69, 1.13]
+
+(1b) the engine's pre-registered ratio, estimated leave-one-season-out from the same swaps (top two swaps):
+  left out 2023-24: r = 0.663; in 2023-24 itself the top-two ratio is 1.382
+  left out 2024-25: r = 0.935; in 2024-25 itself the top-two ratio is 0.863
+  left out 2025-26: r = 1.000; in 2025-26 itself the top-two ratio is 0.449
+
+(3) DOES REPEATED SEARCHING AMPLIFY NOISE? choose the best of N random 2-swap plans by forecast; compare its realised advantage over the average plan with its forecast advantage
+  N=  1 plans searched: selected plan's forecast advantage over the average plan -0.05, realised -0.37, realisation ratio nan (n=312)
+  N=  2 plans searched: selected plan's forecast advantage over the average plan +1.70, realised -0.35, realisation ratio -0.21 (n=312)
+  N=  5 plans searched: selected plan's forecast advantage over the average plan +3.78, realised +3.43, realisation ratio 0.91 (n=312)
+  N= 20 plans searched: selected plan's forecast advantage over the average plan +5.72, realised +5.03, realisation ratio 0.88 (n=312)
+  N=100 plans searched: selected plan's forecast advantage over the average plan +6.73, realised +5.23, realisation ratio 0.78 (n=312)
+
+(4) POLICY COMPARISON, realised 5-week net points (1 free transfer, 4-point hits): incumbent (forecast gain taken at face value) vs curse-adjusted challenger (gain x r, r left-one-season-out) vs always roll vs always two changes
+  mean transfers chosen: incumbent 2.32, challenger 1.83
+  incumbent            mean realised net points +7.349
+  challenger           mean realised net points +6.216
+  roll                 mean realised net points +0.000
+  two changes          mean realised net points +6.208
+  oracle (hindsight)   mean realised net points +22.904
+  challenger - incumbent: -1.133 [-2.170, -0.178] (95%, over season-gameweeks); by season {'2023-24': np.float64(-3.767), '2024-25': np.float64(0.369), '2025-26': np.float64(0.0)}; differs in 30.0% of decisions; where it differs: -3.780
+  incumbent - roll: +7.349 [+4.861, +10.485]
