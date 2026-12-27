@@ -56,8 +56,20 @@ def run_engine() -> dict:
     for k in ("ELITEFPL_LEDGER_DIR", "ELITEFPL_SHADOW_WORK"):
         env.pop(k, None)  # the live ledger is the default; nothing is redirected
     t0 = time.time()
-    p = subprocess.run([sys.executable, "-m", "elitefpl.engine", "run", "--quiet"], cwd=str(ROOT), env=env, capture_output=True, text=True, check=False)  # noqa: S603
-    return {"exit": p.returncode, "seconds": round(time.time() - t0, 1), "stderr_tail": p.stderr[-600:], "stdout_tail": p.stdout[-600:]}
+    for attempt in (1, 2, 3):
+        p = subprocess.run([sys.executable, "-m", "elitefpl.engine", "run", "--quiet"], cwd=str(ROOT), env=env, capture_output=True, text=True, check=False)  # noqa: S603
+        if p.returncode == 0 or "already running" not in (p.stderr + p.stdout):
+            break
+        # the scheduler (or the dashboard button) is analysing right now: wait for it, then make our own fresh run
+        deadline = time.time() + 900
+        while time.time() < deadline:
+            try:
+                if json.loads((LEDGER / "engine" / "status.json").read_text()).get("state") != "running":
+                    break
+            except (OSError, ValueError):
+                break
+            time.sleep(20)
+    return {"exit": p.returncode, "attempts": attempt, "seconds": round(time.time() - t0, 1), "stderr_tail": p.stderr[-600:], "stdout_tail": p.stdout[-600:]}
 
 
 def main() -> int:
