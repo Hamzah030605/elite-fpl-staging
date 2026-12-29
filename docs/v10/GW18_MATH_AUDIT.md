@@ -151,7 +151,14 @@ Recorded in the run: same XI value ordering and captain (Haaland); XI value 55.8
 
 ## 15. 16:00 refresh and the exact final decision
 
-(Appended after the 16:00 UTC refresh.)
+The owner asked not to wait for 16:00 and to assume nothing changes. A read-only refresh of the official data at **14:50 UTC** found **no change for any of the 15 squad players or the plan players** (status, chance of playing, news, price, cautions) since the 12:52 data; the only league-wide changes were two players outside the squad (Palestra, Virgil). The decision below therefore uses the 12:52 engine run (data verified unchanged at 14:50). The one-shot job for 16:00 (`com.elitefpl.gw18.check1600`) remains scheduled and will write a check pack to `~/elite-fpl-evidence/gw18/`; it was not awaited. If it shows a new flag on a starter, the first-line rule stands: re-run and re-decide.
+
+**FINAL DECISION (mechanical, challenger and final judgement now agree):** no chip this gameweek; **no transfers** (keep the free transfers); Bench Boost in GW19.
+* XI (3-4-3): Trafford; De Cuyper, Silva, Muharemović; B.Fernandes, Barnes, Groß, Wirtz; Haaland (C), N.Jackson, Calvert-Lewin. Vice-captain B.Fernandes. Bench in order: Kinsky, Gomez, Hume, O'Nien. (Against the saved team: N.Jackson in for Gomez.)
+* Bank £0.1m; free transfers 2 now (derived: confirm), 3 at the GW19 deadline.
+* Expected points: GW18 55.85 (59.73 with automatic substitutions), GW19 71.09 with the Bench Boost, GW18-19 126.94, GW18-20 182.05, GW18-22 294.03, squad held to GW27 577.57.
+* Strongest alternative: Bench Boost now with no transfers: 68.80 / 57.53 / 126.33 / 294.39; corrected paired difference in favour of the roll +0.90 two-week (P(BB18 better) 0.454), +1.61 five-week. **Effectively tied (the edge is about 0.1 standard deviation).** Reason for selecting the roll: the corrected simulation, the engine's autosub-aware forecast, the engine objective and the mechanical recommendation all point the same way; every corrected sensitivity favours it; it keeps the free transfers and the response option; the cost of being wrong is at most about 0.14 points at zero shrinkage.
+* Confidence: low.
 
 ## Report deficiencies added by this audit (fix after GW18)
 
