@@ -1,0 +1,48 @@
+== BRIDGE from the published simulation to the calibrated one (difference BB19 - BB18, two weeks; positive = waiting better)
+  published                                                      -0.947
+  + automatic substitutions and vice cover                       +0.455   (step +1.402)
+  + booking only if the player appears in GW18                   +0.487   (step +0.032)
+  + response uses the plan's own bank (bank fix)                 +0.123   (step -0.364)
+  + booking rate recalibrated to history (0.158 per appearance)  +0.210   (step +0.088)
+
+== SHAPLEY attribution inside the calibrated model (factors: extra injuries, bans, best response); relative = BB19 minus BB18
+  extra injuries   BB18 -0.649  BB19 -1.126  relative -0.478
+  bans             BB18 -1.061  BB19 -2.181  relative -1.120
+  best response    BB18 +0.657  BB19 +1.427  relative +0.770
+  forecast-gap (autosub-aware, no extras) +1.039; total published-model relative to calibrated: +0.210
+
+== SINGLE-TRANSFER ROBUSTNESS (calibrated model, two-week and five-week; difference = with the transfer minus without it)
+  BB18: Wirtz -> Gibbs-White           two-week +0.871 (se 0.054, P(better) 0.545); five-week +1.573 (se 0.087, P(better) 0.551); sd of difference 7.6 / 12.3
+  BB19: Wirtz -> Gibbs-White (GW18)    two-week +0.105 (se 0.027, P(better) 0.498); five-week +0.105 (se 0.027, P(better) 0.498); sd of difference 3.8 / 3.8
+  BB18: two transfers                  two-week +0.232 (se 0.052, P(better) 0.510); five-week +1.795 (se 0.076, P(better) 0.567); sd of difference 7.4 / 10.7
+  BB19: two transfers                  two-week -1.612 (se 0.058, P(better) 0.422); five-week -1.230 (se 0.089, P(better) 0.460); sd of difference 8.2 / 12.5
+  under the minutes challenger: BB18 1T minus 0T five-week +0.922; Wirtz start probability model 0.77 vs M1 0.88
+
+== FORECAST ENGINE SPREAD for the gap Roll+BB19 minus BB18 0T (plan values, pure points, hits charged)
+  control  two-week gap 0.608   five-week gap -0.358
+  d4       two-week gap 1.152   five-week gap 1.011
+  struct   two-week gap 1.719   five-week gap 0.954
+  ridge    two-week gap -0.41   five-week gap -1.642
+  a1       two-week gap 0.816   five-week gap 0.055
+  d5       two-week gap 1.163   five-week gap 1.047
+  d6       two-week gap 0.939   five-week gap -0.027
+  avg      two-week gap 0.88   five-week gap 0.335
+  cons3    two-week gap 0.42   five-week gap -0.31
+
+== GW19 RESPONSE TREE VERIFICATION (actual selling prices; bank = the plan's own bank after its GW19 moves; legality checked independently)
+  Roll, BB19: GW19 squad after its planned moves ['Gibbs-White'] in / ['Wirtz'] out; bank £0.0m; free transfers left for the response 2; at-risk [('Hume', 0.214), ('B.Fernandes', 0.199), ('De Cuyper', 0.192), ('Groß', 0.192), ('Silva', 0.192)]
+     banned nobody                       p=0.332 | none | bank 0.0 -> 0.0 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.00
+     banned Hume                         p=0.090 | none | bank 0.0 -> 0.0 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.00
+     banned B.Fernandes                  p=0.083 | B.Fernandes (sell £11.7m, MUN) -> Wirtz (buy £8.1m, LIV, status a, xP 4.36) | bank 0.0 -> 3.6 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +4.36
+     banned Groß                         p=0.079 | Groß (sell £6.4m, BHA) -> O.Dango (buy £6.4m, BRE, status a, xP 3.96) | bank 0.0 -> 0.0 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +3.96
+     banned Silva                        p=0.079 | Silva (sell £5.3m, BOU) -> Mukiele (buy £5.3m, SUN, status a, xP 3.89) | bank 0.0 -> 0.0 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +3.89
+     banned De Cuyper                    p=0.079 | De Cuyper (sell £5.5m, BHA) -> Mukiele (buy £5.3m, SUN, status a, xP 3.89) | bank 0.0 -> 0.2 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +3.89
+     banned B.Fernandes, Hume            p=0.022 | B.Fernandes (sell £11.7m, MUN) -> Ødegaard (buy £6.8m, ARS, status a, xP 4.30); Hume (sell £4.1m, SUN) -> Gabriel (buy £8.4m, ARS, status a, xP 4.94) | bank 0.0 -> 0.6 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +9.24
+  BB18, no transfers: GW19 squad after its planned moves ['Gabriel', 'Hughes'] in / ['Silva', 'Wirtz'] out; bank £0.7m; free transfers left for the response 1; at-risk [('Hume', 0.214), ('B.Fernandes', 0.199), ('De Cuyper', 0.192), ('Groß', 0.192)]
+     banned nobody                       p=0.411 | none | bank 0.7 -> 0.7 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.00
+     banned Hume                         p=0.112 | none | bank 0.7 -> 0.7 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.00
+     banned B.Fernandes                  p=0.102 | B.Fernandes (sell £11.7m, MUN) -> Gibbs-White (buy £7.9m, NFO, status a, xP 4.67) | bank 0.7 -> 4.5 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +1.01
+     banned Groß                         p=0.098 | Groß (sell £6.4m, BHA) -> Ødegaard (buy £6.8m, ARS, status a, xP 4.30) | bank 0.7 -> 0.3 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.64
+     banned De Cuyper                    p=0.098 | De Cuyper (sell £5.5m, BHA) -> Vuskovic (buy £5.6m, BHA, status a, xP 4.08) | bank 0.7 -> 0.6 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +0.41
+     banned B.Fernandes, Hume            p=0.028 | B.Fernandes (sell £11.7m, MUN) -> Gibbs-White (buy £7.9m, NFO, status a, xP 4.67) | bank 0.7 -> 4.5 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +1.36
+     banned Groß, Hume                   p=0.027 | Groß (sell £6.4m, BHA) -> Ødegaard (buy £6.8m, ARS, status a, xP 4.30) | bank 0.7 -> 0.3 | hits 0 | position counts {1: 2, 2: 5, 3: 5, 4: 3} max per club 3 | LEGAL=True | gain +1.00

@@ -1,0 +1,10 @@
+variant | BB18 0T mean | Roll+BB19 mean | diff (BB19 - BB18) | P(BB18 0T > Roll+BB19)
+V0 published (no autosub, independent bookings, 2.5% extra injury)              125.811  124.864  -0.947  P(BB18 better)=0.544  [15s]
+V1 + autosubs and vice-captain cover in every week                              129.875  130.330  +0.455  P(BB18 better)=0.474  [15s]
+V2 = V1 + booking only if the player appears in GW18                            130.013  130.500  +0.487  P(BB18 better)=0.474  [15s]
+V3 = V2 + availability held at forecast (no double count of bans/injuries)      128.906  130.463  +1.557  P(BB18 better)=0.426  [16s]
+V4 = V2 + response uses the plan's own GW19 bank (bank fix)                     130.359  130.481  +0.123  P(BB18 better)=0.491  [16s]
+V5 = V2 + straight reds 0.4% per appearance                                     129.934  130.410  +0.476  P(BB18 better)=0.475  [17s]
+V6 = V2 without extra injuries (flagged only)                                   130.608  131.093  +0.485  P(BB18 better)=0.474  [2s]
+V7 = V2 without bookings (no bans at all)                                       131.145  131.999  +0.854  P(BB18 better)=0.460  [3s]
+V8 = V2 without any extras (availability draws only)                            131.639  132.678  +1.039  P(BB18 better)=0.451  [0s]

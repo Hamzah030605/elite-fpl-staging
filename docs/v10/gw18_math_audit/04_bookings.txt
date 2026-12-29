@@ -1,0 +1,38 @@
+INDIVIDUAL BOOKING PROBABILITIES (S9 squad players on four cautions; model: p = (y + 12*0.13)/(appearances + 12), per appearance; applied per match)
+     player  club  yellows  appearances(starts)  raw y/apps  shrunk p/appearance  P(appears GW18)  p x P(appears) (conditional version)  xMins
+       Hume    20        4                   14       0.286                0.214            0.908                                 0.194   83.0
+B.Fernandes    16        4                   16       0.250                0.199            0.908                                 0.181   84.0
+      Silva     3        4                   17       0.235                0.192            0.908                                 0.174   84.0
+  De Cuyper     5        4                   17       0.235                0.192            0.840                                 0.161   78.0
+       Groß     5        4                   17       0.235                0.192            0.908                                 0.174   83.0
+
+P(at least one booked in GW18) with the model p: 0.668 ; with p x P(appears): 0.622
+
+DISTRIBUTION OF THE NUMBER OF PLAYERS BANNED FOR GW19 (current squad, five on four cautions), independent bookings:
+  model p (published)                            0: 0.332  1: 0.410  2: 0.202  3: 0.050  4: 0.006  5: 0.000   P(>=1) 0.668  P(>=2) 0.258  expected 0.99
+  conditional on appearing (p x P(appears))      0: 0.378  1: 0.406  2: 0.174  3: 0.037  4: 0.004  5: 0.000   P(>=1) 0.622  P(>=2) 0.216  expected 0.88
+  booking rate x0.5                              0: 0.594  1: 0.326  2: 0.072  3: 0.008  4: 0.000  5: 0.000   P(>=1) 0.406  P(>=2) 0.080  expected 0.49
+  booking rate x1.5                              0: 0.172  1: 0.363  2: 0.306  3: 0.129  4: 0.027  5: 0.002   P(>=1) 0.828  P(>=2) 0.465  expected 1.48
+
+  with positive correlation between teammates in the same match (Gaussian copula; BHA: De Cuyper and Groß are the only same-club pair in the squad):
+  rho=0.00: 0: 0.331  1: 0.410  2: 0.203  3: 0.050  4: 0.006  5: 0.000   P(>=1) 0.669
+  rho=0.15: 0: 0.340  1: 0.401  2: 0.201  3: 0.051  4: 0.007  5: 0.000   P(>=1) 0.660
+  rho=0.30: 0: 0.345  1: 0.393  2: 0.198  3: 0.055  4: 0.008  5: 0.000   P(>=1) 0.655
+  rho=0.50: 0: 0.356  1: 0.382  2: 0.193  3: 0.059  4: 0.010  5: 0.001   P(>=1) 0.644
+
+HISTORICAL CHECK OF THE PER-APPEARANCE BOOKING RATE (vaastav merged_gw, all players, rows with minutes>0; cautions counted within the season)
+  2022-23: n=  827 appearances at 4 cautions; predicted 0.295; actual booked 0.134 (se 0.012)
+  2023-24: n=  801 appearances at 4 cautions; predicted 0.203; actual booked 0.167 (se 0.013)
+  2024-25: n=  849 appearances at 4 cautions; predicted 0.209; actual booked 0.160 (se 0.013)
+  2025-26: n=  863 appearances at 4 cautions; predicted 0.195; actual booked 0.147 (se 0.012)
+  2026-27: n=   44 appearances at 4 cautions; predicted 0.266; actual booked 0.136 (se 0.052)
+  ALL: n=3384 predicted 0.226; actual 0.152 (se 0.006)
+  calibration slope of actual on predicted (OLS) -0.01, intercept +0.155
+  three seasons 2023-26: n=2513 predicted 0.202 actual 0.158; ratio actual/predicted 0.78; unconditional on appearing x ~0.91 -> 0.144 per match
+                  n   pred  actual
+bin                               
+(0.112, 0.174]  949  0.151   0.137
+(0.174, 0.214]  879  0.196   0.172
+(0.214, 0.265]  814  0.242   0.145
+(0.265, 0.428]  742  0.338   0.155
+  probability these players appear (minutes>0) in the NEXT match is part of the forecast (see availability); unconditional booking chance = per-appearance rate x P(appears).

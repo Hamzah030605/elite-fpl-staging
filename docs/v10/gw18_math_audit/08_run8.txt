@@ -1,0 +1,49 @@
+== CORRECTED GW19 RESPONSE TREES (actual selling prices, the plan's own bank, free transfers left after its planned moves)
+  Roll, BB19: planned GW19 moves in ['Gibbs-White'] out ['Wirtz']; bank £0.0m; free transfers for the response 2; expected GW19 value 70.04 with the best response vs 66.71 without (gain +3.33) [published-rate bookings]
+     banned nobody                     p=0.332 | none | bank £0.0m -> £0.0m | hits 0 | LEGAL=True | gain +0.00
+     banned Hume                       p=0.090 | Hume (sell £4.1m) -> Egan (buy £3.9m, HUL, xP 3.31) | bank £0.0m -> £0.2m | hits 0 | LEGAL=True | gain +3.31
+     banned B.Fernandes                p=0.083 | B.Fernandes (sell £11.7m) -> Wirtz (buy £8.1m, LIV, xP 4.36) | bank £0.0m -> £3.6m | hits 0 | LEGAL=True | gain +4.36
+     banned Groß                       p=0.079 | Groß (sell £6.4m) -> O.Dango (buy £6.4m, BRE, xP 3.96) | bank £0.0m -> £0.0m | hits 0 | LEGAL=True | gain +3.96
+     banned Silva                      p=0.079 | Silva (sell £5.3m) -> Mukiele (buy £5.3m, SUN, xP 3.89) | bank £0.0m -> £0.0m | hits 0 | LEGAL=True | gain +3.89
+     banned De Cuyper                  p=0.079 | De Cuyper (sell £5.5m) -> Mukiele (buy £5.3m, SUN, xP 3.89) | bank £0.0m -> £0.2m | hits 0 | LEGAL=True | gain +3.89
+     banned B.Fernandes, Hume          p=0.022 | B.Fernandes (sell £11.7m) -> Ødegaard (buy £6.8m, ARS, xP 4.30); Hume (sell £4.1m) -> Gabriel (buy £8.4m, ARS, xP 4.94) | bank £0.0m -> £0.6m | hits 0 | LEGAL=True | gain +9.24
+     banned Hume, Silva                p=0.021 | Silva (sell £5.3m) -> Mukiele (buy £5.3m, SUN, xP 3.89) | bank £0.0m -> £0.0m | hits 0 | LEGAL=True | gain +3.89
+     banned Groß, Hume                 p=0.021 | Groß (sell £6.4m) -> O.Dango (buy £6.4m, BRE, xP 3.96) | bank £0.0m -> £0.0m | hits 0 | LEGAL=True | gain +3.96
+  BB18, no transfers: planned GW19 moves in ['Gabriel', 'Hughes'] out ['Silva', 'Wirtz']; bank £0.7m; free transfers for the response 1; expected GW19 value 57.15 with the best response vs 56.66 without (gain +0.49) [published-rate bookings]
+     banned nobody                     p=0.411 | none | bank £0.7m -> £0.7m | hits 0 | LEGAL=True | gain +0.00
+     banned Hume                       p=0.112 | none | bank £0.7m -> £0.7m | hits 0 | LEGAL=True | gain +0.00
+     banned B.Fernandes                p=0.102 | B.Fernandes (sell £11.7m) -> Gibbs-White (buy £7.9m, NFO, xP 4.67) | bank £0.7m -> £4.5m | hits 0 | LEGAL=True | gain +1.01
+     banned Groß                       p=0.098 | Groß (sell £6.4m) -> Ødegaard (buy £6.8m, ARS, xP 4.30) | bank £0.7m -> £0.3m | hits 0 | LEGAL=True | gain +0.64
+     banned De Cuyper                  p=0.098 | De Cuyper (sell £5.5m) -> Vuskovic (buy £5.6m, BHA, xP 4.08) | bank £0.7m -> £0.6m | hits 0 | LEGAL=True | gain +0.41
+     banned B.Fernandes, Hume          p=0.028 | B.Fernandes (sell £11.7m) -> Gibbs-White (buy £7.9m, NFO, xP 4.67) | bank £0.7m -> £4.5m | hits 0 | LEGAL=True | gain +1.36
+     banned Groß, Hume                 p=0.027 | Groß (sell £6.4m) -> Ødegaard (buy £6.8m, ARS, xP 4.30) | bank £0.7m -> £0.3m | hits 0 | LEGAL=True | gain +1.00
+     banned De Cuyper, Hume            p=0.027 | De Cuyper (sell £5.5m) -> Vuskovic (buy £5.6m, BHA, xP 4.08) | bank £0.7m -> £0.6m | hits 0 | LEGAL=True | gain +0.77
+     banned Groß, B.Fernandes          p=0.024 | B.Fernandes (sell £11.7m) -> Gibbs-White (buy £7.9m, NFO, xP 4.67) | bank £0.7m -> £4.5m | hits 0 | LEGAL=True | gain +1.36
+
+== AVAILABILITY OF ALL 15 (official data in the run, fetched 12:52 UTC)
+       player pos club GW18 fixture status  chance next round news  xMins  P(start) model  P(start) M1  P(any appearance)  xP GW18  yellows  reds
+     Trafford  GK  LEE      HUL (A)      a                NaN        83.9            0.95         0.92              0.904     3.57        0     0
+        Silva DEF  BOU      CRY (A)      a                NaN        83.9            0.95         0.91              0.908     3.96        4     0
+    De Cuyper DEF  BHA      TOT (A)      a                NaN        78.0            0.95         0.96              0.840     4.49        4     0
+  Muharemović DEF  LEE      HUL (A)      a                NaN        83.9            0.95         0.93              0.908     3.91        1     0
+        Wirtz MID  LIV      AVL (A)      a              100.0        67.1            0.77         0.88              0.826     3.87        1     0
+         Groß MID  BHA      TOT (A)      a                NaN        83.3            0.95         0.96              0.908     4.09        4     0
+  B.Fernandes MID  MUN      SUN (H)      a              100.0        83.8            0.95         0.92              0.908     5.83        4     0
+       Barnes MID  NEW      NFO (H)      a                NaN        82.0            0.95         0.92              0.902     4.45        1     0
+        Gomez MID  BHA      TOT (A)      a                NaN        77.8            0.95         0.87              0.837     3.76        1     0
+Calvert-Lewin FWD  LEE      HUL (A)      a              100.0        82.3            0.95         0.94              0.907     4.30        3     0
+      Haaland FWD  MCI      EVE (A)      a              100.0        83.6            0.95         0.95              0.908     6.54        0     0
+       Kinsky  GK  TOT      BHA (H)      a                NaN        83.9            0.95         0.93              0.904     3.05        0     0
+    N.Jackson FWD  AVL      LIV (H)      a                NaN        76.1            0.95         0.89              0.836     4.31        2     0
+         Hume DEF  SUN      MUN (A)      a                NaN        83.1            0.95         0.90              0.908     3.24        4     0
+       O'Nien DEF  SUN      MUN (A)      a                NaN        79.4            0.91         0.84              0.862     2.91        3     0
+  P(all 15 appear in GW18) = 0.157; expected non-appearances 1.73; nobody suspended (status 's'): True; any injured/doubtful: []
+
+== CAPTAINCY: Haaland vs B.Fernandes (control forecast, appearance probability from expected minutes, same distributional model as the simulation; independent matches)
+  model                                  E[H] 6.54 (appear 0.908) E[F] 5.84 (appear 0.908) | captain H/vice F 14.15 vs captain F/vice H 12.89: difference +1.265 (se 0.014), P(H as captain better) 0.463, sd of difference 9.0
+  M1 ratios                              E[H] 6.56 (appear 0.910) E[F] 5.65 (appear 0.877) | captain H/vice F 14.14 vs captain F/vice H 12.92: difference +1.215 (se 0.014), P(H as captain better) 0.449, sd of difference 8.8
+  Haaland appearance 0.80                E[H] 6.54 (appear 0.799) E[F] 5.85 (appear 0.909) | captain H/vice F 15.43 vs captain F/vice H 12.89: difference +2.538 (se 0.012), P(H as captain better) 0.478, sd of difference 7.4
+  Haaland xP -10%                        E[H] 5.90 (appear 0.909) E[F] 5.84 (appear 0.908) | captain H/vice F 12.87 vs captain F/vice H 12.77: difference +0.091 (se 0.014), P(H as captain better) 0.417, sd of difference 9.2
+  Haaland xP -20% and appearance 0.85    E[H] 5.24 (appear 0.848) E[F] 5.83 (appear 0.908) | captain H/vice F 12.25 vs captain F/vice H 12.62: difference -0.370 (se 0.014), P(H as captain better) 0.370, sd of difference 8.7
+  fixture: EVE v MCI kickoff 2026-12-29T20:15:00Z
+  fixture: MUN v SUN kickoff 2026-12-30T19:30:00Z

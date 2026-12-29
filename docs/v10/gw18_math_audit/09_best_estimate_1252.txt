@@ -1,0 +1,40 @@
+== PAIRED DIFFERENCE DISTRIBUTIONS, BB18 no transfers vs Roll+BB19
+PUBLISHED two-week (no autosub, independent bookings p~0.19-0.21): diff (BB19 - BB18, positive = waiting better) mean -0.947 (MC se 0.061); median -0.954 (se 0.072); sd 8.68; 5th pct -15.37 (se 0.11); 95th pct +13.22 (se 0.17);  P(BB18 better) 0.544 (se 0.003); expected regret: choose BB18 3.008, choose BB19 3.955
+PUBLISHED five-week (planned squads GW20-22): diff (BB19 - BB18, positive = waiting better) mean -1.909 (MC se 0.097); median -1.902 (se 0.120); sd 13.73; 5th pct -24.51 (se 0.18); 95th pct +20.62 (se 0.21);  P(BB18 better) 0.553 (se 0.003); expected regret: choose BB18 4.594, choose BB19 6.502
+CALIBRATED two-week (autosubs+vice, bookings 0.158/appearance & only if appears, bank fix): diff (BB19 - BB18, positive = waiting better) mean +0.904 (MC se 0.064); median +0.997 (se 0.082); sd 9.02; 5th pct -14.21 (se 0.14); 95th pct +15.55 (se 0.13);  P(BB18 better) 0.454 (se 0.003); expected regret: choose BB18 4.061, choose BB19 3.157
+CALIBRATED five-week: diff (BB19 - BB18, positive = waiting better) mean +1.606 (MC se 0.094); median +1.674 (se 0.124); sd 13.25; 5th pct -20.57 (se 0.22); 95th pct +23.29 (se 0.21);  P(BB18 better) 0.451 (se 0.004); expected regret: choose BB18 6.119, choose BB19 4.513
+
+DECOMPOSITION in the calibrated model: forecast (no-risk) gap, autosub-aware: two-week +1.039, five-week +1.740; risk side (bans+injuries+response): two-week -0.135, five-week -0.135
+
+WAITING WORTH Delta(s) = s x forecast gap + risk side  (positive favours BB19)
+  s=0.00: two-week -0.135   five-week -0.135
+  s=0.20: two-week +0.073   five-week +0.213
+  s=0.37: two-week +0.250   five-week +0.509
+  s=0.60: two-week +0.488   five-week +0.910
+  s=1.00: two-week +0.904   five-week +1.606
+  break-even s: two-week 0.13; five-week 0.08
+
+FREE TRANSFERS at the start of GW20 (plan, less the mean response moves): BB18 0T 1.50; Roll+BB19 2.09; difference (BB19 - BB18) +0.59
+  value of a banked free transfer v (engine heuristic 1.5 for the first):
+   v=0.0: two-week Delta at s=1 +0.904; at s=0.37 +0.250
+   v=0.5: two-week Delta at s=1 +1.200; at s=0.37 +0.546
+   v=1.0: two-week Delta at s=1 +1.496; at s=0.37 +0.842
+   v=1.5: two-week Delta at s=1 +1.792; at s=0.37 +1.138
+   v=2.0: two-week Delta at s=1 +2.088; at s=0.37 +1.434
+
+== SENSITIVITY (calibrated base; positive = waiting better; two-week mean, P(BB18 better))
+  calibrated base                                                 +0.904  P(BB18 better) 0.454
+  booking rate per appearance 0.1                                 +0.978  P(BB18 better) 0.453
+  booking rate per appearance 0.158                               +0.904  P(BB18 better) 0.454
+  booking rate per appearance 0.2                                 +0.822  P(BB18 better) 0.456
+  booking rate per appearance 0.25                                +0.643  P(BB18 better) 0.465
+  unflagged injury 0.0                                            +0.942  P(BB18 better) 0.452
+  unflagged injury 0.05                                           +0.836  P(BB18 better) 0.457
+  availability held at forecast (no double count)                 +2.674  P(BB18 better) 0.380
+  all appearance probabilities x0.93                              +1.681  P(BB18 better) 0.418
+  all appearance probabilities x1.04                              +0.455  P(BB18 better) 0.480
+  minutes challenger M1 ratio (appearance and xP)                 +0.593  P(BB18 better) 0.467
+  reds 0.4%                                                       +0.889  P(BB18 better) 0.455
+  response free transfers fixed at 1                              +0.155  P(BB18 better) 0.490
+  response free transfers fixed at 2                              +0.575  P(BB18 better) 0.469
+  response free transfers fixed at 3                              +0.724  P(BB18 better) 0.462

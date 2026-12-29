@@ -1,0 +1,37 @@
+== V3 corrected: availability held at the forecast (no double count of bans/injuries)
+V3 corrected (V2 + no double count)                                    BB18 0T  131.612  Roll+BB19  133.679  diff(BB19-BB18)  +2.066  P(BB18 better) 0.403
+V3b corrected + bank fix                                               BB18 0T  131.882  Roll+BB19  133.660  diff(BB19-BB18)  +1.778  P(BB18 better) 0.418
+
+== BASE = autosubs+vice cover, booking only if appears, response uses the plan's bank
+BASE two-week                                                          BB18 0T  130.359  Roll+BB19  130.481  diff(BB19-BB18)  +0.123  P(BB18 better) 0.491
+
+== sensitivity: booking probability scale
+book_scale 0.0                                                         BB18 0T  131.276  Roll+BB19  131.986  diff(BB19-BB18)  +0.711  P(BB18 better) 0.466
+book_scale 0.5                                                         BB18 0T  130.893  Roll+BB19  131.222  diff(BB19-BB18)  +0.330  P(BB18 better) 0.483
+book_scale 1.0                                                         BB18 0T  130.359  Roll+BB19  130.481  diff(BB19-BB18)  +0.123  P(BB18 better) 0.491
+book_scale 1.5                                                         BB18 0T  129.795  Roll+BB19  129.671  diff(BB19-BB18)  -0.124  P(BB18 better) 0.500
+
+== sensitivity: unflagged injury probability in GW19
+p_inj_unflagged 0.0                                                    BB18 0T  130.911  Roll+BB19  131.094  diff(BB19-BB18)  +0.183  P(BB18 better) 0.487
+p_inj_unflagged 0.025                                                  BB18 0T  130.359  Roll+BB19  130.481  diff(BB19-BB18)  +0.123  P(BB18 better) 0.491
+p_inj_unflagged 0.05                                                   BB18 0T  129.747  Roll+BB19  129.824  diff(BB19-BB18)  +0.077  P(BB18 better) 0.491
+
+== sensitivity: availability (all appearance probabilities x factor)
+avail x0.93                                                            BB18 0T  132.234  Roll+BB19  133.196  diff(BB19-BB18)  +0.962  P(BB18 better) 0.449
+avail x1.0                                                             BB18 0T  130.359  Roll+BB19  130.481  diff(BB19-BB18)  +0.123  P(BB18 better) 0.491
+avail x1.04                                                            BB18 0T  129.118  Roll+BB19  128.750  diff(BB19-BB18)  -0.369  P(BB18 better) 0.516
+
+== minutes challenger M1 (start-probability ratio applied to appearance probability and expected points, both weeks; GW19 uses the GW18 ratio: approximation)
+M1                                                                     BB18 0T  128.601  Roll+BB19  128.450  diff(BB19-BB18)  -0.151  P(BB18 better) 0.502
+
+== red cards
+reds 0.4%                                                              BB18 0T  130.285  Roll+BB19  130.391  diff(BB19-BB18)  +0.106  P(BB18 better) 0.492
+
+== GW19 free transfers available to the response
+response free transfers fixed at 1                                     BB18 0T  130.359  Roll+BB19  129.541  diff(BB19-BB18)  -0.817  P(BB18 better) 0.538
+response free transfers fixed at 2                                     BB18 0T  130.784  Roll+BB19  130.481  diff(BB19-BB18)  -0.303  P(BB18 better) 0.512
+response free transfers fixed at 3                                     BB18 0T  130.863  Roll+BB19  130.786  diff(BB19-BB18)  -0.077  P(BB18 better) 0.501
+
+== EXTENDED to GW22 (plan squads in GW20-22, no further bans/injuries; autosubs; planned hits charged)
+BASE                           five-week means BB18 0T 311.915  Roll+BB19 312.739 diff(BB19-BB18) +0.825 sd 13.24 P(BB18 better) 0.473; GW20-22 only: 181.556 vs 182.258
+published-style (no autosub)   five-week means BB18 0T 294.181  Roll+BB19 292.272 diff(BB19-BB18) -1.909 sd 13.73 P(BB18 better) 0.553; GW20-22 only: 168.369 vs 167.408

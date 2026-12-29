@@ -1,0 +1,28 @@
+FORECAST (control, plan values per week, hits charged):
+  BB18, no transfers       GW18 68.804 GW19 57.528 two-week 126.332
+  Roll, BB19               GW18 55.849 GW19 71.091 two-week 126.940
+  BB18, 1 transfer         GW18 69.183 GW19 56.931 two-week 126.114
+  1 transfer, BB19         GW18 56.228 GW19 71.091 two-week 127.319
+  forecast two-week gap BB19 - BB18 = +0.608
+  config inj=0 ban=0 resp=0: BB18, no transfers 126.579 (g18 69.007, g19 57.572) | Roll, BB19 127.206 (g18 56.017, g19 71.189) | diff B-A +0.627  [0s]
+  config inj=0 ban=1 resp=0: BB18, no transfers 125.694 (g18 69.007, g19 56.687) | Roll, BB19 122.800 (g18 56.017, g19 66.783) | diff B-A -2.894  [0s]
+  config inj=0 ban=1 resp=1: BB18, no transfers 126.101 (g18 69.007, g19 57.094) | Roll, BB19 125.462 (g18 56.017, g19 69.560) | diff B-A -0.639  [1s]
+  config inj=1 ban=0 resp=0: BB18, no transfers 126.256 (g18 69.007, g19 57.249) | Roll, BB19 125.564 (g18 56.017, g19 69.548) | diff B-A -0.692  [2s]
+  config inj=1 ban=0 resp=1: BB18, no transfers 126.335 (g18 69.007, g19 57.328) | Roll, BB19 126.530 (g18 56.017, g19 70.520) | diff B-A +0.195  [3s]
+  config inj=1 ban=1 resp=0: BB18, no transfers 125.160 (g18 69.007, g19 56.152) | Roll, BB19 121.276 (g18 56.017, g19 65.259) | diff B-A -3.884  [2s]
+  config inj=1 ban=1 resp=1: BB18, no transfers 125.811 (g18 69.007, g19 56.825) | Roll, BB19 124.864 (g18 56.017, g19 69.120) | diff B-A -0.947  [15s]
+
+BASELINE sim with no extras (availability draws only) vs forecast: BB18 126.579 vs 126.332 ; Roll 127.206 vs 126.940
+difference B-A: forecast +0.608 ; sim without extras +0.627 ; published -0.947
+
+SHAPLEY attribution of the published adjustment (mean points, two weeks):
+  extra injuries (GW19, 2.5% unflagged + flagged)         BB18 -0.334   BB19 -1.113   relative (BB19 - BB18) -0.779
+  yellow-card bans (booked in GW18 -> out in GW19)        BB18 -0.732   BB19 -3.029   relative (BB19 - BB18) -2.297
+  best GW19 response (free transfers)                     BB18 +0.298   BB19 +1.801   relative (BB19 - BB18) +1.502
+  sampling/truncation/XI-selection (sim without extras minus forecast)       BB18 +0.248   BB19 +0.266   relative +0.018
+  TOTAL relative adjustment (published sim difference minus forecast difference): -1.556
+
+WITH automatic substitutions and vice-captain cover (normal weeks; published risks on): BB18, no transfers 129.875 (+4.064)  Roll, BB19 130.330 (+5.466); diff B-A +0.455
+  autosub with no extras: BB18, no transfers 131.639 Roll, BB19 132.678 diff B-A +1.039; forecast autosub-aware values (control): 
+    BB18, no transfers: autosub-aware forecast GW18 69.26 GW19 62.00 two-week 131.26 (hits 0)
+    Roll, BB19: autosub-aware forecast GW18 60.88 GW19 71.48 two-week 132.37 (hits 0)
