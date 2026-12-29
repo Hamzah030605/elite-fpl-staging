@@ -1,0 +1,5 @@
+season-wise calibration (A5 on F5 slope, within season-k-position) and excess gap (F5-A5) of the top-10% by F5 within position, vs population; blocks = (season,k)
+  2023-24 : slope 0.930 [0.869,0.997]; top-10% excess gap -0.08 [-0.98,+0.67]  (n players 10,132, top 1,005)
+  2024-25 : slope 0.944 [0.906,0.988]; top-10% excess gap +0.22 [-0.50,+1.05]  (n players 10,165, top 1,010)
+  2025-26 : slope 0.889 [0.851,0.928]; top-10% excess gap +1.23 [+0.55,+1.90]  (n players 10,014, top 992)
+  all     : slope 0.922 [0.888,0.953]; top-10% excess gap +0.45 [-0.03,+0.97]  (n players 30,311, top 3,007)

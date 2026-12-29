@@ -1,0 +1,45 @@
+## Section 6b: n=38810 player-weeks; residual = actual - control forecast, standardised by (position x forecast-decile) residual sd
+Empirical residual dependence (independent simulator assumes 0 for every row; production simulate_players shares the opposing goals draw between a club's players, simulate_events shares team goals):
+                              class  pairs  mean standardised residual product (~correlation) 95% (gameweek-block bootstrap)
+ same team, both defensive (GK/DEF)  54120                                             0.2181              [+0.1980,+0.2395]
+same team, both attacking (MID/FWD) 117505                                             0.0151              [+0.0097,+0.0208]
+     same team, defender x attacker 174327                                             0.0413              [+0.0317,+0.0513]
+    opponents, attacker vs defender 171948                                            -0.1106              [-0.1190,-0.1022]
+    opponents, attacker vs attacker 124799                                            -0.0270              [-0.0332,-0.0202]
+    opponents, defender vs defender  59151                                            -0.0688              [-0.0885,-0.0494]
+
+### Squad-total variance: 15-man squads (random plausible squads, 60 per GW, XI by control forecast, captain = highest forecast, no autosubs/vice so that the simulator and reality use the same rule)
+squad-weeks 6480 over 108 gameweeks
+  empirical sd of (actual - forecast) squad total: 13.462 [13.121,13.821]
+     of which: sd after removing gameweek-level mean error (within-week): 12.764 [12.433,13.084]
+  engine-variance independent sd = sqrt(sum w^2 xp_var)  [what sufficiency/p_pick_better use]: 10.331 [10.242,10.422]
+  BB-study simulator independent sd of squad total: 10.311 [10.204,10.407]
+  independent sd with CORRECT empirical marginal variances (sum w^2 cell residual var): 13.314 [13.271,13.359]
+  ratio empirical / engine-independent sd: 1.303 [1.267,1.338]
+  ratio empirical / independent-with-correct-marginals sd (pure dependence effect): 1.011 [0.984,1.039]
+  mean error (actual - forecast) per squad-week: 1.932 [1.134,2.696]
+  z = (A-F)/engine-independent sd: sd(z) 1.312; P(|z|>1.96) 0.131 (nominal 0.05)
+  rank of realised total within the simulator's squad-total distribution: central 50/80/90% coverage 0.398/0.678/0.795; mean same-club pairs per squad 5.55
+
+### Statistical-resolution P(pick better): single-gameweek one-for-one swaps (same position, both in the c_xmins>=30 pool), 150 random swaps per gameweek; pick = higher control forecast
+pairs 15987: mean stated P(pick better) 0.595 vs realised win rate 0.595; mean forecast gap 0.84 vs realised mean difference 0.92
+  sd of standardised realised difference (act - forecast gap)/(1.07 sd_engine): 1.272  (1.0 = calibrated); with plain engine sd (no 1.07): 1.361; empirical-marginal sd instead: 1.009
+Reliability of P(pick better) (stated vs realised win rate) and expected advantage (gap) vs realised difference:
+                  n  stated  realised    gap  real_diff
+pb                                                     
+(0.499, 0.55]  5196   0.525     0.530  0.205      0.242
+(0.55, 0.6]    4280   0.574     0.565  0.619      0.638
+(0.6, 0.65]    3045   0.624     0.637  1.054      1.243
+(0.65, 0.7]    2004   0.673     0.675  1.512      1.634
+(0.7, 0.8]     1326   0.736     0.715  2.260      2.333
+(0.8, 0.9]      136   0.825     0.746  4.003      3.846
+Brier of stated P(pick better) minus Brier of constant 0.5: -0.0132 [-0.0155,-0.0112] (negative = informative)
+  slope of realised difference on forecast gap: 1.027 (1 = forecast gap fully realised)
+
+### Saved simulators from earlier stages scored here (candidate pools: top-40 forecast + 20 most-owned single-fixture players at lead 0, k>=8): coverage, haul/blank calibration, independent of the BB-study draw
+                 simulator    n  cov50  cov80  cov90  mean sim  mean actual  sd sim (pooled)  sd actual P(haul) sim/actual P(blank<=2) sim/actual  Brier haul  Brier haul (base rate)  Brier blank  Brier blank (base rate)
+production MC (expE_oldmc) 5144 0.4327 0.7140 0.8248    4.0773        4.202           3.5433      4.048        0.076/0.106            0.482/0.515      0.0921                   0.095       0.2389                   0.2498
+            event sim EV_S 5144 0.4399 0.7173 0.8338    4.1491        4.202           3.6156      4.048        0.082/0.106            0.480/0.515      0.0912                   0.095       0.2390                   0.2498
+            event sim EV_D 5144 0.4557 0.7494 0.8602    4.0573        4.202           3.6950      4.048        0.083/0.106            0.493/0.515      0.0910                   0.095       0.2360                   0.2498
+    event sim EV_D_rate0.2 5144 0.4605 0.7483 0.8600    4.0710        4.202           3.7213      4.048        0.084/0.106            0.491/0.515      0.0910                   0.095       0.2359                   0.2498
+   event sim EV_D_rate0.35 5144 0.4646 0.7584 0.8690    4.0970        4.202           3.7750      4.048        0.086/0.106            0.488/0.515      0.0909                   0.095       0.2358                   0.2498

@@ -1,0 +1,60 @@
+### B'. Within-group decomposition (state-conditional means estimated within the same group x position, so player quality is held fixed)
+         group     n             F_struct-A            F_control-A             state_part         intensity_part
+           ALL 38810 -0.063 [-0.092,-0.044] -0.085 [-0.109,-0.069] +0.017 [+0.008,+0.029] -0.081 [-0.112,-0.058]
+regulars p>=.9 12753 +0.131 [+0.067,+0.197] +0.001 [-0.063,+0.063] +0.311 [+0.272,+0.342] -0.180 [-0.241,-0.116]
+       p .7-.9  6708 +0.149 [+0.079,+0.236] +0.025 [-0.038,+0.105] +0.212 [+0.173,+0.251] -0.063 [-0.115,+0.015]
+       p .5-.7  4727 -0.103 [-0.189,-0.019] -0.138 [-0.227,-0.054] -0.062 [-0.114,-0.018] -0.041 [-0.102,+0.024]
+       p .3-.5  4102 -0.303 [-0.373,-0.196] -0.248 [-0.319,-0.143] -0.236 [-0.287,-0.182] -0.067 [-0.111,-0.002]
+          p<.3 10520 -0.323 [-0.371,-0.280] -0.172 [-0.220,-0.131] -0.297 [-0.335,-0.265] -0.026 [-0.044,-0.003]
+
+Logistic recalibration of start probability: logit(actual) = +0.130 + 0.478 x logit(model p)  (slope<1 => forecasts too extreme at BOTH ends; n=38810)
+   2023-24: intercept +0.139, slope 0.471
+   2024-25: intercept +0.121, slope 0.486
+   2025-26: intercept +0.130, slope 0.477
+
+AutoSub archive (stage2_frame k==t, k>=6): n=38992 rows, seasons/period not stated in file; replicating its P(play | c_xmins) map
+P_play from archive map vs this walk-forward set: predicted 0.754 vs actual appearance 0.755; model p_app 0.769
+Reliability of AutoSub's P(play) and of its conditional-points assumption (points when playing = forecast / P):
+                   n  P_cal  actual_app  model_p_app  xP control  cond_AutoSub(mu/P)  actual pts|played
+Pbin                                                                                                   
+(0.0, 0.2]     151.0  0.187       0.199        0.113       0.329               1.795              1.833
+(0.2, 0.4]    1312.0  0.323       0.324        0.215       0.447               1.404              1.508
+(0.4, 0.6]    5000.0  0.529       0.535        0.454       0.784               1.470              1.765
+(0.6, 0.8]   12803.0  0.732       0.731        0.700       1.660               2.243              2.534
+(0.8, 0.9]   14223.0  0.842       0.837        0.926       2.755               3.266              3.233
+(0.9, 0.95]   5319.0  0.907       0.925        0.964       3.055               3.369              3.443
+  mean P_cal - actual -0.0011 [-0.0059,+0.0025]; mean model p_app - actual +0.0134 [+0.0092,+0.0166]
+  conditional on playing: mean actual 2.884; mean AutoSub cond (control/P_cal) 2.824; mean model cond (structural/p_app) 2.716
+     regulars        n= 11128 actual pts|played 3.422; AutoSub cond 3.441; sd actual 3.27
+     rotation .3-.7  n=  6776 actual pts|played 2.668; AutoSub cond 2.468; sd actual 2.77
+     fringe <.3      n=  5854 actual pts|played 1.959; AutoSub cond 1.742; sd actual 2.33
+
+### E. Captaincy and vice-captaincy: non-appearance of the highest-forecast players (control forecast), by gameweek
+  top-1 forecast  n= 108: actual P(no appearance) 0.074 (n_events=8); model 1-p_app 0.046; AutoSub 1-P_cal 0.113; actual start rate 0.889 vs p_start 0.935; mean pts 6.15 vs control 6.50
+  top-3           n= 324: actual P(no appearance) 0.086 (n_events=28); model 1-p_app 0.048; AutoSub 1-P_cal 0.118; actual start rate 0.889 vs p_start 0.931; mean pts 5.81 vs control 5.80
+  top-10          n=1080: actual P(no appearance) 0.083 (n_events=90); model 1-p_app 0.047; AutoSub 1-P_cal 0.126; actual start rate 0.872 vs p_start 0.925; mean pts 5.07 vs control 4.86
+  top-10 pairs same club        n_pairs=  393: observed P(both absent) 0.00763 vs independent (calibrated marginals) 0.01748; ratio 0.44 [0.00,0.97]; observed joint events 3
+  top-10 pairs different clubs  n_pairs= 4467: observed P(both absent) 0.00716 vs independent (calibrated marginals) 0.01586; ratio 0.45 [0.26,0.72]; observed joint events 32
+  captain=top1, vice=top2 forecast (108 gameweeks): captain absent 0.074 (8 weeks); vice absent given captain absent 0.25; both absent 2; same club 0.03
+  mean realised points of the armband holder under 'vice takes over if captain absent' vs plain captain: 6.82 vs 6.15 (n=108); gain +0.676/week
+
+### F. Joint appearance of 15-man squads (random plausible squads as in bench_boost_policy_history: legal 2/5/5/3, budget<=100, top-60% by forecast within position, c_xmins>=30)
+  pool-level re-calibration of AutoSub P(play) on the c_xmins>=30 pool (forecast-selected population):
+                  P_cal    act
+pb                            
+(0.6068, 0.7592]  0.733  0.728
+(0.7592, 0.792]   0.786  0.792
+(0.792, 0.7978]   0.795  0.831
+(0.7978, 0.8213]  0.810  0.815
+(0.8213, 0.8342]  0.828  0.819
+(0.8342, 0.8363]  0.836  0.832
+(0.8363, 0.8644]  0.851  0.848
+(0.8644, 0.8972]  0.882  0.875
+(0.8972, 0.9083]  0.904  0.917
+(0.9083, 0.9084]  0.908  0.931
+  squad-weeks 6480 over 108 gameweeks
+  mean number of squad players with 0 minutes: actual 1.596 vs AutoSub-independent 2.116; XI actual 1.067 vs 1.525; bench 0.529 vs 0.591
+  Var(number absent of 15): actual 1.492 vs independence 1.792 (ratio 0.83); mean absent per week varies by gameweek (weekly-average sd 0.479)
+  P(all 11 XI appear): actual 0.331 vs independent 0.194;  P(all 15 appear): actual 0.1906 vs independent 0.1023
+  after re-calibrating P(play) on this pool: Var(#absent - expected) 1.530 vs independence 1.749 (ratio 0.87); P(all 11 XI appear) actual 0.331 vs independent 0.202; P(all 15) 0.1906 vs 0.1081
+  corr(# XI absent, # bench absent) across squad-weeks: +0.030 [-0.003,+0.060] (independent model -> ~0 after removing selection effects; XI/bench chosen by forecast)

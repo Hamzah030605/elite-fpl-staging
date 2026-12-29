@@ -1,0 +1,8 @@
+policy,mean_gross_pts_per_gw,hindsight_best_XI_in_own_squad,within_squad_regret,of_which_captain_regret,xi_regret(excl captain),xp_xi_forecast,forecast_minus_realised_gross
+S3_fixed_squad_bestXI,47.06,53.21,6.15,5.52,0.63,42.59,-4.47
+S2_roll_forced_only_fcCap,55.18,65.67,10.49,6.99,3.5,49.96,-5.22
+S1_roll_forced_ownCap,54.92,65.67,10.75,6.89,3.86,49.59,-5.32
+S4c_ppg_only_H3,57.2,67.14,9.94,5.9,4.04,64.09,6.88
+G_pipe_H5,60.71,70.07,9.36,7.13,2.23,53.22,-7.5
+S5_lowT_thr1.0,57.77,66.37,8.6,7.13,1.46,51.87,-5.91
+G_pipe_H5_noFT,59.06,68.81,9.75,7.19,2.56,52.97,-6.09

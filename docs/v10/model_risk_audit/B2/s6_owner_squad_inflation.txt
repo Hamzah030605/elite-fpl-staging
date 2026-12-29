@@ -1,0 +1,4 @@
+GW18 recommended XI: same-club pairs: [('BHA', 'DEF', 'MID'), ('LEE', 'DEF', 'GK'), ('LEE', 'DEF', 'FWD'), ('LEE', 'FWD', 'GK')]
+independent engine sd of XI+captain total 12.22; with empirical within-club correlations 12.40; inflation of sd 1.015
+with marginal sd scaled by empirical/engine 1.30: independent 15.88, with within-club dependence 16.12
+clubs in XI: {'LEE': 3, 'BHA': 2, 'BOU': 1, 'MUN': 1, 'NEW': 1, 'LIV': 1, 'MCI': 1, 'AVL': 1}

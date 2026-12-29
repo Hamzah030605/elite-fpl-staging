@@ -1,0 +1,48 @@
+squad-decisions: 8239 (85 clusters season x origin; 120 squads/origin)
+
+mean realised swap gain over weeks k..k+4 (points; NOW holds 5 weeks, WAIT holds 4):
+NOW(H=1) realised gain                                          +5.257 [+3.793,+6.848]  n=8239
+NOW(H=2) realised gain                                          +5.815 [+4.395,+7.289]  n=8239
+NOW(H=3) realised gain                                          +5.912 [+4.408,+7.424]  n=8239
+NOW(H=5) realised gain                                          +6.397 [+5.139,+7.723]  n=8239
+WAIT(H=1) realised gain (from k+1)                              +4.982 [+3.869,+6.198]  n=8239
+WAIT(H=2) realised gain (from k+1)                              +5.056 [+3.889,+6.206]  n=8239
+WAIT(H=3) realised gain (from k+1)                              +5.322 [+4.177,+6.545]  n=8239
+WAIT(H=4) realised gain (from k+1)                              +5.814 [+4.767,+6.962]  n=8239
+
+planned (forecast) gain the engine would state:
+NOW(H=1) planned gain over H weeks                              +1.587 [+1.465,+1.728]  n=8239
+NOW(H=2) planned gain over H weeks                              +2.885 [+2.716,+3.079]  n=8239
+NOW(H=3) planned gain over H weeks                              +4.158 [+3.952,+4.368]  n=8239
+NOW(H=5) planned gain over H weeks                              +6.849 [+6.597,+7.125]  n=8239
+
+paired NOW minus WAIT (positive = acting now better):
+NOW(5) - WAIT(4)                                                +0.583 [-0.368,+1.584]  n=8239
+NOW(3) - WAIT(3)                                                +0.590 [-0.562,+1.763]  n=8239
+NOW(2) - WAIT(2)                                                +0.759 [-0.289,+1.787]  n=8239
+NOW(1) - WAIT(1)                                                +0.274 [-0.993,+1.459]  n=8239
+
+week-1 only: realised gain in week k of the NOW swap (what waiting forgoes):
+NOW(5) realised gain in week k                                  +1.498 [+0.893,+2.170]  n=8239
+
+realised vs planned gain by plan week for NOW(5) swap (selected population):
+  plan week +0: planned +1.219 [+1.095,+1.350]  realised +1.498 [+0.876,+2.214]  realised/planned 1.23
+  plan week +1: planned +1.270 [+1.145,+1.395]  realised +1.219 [+0.720,+1.840]  realised/planned 0.96
+  plan week +2: planned +1.324 [+1.197,+1.463]  realised +1.190 [+0.757,+1.656]  realised/planned 0.90
+  plan week +3: planned +1.494 [+1.359,+1.671]  realised +1.183 [+0.792,+1.552]  realised/planned 0.79
+  plan week +4: planned +1.542 [+1.357,+1.709]  realised +1.308 [+0.780,+1.810]  realised/planned 0.85
+
+VALUE OF INFORMATION of waiting one week (realised gain in weeks k+1..k+4: wait-and-reselect minus the NOW(5) swap's gain over the same weeks):
+VOI = WAIT(4) - NOW(5)[weeks k+1..k+4]                          +0.914 [+0.186,+1.624]  n=8239
+cost = NOW(5) realised gain in week k alone                     +1.498 [+0.893,+2.170]  n=8239
+net = NOW(5) - WAIT(4)  (= cost - VOI)                          +0.583 [-0.368,+1.584]  n=8239
+  by season (net NOW-WAIT): {'2023-24': 0.637, '2024-25': 0.606, '2025-26': 0.523}
+
+price drift of the swapped-in player over the wait week (value is in 0.1m units; positive = buying now saves money vs waiting):
+mean value change of A, k -> k+1 (0.1m)                         +0.392 [+0.312,+0.472]  n=7960
+  (price effects are NOT converted into points; unsupported to value them here)
+
+plan-horizon selection: realised gain over k..k+4 by horizon used to choose the swap (paired vs H=5):
+NOW(H=1) - NOW(H=5)                                             -1.141 [-2.288,-0.034]  n=8239
+NOW(H=2) - NOW(H=5)                                             -0.583 [-1.568,+0.395]  n=8239
+NOW(H=3) - NOW(H=5)                                             -0.485 [-1.260,+0.356]  n=8239

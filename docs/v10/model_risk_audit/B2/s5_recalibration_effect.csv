@@ -1,0 +1,21 @@
+group,forecast,n,bias,RMSE,MAE
+ALL,structural,26183,0.0426,2.6907,1.8425
+ALL,struct2,26183,0.1214,2.6878,1.8202
+ALL,control,26183,0.0779,2.6684,1.8101
+ALL,control2,26183,0.1173,2.6698,1.8007
+fringe<.3,structural,7037,0.3071,1.9545,1.0384
+fringe<.3,struct2,7037,0.0174,1.9388,1.1448
+fringe<.3,control,7037,0.147,1.9278,1.0639
+fringe<.3,control2,7037,0.0021,1.9233,1.1233
+rotation .3-.7,structural,6081,0.1545,2.5794,1.7377
+rotation .3-.7,struct2,6081,0.0814,2.5718,1.7603
+rotation .3-.7,control,6081,0.1588,2.565,1.7167
+rotation .3-.7,control2,6081,0.1223,2.5613,1.7284
+likely .7-.9,structural,4427,-0.1831,2.9278,2.1707
+likely .7-.9,struct2,4427,0.1181,2.925,2.0623
+likely .7-.9,control,4427,-0.0349,2.8955,2.0914
+likely .7-.9,control2,4427,0.1157,2.8979,2.0367
+regular>=.9,structural,8638,-0.1359,3.1236,2.4032
+regular>=.9,struct2,8638,0.2362,3.1295,2.2885
+regular>=.9,control,8638,0.0224,3.1029,2.3396
+regular>=.9,control2,8638,0.2085,3.1096,2.2827

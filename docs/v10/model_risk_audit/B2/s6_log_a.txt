@@ -1,0 +1,241 @@
+## Section 6: n=38810 single-fixture matched player-weeks, 108 gameweek blocks, 300 simulated draws per row; BB-study draw replicated from scripts/v10/gw18_bb_study.py draw()
+Reconstruction check of engine sd (xp_var): backtest rows by control bin vs live GW17 engines.parquet (n=5,2xx single-fixture rows):
+             sd_eng reconstructed (backtest)  sd_eng live GW17  empirical sd of actual points
+(0.0, 0.25]                             0.24              0.12                           1.47
+(0.25, 0.5]                             0.39              0.26                           1.32
+(0.5, 1.0]                              0.88              0.87                           1.67
+(1.0, 1.5]                              1.46              1.44                           2.14
+(1.5, 2.0]                              1.84              1.85                           2.48
+(2.0, 3.0]                              2.14              2.17                           2.82
+(3.0, 4.0]                              2.57              2.58                           3.45
+(4.0, 8.0]                              3.30              3.20                           4.53
+
+[mean] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      2.178      2.099   -0.080  38810
+pos=DEF                  1.972      1.958   -0.014  13388
+pos=FWD                  2.466      2.323   -0.144   4567
+pos=GK                   2.636      2.534   -0.102   2446
+pos=MID                  2.196      2.087   -0.109  18409
+pband=4.5-5.5            2.108      1.997   -0.111  17392
+pband=5.5-7              2.753      2.646   -0.107   6498
+pband=7-9                3.783      3.564   -0.218   2021
+pband=<=4.5              1.604      1.593   -0.011  12367
+pband=>9                 4.718      4.915    0.197    532
+xdec=0                   0.608      0.528   -0.080   3881
+xdec=1                   1.044      0.905   -0.139   3881
+xdec=2                   1.428      1.265   -0.163   3881
+xdec=3                   1.684      1.628   -0.056   3881
+xdec=4                   1.869      1.949    0.080   3881
+xdec=5                   2.154      2.232    0.079   3881
+xdec=6                   2.519      2.516   -0.003   3881
+xdec=7                   2.906      2.794   -0.112   3881
+xdec=8                   3.388      3.142   -0.246   3881
+xdec=9                   4.186      4.027   -0.159   3881
+role=fringe<.3           1.090      0.919   -0.171  10520
+role=likely .7-.9        2.523      2.553    0.030   6708
+role=regular>=.9         2.986      2.994    0.008  12753
+role=rotation .3-.7      2.047      1.865   -0.182   8829
+
+[sd] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      2.886      2.264   -0.622  38810
+pos=DEF                  2.822      2.251   -0.571  13388
+pos=FWD                  3.218      2.527   -0.691   4567
+pos=GK                   2.736      2.006   -0.729   2446
+pos=MID                  2.850      2.224   -0.626  18409
+pband=4.5-5.5            2.660      2.051   -0.609  17392
+pband=5.5-7              3.219      2.465   -0.755   6498
+pband=7-9                3.902      2.921   -0.980   2021
+pband=<=4.5              2.461      1.961   -0.500  12367
+pband=>9                 4.782      3.778   -1.005    532
+xdec=0                   1.384      0.861   -0.523   3881
+xdec=1                   1.847      1.192   -0.655   3881
+xdec=2                   2.193      1.525   -0.669   3881
+xdec=3                   2.424      1.789   -0.635   3881
+xdec=4                   2.417      1.949   -0.468   3881
+xdec=5                   2.660      2.060   -0.600   3881
+xdec=6                   2.719      2.161   -0.558   3881
+xdec=7                   3.061      2.284   -0.777   3881
+xdec=8                   3.304      2.446   -0.858   3881
+xdec=9                   3.984      3.054   -0.930   3881
+role=fringe<.3           1.989      1.251   -0.738  10520
+role=likely .7-.9        3.012      2.382   -0.630   6708
+role=regular>=.9         3.262      2.514   -0.748  12753
+role=rotation .3-.7      2.679      2.048   -0.631   8829
+
+[skew] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      2.162      0.919   -1.243  38810
+pos=DEF                  1.966      0.780   -1.186  13388
+pos=FWD                  2.072      1.018   -1.053   4567
+pos=GK                   1.396      0.261   -1.135   2446
+pos=MID                  2.421      1.053   -1.368  18409
+pband=4.5-5.5            2.215      0.746   -1.469  17392
+pband=5.5-7              1.868      0.597   -1.270   6498
+pband=7-9                1.482      0.400   -1.082   2021
+pband=<=4.5              2.265      0.889   -1.376  12367
+pband=>9                 1.259      0.432   -0.827    532
+xdec=0                   4.501      1.283   -3.218   3881
+xdec=1                   3.524      0.821   -2.703   3881
+xdec=2                   2.735      0.638   -2.097   3881
+xdec=3                   2.593      0.520   -2.073   3881
+xdec=4                   2.204      0.432   -1.772   3881
+xdec=5                   2.144      0.369   -1.775   3881
+xdec=6                   1.734      0.310   -1.424   3881
+xdec=7                   1.784      0.260   -1.524   3881
+xdec=8                   1.450      0.223   -1.226   3881
+xdec=9                   1.399      0.359   -1.040   3881
+role=fringe<.3           3.517      1.157   -2.360  10520
+role=likely .7-.9        2.001      0.542   -1.458   6708
+role=regular>=.9         1.709      0.555   -1.154  12753
+role=rotation .3-.7      2.232      0.679   -1.552   8829
+
+[P(0)] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      0.286      0.306    0.020  38810
+pos=DEF                  0.349      0.301   -0.047  13388
+pos=FWD                  0.244      0.328    0.084   4567
+pos=GK                   0.224      0.226    0.002   2446
+pos=MID                  0.259      0.314    0.055  18409
+pband=4.5-5.5            0.259      0.303    0.044  17392
+pband=5.5-7              0.195      0.257    0.062   6498
+pband=7-9                0.139      0.205    0.066   2021
+pband=<=4.5              0.401      0.357   -0.044  12367
+pband=>9                 0.169      0.183    0.014    532
+xdec=0                   0.638      0.636   -0.003   3881
+xdec=1                   0.475      0.477    0.001   3881
+xdec=2                   0.379      0.387    0.009   3881
+xdec=3                   0.308      0.317    0.009   3881
+xdec=4                   0.282      0.269   -0.013   3881
+xdec=5                   0.233      0.235    0.002   3881
+xdec=6                   0.178      0.208    0.030   3881
+xdec=7                   0.147      0.191    0.044   3881
+xdec=8                   0.115      0.176    0.061   3881
+xdec=9                   0.104      0.161    0.057   3881
+role=fringe<.3           0.481      0.515    0.035  10520
+role=likely .7-.9        0.215      0.234    0.019   6708
+role=regular>=.9         0.172      0.172   -0.001  12753
+role=rotation .3-.7      0.272      0.304    0.032   8829
+
+[P(<0)] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      0.008      0.036    0.028  38810
+pos=DEF                  0.017      0.060    0.043  13388
+pos=FWD                  0.002      0.023    0.021   4567
+pos=GK                   0.004      0.014    0.010   2446
+pos=MID                  0.003      0.024    0.021  18409
+pband=4.5-5.5            0.006      0.029    0.024  17392
+pband=5.5-7              0.003      0.028    0.024   6498
+pband=7-9                0.003      0.024    0.021   2021
+pband=<=4.5              0.014      0.052    0.037  12367
+pband=>9                 0.000      0.016    0.016    532
+xdec=0                   0.004      0.013    0.009   3881
+xdec=1                   0.006      0.028    0.023   3881
+xdec=2                   0.007      0.045    0.037   3881
+xdec=3                   0.013      0.052    0.038   3881
+xdec=4                   0.008      0.048    0.040   3881
+xdec=5                   0.012      0.043    0.031   3881
+xdec=6                   0.010      0.037    0.028   3881
+xdec=7                   0.009      0.034    0.025   3881
+xdec=8                   0.005      0.030    0.025   3881
+xdec=9                   0.003      0.026    0.022   3881
+role=fringe<.3           0.004      0.017    0.013  10520
+role=likely .7-.9        0.010      0.041    0.031   6708
+role=regular>=.9         0.010      0.037    0.027  12753
+role=rotation .3-.7      0.008      0.052    0.044   8829
+
+[P(>=10)] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      0.033      0.005   -0.028  38810
+pos=DEF                  0.024      0.003   -0.021  13388
+pos=FWD                  0.041      0.011   -0.029   4567
+pos=GK                   0.029      0.000   -0.029   2446
+pos=MID                  0.037      0.006   -0.032  18409
+pband=4.5-5.5            0.027      0.001   -0.025  17392
+pband=5.5-7              0.050      0.007   -0.043   6498
+pband=7-9                0.091      0.027   -0.065   2021
+pband=<=4.5              0.016      0.001   -0.016  12367
+pband=>9                 0.167      0.115   -0.052    532
+xdec=0                   0.004      0.000   -0.004   3881
+xdec=1                   0.009      0.000   -0.009   3881
+xdec=2                   0.014      0.000   -0.014   3881
+xdec=3                   0.018      0.000   -0.018   3881
+xdec=4                   0.018      0.000   -0.018   3881
+xdec=5                   0.026      0.001   -0.025   3881
+xdec=6                   0.027      0.001   -0.026   3881
+xdec=7                   0.044      0.002   -0.042   3881
+xdec=8                   0.061      0.006   -0.056   3881
+xdec=9                   0.105      0.040   -0.065   3881
+role=fringe<.3           0.011      0.000   -0.011  10520
+role=likely .7-.9        0.039      0.005   -0.034   6708
+role=regular>=.9         0.051      0.012   -0.040  12753
+role=rotation .3-.7      0.026      0.001   -0.025   8829
+
+[P(>=13)] empirical vs simulated pooled marginal by group:
+                     empirical  simulated  sim-emp      n
+group                                                    
+ALL                      0.013      0.001   -0.012  38810
+pos=DEF                  0.009      0.000   -0.008  13388
+pos=FWD                  0.023      0.001   -0.021   4567
+pos=GK                   0.004      0.000   -0.004   2446
+pos=MID                  0.014      0.001   -0.013  18409
+pband=4.5-5.5            0.009      0.000   -0.009  17392
+pband=5.5-7              0.021      0.000   -0.021   6498
+pband=7-9                0.044      0.002   -0.041   2021
+pband=<=4.5              0.005      0.000   -0.005  12367
+pband=>9                 0.100      0.029   -0.070    532
+xdec=0                   0.001      0.000   -0.001   3881
+xdec=1                   0.003      0.000   -0.003   3881
+xdec=2                   0.005      0.000   -0.005   3881
+xdec=3                   0.006      0.000   -0.006   3881
+xdec=4                   0.005      0.000   -0.005   3881
+xdec=5                   0.009      0.000   -0.009   3881
+xdec=6                   0.008      0.000   -0.008   3881
+xdec=7                   0.016      0.000   -0.016   3881
+xdec=8                   0.023      0.000   -0.023   3881
+xdec=9                   0.051      0.006   -0.045   3881
+role=fringe<.3           0.004      0.000   -0.004  10520
+role=likely .7-.9        0.014      0.000   -0.014   6708
+role=regular>=.9         0.021      0.002   -0.019  12753
+role=rotation .3-.7      0.010      0.000   -0.010   8829
+
+### Proper scores on 34001 out-of-sample rows (baseline = empirical points distribution of the same position x control-forecast decile from strictly earlier gameweeks; needs >=12 earlier GWs)
+mean CRPS: simulator 1.2927; empirical-cell baseline 1.2233; paired difference (sim - baseline) +0.0694 [+0.0658,+0.0736]  (positive = simulator worse)
+   GK: CRPS sim 1.4243 vs baseline 1.3508: diff +0.0735 [+0.0626,+0.0837] n=2151
+   DEF: CRPS sim 1.3068 vs baseline 1.2352: diff +0.0717 [+0.0638,+0.0797] n=11751
+   MID: CRPS sim 1.2258 vs baseline 1.1672: diff +0.0586 [+0.0547,+0.0626] n=16160
+   FWD: CRPS sim 1.4533 vs baseline 1.3488: diff +0.1045 [+0.0912,+0.1163] n=3939
+central-interval coverage (nominal 50/80/90) on the same rows: simulator 0.570/0.808/0.873; baseline 0.498/0.800/0.904
+PIT deciles (share in each tenth; uniform=0.10): simulator 0.060 0.100 0.149 0.167 0.140 0.095 0.061 0.049 0.045 0.133
+                                                    baseline  0.099 0.099 0.103 0.098 0.099 0.100 0.097 0.100 0.104 0.101
+
+Binary-event scores (paired difference sim - baseline, negative = simulator better):
+       event  base_rate  mean_p_sim  mean_p_baseline  Brier_sim  Brier_base              dBrier [95%]            dLogLoss [95%]
+    haul>=10     0.0326      0.0052           0.0338     0.0316      0.0307 +0.0010 [+0.0007,+0.0012] +0.0470 [+0.0426,+0.0519]
+   zero(==0)     0.2842      0.3042           0.2825     0.1792      0.1750 +0.0042 [+0.0035,+0.0052] +0.0111 [+0.0093,+0.0131]
+negative(<0)     0.0072      0.0358           0.0097     0.0086      0.0071 +0.0015 [+0.0014,+0.0016] +0.0192 [+0.0177,+0.0206]
+  blank(<=2)     0.7506      0.6132           0.7635     0.1951      0.1696 +0.0255 [+0.0230,+0.0276] +0.0568 [+0.0511,+0.0619]
+Reliability of simulated P(haul >= 10) by decile:
+                        p     act      n
+p_haul_sim                              
+(-0.001, 0.00333]  0.0003  0.0223  28490
+(0.00333, 0.01]    0.0080  0.0609   2234
+(0.01, 0.517]      0.0456  0.1025   3277
+Reliability of simulated P(points == 0) by group:
+                     p     act     n
+p_zero_sim                          
+(0.059, 0.157]  0.1332  0.1063  4621
+(0.157, 0.19]   0.1751  0.1516  3959
+(0.19, 0.223]   0.2083  0.1846  4301
+(0.223, 0.26]   0.2430  0.2275  4396
+(0.26, 0.303]   0.2821  0.2741  4054
+(0.303, 0.39]   0.3434  0.3173  4220
+(0.39, 0.5]     0.4449  0.4182  4280
+(0.5, 0.99]     0.6168  0.6089  4170

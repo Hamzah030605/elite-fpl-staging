@@ -1,0 +1,21 @@
+### Five-state minutes distribution (model implied: none=1-p_app; sub appearance=p_app-p_start; start<60=p_start-p60; start60+=p60), single-fixture lead 0, 3 seasons
+          group     n none act/model sub app act/model start<60 act/model start60+ act/model of which full90 (actual) P(60+|start) act/model s60
+            ALL 38810    0.245/0.231       0.183/0.175        0.039/0.055        0.533/0.539                    0.372                0.932/0.908
+      fringe<.3 10520    0.444/0.516       0.355/0.380        0.029/0.017        0.173/0.087                    0.076                0.856/0.840
+ rotation .3-.7  8829    0.233/0.262       0.231/0.231        0.051/0.067        0.486/0.440                    0.279                0.906/0.869
+   likely .7-.9  6708    0.172/0.111       0.117/0.083        0.047/0.080        0.664/0.727                    0.448                0.935/0.901
+    regular>=.9 12753    0.127/0.039       0.043/0.016        0.035/0.064        0.795/0.881                    0.641                0.958/0.932
+         pos=GK  2446    0.195/0.157       0.002/0.021        0.008/0.045        0.795/0.777                    0.791                0.990/0.946
+        pos=DEF 13388    0.272/0.237       0.112/0.116        0.032/0.053        0.585/0.595                    0.491                0.949/0.918
+        pos=MID 18409    0.237/0.235       0.233/0.218        0.048/0.058        0.482/0.490                    0.270                0.910/0.894
+        pos=FWD  4567    0.222/0.243       0.290/0.261        0.040/0.050        0.448/0.446                    0.209                0.918/0.899
+ regular>=.9 GK  1653    0.112/0.040       0.001/0.013        0.010/0.047        0.878/0.901                    0.874                0.989/0.950
+regular>=.9 DEF  5224    0.144/0.040       0.033/0.015        0.032/0.061        0.792/0.884                    0.711                0.961/0.935
+regular>=.9 MID  4835    0.122/0.037       0.062/0.019        0.043/0.072        0.773/0.872                    0.526                0.947/0.924
+regular>=.9 FWD  1041    0.095/0.036       0.080/0.020        0.046/0.073        0.779/0.872                    0.447                0.944/0.923
+
+### Simulator repair test on 34001 out-of-sample rows (the x1.30 comes from the squad-total ratio 1.30 measured on the SAME data, so this is an illustration of direction, not a validated fix)
+                       simulator  mean CRPS  baseline CRPS paired diff vs baseline [95%]  pooled sd (emp 2.89)  skew (emp 2.16)  P(>=10) (emp 0.033)  P(<0) (emp 0.008)       cov50/80/90
+         current BB-study normal     1.2927         1.2233     +0.0690 [+0.0654,+0.0723]                2.2637           0.9225               0.0050             0.0356 0.571/0.807/0.872
+                normal, sd x1.30     1.2906         1.2233     +0.0670 [+0.0638,+0.0710]                2.6302           1.0386               0.0124             0.0697 0.645/0.857/0.910
+shifted-gamma (skewed), sd x1.30     1.2581         1.2233     +0.0347 [+0.0323,+0.0374]                2.6811           1.7335               0.0203             0.0422 0.619/0.841/0.912

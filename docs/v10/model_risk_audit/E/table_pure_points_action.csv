@@ -1,0 +1,11 @@
+gw,run,final,base_action,action,argmax,plan_flip,LB
+GW16,20261218T052528Z-62517,False,wc,none,wc,True,"{""wc"": 289.688, ""none"": 289.512, ""bb"": 288.925}"
+GW16,20261219T101205Z-77509,True,wc,bb,bb,True,"{""wc"": 289.757, ""none"": 289.394, ""bb"": 289.764}"
+GW17,20261225T053310Z-82746,False,none,none,none,False,"{""wc"": 293.932, ""none"": 294.779, ""bb"": 292.524}"
+GW17,20261226T054706Z-3465,True,wc,bb,bb,True,"{""none"": 294.782, ""wc"": 295.542, ""bb"": 295.605}"
+GW18,20261227T223144Z-41398,False,none,bb,bb,True,"{""bb"": 293.954, ""none"": 292.981}"
+GW18,20261228T121702Z-56197,False,none,none,none,False,"{""none"": 294.414, ""bb"": 294.394}"
+GW18,20261228T181706Z-61225,False,none,none,none,False,"{""none"": 294.414, ""bb"": 293.848}"
+GW18,20261229T081706Z-70434,False,none,none,none,False,"{""none"": 294.413, ""bb"": 294.391}"
+GW18,20261229T125235Z-77310,False,none,none,none,False,"{""none"": 294.413, ""bb"": 293.845}"
+GW18,20261229T161704Z-86991,True,none,none,none,False,"{""none"": 294.581, ""bb"": 293.374}"

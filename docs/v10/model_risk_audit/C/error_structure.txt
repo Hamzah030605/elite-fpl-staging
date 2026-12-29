@@ -1,0 +1,48 @@
+weekly error table: 151,555 player-week-lead rows; decision weeks k=8..34 over 3 seasons (81 (season,k) blocks)
+
+(1) ERROR MOMENTS by position and lead (all players in universe)
+       bias                                 sd                            
+lead      0      1      2      3      4      0      1      2      3      4
+pos                                                                       
+1     0.114  0.004 -0.026 -0.088 -0.123  2.670  2.653  2.691  2.691  2.682
+2     0.020 -0.046 -0.063 -0.092 -0.127  2.684  2.662  2.687  2.701  2.688
+3     0.119  0.077  0.037  0.015  0.000  2.662  2.678  2.682  2.696  2.714
+4     0.132  0.076 -0.010 -0.030 -0.056  3.006  3.018  2.990  3.003  3.011
+
+(2) PAIRWISE CORRELATION OF STANDARDISED WEEKLY ERRORS (lead 0, expected starters xm>=60; n rows 14,785); corr estimated as mean z_i z_j over pairs
+  same team, same side (GK/DEF with GK/DEF, MID/FWD with MID/FWD): rho = +0.2090  (57,622 ordered pairs)
+  same team (any): rho = +0.1380  (126,738 ordered pairs)
+  same position, any team: rho = +0.0030  (925,014 ordered pairs)
+  any pair in the gameweek: rho = +0.0004  (2,711,444 ordered pairs)
+  95% GW-block CI rho(team+side): [+0.1873, +0.2303]
+  95% GW-block CI rho(team): [+0.1191, +0.1559]
+  95% GW-block CI rho(GW-wide): [-0.0010, +0.0018]
+  weekly error sd of an expected starter = 3.13; the engine's perturbation model (sensitivity.perturb) assumes multiplicative team_sd 0.10 / team_gw_sd 0.05 / gw_sd 0.05 / base 0.12(+rotation 0.25(1-xm)); for a 5-point player the implied TEAM-SHARED additive sd is 0.56 => implied teammate error correlation approx 0.032 (observed +0.209 on standardised errors)
+
+(3) PERSISTENT PLAYER-LEVEL ERROR
+  corr(z_t, z_t+1) same player, expected starters: +0.0625 (n=14,211)
+  var of 5-week-sum error (expected starters) = 68.6; 5 x weekly error var = 47.3; ratio = 1.448 (1.0 = independent weeks; overlapping horizons share the persistent component)
+
+(4) CALIBRATION OF THE 5-WEEK FORECAST: population vs SELECTED sets (A5 on F5; within (season,k,position) demeaned)
+  position 1: slope of A5 on F5 = 1.014 [0.949, 1.068] (n=1,914); corr 0.460
+  position 2: slope of A5 on F5 = 0.877 [0.834, 0.919] (n=10,477); corr 0.469
+  position 3: slope of A5 on F5 = 0.957 [0.925, 0.988] (n=14,346); corr 0.568
+  position 4: slope of A5 on F5 = 0.868 [0.815, 0.916] (n=3,574); corr 0.554
+  all positions pooled slope = 0.922
+  selected = top-q by F5 within (season,k,position) | realised vs forecast mean per player over 5 weeks | gap = F5 - A5 (positive = overstated)
+  q       n     meanF5   meanA5   gap(sel)  gap(pop-in-pos)  excess gap   | slope within selected | predicted excess from pop slope
+  0.5    15157    14.57    14.23    +0.34     -0.02         +0.36 [+0.23,+0.48] |  1.03 | +0.31
+  0.25    7581    16.93    16.80    +0.13     -0.02         +0.15 [-0.09,+0.40] |  0.94 | +0.50
+  0.1     3007    19.53    19.10    +0.43     -0.02         +0.45 [+0.05,+0.94] |  0.91 | +0.71
+  0.05    1481    21.52    21.11    +0.41     -0.02         +0.43 [-0.26,+1.17] |  0.86 | +0.84
+  0.02     681    23.60    22.26    +1.34     -0.02         +1.35 [+0.16,+2.51] |  0.88 | +0.97
+  best-in-price-band selection (top 1 per position per 0.5m price band) -- what a budget-constrained optimiser sees:
+    n=2,640: F5 18.91 vs A5 18.56: gap +0.35; population gap -0.02
+
+(5) MONTE-CARLO: expected inflation of the max/top-n of noisy forecasts, independent vs team-dependent forecast errors
+  mean population slope beta = 0.929 -> under classical errors var(u)/var(F) = 0.071
+  choose top  1 of 180: inflation (sum of f-m, in units of sd(true expectation)) independent errors 0.19 (sd 0.27); with team-correlated errors rho=0.3 0.20 (sd 0.26); share of selected forecast surplus that is noise 0.07
+  choose top  5 of 180: inflation (sum of f-m, in units of sd(true expectation)) independent errors 0.83 (sd 0.59); with team-correlated errors rho=0.3 0.83 (sd 0.62); share of selected forecast surplus that is noise 0.07
+  choose top 11 of 180: inflation (sum of f-m, in units of sd(true expectation)) independent errors 1.56 (sd 0.89); with team-correlated errors rho=0.3 1.56 (sd 0.97); share of selected forecast surplus that is noise 0.07
+  choose top 11 of  60: inflation (sum of f-m, in units of sd(true expectation)) independent errors 1.17 (sd 0.88); with team-correlated errors rho=0.3 1.14 (sd 0.94); share of selected forecast surplus that is noise 0.07
+  choose top  4 of  40: inflation (sum of f-m, in units of sd(true expectation)) independent errors 0.50 (sd 0.54); with team-correlated errors rho=0.3 0.48 (sd 0.55); share of selected forecast surplus that is noise 0.07

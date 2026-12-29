@@ -1,0 +1,24 @@
+2024-25: recalibration fitted on ['2023-24']: logit(start)=+0.139+0.471*logit(p); mean change in start prob -0.020; mean change in structural xP -0.079
+2025-26: recalibration fitted on ['2023-24', '2024-25']: logit(start)=+0.130+0.478*logit(p); mean change in start prob -0.021; mean change in structural xP -0.079
+
+Out-of-sample (2024-25, 2025-26; n=26183): effect of correcting the minutes-state distribution (walk-forward recalibration) on the forecast
+                  bias                                RMSE                            
+forecast       control control2 struct2 structural control control2 struct2 structural
+group                                                                                 
+ALL              0.078    0.117   0.121      0.043   2.668    2.670   2.688      2.691
+fringe<.3        0.147    0.002   0.017      0.307   1.928    1.923   1.939      1.954
+likely .7-.9    -0.035    0.116   0.118     -0.183   2.896    2.898   2.925      2.928
+regular>=.9      0.022    0.208   0.236     -0.136   3.103    3.110   3.130      3.124
+rotation .3-.7   0.159    0.122   0.081      0.154   2.565    2.561   2.572      2.579
+  MSE(control2)-MSE(control): +0.0074 [-0.0037,+0.0196] over 72 GWs
+  actual points of top-11 by forecast (corrected - current), per GW: -0.6250 [-1.4497,+0.0469] over 72 GWs
+  actual points of top-15 (corrected - current), per GW: +0.6389 [-0.0556,+1.2969] over 72 GWs
+  captain (top-1) actual points (corrected - current), per GW: -0.0556 [-0.1667,+0.0000] over 72 GWs
+  top-11 per GW by control: mean forecast 4.899, mean actual 4.875 (bias -0.024); share regulars (p>=.9) 0.85
+  top-11 per GW by control2: mean forecast 4.693, mean actual 4.818 (bias +0.125); share regulars (p>=.9) 0.83
+
+### Captain/vice dependence with the marginals taken from the same population (not from AutoSub's P)
+  top-10 pairs, same club      : n=393, P(both absent) 0.00763 [0.00238,0.01960] vs independent product of observed marginal 0.00694; events 3
+  top-10 pairs, different clubs: n=4467, P(both absent) 0.00716 [0.00391,0.01107] vs independent product of observed marginal 0.00694; events 32
+  top-10 pairs, all            : n=4860, P(both absent) 0.00720 [0.00380,0.01081] vs independent product of observed marginal 0.00694; events 35
+  armband holder (top-1 forecast): absent 0.074 (8/108 weeks) vs model 1-p_app 0.046, AutoSub 1-P 0.113; model p_start 0.935 vs actual start 0.889

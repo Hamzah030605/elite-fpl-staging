@@ -1,0 +1,15 @@
+within-position sd of the 5-week forecast F5: pos1 3.73, pos2 4.41, pos3 5.42, pos4 6.45
+Expected per-player inflation (forecast minus true expectation, 5-week points) of the n best of N candidates (position-specific beta; rho = within-club error correlation of the 'u' component):
+  DEF best 1 of 128: inflation +1.45 per bought player (sd 1.45); with clubs correlated rho=0.3: +1.33
+  DEF best 2 of 128: inflation +1.34 per bought player (sd 1.03); with clubs correlated rho=0.3: +1.27
+  DEF best 1 of  10: inflation +0.84 per bought player (sd 1.48); with clubs correlated rho=0.3: +0.85
+  DEF best 1 of  25: inflation +1.09 per bought player (sd 1.47); with clubs correlated rho=0.3: +1.00
+  MID best 1 of 182: inflation +0.62 per bought player (sd 1.12); with clubs correlated rho=0.3: +0.59
+  MID best 2 of 182: inflation +0.59 per bought player (sd 0.78); with clubs correlated rho=0.3: +0.59
+  MID best 1 of  10: inflation +0.38 per bought player (sd 1.08); with clubs correlated rho=0.3: +0.36
+  MID best 1 of  25: inflation +0.46 per bought player (sd 1.10); with clubs correlated rho=0.3: +0.48
+  FWD best 1 of  39: inflation +1.80 per bought player (sd 2.22); with clubs correlated rho=0.3: +1.83
+  FWD best 2 of  39: inflation +1.64 per bought player (sd 1.58); with clubs correlated rho=0.3: +1.62
+  FWD best 1 of  10: inflation +1.30 per bought player (sd 2.24); with clubs correlated rho=0.3: +1.39
+  FWD best 1 of  25: inflation +1.67 per bought player (sd 2.23); with clubs correlated rho=0.3: +1.65
+Observed forecast-minus-realised gap of exact-optimiser purchases (incumbent_pairs.txt (c)): R squads T=1..5: +1.4,+0.8,-0.6,-0.4 per bought player (CIs +-1.5..2.8); L squads: -0.1,-1.9,-0.9,-0.2. Top-2%/5%/10% by F5 gap: +1.35,+0.43,+0.45 (error_structure.txt (4)).

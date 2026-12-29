@@ -1,0 +1,105 @@
+=== 13.1 state after GW17 (final) ===
+totals: {'Steve': 1067, 'Hamzah': 1065, 'Louis': 1060, 'Cliff': 1047, 'Mark': 984, 'Mason': 955, 'Daniel': 950, 'Chris': 789} | gap Steve-owner: 2
+weekly mean GW1-17: {'Steve': 62.8, 'Hamzah': 62.9, 'Louis': 62.4, 'Cliff': 61.6, 'Mark': 57.9, 'Mason': 56.2, 'Daniel': 57.1, 'Chris': 46.4}
+weekly sd GW1-17: {'Steve': 21.9, 'Hamzah': 14.7, 'Louis': 18.5, 'Cliff': 16.3, 'Mark': 19.6, 'Mason': 15.7, 'Daniel': 18.5, 'Chris': 14.5}
+first-half chips used: {'Steve': ['bboost', '3xc', 'wildcard'], 'Hamzah': ['freehit', '3xc', 'wildcard'], 'Louis': ['bboost', 'wildcard', '3xc'], 'Cliff': ['3xc', 'wildcard', 'bboost'], 'Mark': ['wildcard'], 'Mason': ['wildcard', '3xc', 'bboost'], 'Daniel': ['3xc'], 'Chris': []}
+first-half chips LEFT (must be played by the GW19 deadline or lost; fresh set from GW20): {'Steve': ['freehit'], 'Hamzah': ['bboost'], 'Louis': ['freehit'], 'Cliff': ['freehit'], 'Mark': ['3xc', 'bboost', 'freehit'], 'Mason': ['freehit'], 'Daniel': ['bboost', 'freehit', 'wildcard'], 'Chris': ['3xc', 'bboost', 'freehit', 'wildcard']}
+GW17 squad overlap (players in common):
+        Steve  Hamzah  Louis  Cliff  Mark  Mason  Daniel  Chris
+Steve      15       6      8      6     6      6       3      0
+Hamzah      6      15      7      5     6      5       5      0
+Louis       8       7     15      6     7      5       7      0
+Cliff       6       5      6     15     4      6       5      0
+Mark        6       6      7      4    15      5       7      1
+Mason       6       5      5      6     5     15       5      2
+Daniel      3       5      7      5     7      5      15      0
+Chris       0       0      0      0     1      2       0     15
+owner players by number of OTHER managers who hold them: [('Silva', 0), ('B.Fernandes', 0), ('Gomez', 0), ('Hume', 0), ("O'Nien", 0), ('Calvert-Lewin', 1), ('Kinsky', 1), ('Barnes', 2), ('Trafford', 3), ('Wirtz', 3), ('N.Jackson', 3), ('Muharemović', 4), ('De Cuyper', 5), ('Groß', 6), ('Haaland', 6)]
+owner differentials vs Steve (not held by Steve): ['B.Fernandes', 'Barnes', 'Gomez', 'Hume', 'Kinsky', 'N.Jackson', "O'Nien", 'Silva', 'Trafford'] | Steve-only: ['Ajer', 'Hill', 'João Pedro', 'Madueke', 'Manzambi', 'Tavernier', 'Tzolakis', 'Van Hecke', 'Verbruggen']
+captains GW17: {'Steve': 'Haaland', 'Hamzah': 'Haaland', 'Louis': 'Haaland', 'Cliff': 'Haaland', 'Mark': 'Haaland', 'Mason': 'Haaland', 'Daniel': 'Haaland', 'Chris': 'Isak'} -> 7 of 8 captain Haaland: captaincy is a SHARED bet with every rival except Chris
+
+=== 13.2 calibration: 392 pair-weeks = 28 pairs x 14 GWs (112 manager-weeks; NOT 392 independent observations; pairs within a GW share players and each other) ===
+standardised pair-difference z: independent-managers variance (league_calibration.py method, ignores shared players): mean +0.117 sd 1.062
+                              shared-player-correct variance (sum (w_a-w_b)^2 var):                         mean +0.144 sd 1.422
+  variance ratio (independent / correct) mean 2.17; mean shared players per pair 3.5
+  => the earlier z-sd 1.07 'calibration' is partly a cancellation: model variance understated by 1.65x at player level (see a2) but covariance ignored (overstates) 
+  1-GW windows (overlapping, n=392): sd of standardised cumulative difference (correct covariance, kappa=1) 1.421, mean +0.144
+  3-GW windows (overlapping, n=336): sd of standardised cumulative difference (correct covariance, kappa=1) 1.325, mean +0.224
+  5-GW windows (overlapping, n=280): sd of standardised cumulative difference (correct covariance, kappa=1) 1.198, mean +0.386
+  7-GW windows (overlapping, n=224): sd of standardised cumulative difference (correct covariance, kappa=1) 1.047, mean +0.472
+  train GW3-9 (kappa fitted): n=196 z_cov sd 1.288 (kappa=1.288) Brier(shared-correct) 0.2250  Brier(old independent, fitted) 0.2256  always-50% 0.2462
+  TEST GW10-16 (held out): n=196 z_cov sd 1.548 (kappa=1.288) Brier(shared-correct) 0.2318  Brier(old independent, fitted) 0.2263  always-50% 0.2474
+  held-out reliability (shared-correct):
+               n   pred    act
+bin                           
+(0.0, 0.35]   17  0.254  0.294
+(0.35, 0.45]  13  0.411  0.577
+(0.45, 0.55]  64  0.510  0.484
+(0.55, 0.65]  49  0.597  0.561
+(0.65, 1.0]   53  0.724  0.736
+  held-out Brier skill vs 50%: +0.0158, GW-block bootstrap 95% CI [-0.0177, +0.0450] (n_GW=7: low power)
+  CALIBRATION POSSIBLE: weekly pair win probability (held-out, 7 GWs) and multi-week difference z. IMPOSSIBLE with 1 season: calibration of a season-long title probability (one realisation).
+
+=== 13.3 manager-level persistent skill (GW1-17 weekly points; 8 managers) ===
+within-manager weekly variance 311 (sd 17.6); variance of the 8 means 30.81; sampling variance of a mean 18.27; between-manager skill variance tau^2 12.54; shrinkage factor 0.41
+split-half correlation of manager means (GW1-9 vs GW10-17): +0.29 (n=8 managers; very noisy)
+shrunk skill (pts/week vs league mean): {'Steve': 1.78, 'Hamzah': 1.83, 'Louis': 1.61, 'Cliff': 1.3, 'Mark': -0.21, 'Mason': -0.9, 'Daniel': -0.54, 'Chris': -4.87}
+player-level noise: engine sd x kappa 1.42, standardised empirical z pool by position (GW3-16)
+
+=== 13.4 forward expectation, GW18-21, static GW17 squads (control xP, XI/captain re-chosen weekly) ===
+    Steve  Hamzah  Louis  Cliff  Mark  Mason  Daniel  Chris
+18   52.4    56.1   53.0   52.7  52.4   53.3    50.9   41.8
+19   54.4    57.7   55.1   54.9  53.7   55.7    52.8   44.6
+20   51.1    54.9   51.6   51.3  51.4   52.2    50.4   43.2
+21   54.0    57.4   54.1   53.9  52.5   54.9    51.2   43.5
+Free Hit best-XI expected points (control xP, unconstrained squad at budget ~104, no bench value) GW18: 57.0
+Free Hit best-XI expected points (control xP, unconstrained squad at budget ~104, no bench value) GW19: 58.9
+expected FH uplift over current squad (forecast, before curse shrink) by manager: {'Steve': {18: 4.6, 19: 4.4}, 'Hamzah': {18: 0.9, 19: 1.1}, 'Louis': {18: 4.0, 19: 3.8}, 'Cliff': {18: 4.3, 19: 3.9}, 'Mark': {18: 4.6, 19: 5.1}, 'Mason': {18: 3.7, 19: 3.2}, 'Daniel': {18: 6.1, 19: 6.0}, 'Chris': {18: 15.2, 19: 14.3}}
+
+=== 13.4 ILLUSTRATIVE Monte Carlo (N=20000 paths): regime A GW18-21 player-level with shared-player covariance + GW22-38 empirical weekly-vector bootstrap with shrunk skill ===
+assumptions: static GW17 squads GW18-21 (rivals WILL transfer: unmodelled); rivals' unused first-half chips played in GW18/19 (BB 0.77x bench = net of autosubs, TC double captain, FH uplift x0.85 + N(0,6^2)); owner BB GW19; second-half chips implicit in historical weekly vectors; no hits; no injuries/price effects
+  A  rivals' chips UNPLAYED (earlier assumption)             after GW22: P(top)=0.689 P(>Steve)=0.797 | GW38: P(win)=0.470 P(>Steve)=0.605 | owner mean final 1334 (Steve 1308) sd diff 99 | P(top3 finish)=0.831
+  B  rivals' chips played (BASE)                             after GW22: P(top)=0.624 P(>Steve)=0.748 | GW38: P(win)=0.438 P(>Steve)=0.576 | owner mean final 1332 (Steve 1314) sd diff 99 | P(top3 finish)=0.804
+  C  B + owner model-edge shrunk to 50%                      after GW22: P(top)=0.517 P(>Steve)=0.659 | GW38: P(win)=0.405 P(>Steve)=0.548 | owner mean final 1325 (Steve 1314) sd diff 99 | P(top3 finish)=0.778
+  D  B + owner model-edge removed (0%)                       after GW22: P(top)=0.408 P(>Steve)=0.560 | GW38: P(win)=0.371 P(>Steve)=0.519 | owner mean final 1318 (Steve 1314) sd diff 99 | P(top3 finish)=0.747
+  E  B, no persistent skill after GW21                       after GW22: P(top)=0.624 P(>Steve)=0.748 | GW38: P(win)=0.414 P(>Steve)=0.573 | owner mean final 1301 (Steve 1284) sd diff 99 | P(top3 finish)=0.753
+  F  C + no persistent skill after GW21                      after GW22: P(top)=0.517 P(>Steve)=0.659 | GW38: P(win)=0.380 P(>Steve)=0.545 | owner mean final 1294 (Steve 1284) sd diff 99 | P(top3 finish)=0.722
+title probabilities by manager in BASE (B): {'Steve': np.float64(0.302), 'Hamzah': np.float64(0.438), 'Louis': np.float64(0.162), 'Cliff': np.float64(0.09), 'Mark': np.float64(0.003), 'Mason': np.float64(0.0), 'Daniel': np.float64(0.005), 'Chris': np.float64(0.0)}
+
+=== 13.5 does maximising expected points conflict with maximising P(win)? Owner adds a differential overlay: extra weekly sd s (independent of rivals), cost c expected points per week, over GW18-38 (21 wks) ===
+(overlay is a stylised model of 'differential' choices: zero covariance with the field, mean change -c; it is NOT calibrated to any actual transfer. BASE B and C.)
+     base  extra_sd_per_wk  cost_pts_per_wk  P_win  P_ahead_Steve  mean_final
+   BASE B              0.0              0.0  0.438          0.576      1332.2
+   BASE B              3.0              0.0  0.438          0.575      1332.2
+   BASE B              3.0              0.5  0.391          0.535      1321.7
+   BASE B              3.0              1.0  0.344          0.494      1311.2
+   BASE B              3.0              2.0  0.259          0.412      1290.2
+   BASE B              6.0              0.0  0.441          0.573      1332.2
+   BASE B              6.0              0.5  0.396          0.533      1321.7
+   BASE B              6.0              1.0  0.348          0.491      1311.2
+   BASE B              6.0              2.0  0.265          0.412      1290.2
+   BASE B             10.0              0.0  0.447          0.568      1332.2
+   BASE B             10.0              0.5  0.402          0.530      1321.7
+   BASE B             10.0              1.0  0.360          0.492      1311.2
+   BASE B             10.0              2.0  0.279          0.417      1290.2
+C edge50%              0.0              0.0  0.405          0.548      1325.0
+C edge50%              3.0              0.0  0.405          0.547      1325.0
+C edge50%              3.0              0.5  0.359          0.508      1314.5
+C edge50%              3.0              1.0  0.313          0.465      1304.0
+C edge50%              3.0              2.0  0.228          0.382      1283.0
+C edge50%              6.0              0.0  0.410          0.546      1325.0
+C edge50%              6.0              0.5  0.363          0.504      1314.5
+C edge50%              6.0              1.0  0.318          0.465      1304.0
+C edge50%              6.0              2.0  0.239          0.386      1283.0
+C edge50%             10.0              0.0  0.417          0.543      1325.0
+C edge50%             10.0              0.5  0.373          0.503      1314.5
+C edge50%             10.0              1.0  0.332          0.467      1304.0
+C edge50%             10.0              2.0  0.254          0.391      1283.0
+
+break-even cost (pts/week) at which variance overlay of sd s stops improving P(win), by base:
+  BASE B s=3.0: baseline P(win) 0.438; overlay improves P(win) for costs [] of [0.0, 0.5, 1.0, 2.0]
+  BASE B s=6.0: baseline P(win) 0.438; overlay improves P(win) for costs [0.0] of [0.0, 0.5, 1.0, 2.0]
+  BASE B s=10.0: baseline P(win) 0.438; overlay improves P(win) for costs [0.0] of [0.0, 0.5, 1.0, 2.0]
+  C edge50% s=3.0: baseline P(win) 0.405; overlay improves P(win) for costs [] of [0.0, 0.5, 1.0, 2.0]
+  C edge50% s=6.0: baseline P(win) 0.405; overlay improves P(win) for costs [0.0] of [0.0, 0.5, 1.0, 2.0]
+  C edge50% s=10.0: baseline P(win) 0.405; overlay improves P(win) for costs [0.0] of [0.0, 0.5, 1.0, 2.0]

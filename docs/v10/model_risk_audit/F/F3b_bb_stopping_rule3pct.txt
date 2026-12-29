@@ -1,0 +1,99 @@
+blocks total 8500; complete-case 2428; irregular(DGW/BGW inside) 3400; seasons {'2024-25': 3000, '2025-26': 3000, '2023-24': 2500}
+primary sample (no DGW/BGW week inside block): 5100 blocks, 15 clusters; DGW/BGW blocks EXCLUDED (history cannot support the chip's double-gameweek value)
+
+================ window of n=2 weeks (decision weeks s0..s0+1); realised net Bench Boost points; n_blocks=5100 ================
+Nested walk-forward test seasons only (2024-25, 2025-26; a_L,b_L and DP thresholds estimated on earlier seasons) -- all policies on identical blocks:
+policy                                                           mean regret vs oracle   diff vs play-first [95% CI, season-block clusters]            diff vs engine-analogue
+play first week                                                  7.79             1.93    +0.00 [+0.00,+0.00]                     +0.84 [+0.51,+1.29]
+play last week                                                   6.50             3.22    -1.29 [-1.76,-0.95]                     -0.45 [-0.55,-0.33]
+fixed plan: best forecast week at s0 (open loop)                 6.95             2.77    -0.84 [-1.29,-0.51]                     +0.00 [+0.00,+0.00]
+rolling certainty-equivalent (engine analogue)                   6.95             2.77    -0.84 [-1.29,-0.51]                     +0.00 [+0.00,+0.00]
+threshold 6                                                      7.79             1.93    +0.00 [+0.00,+0.00]                     +0.84 [+0.51,+1.29]
+threshold 8                                                      7.79             1.93    +0.00 [+0.00,+0.00]                     +0.84 [+0.51,+1.29]
+threshold 10                                                     7.32             2.40    -0.47 [-0.87,-0.25]                     +0.37 [+0.13,+0.60]
+rolling with shrunk future (nested a_L,b_L)                      7.52             2.20    -0.27 [-0.57,-0.08]                     +0.57 [+0.34,+0.85]
+stationary DP threshold on shrunk lead-0 value (nested)          7.50             2.23    -0.29 [-0.63,-0.10]                     +0.54 [+0.28,+0.82]
+oracle (hindsight best week)                                     9.72             0.00    +1.93 [+1.66,+2.17]                     +2.77 [+2.43,+3.20]
+All three seasons (untrained policies only):
+  play first week                                                7.26  vs first +0.00 [+0.00,+0.00]
+  play last week                                                 6.11  vs first -1.15 [-1.57,-0.77]
+  fixed plan: best forecast week at s0 (open loop)               6.55  vs first -0.71 [-1.06,-0.37]
+  rolling certainty-equivalent (engine analogue)                 6.55  vs first -0.71 [-1.06,-0.37]
+  threshold 6                                                    7.26  vs first +0.00 [+0.00,+0.00]
+  oracle (hindsight best week)                                   9.15  vs first +1.89 [+1.65,+2.12]
+By season (mean realised):  {'2023-24': {'play first week': np.float64(5.72), 'play last week': np.float64(4.95), 'rolling certainty-equi': np.float64(5.38), 'oracle (hindsight best': np.float64(7.48)}, '2024-25': {'play first week': np.float64(7.09), 'play last week': np.float64(5.95), 'rolling certainty-equi': np.float64(6.44), 'oracle (hindsight best': np.float64(8.94)}, '2025-26': {'play first week': np.float64(8.42), 'play last week': np.float64(7.0), 'rolling certainty-equi': np.float64(7.42), 'oracle (hindsight best': np.float64(10.43)}}
+share of blocks where engine analogue plays in week 0 / waits: 0.231 0.769
+
+================ window of n=3 weeks (decision weeks s0..s0+2); realised net Bench Boost points; n_blocks=5100 ================
+Nested walk-forward test seasons only (2024-25, 2025-26; a_L,b_L and DP thresholds estimated on earlier seasons) -- all policies on identical blocks:
+policy                                                           mean regret vs oracle   diff vs play-first [95% CI, season-block clusters]            diff vs engine-analogue
+play first week                                                  7.79             2.97    +0.00 [+0.00,+0.00]                     +0.94 [+0.54,+1.44]
+play last week                                                   5.79             4.97    -2.00 [-2.54,-1.53]                     -1.06 [-1.36,-0.77]
+fixed plan: best forecast week at s0 (open loop)                 6.83             3.93    -0.96 [-1.43,-0.60]                     -0.02 [-0.10,+0.04]
+rolling certainty-equivalent (engine analogue)                   6.85             3.91    -0.94 [-1.44,-0.54]                     +0.00 [+0.00,+0.00]
+threshold 6                                                      7.79             2.97    +0.00 [+0.00,+0.00]                     +0.94 [+0.54,+1.44]
+threshold 8                                                      7.79             2.97    +0.00 [+0.00,+0.00]                     +0.94 [+0.54,+1.44]
+threshold 10                                                     7.19             3.57    -0.60 [-1.14,-0.26]                     +0.33 [-0.02,+0.65]
+rolling with shrunk future (nested a_L,b_L)                      7.60             3.15    -0.19 [-0.45,-0.03]                     +0.75 [+0.45,+1.09]
+stationary DP threshold on shrunk lead-0 value (nested)          7.49             3.27    -0.30 [-0.70,-0.06]                     +0.64 [+0.35,+0.96]
+oracle (hindsight best week)                                    10.76             0.00    +2.97 [+2.57,+3.36]                     +3.91 [+3.45,+4.43]
+All three seasons (untrained policies only):
+  play first week                                                7.26  vs first +0.00 [+0.00,+0.00]
+  play last week                                                 5.32  vs first -1.94 [-2.56,-1.40]
+  fixed plan: best forecast week at s0 (open loop)               6.46  vs first -0.80 [-1.19,-0.45]
+  rolling certainty-equivalent (engine analogue)                 6.47  vs first -0.79 [-1.20,-0.39]
+  threshold 6                                                    7.26  vs first +0.00 [+0.00,+0.00]
+  oracle (hindsight best week)                                  10.14  vs first +2.88 [+2.48,+3.23]
+By season (mean realised):  {'2023-24': {'play first week': np.float64(5.72), 'play last week': np.float64(3.94), 'rolling certainty-equi': np.float64(5.35), 'oracle (hindsight best': np.float64(8.33)}, '2024-25': {'play first week': np.float64(7.09), 'play last week': np.float64(5.09), 'rolling certainty-equi': np.float64(6.35), 'oracle (hindsight best': np.float64(9.89)}, '2025-26': {'play first week': np.float64(8.42), 'play last week': np.float64(6.42), 'rolling certainty-equi': np.float64(7.3), 'oracle (hindsight best': np.float64(11.54)}}
+share of blocks where engine analogue plays in week 0 / waits: 0.173 0.827
+
+================ window of n=5 weeks (decision weeks s0..s0+4); realised net Bench Boost points; n_blocks=5100 ================
+Nested walk-forward test seasons only (2024-25, 2025-26; a_L,b_L and DP thresholds estimated on earlier seasons) -- all policies on identical blocks:
+policy                                                           mean regret vs oracle   diff vs play-first [95% CI, season-block clusters]            diff vs engine-analogue
+play first week                                                  7.79             4.30    +0.00 [+0.00,+0.00]                     +1.13 [+0.73,+1.60]
+play last week                                                   5.15             6.94    -2.64 [-3.40,-1.81]                     -1.50 [-1.98,-0.98]
+fixed plan: best forecast week at s0 (open loop)                 6.61             5.48    -1.18 [-1.61,-0.86]                     -0.05 [-0.13,+0.05]
+rolling certainty-equivalent (engine analogue)                   6.66             5.44    -1.13 [-1.60,-0.73]                     +0.00 [+0.00,+0.00]
+threshold 6                                                      7.79             4.30    +0.00 [+0.00,+0.00]                     +1.13 [+0.73,+1.60]
+threshold 8                                                      7.79             4.30    +0.00 [+0.00,+0.00]                     +1.13 [+0.73,+1.60]
+threshold 10                                                     7.10             4.99    -0.69 [-1.15,-0.36]                     +0.45 [+0.11,+0.77]
+rolling with shrunk future (nested a_L,b_L)                      7.59             4.50    -0.20 [-0.47,-0.03]                     +0.93 [+0.67,+1.20]
+stationary DP threshold on shrunk lead-0 value (nested)          7.42             4.68    -0.37 [-0.78,-0.13]                     +0.76 [+0.49,+1.02]
+oracle (hindsight best week)                                    12.09             0.00    +4.30 [+3.81,+4.83]                     +5.44 [+5.05,+6.02]
+All three seasons (untrained policies only):
+  play first week                                                7.26  vs first +0.00 [+0.00,+0.00]
+  play last week                                                 4.79  vs first -2.47 [-3.02,-1.85]
+  fixed plan: best forecast week at s0 (open loop)               6.21  vs first -1.05 [-1.44,-0.68]
+  rolling certainty-equivalent (engine analogue)                 6.25  vs first -1.01 [-1.44,-0.61]
+  threshold 6                                                    7.26  vs first +0.00 [+0.00,+0.00]
+  oracle (hindsight best week)                                  11.49  vs first +4.23 [+3.73,+4.70]
+By season (mean realised):  {'2023-24': {'play first week': np.float64(5.72), 'play last week': np.float64(3.72), 'rolling certainty-equi': np.float64(5.07), 'oracle (hindsight best': np.float64(9.74)}, '2024-25': {'play first week': np.float64(7.09), 'play last week': np.float64(4.61), 'rolling certainty-equi': np.float64(6.09), 'oracle (hindsight best': np.float64(11.18)}, '2025-26': {'play first week': np.float64(8.42), 'play last week': np.float64(5.65), 'rolling certainty-equi': np.float64(7.16), 'oracle (hindsight best': np.float64(12.92)}}
+share of blocks where engine analogue plays in week 0 / waits: 0.118 0.882
+
+================ realised gap vs forecast gap by lead (current week u vs later week w=u+L; forecast of w made at origin u) ================
+y = net[u]-net[w] (positive = playing now was better), x = Fb[u,u]-Fb[u,w]; OLS with intercept, clusters (season,s0//5)
+lead gap L=1: n_pairs=20400; slope on lead-L forecast gap 0.539 [0.481,0.657]; intercept +0.59; (slope if the future week's LEAD-0 forecast were used, not available at decision time: 0.360 [0.085,0.456]); mean fcast gap +0.05, mean realised gap +0.62
+lead gap L=2: n_pairs=15300; slope on lead-L forecast gap 0.615 [0.492,0.783]; intercept +1.04; (slope if the future week's LEAD-0 forecast were used, not available at decision time: 0.402 [0.094,0.527]); mean fcast gap +0.30, mean realised gap +1.23
+lead gap L=3: n_pairs=10200; slope on lead-L forecast gap 0.776 [0.622,0.952]; intercept +1.49; (slope if the future week's LEAD-0 forecast were used, not available at decision time: 0.506 [0.023,0.699]); mean fcast gap +0.45, mean realised gap +1.84
+lead gap L=4: n_pairs=5100; slope on lead-L forecast gap 0.863 [0.200,1.143]; intercept +2.25; (slope if the future week's LEAD-0 forecast were used, not available at decision time: 0.467 [-0.482,0.877]); mean fcast gap +0.25, mean realised gap +2.47
+
+================ when the engine analogue WAITS at s0 (best future forecast week w* beats the current week) ================
+n=2: forecast gap (best future - current, forecast) mean +0.32; realised gap -1.15; forecast of selected week 10.25 vs realised there 6.11 (winner's-curse gap +4.14)
+   forecast gap bin (-1.1989999999999998, -0.0527]: mean fcast gap -0.30 -> realised gap -2.01 [-2.48,-1.50]  n=1020
+   forecast gap bin (-0.0527, 0.212]: mean fcast gap +0.09 -> realised gap -1.33 [-1.84,-0.81]  n=1020
+   forecast gap bin   (0.212, 0.421]: mean fcast gap +0.31 -> realised gap -1.06 [-1.48,-0.58]  n=1020
+   forecast gap bin   (0.421, 0.688]: mean fcast gap +0.55 -> realised gap -0.51 [-1.22,+0.09]  n=1020
+   forecast gap bin   (0.688, 1.814]: mean fcast gap +0.93 -> realised gap -0.86 [-1.79,-0.09]  n=1020
+n=5: forecast gap (best future - current, forecast) mean +0.44; realised gap -1.32; forecast of selected week 10.38 vs realised there 5.95 (winner's-curse gap +4.43)
+   forecast gap bin  (-0.946, 0.126]: mean fcast gap -0.08 -> realised gap -2.16 [-2.77,-1.50]  n=1020
+   forecast gap bin   (0.126, 0.332]: mean fcast gap +0.24 -> realised gap -1.74 [-2.38,-1.10]  n=1020
+   forecast gap bin   (0.332, 0.524]: mean fcast gap +0.43 -> realised gap -0.84 [-1.27,-0.43]  n=1020
+   forecast gap bin   (0.524, 0.765]: mean fcast gap +0.64 -> realised gap -0.85 [-1.48,-0.32]  n=1020
+   forecast gap bin   (0.765, 1.945]: mean fcast gap +0.99 -> realised gap -0.99 [-1.81,-0.31]  n=1020
+
+================ pooled calibration by lead of forecast bench total -> realised net BB value (all blocks, primary sample) ================
+{0: (np.float64(-3.87), np.float64(1.014)), 1: (np.float64(-2.66), np.float64(0.835)), 2: (np.float64(-2.13), np.float64(0.754)), 3: (np.float64(-1.81), np.float64(0.697)), 4: (np.float64(-1.77), np.float64(0.678))}
+stationary DP continuation values V_m (net points) for m remaining weeks (play now iff shrunk value >= V_{m-1}): {1: 5.68, 2: 6.11, 3: 6.32, 4: 6.46, 5: 6.57}
+lead-0 forecast bench total: mean 9.42, sd 1.34; shrunk-value sd 1.36
+same recursion on UNSHRUNK forecast units: {1: 9.42, 2: 9.84, 3: 10.06, 4: 10.2, 5: 10.3}
+forecast-unit equivalents of the shrunk thresholds ((V-a0)/b0): {1: np.float64(9.42), 2: np.float64(9.84), 3: np.float64(10.06), 4: np.float64(10.2), 5: np.float64(10.3)}

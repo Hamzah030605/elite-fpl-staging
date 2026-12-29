@@ -1,0 +1,65 @@
+== (i) Rank agreement by horizon: Spearman across models between (low) RMSE on the realistic set at that lead and (high) decision-metric; 95% block CI
+   lead 0 6 engines      RMSE-order vs pair acc : rho +0.60 [+0.09,+0.94]
+   lead 0 6 engines      RMSE-order vs top3 pts : rho +0.71 [-0.26,+0.94]
+   lead 0 6 engines      RMSE-order vs spearman : rho +0.03 [-0.37,+0.54]
+   lead 0 6 engines      RMSE-order vs top5 pts : rho +0.77 [+0.14,+0.94]
+   lead 0 8 incl. naive  RMSE-order vs pair acc : rho +0.81 [+0.60,+0.95]
+   lead 0 8 incl. naive  RMSE-order vs top3 pts : rho +0.83 [+0.31,+0.95]
+   lead 0 8 incl. naive  RMSE-order vs spearman : rho +0.60 [+0.43,+0.81]
+   lead 0 8 incl. naive  RMSE-order vs top5 pts : rho +0.90 [+0.57,+0.95]
+   lead 1 6 engines      RMSE-order vs pair acc : rho +0.77 [-0.09,+0.89]
+   lead 1 6 engines      RMSE-order vs top3 pts : rho +1.00 [-0.14,+1.00]
+   lead 1 6 engines      RMSE-order vs spearman : rho +0.26 [-0.26,+0.77]
+   lead 1 6 engines      RMSE-order vs top5 pts : rho +0.71 [-0.09,+0.94]
+   lead 1 8 incl. naive  RMSE-order vs pair acc : rho +0.90 [+0.55,+0.95]
+   lead 1 8 incl. naive  RMSE-order vs top3 pts : rho +0.98 [+0.29,+0.98]
+   lead 1 8 incl. naive  RMSE-order vs spearman : rho +0.69 [+0.48,+0.90]
+   lead 1 8 incl. naive  RMSE-order vs top5 pts : rho +0.74 [+0.19,+0.93]
+   lead 2 6 engines      RMSE-order vs pair acc : rho +0.77 [+0.20,+0.89]
+   lead 2 6 engines      RMSE-order vs top3 pts : rho -0.14 [-0.77,+0.83]
+   lead 2 6 engines      RMSE-order vs spearman : rho +0.77 [+0.09,+0.89]
+   lead 2 6 engines      RMSE-order vs top5 pts : rho +0.60 [+0.09,+0.83]
+   lead 2 8 incl. naive  RMSE-order vs pair acc : rho +0.90 [+0.64,+0.95]
+   lead 2 8 incl. naive  RMSE-order vs top3 pts : rho +0.07 [-0.19,+0.86]
+   lead 2 8 incl. naive  RMSE-order vs spearman : rho +0.90 [+0.60,+0.95]
+   lead 2 8 incl. naive  RMSE-order vs top5 pts : rho +0.48 [+0.21,+0.76]
+   lead 3 6 engines      RMSE-order vs pair acc : rho +0.77 [+0.03,+0.83]
+   lead 3 6 engines      RMSE-order vs top3 pts : rho +0.54 [-0.54,+0.94]
+   lead 3 6 engines      RMSE-order vs spearman : rho +0.66 [+0.43,+0.89]
+   lead 3 6 engines      RMSE-order vs top5 pts : rho +0.83 [+0.14,+0.94]
+   lead 3 8 incl. naive  RMSE-order vs pair acc : rho +0.90 [+0.57,+0.93]
+   lead 3 8 incl. naive  RMSE-order vs top3 pts : rho +0.31 [-0.05,+0.86]
+   lead 3 8 incl. naive  RMSE-order vs spearman : rho +0.86 [+0.69,+0.95]
+   lead 3 8 incl. naive  RMSE-order vs top5 pts : rho +0.76 [+0.21,+0.88]
+   lead 4 6 engines      RMSE-order vs pair acc : rho +0.83 [+0.09,+0.83]
+   lead 4 6 engines      RMSE-order vs top3 pts : rho +0.60 [-0.31,+1.00]
+   lead 4 6 engines      RMSE-order vs spearman : rho +0.89 [+0.54,+0.89]
+   lead 4 6 engines      RMSE-order vs top5 pts : rho +0.60 [-0.37,+0.94]
+   lead 4 8 incl. naive  RMSE-order vs pair acc : rho +0.93 [+0.60,+0.93]
+   lead 4 8 incl. naive  RMSE-order vs top3 pts : rho +0.81 [+0.02,+0.95]
+   lead 4 8 incl. naive  RMSE-order vs spearman : rho +0.95 [+0.76,+0.95]
+   lead 4 8 incl. naive  RMSE-order vs top5 pts : rho +0.62 [+0.07,+0.93]
+
+== (ii) Kendall tau-b by gameweek (lead 0), averaged over gameweeks; realistic set, by position
+   kendall loop 3s
+   all (GW cells n=103): ensemble: 0.237 | structural: 0.203 (-0.035 [-0.039,-0.030]) | ridge: 0.240 (+0.003 [-0.002,+0.007]) | ensemble_mkt: 0.240 (+0.002 [+0.000,+0.004]) | hybrid: 0.240 (+0.003 [-0.003,+0.008]) | ppg: 0.190 (-0.047 [-0.053,-0.041]) | last5: 0.187 (-0.050 [-0.059,-0.041])
+   GK  (GW cells n=102): ensemble: 0.189 | structural: 0.147 (-0.042 [-0.062,-0.023]) | ridge: 0.186 (-0.003 [-0.019,+0.014]) | ensemble_mkt: 0.189 (+0.000 [-0.007,+0.007]) | hybrid: 0.184 (-0.005 [-0.030,+0.019]) | ppg: 0.145 (-0.044 [-0.066,-0.023]) | last5: 0.144 (-0.045 [-0.079,-0.011])
+   DEF (GW cells n=103): ensemble: 0.221 | structural: 0.188 (-0.033 [-0.042,-0.024]) | ridge: 0.213 (-0.008 [-0.019,+0.003]) | ensemble_mkt: 0.226 (+0.005 [+0.002,+0.010]) | hybrid: 0.227 (+0.006 [-0.003,+0.015]) | ppg: 0.161 (-0.059 [-0.070,-0.049]) | last5: 0.151 (-0.069 [-0.086,-0.053])
+   MID (GW cells n=103): ensemble: 0.231 | structural: 0.200 (-0.031 [-0.036,-0.026]) | ridge: 0.242 (+0.012 [+0.006,+0.017]) | ensemble_mkt: 0.231 (+0.000 [-0.001,+0.002]) | hybrid: 0.231 (+0.000 [-0.007,+0.008]) | ppg: 0.192 (-0.039 [-0.047,-0.031]) | last5: 0.195 (-0.036 [-0.048,-0.025])
+   FWD (GW cells n=102): ensemble: 0.192 | structural: 0.160 (-0.032 [-0.045,-0.017]) | ridge: 0.197 (+0.006 [-0.006,+0.018]) | ensemble_mkt: 0.190 (-0.001 [-0.008,+0.005]) | hybrid: 0.182 (-0.010 [-0.029,+0.011]) | ppg: 0.156 (-0.035 [-0.054,-0.018]) | last5: 0.156 (-0.035 [-0.062,-0.007])
+
+== (iii) PRE-SPECIFIED experiment: ridge trained only on the decision population (walk-forward, same blocks/alpha/features as the production recipe; nothing tuned)
+   replica check: max |ridge - ridge_replica| = 0.00e+00 over 177,656 rows
+   sample: realistic rows with all variants available (n=105,021); 'ensemble' = production control; ens_X = 0.5*structural+0.5*X
+   lead 0 RMSE  control=3.0365 | ridge: 3.0513 (+0.0148 [+0.0089,+0.0216]) | ridge_replica: 3.0513 (+0.0148 [+0.0089,+0.0216]) | ridge_realpop: 3.0494 (+0.0129 [+0.0066,+0.0198]) | ridge_owned2: 3.0486 (+0.0121 [+0.0051,+0.0192]) | ens_ridge_realpop: 3.0343 (-0.0022 [-0.0032,-0.0013]) | ens_ridge_owned2: 3.0343 (-0.0022 [-0.0041,-0.0004])
+   lead 0 pair  control=0.5836 | ridge: 0.5766 (-0.0070 [-0.0131,-0.0010]) | ridge_replica: 0.5766 (-0.0070 [-0.0131,-0.0010]) | ridge_realpop: 0.5770 (-0.0065 [-0.0127,-0.0002]) | ridge_owned2: 0.5773 (-0.0063 [-0.0131,+0.0005]) | ens_ridge_realpop: 0.5850 (+0.0014 [+0.0005,+0.0023]) | ens_ridge_owned2: 0.5866 (+0.0030 [+0.0012,+0.0049])
+   lead 0 top3  control=6.1633 | ridge: 6.0646 (-0.0986 [-0.4014,+0.2075]) | ridge_replica: 6.0646 (-0.0986 [-0.4014,+0.2075]) | ridge_realpop: 6.1020 (-0.0612 [-0.3640,+0.2551]) | ridge_owned2: 5.9626 (-0.2007 [-0.4932,+0.1134]) | ens_ridge_realpop: 6.2211 (+0.0578 [-0.0689,+0.2646]) | ens_ridge_owned2: 6.1224 (-0.0408 [-0.1007,+0.0034])
+   lead 0 top5  control=6.0102 | ridge: 5.5959 (-0.4143 [-0.6535,-0.1820]) | ridge_replica: 5.5959 (-0.4143 [-0.6535,-0.1820]) | ridge_realpop: 5.6388 (-0.3714 [-0.6143,-0.1320]) | ridge_owned2: 5.5837 (-0.4265 [-0.6300,-0.2265]) | ens_ridge_realpop: 6.0082 (-0.0020 [-0.0598,+0.0583]) | ens_ridge_owned2: 5.9408 (-0.0694 [-0.1918,+0.0500])
+   lead 2 RMSE  control=3.0448 | ridge: 3.0602 (+0.0154 [+0.0090,+0.0229]) | ridge_replica: 3.0602 (+0.0154 [+0.0090,+0.0229]) | ridge_realpop: 3.0614 (+0.0166 [+0.0104,+0.0239]) | ridge_owned2: 3.0656 (+0.0208 [+0.0141,+0.0279]) | ens_ridge_realpop: 3.0441 (-0.0006 [-0.0015,+0.0002]) | ens_ridge_owned2: 3.0465 (+0.0017 [-0.0002,+0.0035])
+   lead 2 pair  control=0.5751 | ridge: 0.5666 (-0.0085 [-0.0151,-0.0018]) | ridge_replica: 0.5666 (-0.0085 [-0.0151,-0.0018]) | ridge_realpop: 0.5665 (-0.0086 [-0.0153,-0.0019]) | ridge_owned2: 0.5664 (-0.0087 [-0.0154,-0.0019]) | ens_ridge_realpop: 0.5756 (+0.0005 [-0.0005,+0.0016]) | ens_ridge_owned2: 0.5763 (+0.0012 [-0.0007,+0.0031])
+   lead 2 top3  control=5.6051 | ridge: 5.6630 (+0.0580 [-0.2556,+0.4086]) | ridge_replica: 5.6630 (+0.0580 [-0.2556,+0.4086]) | ridge_realpop: 5.7283 (+0.1232 [-0.2021,+0.4778]) | ridge_owned2: 5.7391 (+0.1341 [-0.1703,+0.4835]) | ens_ridge_realpop: 5.6667 (+0.0616 [-0.0072,+0.1948]) | ens_ridge_owned2: 5.5507 (-0.0543 [-0.1418,+0.0319])
+   lead 2 top5  control=5.4217 | ridge: 5.2826 (-0.1391 [-0.3913,+0.1067]) | ridge_replica: 5.2826 (-0.1391 [-0.3913,+0.1067]) | ridge_realpop: 5.2109 (-0.2109 [-0.4940,+0.0348]) | ridge_owned2: 5.2370 (-0.1848 [-0.4616,+0.0600]) | ens_ridge_realpop: 5.4435 (+0.0217 [-0.0875,+0.1326]) | ens_ridge_owned2: 5.4217 (+0.0000 [-0.1183,+0.1258])
+   lead 4 RMSE  control=3.0533 | ridge: 3.0709 (+0.0176 [+0.0105,+0.0254]) | ridge_replica: 3.0709 (+0.0176 [+0.0105,+0.0254]) | ridge_realpop: 3.0734 (+0.0202 [+0.0129,+0.0278]) | ridge_owned2: 3.0806 (+0.0274 [+0.0198,+0.0353]) | ens_ridge_realpop: 3.0533 (+0.0001 [-0.0010,+0.0011]) | ens_ridge_owned2: 3.0570 (+0.0038 [+0.0016,+0.0060])
+   lead 4 pair  control=0.5737 | ridge: 0.5626 (-0.0112 [-0.0175,-0.0047]) | ridge_replica: 0.5626 (-0.0112 [-0.0175,-0.0047]) | ridge_realpop: 0.5622 (-0.0116 [-0.0179,-0.0053]) | ridge_owned2: 0.5603 (-0.0135 [-0.0202,-0.0066]) | ens_ridge_realpop: 0.5746 (+0.0008 [-0.0001,+0.0017]) | ens_ridge_owned2: 0.5740 (+0.0003 [-0.0014,+0.0019])
+   lead 4 top3  control=5.4457 | ridge: 5.4341 (-0.0116 [-0.4330,+0.3717]) | ridge_replica: 5.4341 (-0.0116 [-0.4330,+0.3717]) | ridge_realpop: 5.4535 (+0.0078 [-0.4187,+0.4140]) | ridge_owned2: 5.2868 (-0.1589 [-0.4863,+0.1667]) | ens_ridge_realpop: 5.4070 (-0.0388 [-0.1282,+0.0183]) | ens_ridge_owned2: 5.3876 (-0.0581 [-0.2314,+0.1073])
+   lead 4 top5  control=5.1884 | ridge: 5.0860 (-0.1023 [-0.3596,+0.1519]) | ridge_replica: 5.0860 (-0.1023 [-0.3596,+0.1519]) | ridge_realpop: 5.1395 (-0.0488 [-0.3034,+0.1951]) | ridge_owned2: 4.9116 (-0.2767 [-0.5222,-0.0269]) | ens_ridge_realpop: 5.2744 (+0.0860 [+0.0024,+0.1798]) | ens_ridge_owned2: 5.2953 (+0.1070 [-0.0692,+0.2833])

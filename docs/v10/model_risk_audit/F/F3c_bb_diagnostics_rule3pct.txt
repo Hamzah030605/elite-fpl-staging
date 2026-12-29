@@ -1,0 +1,125 @@
+primary sample 5100 blocks (complete-case 1565, with stale-forecast imputation 3535)
+
+[1] by index j = weeks since the squad was drawn (j=0 is the draw week):
+  mean realised net BB value       : [7.26 6.11 5.32 4.9  4.79]
+  mean realised gross bench points : [9.99 9.15 8.19 7.77 7.73]
+  mean lead-0 forecast bench total Fb[j,j]: [ 9.93 10.07  9.28  8.95  8.87]
+  mean forecast made at the draw week for week j, Fb[0,j]: [ 9.93 10.25  9.64  9.56  9.68]
+  => mean revision Fb[j,j]-Fb[0,j] (forecast of the same week's bench total as it ages): [ 0.    -0.183 -0.369 -0.608 -0.811]
+
+[1b] vintage test: same absolute target week T, squads drawn j weeks earlier (j=0..4), mean realised net BB (primary sample):
+  mean over absolute weeks: {0: 7.1, 1: 6.28, 2: 5.44, 3: 5.09, 4: 4.85}  n target weeks: 35
+  fresh-draw (j=0) minus 1-week-old squad, same target week: +0.82 [+0.46,+1.20]
+  fresh-draw (j=0) minus 2-week-old squad, same target week: +1.67 [+1.22,+2.13]
+  fresh-draw (j=0) minus 4-week-old squad, same target week: +2.25 [+1.80,+2.72]
+
+[3] policies on RAW realised values (squad ageing included); nested walk-forward test seasons 2024-25 and 2025-26 (training = earlier seasons only)
+  n=2 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +0.84 [+0.51,+1.29]
+     play last week                                                     mean   6.50 | vs first -1.29 [-1.76,-0.95] | vs engine-analogue -0.45 [-0.55,-0.33]
+     fixed plan: best forecast week at s0 (open loop)                   mean   6.95 | vs first -0.84 [-1.29,-0.51] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling certainty-equivalent (engine analogue)                     mean   6.95 | vs first -0.84 [-1.29,-0.51] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   7.52 | vs first -0.27 [-0.57,-0.08] | vs engine-analogue +0.57 [+0.34,+0.85]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   7.50 | vs first -0.29 [-0.63,-0.10] | vs engine-analogue +0.54 [+0.28,+0.82]
+     threshold = training median of lead-0 forecast                     mean   7.48 | vs first -0.31 [-0.63,-0.11] | vs engine-analogue +0.53 [+0.26,+0.82]
+     threshold = training 75th percentile                               mean   7.23 | vs first -0.56 [-0.98,-0.34] | vs engine-analogue +0.27 [+0.04,+0.48]
+     threshold = training 90th percentile                               mean   6.90 | vs first -0.89 [-1.30,-0.62] | vs engine-analogue -0.05 [-0.21,+0.12]
+     oracle (hindsight)                                                 mean   9.72 | vs first +1.93 [+1.66,+2.17] | vs engine-analogue +2.77 [+2.43,+3.20]
+  n=3 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +0.94 [+0.54,+1.44]
+     play last week                                                     mean   5.79 | vs first -2.00 [-2.54,-1.53] | vs engine-analogue -1.06 [-1.36,-0.77]
+     fixed plan: best forecast week at s0 (open loop)                   mean   6.83 | vs first -0.96 [-1.43,-0.60] | vs engine-analogue -0.02 [-0.10,+0.04]
+     rolling certainty-equivalent (engine analogue)                     mean   6.85 | vs first -0.94 [-1.44,-0.54] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   7.60 | vs first -0.19 [-0.45,-0.03] | vs engine-analogue +0.75 [+0.45,+1.09]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   7.49 | vs first -0.30 [-0.70,-0.06] | vs engine-analogue +0.64 [+0.35,+0.96]
+     threshold = training median of lead-0 forecast                     mean   7.54 | vs first -0.25 [-0.56,-0.07] | vs engine-analogue +0.69 [+0.37,+1.04]
+     threshold = training 75th percentile                               mean   7.19 | vs first -0.60 [-1.12,-0.24] | vs engine-analogue +0.34 [-0.00,+0.65]
+     threshold = training 90th percentile                               mean   6.58 | vs first -1.21 [-1.74,-0.84] | vs engine-analogue -0.28 [-0.60,+0.03]
+     oracle (hindsight)                                                 mean  10.76 | vs first +2.97 [+2.57,+3.36] | vs engine-analogue +3.91 [+3.45,+4.43]
+  n=5 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +1.13 [+0.73,+1.60]
+     play last week                                                     mean   5.15 | vs first -2.64 [-3.40,-1.81] | vs engine-analogue -1.50 [-1.98,-0.98]
+     fixed plan: best forecast week at s0 (open loop)                   mean   6.61 | vs first -1.18 [-1.61,-0.86] | vs engine-analogue -0.05 [-0.13,+0.05]
+     rolling certainty-equivalent (engine analogue)                     mean   6.66 | vs first -1.13 [-1.60,-0.73] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   7.59 | vs first -0.20 [-0.47,-0.03] | vs engine-analogue +0.93 [+0.67,+1.20]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   7.42 | vs first -0.37 [-0.78,-0.13] | vs engine-analogue +0.76 [+0.49,+1.02]
+     threshold = training median of lead-0 forecast                     mean   7.67 | vs first -0.12 [-0.28,-0.02] | vs engine-analogue +1.01 [+0.64,+1.41]
+     threshold = training 75th percentile                               mean   7.34 | vs first -0.45 [-0.87,-0.19] | vs engine-analogue +0.68 [+0.39,+0.97]
+     threshold = training 90th percentile                               mean   6.68 | vs first -1.11 [-1.71,-0.60] | vs engine-analogue +0.03 [-0.38,+0.40]
+     oracle (hindsight)                                                 mean  12.09 | vs first +4.30 [+3.81,+4.83] | vs engine-analogue +5.44 [+5.05,+6.02]
+
+[3] policies on AGE-NEUTRAL realised values (mean realised value equalised across block index; isolates the information content of the forecast); nested walk-forward test seasons 2024-25 and 2025-26 (training = earlier seasons only)
+  n=2 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue -0.05 [-0.37,+0.41]
+     play last week                                                     mean   7.66 | vs first -0.13 [-0.60,+0.20] | vs engine-analogue -0.18 [-0.29,-0.07]
+     fixed plan: best forecast week at s0 (open loop)                   mean   7.84 | vs first +0.05 [-0.41,+0.37] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling certainty-equivalent (engine analogue)                     mean   7.84 | vs first +0.05 [-0.41,+0.37] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   7.92 | vs first +0.13 [-0.31,+0.39] | vs engine-analogue +0.07 [-0.01,+0.16]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   7.86 | vs first +0.07 [-0.23,+0.26] | vs engine-analogue +0.01 [-0.18,+0.25]
+     threshold = training median of lead-0 forecast                     mean   7.84 | vs first +0.05 [-0.23,+0.23] | vs engine-analogue -0.01 [-0.21,+0.24]
+     threshold = training 75th percentile                               mean   7.84 | vs first +0.05 [-0.33,+0.29] | vs engine-analogue -0.00 [-0.17,+0.15]
+     threshold = training 90th percentile                               mean   7.78 | vs first -0.01 [-0.41,+0.26] | vs engine-analogue -0.07 [-0.14,+0.02]
+     oracle (hindsight)                                                 mean  10.27 | vs first +2.48 [+2.20,+2.73] | vs engine-analogue +2.43 [+2.11,+2.85]
+  n=3 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue -0.18 [-0.56,+0.33]
+     play last week                                                     mean   7.73 | vs first -0.06 [-0.60,+0.42] | vs engine-analogue -0.23 [-0.54,+0.06]
+     fixed plan: best forecast week at s0 (open loop)                   mean   7.92 | vs first +0.13 [-0.35,+0.48] | vs engine-analogue -0.04 [-0.13,+0.02]
+     rolling certainty-equivalent (engine analogue)                     mean   7.97 | vs first +0.18 [-0.33,+0.56] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   7.91 | vs first +0.12 [-0.38,+0.48] | vs engine-analogue -0.06 [-0.11,-0.00]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   7.94 | vs first +0.15 [-0.19,+0.38] | vs engine-analogue -0.03 [-0.26,+0.23]
+     threshold = training median of lead-0 forecast                     mean   7.86 | vs first +0.07 [-0.20,+0.25] | vs engine-analogue -0.10 [-0.38,+0.20]
+     threshold = training 75th percentile                               mean   7.98 | vs first +0.19 [-0.26,+0.52] | vs engine-analogue +0.01 [-0.20,+0.19]
+     threshold = training 90th percentile                               mean   7.83 | vs first +0.04 [-0.41,+0.42] | vs engine-analogue -0.13 [-0.32,+0.03]
+     oracle (hindsight)                                                 mean  11.73 | vs first +3.94 [+3.50,+4.35] | vs engine-analogue +3.76 [+3.33,+4.26]
+  n=5 weeks, 3800 blocks, 11 clusters
+     play first week                                                    mean   7.79 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue -0.38 [-0.77,+0.12]
+     play last week                                                     mean   7.63 | vs first -0.16 [-0.92,+0.66] | vs engine-analogue -0.54 [-1.00,-0.02]
+     fixed plan: best forecast week at s0 (open loop)                   mean   8.06 | vs first +0.27 [-0.19,+0.62] | vs engine-analogue -0.10 [-0.19,+0.01]
+     rolling certainty-equivalent (engine analogue)                     mean   8.17 | vs first +0.38 [-0.12,+0.77] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   8.18 | vs first +0.39 [-0.11,+0.82] | vs engine-analogue +0.02 [-0.13,+0.17]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   8.05 | vs first +0.26 [-0.10,+0.50] | vs engine-analogue -0.12 [-0.32,+0.11]
+     threshold = training median of lead-0 forecast                     mean   7.84 | vs first +0.05 [-0.08,+0.14] | vs engine-analogue -0.33 [-0.68,+0.09]
+     threshold = training 75th percentile                               mean   7.99 | vs first +0.20 [-0.12,+0.45] | vs engine-analogue -0.17 [-0.36,+0.04]
+     threshold = training 90th percentile                               mean   8.01 | vs first +0.22 [-0.27,+0.71] | vs engine-analogue -0.16 [-0.38,+0.10]
+     oracle (hindsight)                                                 mean  13.49 | vs first +5.70 [+5.17,+6.27] | vs engine-analogue +5.33 [+4.96,+5.89]
+
+[3] policies on RAW, complete-case blocks only (no stale-forecast imputation); nested walk-forward test seasons 2024-25 and 2025-26 (training = earlier seasons only)
+  n=2 weeks, 1278 blocks, 11 clusters
+     play first week                                                    mean   9.59 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +0.18 [-0.38,+0.90]
+     play last week                                                     mean   9.11 | vs first -0.47 [-1.27,+0.12] | vs engine-analogue -0.29 [-0.46,-0.13]
+     fixed plan: best forecast week at s0 (open loop)                   mean   9.40 | vs first -0.18 [-0.90,+0.38] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling certainty-equivalent (engine analogue)                     mean   9.40 | vs first -0.18 [-0.90,+0.38] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   9.37 | vs first -0.21 [-0.64,+0.09] | vs engine-analogue -0.03 [-0.39,+0.39]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   9.57 | vs first -0.02 [-0.48,+0.32] | vs engine-analogue +0.16 [-0.20,+0.55]
+     threshold = training median of lead-0 forecast                     mean   9.51 | vs first -0.07 [-0.56,+0.26] | vs engine-analogue +0.11 [-0.28,+0.52]
+     threshold = training 75th percentile                               mean   9.49 | vs first -0.10 [-0.65,+0.30] | vs engine-analogue +0.08 [-0.14,+0.36]
+     threshold = training 90th percentile                               mean   9.43 | vs first -0.15 [-0.76,+0.29] | vs engine-analogue +0.03 [-0.13,+0.18]
+     oracle (hindsight)                                                 mean  12.25 | vs first +2.67 [+2.33,+2.92] | vs engine-analogue +2.85 [+2.37,+3.42]
+  n=3 weeks, 1278 blocks, 11 clusters
+     play first week                                                    mean   9.59 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +0.23 [-0.37,+1.07]
+     play last week                                                     mean   7.99 | vs first -1.59 [-2.53,-1.01] | vs engine-analogue -1.37 [-1.87,-0.94]
+     fixed plan: best forecast week at s0 (open loop)                   mean   9.26 | vs first -0.32 [-1.12,+0.22] | vs engine-analogue -0.10 [-0.21,+0.01]
+     rolling certainty-equivalent (engine analogue)                     mean   9.36 | vs first -0.23 [-1.07,+0.37] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   9.45 | vs first -0.14 [-0.57,+0.15] | vs engine-analogue +0.09 [-0.29,+0.60]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   9.51 | vs first -0.08 [-0.60,+0.26] | vs engine-analogue +0.15 [-0.22,+0.62]
+     threshold = training median of lead-0 forecast                     mean   9.42 | vs first -0.17 [-0.65,+0.12] | vs engine-analogue +0.06 [-0.34,+0.58]
+     threshold = training 75th percentile                               mean   9.35 | vs first -0.24 [-0.95,+0.18] | vs engine-analogue -0.01 [-0.46,+0.44]
+     threshold = training 90th percentile                               mean   8.81 | vs first -0.78 [-1.53,-0.38] | vs engine-analogue -0.55 [-1.01,-0.09]
+     oracle (hindsight)                                                 mean  13.55 | vs first +3.97 [+3.44,+4.33] | vs engine-analogue +4.20 [+3.61,+4.90]
+  n=5 weeks, 1278 blocks, 11 clusters
+     play first week                                                    mean   9.59 | vs first +0.00 [+0.00,+0.00] | vs engine-analogue +0.69 [+0.15,+1.44]
+     play last week                                                     mean   6.34 | vs first -3.25 [-4.49,-2.13] | vs engine-analogue -2.56 [-3.27,-1.81]
+     fixed plan: best forecast week at s0 (open loop)                   mean   8.90 | vs first -0.69 [-1.43,-0.18] | vs engine-analogue -0.00 [-0.17,+0.16]
+     rolling certainty-equivalent (engine analogue)                     mean   8.90 | vs first -0.69 [-1.44,-0.15] | vs engine-analogue +0.00 [+0.00,+0.00]
+     rolling, future values shrunk by nested lead-specific a_L,b_L      mean   9.42 | vs first -0.17 [-0.64,+0.13] | vs engine-analogue +0.52 [+0.21,+0.88]
+     stationary DP threshold on shrunk lead-0 value (nested)            mean   9.47 | vs first -0.12 [-0.69,+0.21] | vs engine-analogue +0.57 [+0.24,+0.98]
+     threshold = training median of lead-0 forecast                     mean   9.51 | vs first -0.07 [-0.29,+0.06] | vs engine-analogue +0.62 [+0.16,+1.16]
+     threshold = training 75th percentile                               mean   9.36 | vs first -0.23 [-0.80,+0.13] | vs engine-analogue +0.46 [+0.13,+0.86]
+     threshold = training 90th percentile                               mean   8.71 | vs first -0.88 [-1.55,-0.39] | vs engine-analogue -0.19 [-0.66,+0.31]
+     oracle (hindsight)                                                 mean  14.89 | vs first +5.30 [+4.56,+5.82] | vs engine-analogue +5.99 [+5.42,+6.77]
+
+[4] realised gap vs forecast gap by lead, AGE-NEUTRAL (slope; intercept removed by construction of equal means):
+  L=1: slope 0.542 [0.468,0.691], n_pairs 20400, mean fcast gap +0.05, sd of forecast gap 1.57
+  L=2: slope 0.585 [0.442,0.800], n_pairs 15300, mean fcast gap +0.30, sd of forecast gap 1.59
+  L=3: slope 0.795 [0.653,1.004], n_pairs 10200, mean fcast gap +0.45, sd of forecast gap 1.46
+  L=4: slope 0.863 [0.200,1.143], n_pairs 5100, mean fcast gap +0.25, sd of forecast gap 1.27

@@ -1,0 +1,20 @@
+Universe-leakage robustness (H=5, raw forecast, exact optimiser; gross gain; types R+L pooled)
+  T universe     n   nin    pred    real ratio [95% block CI]   new players with <270 prior mins/decision
+  1 all        136   1.0   +7.07   +7.09 1.00 [0.63,1.35]   0.00
+  1 prior270   136   1.0   +7.07   +7.09 1.00 [0.65,1.35]   0.00
+  2 all        137   2.0  +13.23  +16.53 1.25 [1.03,1.47]   0.00
+  2 prior270   137   2.0  +13.23  +16.53 1.25 [1.02,1.48]   0.00
+  3 all        137   3.0  +18.07  +23.28 1.29 [1.07,1.50]   0.03
+  3 prior270   137   3.0  +18.06  +22.96 1.27 [1.04,1.49]   0.00
+  5 all        137   5.0  +24.61  +32.39 1.32 [1.09,1.53]   0.05
+  5 prior270   137   5.0  +24.58  +31.73 1.29 [1.05,1.51]   0.00
+ 15 all        137  10.9  +31.49  +36.49 1.16 [0.90,1.38]   0.70
+ 15 prior270   137  10.8  +31.21  +39.58 1.27 [1.01,1.51]   0.00
+  L T=2 all       n=69 pred +9.19 real +16.88 ratio 1.84 [1.46,2.21]
+  L T=2 prior270  n=69 pred +9.19 real +16.88 ratio 1.84 [1.45,2.23]
+  L T=5 all       n=69 pred +16.22 real +24.77 ratio 1.53 [1.13,1.91]
+  L T=5 prior270  n=69 pred +16.19 real +24.52 ratio 1.51 [1.14,1.90]
+  R T=2 all       n=68 pred +17.34 real +16.18 ratio 0.93 [0.67,1.19]
+  R T=2 prior270  n=68 pred +17.34 real +16.18 ratio 0.93 [0.68,1.19]
+  R T=5 all       n=68 pred +33.12 real +40.13 ratio 1.21 [0.94,1.46]
+  R T=5 prior270  n=68 pred +33.09 real +39.04 ratio 1.18 [0.91,1.43]

@@ -1,0 +1,15 @@
+gw,run,chosen,chosen_plan,other,other_plan,obj_lead,pure,heur,ft,bench,vice,itb,pen,f_last,pure_sign_agrees,ft_share_of_lead
+GW16,20261218T052528Z-62517,wc,control|WC16-BB19,none,control|WC17-BB19,1.709,0.357,1.352,1.1,0.148,0.0,-0.096,0.2,5 vs 4,True,0.64
+GW16,20261218T052528Z-62517,wc,control|WC16-BB19,bb,control|WC17-BB16,3.169,0.763,2.406,1.1,1.247,-0.245,0.104,0.2,5 vs 4,True,0.35
+GW16,20261219T101205Z-77509,wc,control|WC16-BB19,none,control|WC17-BB19,1.707,0.363,1.344,1.1,0.148,0.0,-0.104,0.2,5 vs 4,True,0.64
+GW16,20261219T101205Z-77509,wc,control|WC16-BB19,bb,control|WC17-BB16,2.391,-0.007,2.398,1.1,1.247,-0.245,0.096,0.2,5 vs 4,False,0.46
+GW17,20261225T053310Z-82746,none,control|WC18-BB19,wc,control|WC17-BB18,0.542,0.847,-0.306,0.0,0.324,-0.109,-0.52,-0.0,5 vs 5,True,0.0
+GW17,20261225T053310Z-82746,none,control|WC18-BB19,bb,control|WC19-BB17,2.571,2.254,0.317,0.0,0.302,0.135,-0.12,-0.0,5 vs 5,True,0.0
+GW17,20261226T054706Z-3465,wc,control|WC17-BB19,none,control|WC18-BB19,0.889,0.76,0.129,0.0,0.14,0.109,-0.12,-0.0,5 vs 5,True,0.0
+GW17,20261226T054706Z-3465,wc,control|WC17-BB19,bb,control|WC18-BB17,1.877,-0.063,1.94,1.1,0.531,0.109,0.0,0.2,5 vs 4,False,0.59
+GW18,20261227T223144Z-41398,none,control|BB19,bb,control|BB18,0.911,-0.973,1.884,1.1,0.304,0.0,0.28,0.2,5 vs 4,False,1.21
+GW18,20261228T121702Z-56197,none,control|BB19,bb,control|BB18,1.087,1.205,-0.118,0.0,-0.118,0.0,0.0,-0.0,5 vs 5,True,0.0
+GW18,20261228T181706Z-61225,none,control|BB19,bb,control|BB18,1.087,1.205,-0.118,0.0,-0.118,0.0,0.0,-0.0,5 vs 5,True,0.0
+GW18,20261229T081706Z-70434,none,control|BB19,bb,control|BB18,1.087,1.205,-0.118,0.0,-0.118,0.0,0.0,-0.0,5 vs 5,True,0.0
+GW18,20261229T125235Z-77310,none,control|BB19,bb,control|BB18,1.087,1.205,-0.118,0.0,-0.118,0.0,0.0,-0.0,5 vs 5,True,0.0
+GW18,20261229T161704Z-86991,none,control|BB19,bb,control|BB18,1.089,1.207,-0.118,0.0,-0.118,0.0,0.0,-0.0,5 vs 5,True,0.0

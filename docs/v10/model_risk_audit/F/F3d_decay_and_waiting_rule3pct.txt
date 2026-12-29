@@ -1,0 +1,44 @@
+All three seasons, primary sample (5,100 blocks, 15 clusters of 5 consecutive block starts); paired difference vs 'play first week'; no fitted parameters
+ n  decay      values  mean  first  d_vs_first     lo     hi  p_wait_at_s0  mean_play_week
+ 2   1.00         raw 6.554  7.261      -0.708 -1.063 -0.365         0.769           0.769
+ 2   1.00 age-neutral 7.441  7.261       0.179 -0.181  0.513         0.769           0.769
+ 2   0.95         raw 7.005  7.261      -0.256 -0.554 -0.035         0.325           0.325
+ 2   0.95 age-neutral 7.381  7.261       0.120 -0.182  0.341         0.325           0.325
+ 2   0.90         raw 7.191  7.261      -0.070 -0.174  0.010         0.049           0.049
+ 2   0.90 age-neutral 7.247  7.261      -0.014 -0.113  0.068         0.049           0.049
+ 2   0.85         raw 7.254  7.261      -0.007 -0.027  0.008         0.002           0.002
+ 2   0.85 age-neutral 7.256  7.261      -0.005 -0.024  0.010         0.002           0.002
+ 2   0.80         raw 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+ 2   0.80 age-neutral 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+ 3   1.00         raw 6.469  7.261      -0.793 -1.218 -0.388         0.827           1.019
+ 3   1.00 age-neutral 7.574  7.261       0.313 -0.097  0.724         0.827           1.019
+ 3   0.95         raw 7.002  7.261      -0.259 -0.557 -0.040         0.326           0.329
+ 3   0.95 age-neutral 7.381  7.261       0.120 -0.179  0.341         0.326           0.329
+ 3   0.90         raw 7.191  7.261      -0.070 -0.174  0.010         0.049           0.049
+ 3   0.90 age-neutral 7.247  7.261      -0.014 -0.113  0.068         0.049           0.049
+ 3   0.85         raw 7.254  7.261      -0.007 -0.027  0.008         0.002           0.002
+ 3   0.85 age-neutral 7.256  7.261      -0.005 -0.024  0.010         0.002           0.002
+ 3   0.80         raw 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+ 3   0.80 age-neutral 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+ 5   1.00         raw 6.252  7.261      -1.009 -1.439 -0.610         0.882           1.745
+ 5   1.00 age-neutral 7.747  7.261       0.486  0.036  0.882         0.882           1.745
+ 5   0.95         raw 7.002  7.261      -0.259 -0.557 -0.040         0.326           0.329
+ 5   0.95 age-neutral 7.381  7.261       0.120 -0.179  0.341         0.326           0.329
+ 5   0.90         raw 7.191  7.261      -0.070 -0.174  0.010         0.049           0.049
+ 5   0.90 age-neutral 7.247  7.261      -0.014 -0.113  0.068         0.049           0.049
+ 5   0.85         raw 7.254  7.261      -0.007 -0.027  0.008         0.002           0.002
+ 5   0.85 age-neutral 7.256  7.261      -0.005 -0.024  0.010         0.002           0.002
+ 5   0.80         raw 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+ 5   0.80 age-neutral 7.261  7.261       0.000  0.000  0.000         0.000           0.000
+
+Realised gap (week played - week 0) in blocks where the decayed rolling policy waits at s0, and the forecast gap it was chasing:
+ n=2 d=1.0: waits in 3920/5100 blocks (77%); mean forecast gap chased +0.49; realised gap raw -0.92 [-1.37,-0.48], age-neutral +0.23 [-0.22,+0.67]
+ n=2 d=0.9: waits in 248/5100 blocks (5%); mean forecast gap chased +1.21; realised gap raw -1.44 [-3.34,+0.19], age-neutral -0.28 [-2.19,+1.34]
+ n=5 d=1.0: waits in 4496/5100 blocks (88%); mean forecast gap chased +0.53; realised gap raw -1.19 [-1.60,-0.77], age-neutral +0.45 [+0.03,+0.89]
+ n=5 d=0.9: waits in 248/5100 blocks (5%); mean forecast gap chased +1.21; realised gap raw -1.44 [-3.34,+0.19], age-neutral -0.28 [-2.19,+1.34]
+
+Break-even forecast gap (gross-bench-total units) = alpha_L / beta_L from the lead-aware regression y=net[u]-net[w] on x=Fb[u,u]-Fb[u,w] (y = alpha + beta x; waiting pays iff -x*beta > alpha, i.e. forecast advantage of waiting > alpha/beta):
+  L=1: beta 0.54 [0.48,0.66], alpha(ageing) +0.59 -> engine must see a forecast advantage of >= 1.10 (undecayed units) to break even; the 0.9^L decay demands >= 0.94 at the mean forecast 9.4
+  L=2: beta 0.61 [0.49,0.78], alpha(ageing) +1.04 -> engine must see a forecast advantage of >= 1.70 (undecayed units) to break even; the 0.9^L decay demands >= 1.79 at the mean forecast 9.4
+  L=3: beta 0.78 [0.62,0.93], alpha(ageing) +1.49 -> engine must see a forecast advantage of >= 1.92 (undecayed units) to break even; the 0.9^L decay demands >= 2.55 at the mean forecast 9.4
+  L=4: beta 0.86 [0.19,1.14], alpha(ageing) +2.25 -> engine must see a forecast advantage of >= 2.61 (undecayed units) to break even; the 0.9^L decay demands >= 3.23 at the mean forecast 9.4

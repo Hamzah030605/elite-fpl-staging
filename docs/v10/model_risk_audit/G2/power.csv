@@ -1,0 +1,25 @@
+comparison,n_gw,SE_pts_per_gw,sigma_eff,N_gw_for_1.0,N_gw_for_0.3,MDE_now
+single engine: structural only (greedy),108,1.48,15.35,1846.31,20514.56,4.13
+single engine: ridge only (greedy),108,1.57,16.32,2087.76,23197.35,4.4
+single engine: structural only (MILP H3),108,0.94,9.77,747.94,8310.39,2.63
+single engine: ridge only (MILP H3),108,1.16,12.06,1140.54,12672.61,3.25
+odds blending ADDED to blend (greedy),108,1.21,12.58,1240.13,13779.26,3.39
+odds blending ADDED to blend (MILP H3),108,0.74,7.64,457.74,5086.01,2.06
+curse shrink 0.83 ADDED (greedy),108,0.78,8.1,514.68,5718.67,2.18
+curse shrink 0.70 ADDED (greedy),108,1.08,11.25,992.39,11026.55,3.03
+FT-value terms REMOVED (greedy H5),108,1.17,12.2,1167.44,12971.57,3.29
+FT-value terms REMOVED (MILP H3),108,1.02,10.56,874.61,9717.84,2.85
+FT ft_use_penalty 0.2 removed (MILP H3),108,1.26,13.09,1343.42,14926.84,3.53
+FT values doubled (MILP H3),108,0.57,5.89,271.84,3020.47,1.59
+terminal value lambda=1 ADDED (MILP H3),108,1.62,16.8,2212.12,24579.12,4.53
+terminal value lambda=0.5 ADDED (MILP H3),108,0.83,8.65,586.7,6518.86,2.33
+horizon 5 -> 3 (MILP),108,0.8,8.3,540.6,6006.68,2.24
+horizon 5 -> 1 (MILP),108,0.86,8.96,628.95,6988.36,2.41
+horizon 5 -> 3 (greedy),108,1.31,13.62,1454.89,16165.42,3.67
+horizon 5 -> 1 (greedy),108,1.22,12.68,1261.41,14015.7,3.42
+discount 0.9 -> 1.0 (greedy),108,0.9,9.34,683.48,7594.2,2.52
+availability flags REMOVED (greedy),108,1.27,13.24,1374.22,15269.11,3.57
+whole forecast replaced by shrunk ppg (MILP H3),108,0.94,9.79,751.98,8355.37,2.64
+no transfers at all (MILP H3),108,1.83,19.01,2832.24,31469.34,5.12
+pipeline vs S2,108,1.68,17.47,2392.7,26585.6,4.71
+pipeline vs ppg-only greedy,108,1.77,18.4,2655.46,29505.1,4.96

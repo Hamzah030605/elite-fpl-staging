@@ -1,0 +1,7 @@
+class,n_pairs,E[r_a r_b],ci95,corr
+"same club, same position, both p in (.15,.85) [competing]",26675,-0.0337,"[-0.0358,-0.0315]",-0.143
+"same club, same position, one >=.9 and other <.5 [incumbent+backup]",29828,-0.041,"[-0.0446,-0.0372]",-0.229
+"same club, same position, both >=.9 [two regulars]",9761,0.0166,"[+0.0127,+0.0210]",0.006
+"same club, different position, both >=.9",26810,0.0165,"[+0.0133,+0.0199]",0.029
+"same club, different position, any",229770,-0.0018,"[-0.0021,-0.0015]",-0.012
+"same club, same position, any",116182,-0.0206,"[-0.0214,-0.0199]",-0.108

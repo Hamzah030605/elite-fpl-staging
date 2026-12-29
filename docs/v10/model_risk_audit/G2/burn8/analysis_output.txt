@@ -1,0 +1,173 @@
+=== HEADLINE (GW3-38, 3 seasons, no chips; points net of hits; diff = policy minus MILP_ctrl_H5, per GW) ===
+                   policy  n_gw  pts_per_gw  tot_23-24  tot_24-25  tot_25-26  hits  transfers  weekly_sd  p10  maxdd_vs_field  diff_vs_MILP_H5  ci_lo  ci_hi    p  seasons_better
+                G_pipe_H5    84       60.62     1828.0     1681.0     1583.0     2         80      19.18 37.9           71.55             0.05  -3.70   3.62 0.97             2.0
+            G_pipe_H5_itb    84       60.62     1828.0     1681.0     1583.0     2         80      19.18 37.9           71.55             0.05  -3.70   3.62 0.97             2.0
+             MILP_ctrl_H5    84       60.57     1764.0     1876.0     1448.0     2         87      21.86 35.3           48.73              NaN    NaN    NaN  NaN             NaN
+             MILP_ctrl_H3    84       60.43     1722.0     1794.0     1560.0     4         88      19.08 38.0           27.92            -0.14  -2.14   1.65 0.89             1.0
+         MILP_ctrl_H3_tv1    84       60.23     1675.0     1802.0     1582.0    17        100      20.94 37.3           75.50            -0.35  -3.11   2.63 0.82             1.0
+        MILP_ctrl_H3_tv05    84       60.21     1769.0     1848.0     1441.0     7         91      20.35 37.3           57.27            -0.36  -1.77   1.01 0.62             1.0
+           S5_lowT_thr0.0    84       59.31     1787.0     1699.0     1496.0     0         78      19.43 37.0           48.63            -1.26  -4.70   1.71 0.46             2.0
+        MILP_ctrl_H3_pen0    84       59.25     1762.0     1805.0     1410.0     5         89      19.14 37.9           96.62            -1.32  -4.19   1.92 0.40             0.0
+           MILP_struct_H3    84       59.12     1787.0     1851.0     1328.0    11         95      21.08 34.3          149.07            -1.45  -3.46   0.60 0.18             1.0
+        G_pipe_H5_noflags    84       58.85     1773.0     1629.0     1541.0     3         81      18.85 38.3           47.73            -1.73  -6.01   2.29 0.44             2.0
+           G_pipe_H5_noFT    84       58.58     1719.0     1642.0     1560.0    10         94      17.95 36.3           83.73            -1.99  -5.27   0.83 0.21             1.0
+         MILP_ctrl_H3_ft3    84       58.36     1627.0     1788.0     1487.0     0         88      18.40 38.0           77.45            -2.21  -4.20  -0.48 0.01             1.0
+          MILP_ctrlmkt_H3    84       58.31     1668.0     1774.0     1456.0     3         87      20.04 36.6           80.55            -2.26  -4.70  -0.10 0.04             1.0
+                G_pipe_H1    84       58.31     1665.0     1719.0     1514.0     0         86      20.48 35.8           63.23            -2.26  -5.30   0.52 0.11             1.0
+         G_pipe_H5_decay1    84       58.30     1749.0     1645.0     1503.0     8         84      19.65 36.3           80.20            -2.27  -6.92   1.65 0.32             1.0
+              MILP_ppg_H3    84       58.21     1589.0     1742.0     1559.0     9         90      19.27 39.0          104.35            -2.36  -4.38  -0.50 0.01             1.0
+             MILP_ctrl_H1    84       58.14     1735.0     1705.0     1444.0     2         86      19.34 31.2          105.15            -2.43  -3.83  -0.90 0.00             0.0
+           S5_lowT_thr1.5    84       58.04     1785.0     1612.0     1478.0     0         69      18.84 35.3           79.45            -2.54  -6.48   0.95 0.17             2.0
+      S4b_form_fixture_H3    84       58.01     1722.0     1598.0     1553.0    12         90      20.50 35.3          105.20            -2.56  -6.29   0.99 0.18             1.0
+       G_pipe_H5_curse070    84       57.92     1663.0     1619.0     1583.0     5         79      16.34 34.3          100.33            -2.65  -6.39   0.61 0.13             1.0
+         G_pipe_H5_struct    84       57.83     1761.0     1656.0     1441.0    11         89      18.40 33.0           82.25            -2.74  -6.30   0.45 0.10             0.0
+           S5_lowT_thr1.0    84       57.77     1811.0     1564.0     1478.0     0         73      18.03 35.0          114.38            -2.80  -6.51   0.44 0.10             2.0
+       G_pipe_H5_curse083    84       57.64     1678.0     1595.0     1569.0     6         81      18.06 36.0           95.20            -2.93  -6.81   0.58 0.11             1.0
+            MILP_ridge_H3    84       57.43     1543.0     1704.0     1577.0     1         84      17.44 34.6          162.10            -3.14  -6.36   0.13 0.06             1.0
+           S5_lowT_thr2.0    84       57.38     1734.0     1591.0     1495.0     0         69      18.14 35.0          104.70            -3.19  -7.12   0.31 0.08             1.0
+       S4_form_fixture_H1    84       57.35     1590.0     1675.0     1552.0     3         83      19.86 36.0          150.75            -3.23  -7.15   0.36 0.08             1.0
+           S5_lowT_thr0.5    84       57.21     1756.0     1564.0     1486.0     0         75      18.19 35.6          147.33            -3.36  -6.55  -0.67 0.00             1.0
+          S4c_ppg_only_H3    84       56.96     1608.0     1654.0     1523.0     5         81      19.83 34.3          150.43            -3.61  -6.69  -0.45 0.03             1.0
+                G_pipe_H3    84       56.80     1686.0     1633.0     1452.0     3         84      18.29 37.3           72.28            -3.77  -7.24  -0.58 0.02             1.0
+            G_pipe_H5_mkt    84       56.79     1779.0     1475.0     1516.0     7         84      19.44 33.3          169.75            -3.79  -7.87  -0.59 0.01             2.0
+           S5_lowT_thr3.0    84       56.75     1734.0     1526.0     1507.0     0         53      16.78 36.3          148.68            -3.82  -6.54  -1.08 0.01             1.0
+          G_pipe_H5_ridge    84       56.07     1644.0     1526.0     1540.0     4         81      18.32 36.3          179.58            -4.50  -7.43  -1.70 0.00             1.0
+        MILP_ctrl_H3_noFT    84       55.95     1601.0     1661.0     1438.0    10         94      18.86 31.2          136.10            -4.62  -7.00  -2.31 0.00             0.0
+           S5_lowT_thr4.0    84       55.50     1676.0     1563.0     1423.0     0         49      17.49 29.2          142.78            -5.07  -8.14  -2.25 0.00             0.0
+S2_roll_forced_only_fcCap    84       55.18     1707.0     1380.0     1548.0     0         66      21.43 31.3          264.40            -5.39  -9.23  -1.63 0.00             1.0
+    S1_roll_forced_ownCap    84       54.92     1708.0     1372.0     1533.0     0         66      21.56 32.6          272.40            -5.65  -9.70  -1.76 0.00             1.0
+        S4d_last5_only_H3    84       51.54     1596.0     1484.0     1249.0    80        164      20.14 28.3          472.23            -9.04 -12.49  -5.77 0.00             0.0
+    S3_fixed_squad_bestXI    84       47.06     1444.0     1332.0     1177.0     0          0      18.31 26.3          837.70           -13.51 -17.00 -10.13 0.00             0.0
+      MILP_ctrl_H3_noxfer    84       46.95     1446.0     1332.0     1166.0     0          0      18.49 25.6          846.70           -13.62 -17.25 -10.18 0.00             0.0
+   S3b_fixed_squad_ownCap    84       46.57     1428.0     1293.0     1191.0     0          0      17.81 26.3          879.70           -14.00 -17.67 -10.56 0.00             0.0
+
+=== PIPELINE vs SIMPLE (a minus b, points/GW; Holm over this family) ===
+                        b  diff_per_gw    lo    hi    p  sd_weekly_diff  lag1                                            per_season  n  p_holm            a
+    S3_fixed_squad_bestXI        13.51 10.13 17.00 0.00           20.10  0.08 {'2023-24': 11.43, '2024-25': 19.43, '2025-26': 9.68} 84    0.00 MILP_ctrl_H5
+   S3b_fixed_squad_ownCap        14.00 10.56 17.67 0.00           19.97  0.13  {'2023-24': 12.0, '2024-25': 20.82, '2025-26': 9.18} 84    0.00 MILP_ctrl_H5
+S2_roll_forced_only_fcCap         5.39  1.63  9.23 0.00           21.81  0.25 {'2023-24': 2.04, '2024-25': 17.71, '2025-26': -3.57} 84    0.03 MILP_ctrl_H5
+    S1_roll_forced_ownCap         5.65  1.76  9.70 0.00           22.20  0.25   {'2023-24': 2.0, '2024-25': 18.0, '2025-26': -3.04} 84    0.03 MILP_ctrl_H5
+       S4_form_fixture_H1         3.23 -0.36  7.15 0.08           18.83  0.07  {'2023-24': 6.21, '2024-25': 7.18, '2025-26': -3.71} 84    0.62 MILP_ctrl_H5
+      S4b_form_fixture_H3         2.56 -0.99  6.29 0.18           19.51  0.09   {'2023-24': 1.5, '2024-25': 9.93, '2025-26': -3.75} 84    0.71 MILP_ctrl_H5
+          S4c_ppg_only_H3         3.61  0.45  6.69 0.03           17.84 -0.02  {'2023-24': 5.57, '2024-25': 7.93, '2025-26': -2.68} 84    0.26 MILP_ctrl_H5
+        S4d_last5_only_H3         9.04  5.77 12.49 0.00           18.12 -0.06    {'2023-24': 6.0, '2024-25': 14.0, '2025-26': 7.11} 84    0.00 MILP_ctrl_H5
+              MILP_ppg_H3         2.36  0.50  4.38 0.01           14.96 -0.03  {'2023-24': 6.25, '2024-25': 4.79, '2025-26': -3.96} 84    0.08 MILP_ctrl_H5
+        G_pipe_H5_noflags         1.73 -2.29  6.01 0.44           15.69  0.16 {'2023-24': -0.32, '2024-25': 8.82, '2025-26': -3.32} 84    0.71 MILP_ctrl_H5
+    S3_fixed_squad_bestXI        13.56  8.70 18.80 0.00           17.73  0.08 {'2023-24': 13.71, '2024-25': 12.46, '2025-26': 14.5} 84    0.00    G_pipe_H5
+   S3b_fixed_squad_ownCap        14.05  9.27 19.02 0.00           17.80  0.09 {'2023-24': 14.29, '2024-25': 13.86, '2025-26': 14.0} 84    0.00    G_pipe_H5
+S2_roll_forced_only_fcCap         5.44  1.60  9.42 0.00           17.30  0.02  {'2023-24': 4.32, '2024-25': 10.75, '2025-26': 1.25} 84    0.03    G_pipe_H5
+    S1_roll_forced_ownCap         5.70  2.09  9.19 0.00           17.65  0.02  {'2023-24': 4.29, '2024-25': 11.04, '2025-26': 1.79} 84    0.02    G_pipe_H5
+       S4_form_fixture_H1         3.27 -0.32  6.98 0.08           16.87  0.01    {'2023-24': 8.5, '2024-25': 0.21, '2025-26': 1.11} 84    0.62    G_pipe_H5
+      S4b_form_fixture_H3         2.61 -0.64  5.80 0.13           15.45 -0.04   {'2023-24': 3.79, '2024-25': 2.96, '2025-26': 1.07} 84    0.63    G_pipe_H5
+          S4c_ppg_only_H3         3.65 -0.39  7.80 0.08           15.57 -0.05   {'2023-24': 7.86, '2024-25': 0.96, '2025-26': 2.14} 84    0.62    G_pipe_H5
+        S4d_last5_only_H3         9.08  4.89 13.38 0.00           17.50  0.00  {'2023-24': 8.29, '2024-25': 7.04, '2025-26': 11.93} 84    0.00    G_pipe_H5
+              MILP_ppg_H3         2.40 -1.26  6.19 0.21           16.01  0.01  {'2023-24': 8.54, '2024-25': -2.18, '2025-26': 0.86} 84    0.71    G_pipe_H5
+        G_pipe_H5_noflags         1.77 -1.02  4.99 0.25           11.18  0.15    {'2023-24': 1.96, '2024-25': 1.86, '2025-26': 1.5} 84    0.71    G_pipe_H5
+
+=== S5 low-transfer (<=1 transfer/week, no hits, threshold chosen on EARLIER seasons only) ===
+chosen thresholds: {'2024-25': 1.0, '2025-26': 0.0}
+S5(chosen) minus MILP_ctrl_H5: -4.71 [-9.96,-0.34] p=0.032 over 56 GW, seasons ['2024-25', '2025-26']
+S5(chosen) minus G_pipe_H5: -3.64 [-6.75,-0.61] p=0.017 over 56 GW, seasons ['2024-25', '2025-26']
+S5(chosen) minus S2_roll_forced_only_fcCap: +2.36 [-1.09,+5.84] p=0.177 over 56 GW, seasons ['2024-25', '2025-26']
+S5 per-threshold pooled pts/GW: {0.0: 46.13, 0.5: 44.5, 1.0: 44.94, 1.5: 45.14, 2.0: 44.63, 3.0: 44.14, 4.0: 43.17} (thresholds are NOT chosen on these; shown for flatness)
+
+=== WITHIN-SQUAD HINDSIGHT REGRET (per GW; hindsight-optimal, NOT regret against genuine alternatives) ===
+                   policy  mean_gross_pts_per_gw  hindsight_best_XI_in_own_squad  within_squad_regret  of_which_captain_regret  xi_regret(excl captain)  xp_xi_forecast  forecast_minus_realised_gross
+    S3_fixed_squad_bestXI                  47.06                           53.21                 6.15                     5.52                     0.63           42.59                          -4.47
+S2_roll_forced_only_fcCap                  55.18                           65.67                10.49                     6.99                     3.50           49.96                          -5.22
+    S1_roll_forced_ownCap                  54.92                           65.67                10.75                     6.89                     3.86           49.59                          -5.32
+          S4c_ppg_only_H3                  57.20                           67.14                 9.94                     5.90                     4.04           64.09                           6.88
+                G_pipe_H5                  60.71                           70.07                 9.36                     7.13                     2.23           53.22                          -7.50
+           S5_lowT_thr1.0                  57.77                           66.37                 8.60                     7.13                     1.46           51.87                          -5.91
+           G_pipe_H5_noFT                  59.06                           68.81                 9.75                     7.19                     2.56           52.97                          -6.09
+
+=== ABLATION (ablated/variant MINUS baseline, points/GW, 108 GW, block bootstrap; Holm over family of 22 ) ===
+                                      component  diff_per_gw     lo     hi    p  p_holm  sd_weekly_diff                                              per_season  solve_s_a  solve_s_b
+        single engine: structural only (greedy)        -2.79  -5.87  -0.20 0.03    0.30           12.59  {'2023-24': -2.39, '2024-25': -0.89, '2025-26': -5.07}       0.00       0.00
+             single engine: ridge only (greedy)        -4.55  -8.04  -1.70 0.00    0.01           15.55  {'2023-24': -6.57, '2024-25': -5.54, '2025-26': -1.54}       0.00       0.00
+       single engine: structural only (MILP H3)        -1.31  -3.55   1.20 0.29    1.00           12.11    {'2023-24': 2.32, '2024-25': 2.04, '2025-26': -8.29}     115.46      55.07
+            single engine: ridge only (MILP H3)        -3.00  -5.37  -0.40 0.02    0.25           13.11   {'2023-24': -6.39, '2024-25': -3.21, '2025-26': 0.61}     173.04      55.07
+          odds blending ADDED to blend (greedy)        -3.83  -6.37  -1.11 0.01    0.09           13.54  {'2023-24': -1.75, '2024-25': -7.36, '2025-26': -2.39}       0.00       0.00
+         odds blending ADDED to blend (MILP H3)        -2.12  -3.68  -0.54 0.01    0.12            9.34  {'2023-24': -1.93, '2024-25': -0.71, '2025-26': -3.71}     129.84      55.07
+               curse shrink 0.83 ADDED (greedy)        -2.98  -4.56  -1.30 0.00    0.01           12.10   {'2023-24': -5.36, '2024-25': -3.07, '2025-26': -0.5}       0.00       0.00
+               curse shrink 0.70 ADDED (greedy)        -2.70  -4.98  -0.37 0.02    0.25           12.56    {'2023-24': -5.89, '2024-25': -2.21, '2025-26': 0.0}       0.00       0.00
+             FT-value terms REMOVED (greedy H5)        -2.04  -4.79   0.51 0.13    0.88           11.98  {'2023-24': -3.89, '2024-25': -1.39, '2025-26': -0.82}       0.00       0.00
+               FT-value terms REMOVED (MILP H3)        -4.48  -6.45  -2.48 0.00    0.01            9.56  {'2023-24': -4.32, '2024-25': -4.75, '2025-26': -4.36}     133.16      55.07
+        FT ft_use_penalty 0.2 removed (MILP H3)        -1.18  -4.10   2.11 0.47    1.00           10.80    {'2023-24': 1.43, '2024-25': 0.39, '2025-26': -5.36}      79.01      55.07
+                    FT values doubled (MILP H3)        -2.07  -3.37  -0.81 0.00    0.02           10.52  {'2023-24': -3.39, '2024-25': -0.21, '2025-26': -2.61}      69.73      55.07
+        terminal value lambda=1 ADDED (MILP H3)        -0.20  -3.96   3.98 0.92    1.00           12.44    {'2023-24': -1.68, '2024-25': 0.29, '2025-26': 0.79}     103.36      55.07
+      terminal value lambda=0.5 ADDED (MILP H3)        -0.21  -2.18   1.86 0.83    1.00           11.32    {'2023-24': 1.68, '2024-25': 1.93, '2025-26': -4.25}      91.35      55.07
+                          horizon 5 -> 3 (MILP)        -0.14  -2.14   1.65 0.89    1.00           10.75     {'2023-24': -1.5, '2024-25': -2.93, '2025-26': 4.0}      55.07     299.94
+                          horizon 5 -> 1 (MILP)        -2.43  -3.83  -0.90 0.00    0.01           15.34  {'2023-24': -1.04, '2024-25': -6.11, '2025-26': -0.14}      23.81     299.94
+                        horizon 5 -> 3 (greedy)        -3.82  -6.14  -1.49 0.00    0.01           13.89  {'2023-24': -5.07, '2024-25': -1.71, '2025-26': -4.68}       0.00       0.00
+                        horizon 5 -> 1 (greedy)        -2.31  -4.64  -0.05 0.04    0.36           13.58   {'2023-24': -5.82, '2024-25': 1.36, '2025-26': -2.46}       0.00       0.00
+                   discount 0.9 -> 1.0 (greedy)        -2.32  -4.45  -0.36 0.02    0.23           10.36  {'2023-24': -2.82, '2024-25': -1.29, '2025-26': -2.86}       0.00       0.00
+            availability flags REMOVED (greedy)        -1.77  -4.99   1.02 0.25    1.00           11.18   {'2023-24': -1.96, '2024-25': -1.86, '2025-26': -1.5}       0.00       0.00
+whole forecast replaced by shrunk ppg (MILP H3)        -2.21  -4.33  -0.45 0.01    0.10           11.34  {'2023-24': -4.75, '2024-25': -1.86, '2025-26': -0.04}     127.88      55.07
+                  no transfers at all (MILP H3)       -13.48 -16.93 -10.55 0.00    0.01           17.67 {'2023-24': -9.86, '2024-25': -16.5, '2025-26': -14.07}      47.58      55.07
+
+=== season totals (GW3-38) of the main strategy families and rank (1 = best of 10 ) ===
+season                     2023-24  2024-25  2025-26  rank_2023-24  rank_2024-25  rank_2025-26
+policy                                                                                        
+MILP_ctrl_H5                1764.0   1876.0   1448.0             3             1             9
+MILP_ctrl_H3                1722.0   1794.0   1560.0             4             2             2
+G_pipe_H5                   1828.0   1681.0   1583.0             1             3             1
+S2_roll_forced_only_fcCap   1707.0   1380.0   1548.0             7             8             5
+S1_roll_forced_ownCap       1708.0   1372.0   1533.0             6             9             6
+S3_fixed_squad_bestXI       1444.0   1332.0   1177.0            10            10            10
+S4_form_fixture_H1          1590.0   1675.0   1552.0             9             4             4
+S4b_form_fixture_H3         1722.0   1598.0   1553.0             4             6             3
+S4c_ppg_only_H3             1608.0   1654.0   1523.0             8             5             7
+S5_lowT_thr1.0              1811.0   1564.0   1478.0             2             7             8
+greedy-approximation minus real MILP season totals: vs H5 {'2023-24': 64.0, '2024-25': -195.0, '2025-26': 135.0}  vs H3 {'2023-24': 106.0, '2024-25': -113.0, '2025-26': 23.0}  (same objective family, near-identical decisions => pure path noise + approximation error)
+MILP H5 minus H3 season totals: {'2023-24': 42.0, '2024-25': 82.0, '2025-26': -112.0}
+
+=== POWER (80%, two-sided 5%; N = (2.8 * sigma_eff / delta)^2, sigma_eff = bootstrap SE * sqrt(n) of paired weekly differences, which includes autocorrelation) ===
+                                     comparison  n_gw  SE_pts_per_gw  sigma_eff  N_gw_for_1.0  N_gw_for_0.3  MDE_now
+        single engine: structural only (greedy)    84           1.45      13.32       1390.32      15448.05     4.07
+             single engine: ridge only (greedy)    84           1.62      14.88       1736.03      19289.27     4.55
+       single engine: structural only (MILP H3)    84           1.21      11.07        960.23      10669.27     3.38
+            single engine: ridge only (MILP H3)    84           1.28      11.70       1072.96      11921.80     3.57
+          odds blending ADDED to blend (greedy)    84           1.38      12.63       1249.83      13887.05     3.86
+         odds blending ADDED to blend (MILP H3)    84           0.81       7.40        429.22       4769.13     2.26
+               curse shrink 0.83 ADDED (greedy)    84           0.84       7.65        459.38       5104.17     2.34
+               curse shrink 0.70 ADDED (greedy)    84           1.18      10.85        923.50      10261.09     3.32
+             FT-value terms REMOVED (greedy H5)    84           1.34      12.32       1190.03      13222.51     3.76
+               FT-value terms REMOVED (MILP H3)    84           1.03       9.40        692.98       7699.83     2.87
+        FT ft_use_penalty 0.2 removed (MILP H3)    84           1.59      14.57       1664.72      18496.86     4.45
+                    FT values doubled (MILP H3)    84           0.67       6.11        292.43       3249.22     1.87
+        terminal value lambda=1 ADDED (MILP H3)    84           2.03      18.60       2711.33      30125.85     5.68
+      terminal value lambda=0.5 ADDED (MILP H3)    84           1.03       9.46        702.06       7800.66     2.89
+                          horizon 5 -> 3 (MILP)    84           0.97       8.86        616.07       6845.17     2.71
+                          horizon 5 -> 1 (MILP)    84           0.75       6.85        367.53       4083.61     2.09
+                        horizon 5 -> 3 (greedy)    84           1.19      10.90        931.62      10351.37     3.33
+                        horizon 5 -> 1 (greedy)    84           1.17      10.71        898.79       9986.53     3.27
+                   discount 0.9 -> 1.0 (greedy)    84           1.06       9.69        736.03       8178.14     2.96
+            availability flags REMOVED (greedy)    84           1.56      14.32       1606.61      17851.19     4.37
+whole forecast replaced by shrunk ppg (MILP H3)    84           1.00       9.19        662.49       7360.98     2.81
+                  no transfers at all (MILP H3)    84           1.64      15.05       1775.96      19732.89     4.60
+                                 pipeline vs S2    84           1.96      17.95       2525.12      28056.88     5.48
+                    pipeline vs ppg-only greedy    84           2.08      19.09       2855.89      31732.13     5.83
+
+=== CHIP LAYER on the G_pipe_H5 no-chip trajectory (gain in points per chip window; BB = bench points, TC = extra captain copy; windows GW3-19, GW20-38; simplified rules) ===
+all 6 windows:
+       avg             first             oracle             argmax_forecast_hindsight_info            
+      mean   std count  mean   std count   mean   std count                           mean   std count
+chip                                                                                                  
+bb    4.48  2.83     6  3.67  3.01     6  13.17  8.28     6                           7.67  5.96     6
+tc    7.25  0.79     6  5.83  5.95     6  20.17  5.95     6                           6.83  6.79     6
+matched 4 windows (2024-25, 2025-26) where a threshold from EARLIER seasons exists:
+       avg             first             thr_policy             oracle            
+      mean   std count  mean   std count       mean   std count   mean   std count
+chip                                                                              
+bb    4.12  2.24     4   2.0  1.15     4        4.5  4.43     4  12.00  5.94     4
+tc    7.16  0.60     4   4.5  3.79     4        8.0  5.16     4  19.75  6.45     4
+thr_policy minus window-average, per window: [-0.89, 1.37, -2.89, 3.95, -4.78, 2.0, -0.67, 6.79] chosen thresholds: [9.5, 9.5, 11.5, 11.5, 3.0, 3.0, 9.0, 9.0]
+BB: slope of realised on forecast chip value (within window) = 0.83 [0.46,1.13] (n=84 GW); mean realised 5.18, mean forecast 6.81
+TC: slope of realised on forecast chip value (within window) = 1.22 [-0.62,2.57] (n=84 GW); mean realised 7.48, mean forecast 6.30
+
+=== EXISTING repo path results (backtest/policy.parquet; own start squads, start GW 3/10/17/24 overlapping, H3, MILP, no chips) mean pts/GW ===
+policy   ensemble  ensemble_no_transfers    ppg  structural
+season                                                     
+2024-25     63.31                  54.85  60.69       61.62
+2025-26     53.98                  48.54  56.24       49.27

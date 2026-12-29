@@ -1,0 +1,4 @@
+cat,n,mean,lo,hi,M,level
+clear,12006,0.737,0.719,0.753,6,pick_vs_alternative_row
+indistinguishable,1599,0.533,0.509,0.558,6,pick_vs_alternative_row
+lean,4188,0.594,0.585,0.611,6,pick_vs_alternative_row

@@ -1,0 +1,106 @@
+gw,run,label,family,eligible,gens,stored_score,wm,f_last,itb_last,adj,hits,n_in,in,pure,match,retained
+GW16,20261218T052528Z-62517,control:best wc,wc,True,['control'],297.423,286.65267169159955,5,0.4,3.238328308400451,0,7,"('Hill', 'Groß', 'Barry', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",289.6883,True,0
+GW16,20261218T052528Z-62517,control|wc:exclude:Muharemović,wc,True,['control'],296.977,286.23889515439356,5,0.2,3.222104845606415,0,7,"('Hill', 'Groß', 'N.Jackson', 'Ajayi', 'Trafford', 'Hume', 'Tzolakis')",289.7028,True,0
+GW16,20261218T052528Z-62517,control|wc:exclude:Hill,wc,True,['control'],296.792,285.93738362612976,5,1.0,3.2746163738702148,0,7,"('Groß', 'N.Jackson', 'Muharemović', 'Trafford', 'Hume', ""O'Nien"", 'Tzolakis')",288.95590000000004,True,0
+GW16,20261218T052528Z-62517,control|wc:exclude:Groß,wc,True,['control'],296.704,285.9297324823194,5,0.0,3.2742675176805847,0,7,"('Ødegaard', 'Hill', 'Barry', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",288.7913,True,0
+GW16,20261218T052528Z-62517,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",295.553,286.8492987459103,4,0.0,2.703701254089708,0,1,"('Hill',)",289.5115,True,0
+GW16,20261218T052528Z-62517,avg|wc:consensus,wc,True,['avg'],293.392,282.7393563802798,5,1.5,3.0326436197202087,0,6,"('Groß', 'Johnson', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",275.228,True,0
+GW16,20261218T052528Z-62517,control|wc:retain-established,wc,True,['control'],293.265,283.0253000367239,5,0.8,2.6756999632761094,0,3,"('Ødegaard', 'Groß', 'Muharemović')",284.7146,True,0
+GW16,20261218T052528Z-62517,control:best bb,bb,True,"['control', 'd4']",289.547,284.3700206626741,3,5.2,0.26097933732591727,0,2,"('Hill', 'Muharemović')",282.7962,True,0
+GW16,20261218T052528Z-62517,control|moves0:none,none,True,['control'],277.722,271.483134136801,2,7.300000000000001,2.654865863198953,0,0,(),261.8022,True,0
+GW16,20261218T052528Z-62517,avg|moves0:bb,bb,True,['avg'],272.17,264.35029761501784,5,2.1,0.1517023849821788,0,0,(),262.2185,True,0
+GW16,20261218T052528Z-62517,avg|moves1:bb,bb,True,['avg'],193.485,188.12787492060602,3,8.700000000000001,0.16112507939399556,1,1,"('Bajcetic',)",134.2324,True,0
+GW16,20261218T052528Z-62517,control|moves1:bb,bb,True,['control'],181.056,175.12260903411578,3,15.9,0.16139096588422852,1,1,"('Kamara',)",135.43380000000002,True,0
+GW16,20261218T052528Z-62517,control|moves3:none,none,True,['control'],26.061,18.783874792239363,3,29.8,0.39312520776063664,2,3,"('Iroegbunam', 'Hjelde', 'De Fougerolles')",6.566799999999998,True,0
+GW16,20261219T101205Z-77509,cons3|wc:consensus,wc,True,['cons3'],297.855,287.0207787858299,5,0.1,3.3262212141700997,0,6,"('Hill', 'Groß', 'Muharemović', 'Roefs', ""O'Nien"", 'Tzolakis')",286.01959999999997,True,0
+GW16,20261219T101205Z-77509,d4:best wc,wc,True,"['avg', 'd4']",297.794,286.9016266843696,5,0.0,3.3923733156303797,0,7,"('Ødegaard', 'Groß', 'Muharemović', 'Jacquet', 'Trafford', ""O'Nien"", 'Tzolakis')",285.79589999999996,True,0
+GW16,20261219T101205Z-77509,control:best wc,wc,True,['control'],297.422,286.6600189084611,5,0.30000000000000004,3.237981091538928,0,7,"('Hill', 'Groß', 'Barry', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",289.7567,True,0
+GW16,20261219T101205Z-77509,control|wc:exclude:Muharemović,wc,True,['control'],296.912,286.10353351084484,5,0.4,3.276466489155137,0,7,"('Hill', 'Groß', 'N.Jackson', 'Trafford', 'Hume', ""O'Nien"", 'Tzolakis')",289.55150000000003,True,0
+GW16,20261219T101205Z-77509,control|wc:exclude:Hill,wc,True,['control'],296.845,286.08065644633996,5,0.6000000000000427,3.2163435536600655,0,7,"('Groß', 'N.Jackson', 'Ajayi', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",289.4174,True,0
+GW16,20261219T101205Z-77509,control|wc:exclude:Groß,wc,True,['control'],296.702,285.92732535165453,5,0.0,3.274674648345467,0,7,"('Ødegaard', 'Hill', 'Barry', 'Muharemović', 'Trafford', 'Hume', 'Tzolakis')",288.7889,True,0
+GW16,20261219T101205Z-77509,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",295.131,286.4035447400318,4,0.3000000000000001,2.703455259968167,0,1,"('Hill',)",289.3941,True,0
+GW16,20261219T101205Z-77509,control|moves0:none,none,True,['control'],295.019,284.75869312032273,5,0.30000000000000004,2.736306879677273,0,0,(),288.0135,True,0
+GW16,20261219T101205Z-77509,control|moves2:none,none,True,['control'],294.103,286.8925373131992,3,0.29999999999998933,2.686462686800782,0,2,"('Hill', 'Groß')",289.8961,True,0
+GW16,20261219T101205Z-77509,control:best bb,bb,True,"['avg', 'cons3', 'control']",293.404,287.21182252056485,4,0.0,0.19217747943514496,0,1,"('Hill',)",289.7638,True,0
+GW16,20261219T101205Z-77509,d4:best bb,bb,False,['d4'],293.316,288.5552297438776,3,0.0,0.2607702561223846,0,2,"('Hill', 'Muharemović')",287.15270000000004,True,0
+GW16,20261219T101205Z-77509,control|wc:retain-established,wc,True,['control'],293.223,282.8875370212694,5,0.2,2.819462978730618,0,4,"('Ødegaard', 'Groß', 'Barry', 'Muharemović')",285.83,True,0
+GW16,20261219T101205Z-77509,avg|moves0:bb,bb,True,"['avg', 'cons3']",291.863,284.2060754528243,5,0.0,0.1569245471757199,0,0,(),284.3692,True,0
+GW16,20261219T101205Z-77509,control|moves3:none,none,True,['control'],289.219,282.1517602245361,3,0.7000000000000001,2.5112397754639177,1,3,"('Hill', 'Groß', 'Gunter')",285.1099,True,0
+GW17,20261225T053310Z-82746,d4:best wc,wc,False,['d4'],303.445,292.7621158960867,5,0.19999999999997792,3.166884103913297,0,9,"('Groß', 'Delap', 'Muharemović', 'Jacquet', 'Trafford', 'B.Fernandes', 'Hume', 'Silva', 'Tzolakis')",290.20889999999997,True,0
+GW17,20261225T053310Z-82746,avg|wc:consensus,wc,True,['avg'],303.074,292.3932891467766,5,0.10000000000002161,3.1727108532233865,0,8,"('Groß', 'Thomas-Asante', 'Egan', 'Muharemović', 'Trafford', 'B.Fernandes', 'Silva', 'Tzolakis')",292.1586,True,0
+GW17,20261225T053310Z-82746,cons3|wc:consensus,wc,True,['cons3'],302.723,291.9900533393416,5,0.0,3.232946660658399,0,8,"('Groß', 'Barry', 'Egan', 'Bogle', 'Trafford', 'B.Fernandes', 'Silva', 'Tzolakis')",292.8518,True,0
+GW17,20261225T053310Z-82746,control|wc:exclude:Silva,wc,True,['control'],302.123,291.3808013431163,5,0.4,3.2101986568837155,0,8,"('Groß', 'Barry', 'Muharemović', 'Trafford', 'B.Fernandes', 'Hume', 'Tzolakis', 'Mendy')",294.712,True,0
+GW17,20261225T053310Z-82746,control:best none,none,True,"['control', 'd4']",302.045,291.8402542207734,5,0.10000000000005667,2.696745779226637,0,0,(),294.7788,True,0
+GW17,20261225T053310Z-82746,control:best wc,wc,True,['control'],301.534,290.8825193877112,5,1.7000000000000002,3.0154806122887647,0,9,"('Groß', 'Thomas-Asante', 'Muharemović', 'Trafford', 'B.Fernandes', 'Hume', 'Silva', 'Tzolakis', 'Mendy')",293.9316,True,0
+GW17,20261225T053310Z-82746,control|wc:retain-established,wc,True,['control'],299.525,289.20513761747947,5,0.0,2.819862382520512,0,5,"('Barry', 'Ajayi', 'Slater', 'B.Fernandes', 'Hume')",292.36609999999996,True,0
+GW17,20261225T053310Z-82746,cons3|moves0:bb,bb,True,"['avg', 'cons3']",297.237,289.5462356153812,5,0.8,0.12676438461883066,0,0,(),290.3329,True,0
+GW17,20261225T053310Z-82746,cons3|moves1:bb,bb,True,['cons3'],296.988,290.84446865618264,4,0.4,0.11153134381735796,0,1,"('Bogle',)",291.7593,True,0
+GW17,20261225T053310Z-82746,d4:best bb,bb,False,['d4'],296.95,290.8412298564861,4,0.0,0.1087701435138797,0,1,"('Thiago',)",288.15999999999997,True,0
+GW17,20261225T053310Z-82746,control|moves2:none,none,True,['control'],282.768,275.8465742023835,3,0.0,2.4214257976164504,1,2,"('Palmer', 'A.Murphy')",242.5589,True,0
+GW17,20261225T053310Z-82746,control:best bb,bb,True,['control'],186.519,179.6519994863254,3,27.900000000000002,0.13500051367461108,1,1,"('A.Murphy',)",142.05610000000001,True,0
+GW17,20261225T053310Z-82746,control|moves1:bb,bb,True,['control'],186.445,179.58501282705473,3,27.900000000000002,0.12798717294526707,1,1,"('Zetterer',)",147.8493,True,0
+GW17,20261225T053310Z-82746,avg|moves1:bb,bb,True,['avg'],186.073,178.02009845195494,4,24.1,0.12490154804507103,1,1,"('M.Bizot',)",138.87350000000004,True,0
+GW17,20261225T053310Z-82746,control|moves3:none,none,True,['control'],133.695,126.59950191399795,3,27.900000000000002,0.36349808600203826,2,3,"('Bajcetic', 'A.Murphy', 'Scarlett')",97.4289,True,0
+GW17,20261226T054706Z-3465,d4:best wc,wc,True,"['avg', 'd4']",303.449,292.76576238928743,5,0.2,3.167237610712581,0,9,"('Groß', 'Delap', 'Muharemović', 'Jacquet', 'Trafford', 'B.Fernandes', 'Hume', 'Silva', 'Tzolakis')",290.2134,True,0
+GW17,20261226T054706Z-3465,cons3|wc:consensus,wc,True,['cons3'],303.4,292.75382447344197,5,0.2,3.130175526558011,0,8,"('Groß', 'Delap', 'Bogle', 'Trafford', 'B.Fernandes', 'Hume', 'Silva', 'Tzolakis')",293.3794,True,0
+GW17,20261226T054706Z-3465,control|wc:exclude:N.Jackson,wc,True,['control'],303.251,292.56697551107675,5,0.1,3.176024488923228,0,8,"('Groß', 'Thomas-Asante', 'Muharemović', 'Trafford', 'B.Fernandes', ""O'Nien"", 'Silva', 'Tzolakis')",295.5895,True,0
+GW17,20261226T054706Z-3465,control:best wc,wc,True,['control'],303.228,292.55861348835936,5,0.09999999999959121,3.1613865116406856,0,8,"('Groß', 'N.Jackson', 'Muharemović', 'Trafford', 'B.Fernandes', 'Hume', ""O'Nien"", 'Silva')",295.5417,True,0
+GW17,20261226T054706Z-3465,control|wc:exclude:Groß,wc,True,['control'],302.657,292.0362730731216,5,0.0,3.120726926878376,0,7,"('Barry', 'Muharemović', 'B.Fernandes', 'Hume', ""O'Nien"", 'Silva', 'Tzolakis')",294.8093,True,0
+GW17,20261226T054706Z-3465,control|wc:exclude:B.Fernandes,wc,True,['control'],302.116,291.48699937111206,5,0.0,3.1290006288879226,0,7,"('Groß', 'N.Jackson', 'Bogle', 'Trafford', 'Hume', 'Silva', 'Tzolakis')",294.3732,True,0
+GW17,20261226T054706Z-3465,control:best none,none,True,"['control', 'd4']",302.048,291.84358186868565,5,0.10000000000000729,2.6964181313143545,0,0,(),294.782,True,0
+GW17,20261226T054706Z-3465,control|moves1:none,none,True,"['avg', 'cons3', 'control']",301.292,292.43019084898265,4,0.10000000000000178,2.853809151017326,0,1,"('Thiago',)",295.2437,True,0
+GW17,20261226T054706Z-3465,control|moves2:none,none,True,['control'],299.794,292.8553181750733,3,0.1,2.4306818249266753,0,2,"('Kusi-Asare', 'B.Fernandes')",295.8746,True,0
+GW17,20261226T054706Z-3465,control|wc:retain-established,wc,True,['control'],299.643,289.3224361546893,5,0.0,2.820563845310687,0,5,"('Barry', 'Ajayi', 'Slater', 'B.Fernandes', 'Hume')",292.57390000000004,True,0
+GW17,20261226T054706Z-3465,avg|moves0:bb,bb,True,"['avg', 'cons3']",298.805,291.1704734167564,5,0.10000000000000729,0.12652658324359756,0,0,(),291.0315,True,0
+GW17,20261226T054706Z-3465,control:best bb,bb,True,"['avg', 'control']",298.709,292.5855458858863,4,0.1,0.11545411411371287,0,1,"('Jacquet',)",295.605,True,0
+GW17,20261226T054706Z-3465,d4:best bb,bb,False,['d4'],298.606,292.45873433248903,4,0.09999999999998335,0.13926566751096647,0,1,"('Ajer',)",289.4063,True,0
+GW17,20261226T054706Z-3465,cons3|moves1:bb,bb,True,['cons3'],298.538,292.42677438971606,4,0.0,0.11122561028395239,0,1,"('Bogle',)",293.21229999999997,True,0
+GW17,20261226T054706Z-3465,control|moves3:none,none,True,['control'],296.621,289.13921574868556,3,0.09999999999996496,2.9737842513144255,1,3,"('Barry', 'B.Fernandes', 'Silva')",292.1019,True,0
+GW18,20261227T223144Z-41398,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",300.899,290.30303897849944,5,1.1999999999999367,2.999961021500562,0,1,"('Tavernier',)",292.9815,True,0
+GW18,20261227T223144Z-41398,control|moves0:none,none,True,['control'],300.696,290.15413037975276,5,0.1,3.033869620247269,0,0,(),293.0662,True,0
+GW18,20261227T223144Z-41398,control|moves2:none,none,True,['control'],300.098,291.25127999879317,4,0.0,2.8467200012068474,0,2,"('Gabriel', 'Janelt')",294.5472,True,0
+GW18,20261227T223144Z-41398,control|moves1:bb,bb,True,"['cons3', 'control']",297.287,289.38683725476636,5,0.1,0.39216274523361516,0,1,"('Egan',)",292.29839999999996,True,0
+GW18,20261227T223144Z-41398,d4:best bb,bb,True,"['avg', 'd4']",297.05,289.14467225209535,5,1.2000000000000002,0.3093277479046641,0,1,"('Tavernier',)",286.0531,True,0
+GW18,20261227T223144Z-41398,control:best bb,bb,True,"['avg', 'cons3', 'control']",297.003,290.60122921954206,4,0.6000000000003953,0.3537707804578911,0,0,(),293.9541,True,0
+GW18,20261227T223144Z-41398,control|moves3:none,none,True,['control'],296.111,287.3291813078445,4,0.1,2.7738186921554684,1,3,"('Gabriel', 'Slater', 'Tzolakis')",290.7258,True,0
+GW18,20261228T121702Z-56197,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",302.129,291.7074944499576,5,0.0,2.9215055500424114,0,1,"('Gibbs-White',)",294.4136,True,0
+GW18,20261228T121702Z-56197,control|moves0:none,none,True,['control'],301.775,291.22749768816027,5,0.0,3.0475023118397075,0,0,(),294.03430000000003,True,0
+GW18,20261228T121702Z-56197,control|moves2:none,none,True,['control'],300.739,291.86918843177637,4,0.0,2.8698115682236107,0,2,"('Gabriel', 'Janelt')",295.087,True,0
+GW18,20261228T121702Z-56197,control:best bb,bb,True,"['avg', 'cons3', 'control', 'd4']",298.378,290.5128551559014,5,0.0,0.3651448440986087,0,1,"('Gibbs-White',)",293.2087,True,0
+GW18,20261228T121702Z-56197,control|moves0:bb,bb,True,"['avg', 'cons3', 'control']",297.461,291.0599790801084,4,0.6000000000000001,0.3530209198916072,0,0,(),294.39390000000003,True,0
+GW18,20261228T121702Z-56197,control|moves2:bb,bb,True,['control'],297.305,290.9624446878181,4,0.0,0.3425553121819007,0,2,"('Gabriel', 'Rudoni')",294.3333,True,0
+GW18,20261228T121702Z-56197,control|moves3:none,none,True,['control'],296.615,287.7944992884102,4,0.19999999999999074,2.8045007115898306,1,3,"('Gabriel', 'Tzolakis', 'Ahoka')",291.11030000000005,True,0
+GW18,20261228T121702Z-56197,control|moves3:bb,bb,True,['control'],293.732,287.3505713733289,4,0.0,0.38142862667115196,1,3,"('Gabriel', 'Rudoni', 'Egan')",290.7494,True,0
+GW18,20261228T181706Z-61225,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",302.129,291.7074944499576,5,0.0,2.9215055500424114,0,1,"('Gibbs-White',)",294.4136,True,0
+GW18,20261228T181706Z-61225,control|moves0:none,none,True,['control'],301.775,291.22749768816027,5,0.0,3.0475023118397075,0,0,(),294.03430000000003,True,0
+GW18,20261228T181706Z-61225,control|moves2:none,none,True,['control'],300.739,291.86918843177637,4,0.0,2.8698115682236107,0,2,"('Gabriel', 'Janelt')",295.087,True,0
+GW18,20261228T181706Z-61225,control:best bb,bb,True,"['avg', 'cons3', 'control', 'd4']",298.378,290.5128551559014,5,0.0,0.3651448440986087,0,1,"('Gibbs-White',)",293.2087,True,0
+GW18,20261228T181706Z-61225,control|moves0:bb,bb,True,"['avg', 'cons3', 'control']",297.461,291.0599790801084,4,0.6000000000000001,0.3530209198916072,0,0,(),294.39390000000003,True,0
+GW18,20261228T181706Z-61225,control|moves2:bb,bb,True,['control'],297.305,290.9624446878181,4,0.0,0.3425553121819007,0,2,"('Gabriel', 'Rudoni')",294.3333,True,0
+GW18,20261228T181706Z-61225,control|moves3:none,none,True,['control'],296.615,287.7944992884102,4,0.2,2.8045007115898297,1,3,"('Gabriel', 'Tzolakis', 'Ahoka')",291.11030000000005,True,0
+GW18,20261228T181706Z-61225,control|moves3:bb,bb,True,['control'],293.732,287.3505713733289,4,0.0,0.38142862667115196,1,3,"('Gabriel', 'Rudoni', 'Egan')",290.7494,True,0
+GW18,20261229T081706Z-70434,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",302.129,291.70706019954775,5,0.0,2.9219398004522645,0,1,"('Gibbs-White',)",294.41270000000003,True,0
+GW18,20261229T081706Z-70434,control|moves0:none,none,True,['control'],301.775,291.2270684275939,5,0.0,3.047931572406071,0,0,(),294.03340000000003,True,0
+GW18,20261229T081706Z-70434,control|moves2:none,none,True,['control'],300.737,291.86715344431127,4,0.0,2.8698465556887527,0,2,"('Gabriel', 'Janelt')",295.0847,True,0
+GW18,20261229T081706Z-70434,control:best bb,bb,True,"['avg', 'cons3', 'control', 'd4']",298.378,290.5123883560987,5,0.0,0.3656116439012749,0,1,"('Gibbs-White',)",293.20750000000004,True,0
+GW18,20261229T081706Z-70434,control|moves0:bb,bb,True,"['avg', 'cons3', 'control']",297.467,291.0573955504834,4,0.7000000000000001,0.3536044495165642,0,0,(),294.39099999999996,True,0
+GW18,20261229T081706Z-70434,control|moves2:bb,bb,True,['control'],297.303,290.9604311942829,4,0.0,0.34256880571712145,0,2,"('Gabriel', 'Rudoni')",294.33079999999995,True,0
+GW18,20261229T081706Z-70434,control|moves3:none,none,True,['control'],296.612,287.79154469231395,4,0.2,2.8044553076860748,1,3,"('Gabriel', 'Tzolakis', 'Ahoka')",291.1073,True,0
+GW18,20261229T081706Z-70434,control|moves1:bb,bb,True,['control'],296.431,290.09074811705926,4,0.0,0.34025188294071995,0,1,"('Kamada',)",293.37289999999996,True,0
+GW18,20261229T081706Z-70434,control|moves3:bb,bb,True,['control'],293.73,287.348666313612,4,0.0,0.3813336863880181,1,3,"('Gabriel', 'Rudoni', 'Egan')",290.74710000000005,True,0
+GW18,20261229T125235Z-77310,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",302.129,291.70706019954775,5,0.0,2.9219398004522645,0,1,"('Gibbs-White',)",294.41270000000003,True,0
+GW18,20261229T125235Z-77310,control|moves0:none,none,True,['control'],301.775,291.2270684275939,5,0.0,3.047931572406071,0,0,(),294.03340000000003,True,0
+GW18,20261229T125235Z-77310,control|moves2:none,none,True,['control'],300.737,291.86715344431127,4,0.0,2.8698465556887527,0,2,"('Gabriel', 'Janelt')",295.0847,True,0
+GW18,20261229T125235Z-77310,control:best bb,bb,True,"['avg', 'cons3', 'control', 'd4']",298.378,290.5123883560987,5,0.0,0.3656116439012749,0,1,"('Gibbs-White',)",293.20750000000004,True,0
+GW18,20261229T125235Z-77310,control|moves0:bb,bb,True,"['avg', 'cons3', 'control']",297.467,291.0573955504834,4,0.7000000000000001,0.3536044495165642,0,0,(),294.39099999999996,True,0
+GW18,20261229T125235Z-77310,control|moves2:bb,bb,True,['control'],297.303,290.9604311942829,4,0.0,0.34256880571712145,0,2,"('Gabriel', 'Rudoni')",294.33079999999995,True,0
+GW18,20261229T125235Z-77310,control|moves3:none,none,True,['control'],296.612,287.79154469231395,4,0.1999999999999923,2.8044553076860756,1,3,"('Gabriel', 'Tzolakis', 'Ahoka')",291.1073,True,0
+GW18,20261229T125235Z-77310,control|moves3:bb,bb,True,['control'],293.73,287.348666313612,4,0.0,0.3813336863880181,1,3,"('Gabriel', 'Rudoni', 'Egan')",290.74710000000005,True,0
+GW18,20261229T161704Z-86991,control:best none,none,True,"['avg', 'cons3', 'control', 'd4']",302.32,291.8979724505398,5,0.0,2.9220275494602106,0,1,"('Gibbs-White',)",294.581,True,0
+GW18,20261229T161704Z-86991,control|moves0:none,none,True,['control'],301.935,291.3879608260524,5,0.0,3.04703917394761,0,0,(),294.1749,True,0
+GW18,20261229T161704Z-86991,control|moves2:none,none,True,['control'],300.756,291.8859808871209,4,0.0,2.8700191128790493,0,2,"('Gabriel', 'Janelt')",295.0982,True,0
+GW18,20261229T161704Z-86991,control:best bb,bb,True,"['avg', 'cons3', 'control', 'd4']",298.566,290.7007601303137,5,0.0,0.3652398696862633,0,1,"('Gibbs-White',)",293.374,True,0
+GW18,20261229T161704Z-86991,control|moves0:bb,bb,True,"['avg', 'cons3', 'control']",297.488,291.07864941723653,4,0.7000000000017247,0.3533505827633281,0,0,(),294.4082,True,0
+GW18,20261229T161704Z-86991,control|moves3:none,none,True,['control'],296.639,287.8186112663185,4,0.19999999999999996,2.8043887336815114,1,3,"('Gabriel', 'Tzolakis', 'Ahoka')",291.1293,True,0
+GW18,20261229T161704Z-86991,control|moves2:bb,bb,True,['control'],295.895,290.98034567370155,3,0.9000000000000095,0.3426543262984314,0,2,"('Gabriel', 'Rudoni')",294.34479999999996,True,0
+GW18,20261229T161704Z-86991,control|moves3:bb,bb,True,['control'],293.751,287.36967249173944,4,0.0,0.38132750826054007,1,3,"('Gabriel', 'Rudoni', 'Egan')",290.7622,True,0

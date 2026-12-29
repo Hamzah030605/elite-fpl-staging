@@ -1,0 +1,94 @@
+GW17 data_checked=True finished=True average=60 highest=136
+OFFICIAL entry history GW17: {'event': 17, 'points': 55, 'total_points': 1065, 'rank': 7669020, 'rank_sort': 7760181, 'overall_rank': 642483, 'percentile_rank': 70, 'overall_rank_percentage': '6', 'bank': 1, 'value': 1017, 'event_transfers': 0, 'event_transfers_cost': 0, 'points_on_bench': 34}
+owner GW1-16 mean 63.375 average entry GW1-16 mean 53.625
+GW17 rank 7,669,020 (percentile 70 = bottom-30%); overall rank 462,572 -> 642,483; league: Steve 1067, owner 1065 (2nd), Louis 1060
+scorer reproduces official GW17 score: 55 official 55 | chip wildcard
+S9 players (pts): XI [('Trafford', 2, 90), ('Silva', 2, 90), ('De Cuyper', 10, 80), ('Muharemović', 1, 90), ('Wirtz', 1, 19), ('Groß', 3, 90), ('B.Fernandes', 6, 90), ('Barnes', 2, 84), ('Gomez', 2, 70), ('Calvert-Lewin', 2, 90), ('Haaland', 12, 90)] bench [('Kinsky', 10), ('N.Jackson', 9), ('Hume', 5), ("O'Nien", 10)] captain Haaland vice B.Fernandes
+
+=== 1a. XI / captaincy (same squad S9, final data) ===
+forecast-optimal XI expected 55.49; submitted XI == forecast-optimal: True; realised submitted 55
+hindsight-optimal XI+captain of S9 (autosub-free upper bound): 83 -> hindsight XI regret = 28  [['Kinsky', 'De Cuyper', "O'Nien", 'Hume', 'B.Fernandes', 'Groß', 'Barnes', 'Gomez', 'Haaland', 'N.Jackson', 'Calvert-Lewin']]
+captain: submitted Haaland pts 12 -> captain bonus +12 | best captain in XI (hindsight): (12, 'Haaland') | captain hindsight regret vs best XI captain: 0
+captain candidates ex ante (control xP) and realised points: [('Haaland', 6.21, 12), ('B.Fernandes', 5.71, 6), ('De Cuyper', 4.49, 10), ('Calvert-Lewin', 4.49, 2)]
+captain regret vs ex-ante runner-up/third: [('B.Fernandes', -6), ('De Cuyper', -2), ('Calvert-Lewin', -10)]
+550 legal XIs; submitted rank 1 xp 55.49; XIs within 1.0 xP: 29 realised range 55-71 mean 64.1 sd 4.4
+  realised percentile of submitted XI (55) among all 550 XIs: 0.082 below; among near-ties(29): 0.000 below, 0.034 equal
+  regret of submitted vs best near-tie XI 16; vs mean of near-tie XIs +9.1 (= expected regret from choosing argmax of a coin-flip set)
+  Spearman(xp_pre, realised) over 550 XIs = +0.300; xp-expected total of the 550 XIs: sd 1.58 vs realised sd 8.58
+
+=== 1b. every archived candidate, FINAL realised (control-XI protocol rows = identical XI rule for all squads; plan-XI rows = engine's own XI) ===
+-- protocol control-XI: n=198
+   chip  -: n= 54 mean xp_pre  54.7 mean realised  58.7 (realised-expected +4.0) sd realised  4.6; Spearman(xp,real)=+0.65; ex-ante leader 'avg|WC18-BB19|PUREN2' xp 56.1 realised 63; best-in-hindsight 65; hindsight-optimal-XI-of-leader 72
+   chip bb: n= 19 mean xp_pre  66.5 mean realised  77.2 (realised-expected +10.6) sd realised  4.4; Spearman(xp,real)=-0.39; ex-ante leader 'd4|BB17 (+35)' xp 68.5 realised 73; best-in-hindsight 86; hindsight-optimal-XI-of-leader 73
+   chip wc: n=125 mean xp_pre  55.5 mean realised  56.5 (realised-expected +1.0) sd realised  4.6; Spearman(xp,real)=+0.49; ex-ante leader 'control|wc:retain-established' xp 56.2 realised 63; best-in-hindsight 67; hindsight-optimal-XI-of-leader 71
+-- protocol plan-XI: n=170
+   chip  -: n= 33 mean xp_pre  54.4 mean realised  57.7 (realised-expected +3.3) sd realised  5.3; Spearman(xp,real)=+0.67; ex-ante leader 'avg|WC18-BB19|PUREN2' xp 56.1 realised 63; best-in-hindsight 65; hindsight-optimal-XI-of-leader 72
+   chip bb: n= 19 mean xp_pre  66.5 mean realised  77.2 (realised-expected +10.6) sd realised  4.4; Spearman(xp,real)=-0.39; ex-ante leader 'd4|BB17 (+35)' xp 68.5 realised 73; best-in-hindsight 86; hindsight-optimal-XI-of-leader 73
+   chip wc: n=118 mean xp_pre  55.5 mean realised  56.6 (realised-expected +1.1) sd realised  4.7; Spearman(xp,real)=+0.45; ex-ante leader 'control|wc:retain-established' xp 56.2 realised 63; best-in-hindsight 67; hindsight-optimal-XI-of-leader 71
+control-XI distinct rows n=108: S9 realised 55 is at percentile 0.185 below / 0.250 at-or-below among all candidates
+   family wc: S9 55 vs family mean 56.4 (S9 regret vs mean +1.4); vs ex-ante leader: +8; vs hindsight best +12
+   family -: S9 55 vs family mean 58.3 (S9 regret vs mean +3.3); vs ex-ante leader: +8; vs hindsight best +10
+   family bb: S9 55 vs family mean 77.2 (S9 regret vs mean +22.2); vs ex-ante leader: +18; vs hindsight best +31
+   [wc] top-5 by xp_pre: mean xp 56.2 realised 58.0 | all: xp 55.3 realised 56.4  (candidates share most players: ONE draw, not independent)
+   [-] top-3 by xp_pre: mean xp 55.8 realised 62.0 | all: xp 54.6 realised 58.3  (candidates share most players: ONE draw, not independent)
+paired vs S9 (final; all fixtures finished): exp_diff, real_diff, sd, z:
+                                          alt  exp_diff_fin  real_diff_fin    sd     z
+                 Original squad, no transfers         -0.76              3  9.17  0.41
+                              G5 keep Gabriel          0.70              3  5.19  0.44
+                                 H5 keep Hill          0.19              3  3.76  0.75
+                            W5 seven-transfer          0.19              3  3.76  0.75
+                              N5 no Fernandes         -0.36             -3  6.71 -0.39
+                       S1 (engine mechanical)          0.00              0  0.00   NaN
+                         S13 Petrovic variant          0.00              0  0.00   NaN
+                        BB-now: d4|BB17 (+35)         12.98             18  9.67  0.52
+                    BB-now: d4|WC18-BB17|PURE         12.84             19 10.51  0.59
+                no-chip: avg|WC18-BB19|PUREN2          0.60              8  8.80  0.84
+no-chip: control|WC18-BB19|MISS19|waitN2 (+8)          0.60              8  8.80  0.84
+          no-chip: control|WC18-BB19|N2 (+10)          0.33              7  7.58  0.88
+mean |z| 0.64; n alternatives with |z|>2: 0 of 10 (nominal expectation 5%)
+
+=== 1c. regret ladder (final points) ===
+actual 55 | expected pre-deadline 55.49 (outcome luck on the chosen XI+C: -0.49)
+XI regret: hindsight-optimal XI of S9 83 -> 28 (hypothetical; bench scored 34 unused); optimiser XI error = 0.0 (submitted XI = exact argmax of control xP; exhaustive check on 1,365 subsets in the post-mortem)
+captaincy regret: Haaland 12; hindsight-best in XI 12 -> 0 (Haaland WAS the top scorer in the XI: captain regret 0)
+squad-selection/transfer regret vs unchanged squad (control XI rule): original squad 58 vs S9 55 -> +3 (expected -0.76); vs best ex-ante no-chip 1-2 transfer leader: see 1b
+   one/two-transfer enumeration leaders in file (n=20): realised mean 60.1, best 65, xp range 54.7-55.5
+hindsight bounds (HYPOTHETICAL, not available ex ante): best 1-transfer 78, best 2-transfer 98, best Wildcard 147 (all vs S9 55; unchanged squad hindsight-XI 68)
+chip strategy GW17-only: BB-now candidates realised mean 77 range 69-86 (S9 55: gap +22); engine's own 5-week objective: WC17+BB19 311.88 vs WC18+BB17 310.00 (BB-now cost 1.88 model points over 5 weeks while GW17-only it looked +13 better): GW17 alone cannot settle chip timing; BB19 realisation (net ~10.35 expected) is still in the future
+NOT AVAILABLE: realised GW18-21 for the Wildcard/Bench Boost plan; hence chip-strategy and Wildcard regret are open (single-week gap +18 for BB-now is one draw of a bench-value sd ~5.6 plus the GW17 clean-sheet shock).
+
+=== 1d. forecast vs actual PLAYER rankings, GW17 ===
+S9 15 players, control: Spearman +0.06  Kendall +0.03  pairwise concordance (ties dropped) 0.516  n=15
+S9 15 players, struct: Spearman -0.02  Kendall -0.05  pairwise concordance (ties dropped) 0.473  n=15
+S9 15 players, ridge: Spearman +0.01  Kendall -0.01  pairwise concordance (ties dropped) 0.495  n=15
+S9 15 players, d4: Spearman +0.03  Kendall +0.01  pairwise concordance (ties dropped) 0.505  n=15
+  top-3 of 15: overlap forecast top-3 vs actual top-3: 2/3 (random expectation 0.6)
+  top-5 of 15: overlap forecast top-5 vs actual top-5: 2/5 (random expectation 1.7)
+  per player (control xP, sd, actual, minutes, residual): [('Haaland', 6.2, 12, 90), ('B.Fernandes', 5.7, 6, 90), ('De Cuyper', 4.5, 10, 80), ('Calvert-Lewin', 4.5, 2, 90), ('Barnes', 4.5, 2, 84), ('Wirtz', 4.3, 1, 19), ('Groß', 4.3, 3, 90), ('Gomez', 4.0, 2, 70), ('N.Jackson', 3.9, 9, 76), ('Silva', 3.9, 2, 90), ('Muharemović', 3.8, 1, 90), ('Trafford', 3.5, 2, 90), ('Hume', 3.4, 5, 90), ('Kinsky', 3.0, 10, 90), ("O'Nien", 2.9, 10, 90)]
+  note: squad-total residual (XI) -0.5 yet player-level abs residual sum over XI = 29.4 (vs sum of model sds 33.1)
+population: all 686 rows n=686; relevant pool (control xmins>=30) n=254; bias (act-control) +0.32 (se 0.18); all-player rmse 1.99; relevant rmse 2.93
+  relevant pool  control: Spearman +0.276 Kendall +0.198 pairwise 0.607 (n=254)
+  relevant pool  struct : Spearman +0.260 Kendall +0.185 pairwise 0.600 (n=254)
+  relevant pool  ridge  : Spearman +0.280 Kendall +0.200 pairwise 0.608 (n=254)
+  xmins>=60      control: Spearman +0.078 Kendall +0.055 pairwise 0.530 (n=170)
+  xmins>=60      struct : Spearman +0.042 Kendall +0.030 pairwise 0.516 (n=170)
+  xmins>=60      ridge  : Spearman +0.109 Kendall +0.078 pairwise 0.542 (n=170)
+  all            control: Spearman +0.765 Kendall +0.617 pairwise 0.875 (n=686)
+  all            struct : Spearman +0.763 Kendall +0.615 pairwise 0.873 (n=686)
+  all            ridge  : Spearman +0.765 Kendall +0.617 pairwise 0.875 (n=686)
+  relevant pool top-10: forecast-top mean actual 4.20 vs pool mean 3.06 vs actual-top mean 11.30; overlap 2/10 (random 0.4)
+  relevant pool top-20: forecast-top mean actual 4.50 vs pool mean 3.06 vs actual-top mean 10.35; overlap 4/20 (random 1.6)
+  relevant pool top-50: forecast-top mean actual 3.84 vs pool mean 3.06 vs actual-top mean 8.20; overlap 14/50 (random 9.8)
+  pos 1: n=19 Spearman +0.061 pairwise 0.523 bias +1.01
+  pos 2: n=89 Spearman +0.212 pairwise 0.580 bias +0.45
+  pos 3: n=122 Spearman +0.256 pairwise 0.601 bias +0.22
+  pos 4: n=24 Spearman +0.708 pairwise 0.814 bias -0.20
+affordable like-for-like swap pairs (same position, |price gap|<=£1.0m, both xmins>=45): n=5057; higher forecast scored more in 0.525
+   gap [0,0.5): n=2582 win rate 0.513
+   gap [0.5,1): n=1681 win rate 0.510
+   gap [1,2): n=775 win rate 0.594
+   gap [2,9): n=19 win rate 0.605
+selection effect: S9's 8 transfers-IN residuals (act - control): []
+  S9 transfers IN: [('Trafford', 3.5, 2), ('Muharemović', 3.82, 1), ('Silva', 3.89, 2), ('Hume', 3.35, 5), ("O'Nien", 2.94, 10), ('Groß', 4.3, 3), ('B.Fernandes', 5.71, 6), ('N.Jackson', 3.95, 9)]; sum forecast 31.5 sum actual 38
+  S9 transfers OUT: [('Verbruggen', 3.56, 7), ('Gabriel', 4.55, 2), ('Hill', 4.01, 4), ('Tavernier', 3.73, 2), ('Gibbs-White', 4.62, 2), ('Evanilson', 3.41, 1), ('Thomas', 2.35, 7), ('Diop', 2.21, 8)]; sum forecast 28.4 sum actual 33
+  mean residual of players bought +0.82, sold +0.57, relevant-pool mean +0.32 (one week, n=8: no inference)

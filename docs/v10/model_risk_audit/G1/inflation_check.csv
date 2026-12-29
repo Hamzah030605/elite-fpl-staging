@@ -1,0 +1,13 @@
+scenario,n,sd_z_engine_var,lo,hi,sd_z_empirical_var,mean_z
+random swaps s=1 H=1,22706,1.318,1.291,1.346,0.978,0.088
+random swaps s=2 H=1,22415,1.299,1.269,1.332,0.972,0.081
+random swaps s=3 H=1,21868,1.289,1.263,1.319,0.966,0.072
+best-of-5 selected swap s=1 H=1,22673,1.317,1.287,1.345,0.981,0.108
+best-of-20 selected swap s=1 H=1,22677,1.299,1.254,1.349,0.964,0.116
+best-of-100 selected swap s=1 H=1,22665,1.325,1.258,1.384,0.978,0.142
+random swaps s=1 H=5,22710,1.571,1.548,1.598,1.158,0.083
+random swaps s=2 H=5,22402,1.534,1.512,1.561,1.144,0.059
+random swaps s=3 H=5,21819,1.541,1.518,1.568,1.152,0.066
+best-of-5 selected swap s=1 H=5,22669,1.516,1.485,1.552,1.126,0.088
+best-of-20 selected swap s=1 H=5,22665,1.506,1.467,1.549,1.117,0.069
+best-of-100 selected swap s=1 H=5,22676,1.458,1.406,1.508,1.078,0.051

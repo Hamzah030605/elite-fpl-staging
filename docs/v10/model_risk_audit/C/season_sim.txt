@@ -1,0 +1,31 @@
+SEASON SIMULATION (identical start squad per season = exact optimum of 5-week forecast at GW8; GW8-33 = 26 weeks; XI-only accounting; no chips)
+policy        season    total net pts (after hits)  transfers  hits  mean exp/wk  mean real/wk
+hold          2023-24    1224.0                     0         0    46.94       47.08
+hold          2024-25    1475.0                     0         0    53.92       56.73
+hold          2025-26    1186.0                     0         0    48.04       45.62
+one_per_week  2023-24    1464.0                    25         0    52.12       56.31
+one_per_week  2024-25    1656.0                    24         0    59.26       63.69
+one_per_week  2025-26    1239.0                    24         0    52.19       47.65
+threshold4    2023-24    1352.0                    15         0    50.72       52.00
+threshold4    2024-25    1549.0                    13         0    57.79       59.58
+threshold4    2025-26    1221.0                    12         0    51.02       46.96
+engine_like   2023-24    1388.0                    31         5    52.13       54.15
+engine_like   2024-25    1673.0                    27         1    60.24       64.50
+engine_like   2025-26    1256.0                    32         6    53.75       49.23
+min_change    2023-24    1396.0                    29         3    52.29       54.15
+min_change    2024-25    1673.0                    27         1    60.24       64.50
+min_change    2025-26    1254.0                    31         5    53.66       49.00
+
+PAIRED weekly net-points differences vs hold (mean per week; 95% CI by bootstrap over (season,week) blocks; 78 weeks):
+  one_per_week  +6.08 [+3.41,+9.17] pts/week; by season 2023-24 +9.23, 2024-25 +6.96, 2025-26 +2.04
+  threshold4    +3.04 [+0.64,+5.72] pts/week; by season 2023-24 +4.92, 2024-25 +2.85, 2025-26 +1.35
+  engine_like   +5.54 [+2.65,+8.64] pts/week; by season 2023-24 +6.31, 2024-25 +7.62, 2025-26 +2.69
+  min_change    +5.62 [+2.62,+8.76] pts/week; by season 2023-24 +6.62, 2024-25 +7.62, 2025-26 +2.62
+
+PAIRED engine_like vs one_per_week and vs threshold4:
+  engine_like - one_per_week: -0.54 [-2.69,+1.51] pts/week; by season 2023-24 -2.92, 2024-25 +0.65, 2025-26 +0.65
+  engine_like - threshold4: +2.50 [-0.24,+5.27] pts/week; by season 2023-24 +1.38, 2024-25 +4.77, 2025-26 +1.35
+  min_change - engine_like: +0.08 [-1.19,+1.35] pts/week; by season 2023-24 +0.31, 2024-25 +0.00, 2025-26 -0.08
+  threshold4 - one_per_week: -3.04 [-5.49,-0.55] pts/week; by season 2023-24 -4.31, 2024-25 -4.12, 2025-26 -0.69
+
+Predicted vs realised weekly gain of the chosen plan (engine_like): mean predicted 5-week gain at decision +4.32

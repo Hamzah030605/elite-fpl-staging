@@ -1,0 +1,64 @@
+3-season walk-forward rows lead0 single-fixture n=38810; ensemble coverage 0.95
+weekly rank metrics, 108 gameweeks (relevant pool: c_xmins>=30): Spearman mean 0.325 sd 0.073 [min 0.10 max 0.51]; xmins>=60: mean 0.310 sd 0.096
+  top-20 lift (mean pts of forecast-top-20 minus pool mean): mean 2.02 sd 0.99; top-10 overlap mean 1.60/10; pool bias mean +0.056 sd 0.16
+  GW17 (2026-27, final): Spearman 0.276 (xmins>=30, n=254), 0.078 (xmins>=60, n=170), top-20 lift +1.44, top-10 overlap 2/10, bias +0.32
+  GW17 rho30=0.276: percentile in 3-season weekly distribution 0.23
+  GW17 rho60=0.078: percentile in 3-season weekly distribution 0.01
+  GW17 lift20=1.44: percentile in 3-season weekly distribution 0.27
+  GW17 top10_overlap=2: percentile in 3-season weekly distribution 0.81
+  GW17 bias=0.32: percentile in 3-season weekly distribution 0.95
+
+random plausible squads (top-60% pool by forecast, budget<=100, 60/GW) n=6420 squad-weeks over 107 GWs
+  hindsight XI regret of the forecast-optimal XI: mean 9.53 sd 6.72; quantiles 50/90/99/99.9%: [9.0, 19.0, 29.0, 37.6]; max 47.0; P(reg>=28) = 0.01433; P(reg>=20) = 0.0830
+  XI regret if the HINDSIGHT-best captain is credited to the chosen XI (what scripts/v10/xi_selection_history.py::realised does): mean 4.60 (their log: 4.64) -> captaincy regret mean 4.94 points/week is excluded from that script's rule comparison
+  captaincy: forecast captain mean pts 4.98 vs highest-ownership-in-XI captain 4.84 vs average XI player 3.74 (n=6420); forecast-minus-ownership +0.14, GW-block bootstrap CI below
+    block-bootstrap (GW) 95% CI of forecast-minus-ownership captain points: [-0.03, +0.31] (n_GW=107)
+  weekly (GW-level) mean regret: mean 9.53 sd across GWs 2.29  -> the GW-level common component drives tail weeks
+  within-squad Spearman(forecast, realised), 15 players: mean +0.216 sd 0.263; P(rho<=0.06) = 0.273; mean pts of 4-man bench (forecast-bench) 10.2 sd 5.7; P(bench4>=34) = 0.00078
+
+REAL manager squads GW3-16 (owner + 7 rivals; model XI+captain rule applied to the squad actually held; non-chip weeks) n=99
+  hindsight XI regret: mean 11.89 sd 7.08, quantiles 50/90/95/max [11.0, 21.0, 23.2, 41.0]; within-squad Spearman mean +0.252 sd 0.261
+  weekly mean regret across the 8 squads: sd across GWs 2.95; min 7.0 max 16.9
+  GW17: S9 28 | unchanged squad 68-58=10 | 7 rivals' GW17 regret computed below (same rule, official live data)
+ entry     chip  exp  real_model_xi  hind  reg
+ Steve      NaN 52.1           70.0  98.0 28.0
+Hamzah wildcard 55.5           55.0  83.0 28.0
+ Louis      NaN 52.9           71.0 102.0 31.0
+ Cliff   bboost 52.3           59.0  66.0  7.0
+  Mark      NaN 52.4           74.0  74.0  0.0
+ Mason      NaN 53.2           60.0  67.0  7.0
+Daniel      NaN 51.0           74.0  74.0  0.0
+ Chris      NaN 42.1           30.0  44.0 14.0
+  GW17 mean regret across 8 squads (model XI rule): 14.4 vs GW3-16 weekly-mean distribution mean 11.8 sd 2.9
+
+noise calibration (2026-27 GW3-16 walk-forward structural, NOT GW17): relevant pool n=3831; z=(actual-xp)/model sd: mean -0.017 sd 1.316; by pos sd {1: 1.61, 2: 1.24, 3: 1.31, 4: 1.34}; all rows sd 1.604
+  empirical MSE 9.04 vs mean model variance 5.47 -> ratio 1.65
+  3-season (n_GW=108) pos 1: sd of GW-mean residual 0.549 pts vs sampling-only 0.597 -> common-shock tau 0.000 pts/player
+  3-season (n_GW=108) pos 2: sd of GW-mean residual 0.352 pts vs sampling-only 0.289 -> common-shock tau 0.200 pts/player
+  3-season (n_GW=108) pos 3: sd of GW-mean residual 0.259 pts vs sampling-only 0.269 -> common-shock tau 0.000 pts/player
+  3-season (n_GW=108) pos 4: sd of GW-mean residual 0.624 pts vs sampling-only 0.672 -> common-shock tau 0.000 pts/player
+  3-season corr of GW-mean residual GK vs DEF: +0.51
+  pos 1: sd of GW-mean z 0.298 vs sampling-only 0.354 -> common-shock tau (z units) 0.000
+  pos 2: sd of GW-mean z 0.132 vs sampling-only 0.122 -> common-shock tau (z units) 0.049
+  pos 3: sd of GW-mean z 0.110 vs sampling-only 0.118 -> common-shock tau (z units) 0.000
+  pos 4: sd of GW-mean z 0.184 vs sampling-only 0.274 -> common-shock tau (z units) 0.000
+  corr of GW-mean z across positions:
+pcls     1     2     3     4
+pcls                        
+1     1.00  0.61 -0.09  0.18
+2     0.61  1.00 -0.23 -0.14
+3    -0.09 -0.23  1.00  0.01
+4     0.18 -0.14  0.01  1.00
+S9 sds (struct model sd, GW17): {'Trafford': np.float64(2.05), 'Silva': np.float64(2.99), 'De Cuyper': np.float64(3.36), 'Muharemović': np.float64(2.7), 'Wirtz': np.float64(2.86), 'Groß': np.float64(2.78), 'B.Fernandes': np.float64(3.86), 'Barnes': np.float64(3.08), 'Gomez': np.float64(2.74), 'Calvert-Lewin': np.float64(3.05), 'Haaland': np.float64(3.64), 'Kinsky': np.float64(1.96), 'N.Jackson': np.float64(2.82), 'Hume': np.float64(2.74), "O'Nien": np.float64(2.65)}
+observed: forecast-optimal XI expected 55.49, realised 55, hindsight 83, regret 28
+  world M  model-variance world (z sd=1, independent): E[regret]=11.49 sd 6.55; q50/90/99 [10.6, 20.2, 30.9]; P(regret>=28)=0.0184
+  world E  empirical-error scale (independent): E[regret]=16.24 sd 8.82; q50/90/99 [15.1, 28.0, 41.7]; P(regret>=28)=0.0999
+  world C  empirical scale + GW common shock by position: E[regret]=16.26 sd 8.77; q50/90/99 [15.2, 28.1, 41.5]; P(regret>=28)=0.1014
+
+DECOMPOSITION of GW17 S9 XI hindsight regret (28 points):
+  optimisation error (XI = exact argmax of control forecast; exhaustive check): 0.00
+  irreducible outcome uncertainty by the model's OWN variances (world M): 11.49
+  + error scale beyond the model's claimed variance (E - M): +4.74   [this is the forecast-error-in-scale component]
+  + within-gameweek common shocks (C - E): +0.03
+  = expected regret under empirical noise 16.26; observed 28 -> unexplained (single draw, tail or mis-ranking): +11.7
+  NOTE: forecast error that changes WHICH players are ranked high (misranking) cannot be separated from irreducible noise in one week; only the scale term above is identified.

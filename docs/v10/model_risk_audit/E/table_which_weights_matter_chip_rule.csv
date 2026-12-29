@@ -1,0 +1,8 @@
+weight,tested_values,final_weeks_n,"final: share of (week,value) flipping chip action",final: weeks with >=1 flip,"all10 runs: share of (run,value) flipping",all10: runs with >=1 flip,final: plan (chip schedule) changes
+term,"2,3,4",3,0.111,1/3,0.133,4/10,0.111
+bench,"0.0,2.0",3,0.0,0/3,0.0,0/10,0.0
+ftscale,"0.0,0.5,2.0",3,0.0,0/3,0.067,2/10,0.0
+itb,"0.0,0.3",3,0.0,0/3,0.05,1/10,0.0
+pen,"0.0,0.4",3,0.0,0/3,0.0,0/10,0.0
+shape,"S31,linear",3,0.0,0/3,0.0,0/10,0.0
+vice,"0.0,0.2",3,0.0,0/3,0.0,0/10,0.0

@@ -1,0 +1,110 @@
+5-week table: 33,223 player-decisions, 91 decision GWs (k<=34), players with >=4 of 5 weeks having a fixture
+== Calibration of the control (ensemble), realistic set (expected>=45 min), lead 0: forecast decile -> mean forecast vs mean actual (points per player-GW)
+   decile 0: n=2,356 mean forecast 1.58  mean actual 1.33  (f-a) +0.26 [+0.16,+0.35]
+   decile 1: n=2,356 mean forecast 1.95  mean actual 1.77  (f-a) +0.18 [+0.09,+0.27]
+   decile 2: n=2,356 mean forecast 2.17  mean actual 2.03  (f-a) +0.14 [+0.05,+0.24]
+   decile 3: n=2,355 mean forecast 2.36  mean actual 2.30  (f-a) +0.06 [-0.04,+0.18]
+   decile 4: n=2,356 mean forecast 2.55  mean actual 2.53  (f-a) +0.02 [-0.08,+0.12]
+   decile 5: n=2,356 mean forecast 2.73  mean actual 2.84  (f-a) -0.11 [-0.24,+0.01]
+   decile 6: n=2,355 mean forecast 2.92  mean actual 3.09  (f-a) -0.17 [-0.29,-0.05]
+   decile 7: n=2,356 mean forecast 3.15  mean actual 3.43  (f-a) -0.28 [-0.41,-0.15]
+   decile 8: n=2,356 mean forecast 3.50  mean actual 3.64  (f-a) -0.14 [-0.28,-0.00]
+   decile 9: n=2,356 mean forecast 4.62  mean actual 4.91  (f-a) -0.29 [-0.47,-0.08]
+== same, 5-week sums (decision horizon), control
+   decile 0: n=2,070 mean forecast 7.90  mean actual 6.84  (f-a) +1.06 [+0.76,+1.35]
+   decile 1: n=2,069 mean forecast 9.67  mean actual 8.43  (f-a) +1.24 [+0.94,+1.55]
+   decile 2: n=2,069 mean forecast 10.77  mean actual 9.85  (f-a) +0.92 [+0.60,+1.25]
+   decile 3: n=2,069 mean forecast 11.71  mean actual 10.81  (f-a) +0.90 [+0.59,+1.20]
+   decile 4: n=2,069 mean forecast 12.60  mean actual 11.96  (f-a) +0.63 [+0.30,+0.99]
+   decile 5: n=2,069 mean forecast 13.49  mean actual 13.18  (f-a) +0.31 [-0.07,+0.67]
+   decile 6: n=2,069 mean forecast 14.42  mean actual 14.49  (f-a) -0.08 [-0.49,+0.31]
+   decile 7: n=2,069 mean forecast 15.49  mean actual 15.97  (f-a) -0.47 [-0.78,-0.16]
+   decile 8: n=2,069 mean forecast 17.10  mean actual 17.09  (f-a) +0.01 [-0.40,+0.40]
+   decile 9: n=2,070 mean forecast 21.74  mean actual 21.21  (f-a) +0.53 [-0.04,+1.09]
+== calibration slope of actual on forecast (control, realistic set) by position / price band / horizon
+   pos lead 0: GK: slope 1.20 [1.00,1.39] bias -0.09 | DEF: slope 1.30 [1.18,1.42] bias +0.05 | MID: slope 1.20 [1.11,1.28] bias -0.08 | FWD: slope 0.96 [0.80,1.11] bias -0.11
+   pos lead 2: GK: slope 1.23 [1.03,1.43] bias +0.07 | DEF: slope 1.21 [1.08,1.33] bias +0.20 | MID: slope 1.11 [1.02,1.19] bias +0.05 | FWD: slope 0.95 [0.78,1.11] bias +0.11
+   pos lead 4: GK: slope 1.29 [1.07,1.51] bias +0.15 | DEF: slope 1.16 [1.02,1.30] bias +0.28 | MID: slope 1.07 [0.98,1.16] bias +0.11 | FWD: slope 0.89 [0.72,1.05] bias +0.18
+   pos lead 5wk: GK: slope 1.18 [1.05,1.32] bias +0.25 | DEF: slope 1.16 [1.10,1.23] bias +0.87 | MID: slope 1.05 [0.99,1.10] bias +0.25 | FWD: slope 0.88 [0.77,1.00] bias +0.45
+   band lead 0: <4.5: slope 1.42 [1.22,1.60] bias +0.06 | 4.5-5.4: slope 1.33 [1.21,1.44] bias -0.01 | 5.5-6.4: slope 1.41 [1.16,1.66] bias -0.15 | 6.5-7.9: slope 1.24 [1.01,1.48] bias -0.12 | 8-9.9: slope 1.21 [0.78,1.68] bias -0.03 | >=10: slope 1.12 [0.57,1.71] bias +0.13
+   band lead 2: <4.5: slope 1.33 [1.11,1.51] bias +0.19 | 4.5-5.4: slope 1.21 [1.09,1.34] bias +0.14 | 5.5-6.4: slope 1.26 [1.04,1.48] bias +0.01 | 6.5-7.9: slope 1.05 [0.81,1.30] bias +0.02 | 8-9.9: slope 1.00 [0.51,1.51] bias +0.06 | >=10: slope 1.07 [0.50,1.65] bias +0.44
+   band lead 4: <4.5: slope 1.27 [1.03,1.47] bias +0.30 | 4.5-5.4: slope 1.18 [1.04,1.33] bias +0.19 | 5.5-6.4: slope 1.14 [0.91,1.36] bias +0.08 | 6.5-7.9: slope 0.99 [0.73,1.27] bias +0.08 | 8-9.9: slope 0.96 [0.48,1.44] bias +0.04 | >=10: slope 1.08 [0.51,1.68] bias +0.86
+   band lead 5wk: <4.5: slope 1.25 [1.15,1.35] bias +0.96 | 4.5-5.4: slope 1.15 [1.08,1.23] bias +0.58 | 5.5-6.4: slope 1.08 [0.94,1.21] bias +0.02 | 6.5-7.9: slope 1.04 [0.92,1.17] bias +0.00 | 8-9.9: slope 0.91 [0.61,1.22] bias +0.27 | >=10: slope 0.97 [0.66,1.27] bias +2.61
+lead-0 selection groups done 1s
+5-wk selection groups done 2s
+
+== WINNER'S CURSE: mean (forecast - actual) for selected vs population vs just-below-the-cut, realistic candidates. positive = optimism (selected players score LESS than forecast)
+-- lead0 (points per player-GW)
+   [ensemble] population bias -0.034 [-0.071,+0.003] slope 1.19
+       top1      n=   950 (  9.2/cell) bias -0.546 [-0.803,-0.294]  minus population -0.512 [-0.763,-0.263]  slope 1.17 [0.83,1.55]  mean f 3.94 vs a 4.48
+       top2      n=  1900 ( 18.4/cell) bias -0.376 [-0.547,-0.209]  minus population -0.342 [-0.508,-0.184]  slope 1.19 [0.92,1.46]  mean f 3.78 vs a 4.16
+       below2    n=  1900 ( 18.4/cell) bias -0.343 [-0.517,-0.187]  minus population -0.310 [-0.476,-0.160]  slope 1.18 [0.91,1.43]  mean f 3.36 vs a 3.70
+       top3      n=  2850 ( 27.7/cell) bias -0.416 [-0.576,-0.266]  minus population -0.382 [-0.530,-0.246]  slope 1.23 [0.99,1.47]  mean f 3.67 vs a 4.08
+       below3    n=  2850 ( 27.7/cell) bias -0.195 [-0.313,-0.080]  minus population -0.162 [-0.275,-0.046]  slope 0.89 [0.65,1.10]  mean f 3.14 vs a 3.34
+       lag_xi    n=  1133 ( 11.0/cell) bias -0.249 [-0.545,+0.035]  minus population -0.216 [-0.503,+0.055]  slope 1.22 [0.96,1.48]  mean f 4.65 vs a 4.90
+       lag_near  n=  1133 ( 11.0/cell) bias -0.371 [-0.631,-0.109]  minus population -0.337 [-0.582,-0.094]  slope 1.13 [0.77,1.44]  mean f 4.04 vs a 4.41
+       -> Lagrangian XI: total (forecast-actual) per cell -2.74 [-5.99,+0.39] points (per GW)
+   [structural] population bias +0.083 [+0.046,+0.120] slope 1.03
+       top1      n=   950 (  9.2/cell) bias +0.033 [-0.209,+0.279]  minus population -0.050 [-0.288,+0.187]  slope 1.00 [0.67,1.36]  mean f 4.32 vs a 4.29
+       top2      n=  1900 ( 18.4/cell) bias +0.022 [-0.151,+0.194]  minus population -0.062 [-0.223,+0.103]  slope 1.02 [0.78,1.29]  mean f 4.12 vs a 4.10
+       below2    n=  1900 ( 18.4/cell) bias +0.019 [-0.140,+0.170]  minus population -0.064 [-0.220,+0.079]  slope 1.16 [0.91,1.37]  mean f 3.57 vs a 3.55
+       top3      n=  2850 ( 27.7/cell) bias +0.037 [-0.108,+0.178]  minus population -0.046 [-0.184,+0.077]  slope 1.07 [0.85,1.30]  mean f 3.97 vs a 3.93
+       below3    n=  2850 ( 27.7/cell) bias -0.008 [-0.112,+0.087]  minus population -0.091 [-0.191,+0.003]  slope 1.03 [0.74,1.31]  mean f 3.31 vs a 3.32
+       lag_xi    n=  1133 ( 11.0/cell) bias +0.190 [-0.112,+0.490]  minus population +0.106 [-0.185,+0.407]  slope 1.08 [0.80,1.34]  mean f 5.02 vs a 4.83
+       lag_near  n=  1133 ( 11.0/cell) bias -0.041 [-0.268,+0.180]  minus population -0.124 [-0.348,+0.090]  slope 1.27 [0.96,1.54]  mean f 4.25 vs a 4.29
+       -> Lagrangian XI: total (forecast-actual) per cell +2.09 [-1.23,+5.39] points (per GW)
+   [ridge] population bias -0.151 [-0.190,-0.112] slope 1.11
+       top1      n=   950 (  9.2/cell) bias -0.400 [-0.650,-0.155]  minus population -0.249 [-0.485,-0.013]  slope 1.10 [0.78,1.41]  mean f 3.78 vs a 4.18
+       top2      n=  1900 ( 18.4/cell) bias -0.341 [-0.535,-0.162]  minus population -0.191 [-0.368,-0.024]  slope 1.19 [0.89,1.44]  mean f 3.65 vs a 3.99
+       below2    n=  1900 ( 18.4/cell) bias -0.378 [-0.518,-0.234]  minus population -0.228 [-0.361,-0.092]  slope 0.94 [0.66,1.18]  mean f 3.24 vs a 3.62
+       top3      n=  2850 ( 27.7/cell) bias -0.312 [-0.469,-0.165]  minus population -0.162 [-0.304,-0.027]  slope 1.13 [0.89,1.35]  mean f 3.54 vs a 3.85
+       below3    n=  2850 ( 27.7/cell) bias -0.344 [-0.462,-0.230]  minus population -0.194 [-0.305,-0.090]  slope 0.95 [0.75,1.13]  mean f 3.02 vs a 3.36
+       lag_xi    n=  1133 ( 11.0/cell) bias -0.225 [-0.502,+0.034]  minus population -0.075 [-0.337,+0.180]  slope 1.09 [0.81,1.36]  mean f 4.53 vs a 4.76
+       lag_near  n=  1133 ( 11.0/cell) bias -0.205 [-0.474,+0.047]  minus population -0.055 [-0.315,+0.191]  slope 1.11 [0.76,1.47]  mean f 3.97 vs a 4.17
+       -> Lagrangian XI: total (forecast-actual) per cell -2.48 [-5.52,+0.37] points (per GW)
+   [ppg] population bias -0.184 [-0.220,-0.149] slope 0.69
+       top1      n=   950 (  9.2/cell) bias +0.603 [+0.329,+0.855]  minus population +0.787 [+0.529,+1.029]  slope 0.82 [0.60,1.05]  mean f 4.50 vs a 3.90
+       top2      n=  1900 ( 18.4/cell) bias +0.431 [+0.251,+0.605]  minus population +0.615 [+0.446,+0.779]  slope 0.71 [0.55,0.89]  mean f 4.24 vs a 3.81
+       below2    n=  1900 ( 18.4/cell) bias +0.097 [-0.064,+0.257]  minus population +0.281 [+0.121,+0.436]  slope 0.71 [0.51,0.90]  mean f 3.54 vs a 3.44
+       top3      n=  2850 ( 27.7/cell) bias +0.356 [+0.215,+0.498]  minus population +0.540 [+0.413,+0.668]  slope 0.71 [0.57,0.85]  mean f 4.05 vs a 3.69
+       below3    n=  2850 ( 27.7/cell) bias -0.025 [-0.148,+0.091]  minus population +0.159 [+0.036,+0.276]  slope 0.59 [0.41,0.74]  mean f 3.18 vs a 3.21
+       lag_xi    n=  1133 ( 11.0/cell) bias +1.005 [+0.742,+1.247]  minus population +1.189 [+0.936,+1.418]  slope 0.92 [0.71,1.09]  mean f 5.52 vs a 4.51
+       lag_near  n=  1133 ( 11.0/cell) bias +0.401 [+0.175,+0.627]  minus population +0.585 [+0.360,+0.804]  slope 0.98 [0.73,1.26]  mean f 4.52 vs a 4.12
+       -> Lagrangian XI: total (forecast-actual) per cell +11.06 [+8.16,+13.71] points (per GW)
+-- 5wk (points per player over the 5-week horizon)
+   [ensemble] population bias +0.505 [+0.375,+0.628] slope 1.07
+       top1      n=   829 (  9.1/cell) bias +0.038 [-0.571,+0.640]  minus population -0.467 [-1.058,+0.115]  slope 1.09 [0.88,1.32]  mean f 18.41 vs a 18.38
+       top2      n=  1658 ( 18.2/cell) bias -0.067 [-0.629,+0.457]  minus population -0.572 [-1.120,-0.045]  slope 1.09 [0.90,1.27]  mean f 17.85 vs a 17.92
+       below2    n=  1658 ( 18.2/cell) bias -0.155 [-0.554,+0.248]  minus population -0.660 [-1.040,-0.270]  slope 1.03 [0.87,1.19]  mean f 16.28 vs a 16.43
+       top3      n=  2487 ( 27.3/cell) bias -0.082 [-0.493,+0.335]  minus population -0.587 [-0.976,-0.186]  slope 1.07 [0.91,1.22]  mean f 17.43 vs a 17.51
+       below3    n=  2487 ( 27.3/cell) bias +0.008 [-0.317,+0.325]  minus population -0.496 [-0.817,-0.184]  slope 0.94 [0.80,1.07]  mean f 15.34 vs a 15.34
+       lag_xi    n=  1001 ( 11.0/cell) bias +0.122 [-0.804,+1.042]  minus population -0.383 [-1.313,+0.528]  slope 1.08 [0.90,1.27]  mean f 21.88 vs a 21.76
+       lag_near  n=  1001 ( 11.0/cell) bias -0.064 [-0.622,+0.512]  minus population -0.569 [-1.094,-0.021]  slope 0.70 [0.48,0.92]  mean f 19.17 vs a 19.23
+       -> Lagrangian XI: total (forecast-actual) per cell +1.34 [-8.85,+11.46] points (per 5-week horizon)
+   [structural] population bias +1.088 [+0.954,+1.223] slope 0.97
+       top1      n=   829 (  9.1/cell) bias +1.709 [+0.977,+2.411]  minus population +0.621 [-0.137,+1.338]  slope 1.12 [0.82,1.40]  mean f 19.43 vs a 17.72
+       top2      n=  1658 ( 18.2/cell) bias +1.731 [+1.245,+2.204]  minus population +0.643 [+0.145,+1.143]  slope 1.08 [0.85,1.31]  mean f 18.84 vs a 17.11
+       below2    n=  1658 ( 18.2/cell) bias +0.861 [+0.418,+1.318]  minus population -0.227 [-0.637,+0.193]  slope 1.06 [0.89,1.23]  mean f 17.07 vs a 16.21
+       top3      n=  2487 ( 27.3/cell) bias +1.431 [+1.050,+1.810]  minus population +0.344 [-0.030,+0.744]  slope 1.05 [0.88,1.22]  mean f 18.35 vs a 16.92
+       below3    n=  2487 ( 27.3/cell) bias +0.930 [+0.626,+1.239]  minus population -0.158 [-0.439,+0.126]  slope 0.95 [0.81,1.10]  mean f 16.10 vs a 15.16
+       lag_xi    n=  1001 ( 11.0/cell) bias +1.410 [+0.449,+2.329]  minus population +0.322 [-0.631,+1.254]  slope 1.02 [0.83,1.21]  mean f 22.80 vs a 21.39
+       lag_near  n=  1001 ( 11.0/cell) bias +1.658 [+1.027,+2.296]  minus population +0.570 [-0.069,+1.177]  slope 0.75 [0.49,1.04]  mean f 19.78 vs a 18.13
+       -> Lagrangian XI: total (forecast-actual) per cell +15.51 [+4.94,+25.62] points (per 5-week horizon)
+   [ridge] population bias -0.078 [-0.225,+0.063] slope 0.98
+       top1      n=   829 (  9.1/cell) bias -0.441 [-1.107,+0.248]  minus population -0.363 [-0.992,+0.253]  slope 0.88 [0.71,1.06]  mean f 18.16 vs a 18.60
+       top2      n=  1658 ( 18.2/cell) bias -0.361 [-0.906,+0.189]  minus population -0.283 [-0.768,+0.188]  slope 0.90 [0.77,1.03]  mean f 17.53 vs a 17.89
+       below2    n=  1658 ( 18.2/cell) bias -0.518 [-0.986,-0.021]  minus population -0.440 [-0.880,+0.005]  slope 0.83 [0.68,0.99]  mean f 15.78 vs a 16.29
+       top3      n=  2487 ( 27.3/cell) bias -0.468 [-0.961,+0.033]  minus population -0.390 [-0.831,+0.049]  slope 0.87 [0.76,0.99]  mean f 17.06 vs a 17.53
+       below3    n=  2487 ( 27.3/cell) bias -0.497 [-0.815,-0.183]  minus population -0.419 [-0.735,-0.105]  slope 0.84 [0.72,0.97]  mean f 14.77 vs a 15.27
+       lag_xi    n=  1001 ( 11.0/cell) bias +1.008 [+0.124,+1.903]  minus population +1.087 [+0.252,+1.922]  slope 0.91 [0.75,1.07]  mean f 21.98 vs a 20.97
+       lag_near  n=  1001 ( 11.0/cell) bias +0.042 [-0.657,+0.731]  minus population +0.120 [-0.562,+0.766]  slope 0.82 [0.65,0.99]  mean f 19.03 vs a 18.99
+       -> Lagrangian XI: total (forecast-actual) per cell +11.09 [+1.36,+20.94] points (per 5-week horizon)
+   [ppg] population bias -0.232 [-0.349,-0.117] slope 0.64
+       top1      n=   829 (  9.1/cell) bias +3.903 [+3.303,+4.510]  minus population +4.135 [+3.552,+4.727]  slope 0.65 [0.51,0.79]  mean f 21.52 vs a 17.62
+       top2      n=  1658 ( 18.2/cell) bias +2.838 [+2.335,+3.325]  minus population +3.070 [+2.583,+3.547]  slope 0.65 [0.55,0.75]  mean f 20.38 vs a 17.54
+       below2    n=  1658 ( 18.2/cell) bias +1.333 [+0.894,+1.800]  minus population +1.565 [+1.146,+2.013]  slope 0.48 [0.38,0.58]  mean f 17.30 vs a 15.97
+       top3      n=  2487 ( 27.3/cell) bias +2.286 [+1.854,+2.726]  minus population +2.519 [+2.103,+2.948]  slope 0.59 [0.51,0.69]  mean f 19.54 vs a 17.26
+       below3    n=  2487 ( 27.3/cell) bias +0.879 [+0.484,+1.282]  minus population +1.111 [+0.760,+1.462]  slope 0.51 [0.43,0.59]  mean f 15.65 vs a 14.78
+       lag_xi    n=  1001 ( 11.0/cell) bias +5.349 [+4.577,+6.115]  minus population +5.581 [+4.853,+6.314]  slope 0.87 [0.74,1.00]  mean f 26.41 vs a 21.07
+       lag_near  n=  1001 ( 11.0/cell) bias +4.112 [+3.476,+4.739]  minus population +4.344 [+3.713,+4.973]  slope 0.70 [0.50,0.88]  mean f 21.85 vs a 17.74
+       -> Lagrangian XI: total (forecast-actual) per cell +58.84 [+50.35,+67.27] points (per 5-week horizon)

@@ -1,0 +1,7 @@
+class,pairs,mean standardised residual product (~correlation),95% (gameweek-block bootstrap)
+"same team, both defensive (GK/DEF)",54120,0.2181,"[+0.1980,+0.2395]"
+"same team, both attacking (MID/FWD)",117505,0.0151,"[+0.0097,+0.0208]"
+"same team, defender x attacker",174327,0.0413,"[+0.0317,+0.0513]"
+"opponents, attacker vs defender",171948,-0.1106,"[-0.1190,-0.1022]"
+"opponents, attacker vs attacker",124799,-0.027,"[-0.0332,-0.0202]"
+"opponents, defender vs defender",59151,-0.0688,"[-0.0885,-0.0494]"

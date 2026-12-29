@@ -1,0 +1,100 @@
+decision blocks (season|k, k=8..34): 81; player-decisions 29,490
+decision loops 13s
+
+== DECISION REGRET (n: 4,800 squad-XI decisions, 4,800 single-transfer decisions, 80 captain decisions; block = season|decision GW, 81 blocks)
+hindsight-optimal (NOT a genuine alternative): XI+captain pts 58.90; best single transfer gain over 5 weeks 34.81; best-of-top5 captain 12.86
+model             XI+C pts [95%]        d vs control          | best-transfer realised 5wk gain [95%]   d vs ctrl         fcst gain  win% | captain pts (ctrl top5) d vs ctrl  regret
+ensemble           45.59 [44.10,47.11]                         | +6.04 [+4.47,+7.59]                        fc +6.20 win 0.66 | 7.03 [5.76,8.36] regret 5.84
+ensemble_mkt       45.74 [44.24,47.31] +0.16 [+0.02,+0.31] | +6.06 [+4.50,+7.59] +0.01 [-0.12,+0.15]  fc +6.17 win 0.67 | 6.86 [5.57,8.21] -0.16 [-0.56,+0.09] regret 6.00
+ensemble_plus      45.81 [44.30,47.37] +0.22 [+0.06,+0.38] | +6.27 [+4.67,+7.84] +0.23 [-0.07,+0.52]  fc +6.38 win 0.67 | 7.19 [5.90,8.49] +0.16 [-0.15,+0.65] regret 5.67
+ensemble_mkt_plus  45.86 [44.34,47.46] +0.27 [+0.06,+0.48] | +6.31 [+4.77,+7.84] +0.27 [-0.05,+0.59]  fc +6.35 win 0.67 | 6.96 [5.68,8.27] -0.06 [-0.51,+0.33] regret 5.90
+structural         45.28 [43.76,46.93] -0.31 [-0.58,-0.02] | +4.87 [+3.05,+6.73] -1.18 [-2.16,-0.21]  fc +7.14 win 0.60 | 6.75 [5.51,8.08] -0.28 [-0.89,+0.33] regret 6.11
+structural_mkt     45.40 [43.86,47.04] -0.19 [-0.51,+0.12] | +4.90 [+3.12,+6.74] -1.15 [-2.09,-0.21]  fc +7.14 win 0.60 | 7.21 [5.91,8.58] +0.19 [-0.55,+1.03] regret 5.65
+ridge              45.26 [43.81,46.72] -0.33 [-0.62,-0.02] | +4.66 [+3.21,+6.17] -1.38 [-2.23,-0.63]  fc +6.93 win 0.63 | 6.50 [5.28,7.76] -0.53 [-1.31,+0.20] regret 6.36
+ridge_plus         45.74 [44.28,47.24] +0.15 [-0.18,+0.51] | +5.51 [+4.13,+6.81] -0.53 [-1.40,+0.28]  fc +7.16 win 0.66 | 6.95 [5.64,8.26] -0.08 [-0.79,+0.65] regret 5.91
+hybrid             45.61 [44.10,47.10] +0.02 [-0.33,+0.37] | +3.83 [+2.44,+5.16] -2.21 [-3.36,-1.02]  fc +11.99 win 0.59 | 7.15 [5.79,8.46] +0.12 [-1.20,+1.46] regret 5.71
+ppg                44.56 [43.10,46.07] -1.03 [-1.41,-0.68] | +3.78 [+2.30,+5.26] -2.27 [-3.23,-1.28]  fc +12.53 win 0.62 | 7.53 [6.18,8.86] +0.50 [-0.25,+1.25] regret 5.34
+last5              43.43 [42.03,44.91] -2.16 [-2.61,-1.68] | +1.58 [-0.22,+3.49] -4.47 [-5.95,-3.06]  fc +29.80 win 0.53 | 6.64 [5.36,7.95] -0.39 [-1.41,+0.70] regret 6.22
+random             40.42 [39.34,41.50] -5.17 [-5.88,-4.45] | -4.18 [-4.56,-3.78] -10.23 [-11.94,-8.50]  fc +0.00 win 0.00
+
+== RANK AGREEMENT: Spearman between model ordering by (low) loss and ordering by (high) decision score, across models; 95% block bootstrap in brackets. +1 = lower loss <-> better decisions
+   10 distinct engines/baselines        loss=RMSE_pop_l0   decision=XI+C pts       rho +0.94 [+0.68,+0.99]
+   10 distinct engines/baselines        loss=RMSE_pop_l0   decision=captain pts    rho +0.24 [-0.52,+0.55]
+   10 distinct engines/baselines        loss=RMSE_pop_l0   decision=pair acc l0    rho +0.95 [+0.62,+0.98]
+   10 distinct engines/baselines        loss=RMSE_pop_l0   decision=top3 pts l0    rho +0.95 [+0.48,+0.98]
+   10 distinct engines/baselines        loss=RMSE_sel_l0   decision=XI+C pts       rho +0.64 [+0.32,+0.85]
+   10 distinct engines/baselines        loss=RMSE_sel_l0   decision=captain pts    rho +0.28 [-0.50,+0.67]
+   10 distinct engines/baselines        loss=RMSE_sel_l0   decision=pair acc l0    rho +0.44 [+0.13,+0.78]
+   10 distinct engines/baselines        loss=RMSE_sel_l0   decision=top3 pts l0    rho +0.68 [+0.15,+0.92]
+   10 distinct engines/baselines        loss=RMSE_pop_5wk  decision=transfer gain  rho +0.87 [+0.55,+0.99]
+   10 distinct engines/baselines        loss=RMSE_sel_5wk  decision=transfer gain  rho +0.89 [+0.65,+0.98]
+   11-point structural/ridge blend fami loss=RMSE_pop_l0   decision=XI+C pts       rho +0.89 [+0.37,+0.97]
+   11-point structural/ridge blend fami loss=RMSE_pop_l0   decision=captain pts    rho +0.72 [-0.21,+0.91]
+   11-point structural/ridge blend fami loss=RMSE_pop_l0   decision=pair acc l0    rho +0.85 [+0.45,+1.00]
+   11-point structural/ridge blend fami loss=RMSE_pop_l0   decision=top3 pts l0    rho +0.93 [-0.34,+0.93]
+   11-point structural/ridge blend fami loss=RMSE_sel_l0   decision=XI+C pts       rho +0.03 [-0.72,+0.85]
+   11-point structural/ridge blend fami loss=RMSE_sel_l0   decision=captain pts    rho -0.33 [-0.85,+0.87]
+   11-point structural/ridge blend fami loss=RMSE_sel_l0   decision=pair acc l0    rho -0.55 [-0.80,+0.27]
+   11-point structural/ridge blend fami loss=RMSE_sel_l0   decision=top3 pts l0    rho +0.08 [-0.77,+0.95]
+   11-point structural/ridge blend fami loss=RMSE_pop_5wk  decision=transfer gain  rho +0.44 [-0.50,+0.86]
+   11-point structural/ridge blend fami loss=RMSE_sel_5wk  decision=transfer gain  rho +0.69 [-0.03,+0.97]
+   engines excluding naive baselines (8 loss=RMSE_pop_l0   decision=XI+C pts       rho +0.88 [+0.38,+0.98]
+   engines excluding naive baselines (8 loss=RMSE_pop_l0   decision=captain pts    rho +0.43 [-0.36,+0.86]
+   engines excluding naive baselines (8 loss=RMSE_pop_l0   decision=pair acc l0    rho +0.90 [+0.26,+0.95]
+   engines excluding naive baselines (8 loss=RMSE_pop_l0   decision=top3 pts l0    rho +0.90 [+0.14,+0.98]
+   engines excluding naive baselines (8 loss=RMSE_sel_l0   decision=XI+C pts       rho +0.31 [-0.24,+0.74]
+   engines excluding naive baselines (8 loss=RMSE_sel_l0   decision=captain pts    rho +0.29 [-0.57,+0.88]
+   engines excluding naive baselines (8 loss=RMSE_sel_l0   decision=pair acc l0    rho -0.05 [-0.50,+0.62]
+   engines excluding naive baselines (8 loss=RMSE_sel_l0   decision=top3 pts l0    rho +0.43 [-0.29,+0.88]
+   engines excluding naive baselines (8 loss=RMSE_pop_5wk  decision=transfer gain  rho +0.74 [+0.14,+0.98]
+   engines excluding naive baselines (8 loss=RMSE_sel_5wk  decision=transfer gain  rho +0.81 [+0.36,+0.98]
+
+== BLEND FAMILY (w = structural weight): loss and decision curves (descriptive; 3-season in-sample, NOT a tuning step)
+   w     RMSE_l0   RMSE_sel_l0 RMSE_5wk RMSE_sel5 | XI+C   transfer  pairacc  top3    captain
+   0.0   3.0539   3.8939     8.182    9.482   | 45.26  +4.66   0.5755  5.909  6.500
+   0.1   3.0485   3.8771     8.165    9.437   | 45.38  +5.13   0.5788  5.963  6.912
+   0.2   3.0444   3.8620     8.156    9.399   | 45.49  +5.51   0.5819  6.008  7.125
+   0.3   3.0416   3.8486     8.155    9.369   | 45.61  +5.93   0.5837  6.074  7.175
+   0.4   3.0400   3.8370     8.162    9.347   | 45.61  +6.16   0.5840  6.107  7.037
+   0.5   3.0397   3.8271     8.176    9.333   | 45.59  +6.04   0.5830  6.132  7.025
+   0.6   3.0408   3.8191     8.199    9.328   | 45.61  +5.88   0.5811  6.082  6.888
+   0.7   3.0431   3.8128     8.230    9.330   | 45.56  +5.88   0.5784  6.111  7.000
+   0.8   3.0467   3.8084     8.268    9.341   | 45.54  +5.57   0.5752  6.058  6.763
+   0.9   3.0515   3.8058     8.314    9.359   | 45.43  +5.47   0.5714  5.947  6.688
+   1.0   3.0577   3.8050     8.368    9.386   | 45.28  +4.87   0.5672  5.934  6.750
+   argmin RMSE_l0 at w=0.5; argmin RMSE_sel_l0 w=1.0; argmin RMSE_5wk w=0.3; argmax XI w=0.3; argmax transfer w=0.4; argmax pairacc w=0.4; argmax top3 w=0.5; argmax captain w=0.3
+
+== TRANSFER DECISION: forecast gain of the model's chosen best transfer vs realised (5 weeks); ratio = realised/forecast
+   ensemble       forecast gain +6.20  realised +6.04  ratio 0.97 [0.74,1.20]  gap (forecast-realised) +0.16 pts per transfer
+   ensemble_mkt   forecast gain +6.17  realised +6.06  ratio 0.98 [0.75,1.20]  gap (forecast-realised) +0.12 pts per transfer
+   structural     forecast gain +7.14  realised +4.87  ratio 0.68 [0.44,0.91]  gap (forecast-realised) +2.27 pts per transfer
+   ridge          forecast gain +6.93  realised +4.66  ratio 0.67 [0.47,0.88]  gap (forecast-realised) +2.27 pts per transfer
+   hybrid         forecast gain +11.99  realised +3.83  ratio 0.32 [0.21,0.43]  gap (forecast-realised) +8.15 pts per transfer
+   ppg            forecast gain +12.53  realised +3.78  ratio 0.30 [0.19,0.41]  gap (forecast-realised) +8.75 pts per transfer
+   last5          forecast gain +29.80  realised +1.58  ratio 0.05 [-0.01,0.11]  gap (forecast-realised) +28.22 pts per transfer
+
+== RANK AGREEMENT by season (8 engines, point estimate + season-block bootstrap)
+   2023-24 blocks=27 RMSE_pop_l0   vs XI+C pts       rho +0.95 [+0.52,+0.98]
+   2023-24 blocks=27 RMSE_pop_l0   vs pair acc l0    rho +0.90 [+0.21,+0.98]
+   2023-24 blocks=27 RMSE_pop_5wk  vs transfer gain  rho +0.40 [+0.19,+0.88]
+   2023-24 blocks=27 RMSE_sel_5wk  vs transfer gain  rho +0.86 [+0.52,+0.98]
+   2024-25 blocks=27 RMSE_pop_l0   vs XI+C pts       rho +0.55 [+0.24,+0.93]
+   2024-25 blocks=27 RMSE_pop_l0   vs pair acc l0    rho +0.52 [+0.12,+0.95]
+   2024-25 blocks=27 RMSE_pop_5wk  vs transfer gain  rho +0.67 [+0.05,+0.90]
+   2024-25 blocks=27 RMSE_sel_5wk  vs transfer gain  rho +0.93 [+0.02,+0.95]
+   2025-26 blocks=27 RMSE_pop_l0   vs XI+C pts       rho +0.90 [+0.24,+0.98]
+   2025-26 blocks=27 RMSE_pop_l0   vs pair acc l0    rho +0.79 [+0.36,+0.98]
+   2025-26 blocks=27 RMSE_pop_5wk  vs transfer gain  rho +0.81 [+0.19,+0.98]
+   2025-26 blocks=27 RMSE_sel_5wk  vs transfer gain  rho +0.64 [-0.14,+0.90]
+
+== EXCHANGE RATE: OLS slope of decision score on RMSE (lead 0, population) across 6 engines + blend family; 95% block bootstrap
+   XI+C pts       vs RMSE_pop_l0  : slope -20.67 [-32.03,-9.57] XI points per GW per +1.0 RMSE (i.e. per -0.01 RMSE: +0.207); RMSE range across these models 3.0367-3.0577; n_models=14
+   pair acc l0    vs RMSE_pop_l0  : slope -0.68 [-0.92,-0.26] pair accuracy per +1.0 RMSE (i.e. per -0.01 RMSE: +0.007); RMSE range across these models 3.0367-3.0577; n_models=14
+   top3 pts l0    vs RMSE_pop_l0  : slope -13.47 [-33.09,+5.67] top-3 points per GW per +1.0 RMSE (i.e. per -0.01 RMSE: +0.135); RMSE range across these models 3.0367-3.0577; n_models=14
+   transfer gain  vs RMSE_pop_5wk : slope -5.35 [-9.24,-1.35] 5-week transfer gain per transfer per +1.0 RMSE (i.e. per -0.01 RMSE: +0.054); RMSE range across these models 8.1547-8.3836; n_models=14
+
+== LOSS BY DEFINITION per model (RMSE; population = realistic candidates; selected = control's top-2 per position x price band, i.e. the group the optimiser draws from) with paired difference vs control
+   RMSE_pop_l0   ensemble: 3.0397 | structural: 3.0577 (+0.0180 [+0.0111,+0.0248]) | ridge: 3.0539 (+0.0142 [+0.0070,+0.0217]) | ensemble_mkt: 3.0366 (-0.0031 [-0.0055,-0.0009]) | hybrid: 3.0514 (+0.0117 [-0.0007,+0.0248]) | ridge_plus: 3.0439 (+0.0042 [-0.0036,+0.0127]) | ensemble_plus: 3.0367 (-0.0031 [-0.0057,-0.0003]) | ensemble_mkt_plus: 3.0343 (-0.0055 [-0.0095,-0.0014]) | ppg: 3.1127 (+0.0729 [+0.0605,+0.0857]) | last5: 3.2841 (+0.2444 [+0.2203,+0.2667])
+   RMSE_sel_l0   ensemble: 3.8271 | structural: 3.8050 (-0.0221 [-0.0501,+0.0069]) | ridge: 3.8939 (+0.0668 [+0.0389,+0.0953]) | ensemble_mkt: 3.8273 (+0.0002 [-0.0086,+0.0080]) | hybrid: 3.8456 (+0.0185 [-0.0466,+0.0838]) | ridge_plus: 3.8695 (+0.0424 [+0.0117,+0.0786]) | ensemble_plus: 3.8193 (-0.0078 [-0.0154,-0.0000]) | ensemble_mkt_plus: 3.8202 (-0.0069 [-0.0187,+0.0052]) | ppg: 3.8932 (+0.0661 [+0.0264,+0.1036]) | last5: 4.2344 (+0.4073 [+0.2893,+0.5491])
+   RMSE_pop_5wk  ensemble: 8.1763 | structural: 8.3679 (+0.1916 [+0.1724,+0.2119]) | ridge: 8.1823 (+0.0060 [-0.0142,+0.0256]) | ensemble_mkt: 8.1748 (-0.0016 [-0.0036,+0.0004]) | hybrid: 8.3836 (+0.2073 [+0.1426,+0.2844]) | ridge_plus: 8.1682 (-0.0081 [-0.0320,+0.0165]) | ensemble_plus: 8.1726 (-0.0037 [-0.0107,+0.0040]) | ensemble_mkt_plus: 8.1712 (-0.0051 [-0.0127,+0.0033]) | ppg: 8.5866 (+0.4102 [+0.3557,+0.4657]) | last5: 10.4247 (+2.2484 [+2.1320,+2.3673])
+   RMSE_sel_5wk  ensemble: 9.3332 | structural: 9.3863 (+0.0531 [-0.0339,+0.1431]) | ridge: 9.4825 (+0.1493 [+0.0528,+0.2411]) | ensemble_mkt: 9.3256 (-0.0076 [-0.0140,-0.0016]) | hybrid: 9.8435 (+0.5103 [+0.3009,+0.7525]) | ridge_plus: 9.4826 (+0.1494 [+0.0631,+0.2381]) | ensemble_plus: 9.3401 (+0.0069 [-0.0099,+0.0251]) | ensemble_mkt_plus: 9.3329 (-0.0003 [-0.0199,+0.0195]) | ppg: 9.7995 (+0.4663 [+0.2641,+0.6856]) | last5: 14.1553 (+4.8221 [+4.3879,+5.2694])

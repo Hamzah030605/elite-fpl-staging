@@ -1,0 +1,239 @@
+sample: 177,656 player-GW-lead rows with fixture & walk-forward ridge; 103 target-GW blocks (3 seasons); realistic set (c_xmins>=45): 110,811 rows
+n by lead: {0: 37795, 1: 36658, 2: 35534, 3: 34398, 4: 33271}
+
+== A. error metrics (all positions, lead 0 = next GW; units: points per player-GW; 95% gameweek-block bootstrap)
+-- sample=pool lead 0, n=37,795
+   ensemble           RMSE 2.7334 [2.6925,2.7784]  dRMSE vs control +0.0000 [+0.0000,+0.0000]  MAE 1.8336  bias(f-a) -0.089  slope(a on f) 1.045 [1.006,1.085]  icpt -0.008
+   structural         RMSE 2.7539 [2.7133,2.7976]  dRMSE vs control +0.0205 [+0.0161,+0.0248]  MAE 1.8592  bias(f-a) -0.067  slope(a on f) 0.899 [0.865,0.936]  icpt +0.286
+   ridge              RMSE 2.7437 [2.7015,2.7911]  dRMSE vs control +0.0104 [+0.0055,+0.0157]  MAE 1.8303  bias(f-a) -0.110  slope(a on f) 1.085 [1.042,1.126]  icpt -0.069
+   ensemble_mkt       RMSE 2.7300 [2.6895,2.7748]  dRMSE vs control -0.0034 [-0.0053,-0.0016]  MAE 1.8324  bias(f-a) -0.084  slope(a on f) 1.037 [0.998,1.076]  icpt +0.005
+   structural_mkt     RMSE 2.7502 [2.7092,2.7931]  dRMSE vs control +0.0168 [+0.0107,+0.0223]  MAE 1.8581  bias(f-a) -0.058  slope(a on f) 0.883 [0.849,0.919]  icpt +0.312
+   hybrid             RMSE 2.7439 [2.7033,2.7893]  dRMSE vs control +0.0105 [+0.0015,+0.0195]  MAE 1.8739  bias(f-a) +0.022  slope(a on f) 0.887 [0.849,0.929]  icpt +0.232
+   ridge_plus         RMSE 2.7362 [2.6944,2.7830]  dRMSE vs control +0.0028 [-0.0025,+0.0089]  MAE 1.8317  bias(f-a) -0.105  slope(a on f) 1.066 [1.021,1.112]  icpt -0.036
+   ensemble_plus      RMSE 2.7305 [2.6895,2.7749]  dRMSE vs control -0.0029 [-0.0048,-0.0009]  MAE 1.8330  bias(f-a) -0.086  slope(a on f) 1.034 [0.992,1.074]  icpt +0.014
+   ensemble_mkt_plus  RMSE 2.7276 [2.6866,2.7722]  dRMSE vs control -0.0058 [-0.0087,-0.0030]  MAE 1.8323  bias(f-a) -0.081  slope(a on f) 1.024 [0.983,1.065]  icpt +0.030
+   ppg                RMSE 2.7986 [2.7583,2.8435]  dRMSE vs control +0.0652 [+0.0567,+0.0736]  MAE 1.8432  bias(f-a) -0.219  slope(a on f) 0.771 [0.739,0.805]  icpt +0.679
+   last5              RMSE 2.9417 [2.9011,2.9852]  dRMSE vs control +0.2083 [+0.1915,+0.2244]  MAE 1.9961  bias(f-a) +0.056  slope(a on f) 0.518 [0.494,0.545]  icpt +1.046
+-- sample=realistic lead 0, n=23,558
+   ensemble           RMSE 3.0311 [2.9788,3.0878]  dRMSE vs control +0.0000 [+0.0000,+0.0000]  MAE 2.1955  bias(f-a) -0.034  slope(a on f) 1.194 [1.125,1.264]  icpt -0.500
+   structural         RMSE 3.0504 [2.9993,3.1057]  dRMSE vs control +0.0194 [+0.0130,+0.0252]  MAE 2.2495  bias(f-a) +0.083  slope(a on f) 1.034 [0.962,1.106]  icpt -0.181
+   ridge              RMSE 3.0459 [2.9924,3.1071]  dRMSE vs control +0.0148 [+0.0087,+0.0215]  MAE 2.1609  bias(f-a) -0.151  slope(a on f) 1.107 [1.038,1.173]  icpt -0.131
+   ensemble_mkt       RMSE 3.0265 [2.9743,3.0839]  dRMSE vs control -0.0046 [-0.0072,-0.0022]  MAE 2.1931  bias(f-a) -0.027  slope(a on f) 1.170 [1.102,1.239]  icpt -0.442
+   structural_mkt     RMSE 3.0457 [2.9944,3.1011]  dRMSE vs control +0.0146 [+0.0063,+0.0223]  MAE 2.2466  bias(f-a) +0.096  slope(a on f) 0.987 [0.920,1.055]  icpt -0.057
+   hybrid             RMSE 3.0466 [2.9942,3.1061]  dRMSE vs control +0.0155 [+0.0037,+0.0276]  MAE 2.2121  bias(f-a) +0.033  slope(a on f) 0.834 [0.777,0.890]  icpt +0.435
+   ridge_plus         RMSE 3.0351 [2.9816,3.0963]  dRMSE vs control +0.0040 [-0.0025,+0.0116]  MAE 2.1554  bias(f-a) -0.145  slope(a on f) 1.094 [1.020,1.166]  icpt -0.103
+   ensemble_plus      RMSE 3.0280 [2.9757,3.0853]  dRMSE vs control -0.0031 [-0.0054,-0.0007]  MAE 2.1930  bias(f-a) -0.031  slope(a on f) 1.163 [1.092,1.235]  icpt -0.419
+   ensemble_mkt_plus  RMSE 3.0240 [2.9719,3.0816]  dRMSE vs control -0.0071 [-0.0112,-0.0032]  MAE 2.1912  bias(f-a) -0.025  slope(a on f) 1.138 [1.068,1.209]  icpt -0.356
+   ppg                RMSE 3.1072 [3.0556,3.1660]  dRMSE vs control +0.0762 [+0.0651,+0.0870]  MAE 2.1994  bias(f-a) -0.184  slope(a on f) 0.691 [0.639,0.742]  icpt +0.989
+   last5              RMSE 3.2819 [3.2315,3.3370]  dRMSE vs control +0.2508 [+0.2263,+0.2741]  MAE 2.4185  bias(f-a) +0.271  slope(a on f) 0.434 [0.396,0.471]  icpt +1.460
+per-cell loop done in 15s
+
+== B. Spearman by GW (averaged over gameweeks) (lead 0, positions: all)
+  spearman [pool], units n=103
+    ensemble         0.443 [0.430,0.455]
+    structural       0.416 [0.403,0.429]  vs control -0.027 [-0.029,-0.024]
+    ridge            0.449 [0.437,0.459]  vs control +0.006 [+0.002,+0.009]
+    ensemble_mkt     0.444 [0.432,0.456]  vs control +0.002 [+0.001,+0.003]
+    hybrid           0.445 [0.431,0.457]  vs control +0.002 [-0.003,+0.006]
+    ensemble_plus    0.442 [0.429,0.454]  vs control -0.001 [-0.003,+0.001]
+    ppg              0.397 [0.384,0.409]  vs control -0.046 [-0.051,-0.041]
+    last5            0.389 [0.377,0.401]  vs control -0.053 [-0.061,-0.046]
+  spearman [real], units n=103
+    ensemble         0.323 [0.306,0.339]
+    structural       0.277 [0.259,0.295]  vs control -0.046 [-0.052,-0.041]
+    ridge            0.326 [0.311,0.341]  vs control +0.003 [-0.004,+0.010]
+    ensemble_mkt     0.326 [0.309,0.343]  vs control +0.003 [+0.000,+0.005]
+    hybrid           0.327 [0.309,0.345]  vs control +0.003 [-0.004,+0.011]
+    ensemble_plus    0.321 [0.303,0.339]  vs control -0.002 [-0.005,+0.001]
+    ppg              0.261 [0.244,0.277]  vs control -0.063 [-0.071,-0.054]
+    last5            0.252 [0.235,0.269]  vs control -0.071 [-0.084,-0.059]
+
+== C. Pairwise accuracy among realistic alternatives (same pos, price<=1.0m apart, both >=2% owned, both >=45 expected min) (lead 0, positions: all)
+  acc [pair], units n=115905
+    ensemble         0.5837 [0.5743,0.5929]
+    structural       0.5675 [0.5573,0.5780]  vs control -0.0162 [-0.0207,-0.0113]
+    ridge            0.5766 [0.5673,0.5851]  vs control -0.0071 [-0.0134,-0.0014]
+    ensemble_mkt     0.5868 [0.5775,0.5965]  vs control +0.0031 [+0.0004,+0.0057]
+    hybrid           0.5840 [0.5746,0.5937]  vs control +0.0003 [-0.0051,+0.0056]
+    ensemble_plus    0.5843 [0.5747,0.5939]  vs control +0.0006 [-0.0019,+0.0031]
+    ppg              0.5519 [0.5433,0.5600]  vs control -0.0318 [-0.0388,-0.0247]
+    last5            0.5522 [0.5418,0.5625]  vs control -0.0316 [-0.0392,-0.0242]
+  gain [pair], units n=115905
+    ensemble         0.8689 [0.7508,0.9911]
+    structural       0.7667 [0.6465,0.8952]  vs control -0.1023 [-0.1545,-0.0492]
+    ridge            0.7363 [0.6122,0.8576]  vs control -0.1326 [-0.1999,-0.0683]
+    ensemble_mkt     0.9004 [0.7788,1.0245]  vs control +0.0315 [+0.0041,+0.0592]
+    hybrid           0.8436 [0.7248,0.9756]  vs control -0.0253 [-0.0801,+0.0317]
+    ensemble_plus    0.8894 [0.7705,1.0102]  vs control +0.0205 [-0.0047,+0.0458]
+    ppg              0.5088 [0.3920,0.6181]  vs control -0.3601 [-0.4380,-0.2813]
+    last5            0.4890 [0.3655,0.6164]  vs control -0.3799 [-0.4589,-0.2991]
+
+== D. top-1 mean actual points (realistic set, per GW) (lead 0, positions: all)
+  top1_pts [real], units n=103
+    ensemble         6.893 [5.874,8.058]
+    structural       6.563 [5.563,7.680]  vs control -0.330 [-0.971,+0.301]
+    ridge            6.796 [5.757,7.971]  vs control -0.097 [-0.786,+0.583]
+    ensemble_mkt     6.874 [5.854,8.029]  vs control -0.019 [-0.369,+0.320]
+    hybrid           6.612 [5.583,7.728]  vs control -0.282 [-1.340,+0.738]
+    ensemble_plus    7.078 [6.019,8.195]  vs control +0.184 [-0.097,+0.534]
+    ppg              7.282 [6.204,8.418]  vs control +0.388 [-0.252,+1.058]
+    last5            6.165 [5.068,7.359]  vs control -0.728 [-1.767,+0.301]
+  top1_prec [real], units n=103
+    ensemble         0.078 [0.029,0.136]
+    structural       0.078 [0.029,0.136]  vs control +0.000 [-0.029,+0.029]
+    ridge            0.097 [0.049,0.155]  vs control +0.019 [+0.000,+0.049]
+    ensemble_mkt     0.087 [0.039,0.146]  vs control +0.010 [+0.000,+0.029]
+    hybrid           0.058 [0.019,0.107]  vs control -0.019 [-0.058,+0.019]
+    ensemble_plus    0.078 [0.029,0.136]  vs control +0.000 [+0.000,+0.000]
+    ppg              0.107 [0.049,0.175]  vs control +0.029 [+0.000,+0.068]
+    last5            0.078 [0.029,0.136]  vs control +0.000 [-0.039,+0.039]
+
+== D. top-3 mean actual points (realistic set, per GW) (lead 0, positions: all)
+  top3_pts [real], units n=103
+    ensemble         6.259 [5.663,6.874]
+    structural       5.919 [5.340,6.498]  vs control -0.340 [-0.809,+0.126]
+    ridge            6.172 [5.569,6.809]  vs control -0.087 [-0.359,+0.217]
+    ensemble_mkt     6.324 [5.741,6.922]  vs control +0.065 [-0.094,+0.217]
+    hybrid           5.838 [5.285,6.447]  vs control -0.421 [-0.926,+0.094]
+    ensemble_plus    6.223 [5.634,6.829]  vs control -0.036 [-0.165,+0.071]
+    ppg              5.919 [5.307,6.570]  vs control -0.340 [-0.696,+0.026]
+    last5            5.472 [4.896,6.042]  vs control -0.786 [-1.369,-0.165]
+  top3_prec [real], units n=103
+    ensemble         0.139 [0.100,0.178]
+    structural       0.120 [0.087,0.155]  vs control -0.019 [-0.049,+0.010]
+    ridge            0.149 [0.110,0.191]  vs control +0.010 [-0.006,+0.026]
+    ensemble_mkt     0.136 [0.100,0.172]  vs control -0.003 [-0.016,+0.006]
+    hybrid           0.091 [0.061,0.123]  vs control -0.049 [-0.074,-0.023]
+    ensemble_plus    0.136 [0.100,0.175]  vs control -0.003 [-0.010,+0.000]
+    ppg              0.129 [0.094,0.168]  vs control -0.010 [-0.032,+0.013]
+    last5            0.104 [0.071,0.136]  vs control -0.036 [-0.074,+0.003]
+
+== D. top-5 mean actual points (realistic set, per GW) (lead 0, positions: all)
+  top5_pts [real], units n=103
+    ensemble         6.052 [5.596,6.546]
+    structural       5.866 [5.413,6.361]  vs control -0.186 [-0.425,+0.049]
+    ridge            5.641 [5.200,6.111]  vs control -0.412 [-0.650,-0.182]
+    ensemble_mkt     6.132 [5.676,6.602]  vs control +0.080 [-0.076,+0.233]
+    hybrid           5.627 [5.171,6.111]  vs control -0.425 [-0.730,-0.150]
+    ensemble_plus    6.000 [5.553,6.480]  vs control -0.052 [-0.194,+0.080]
+    ppg              5.621 [5.151,6.144]  vs control -0.431 [-0.759,-0.099]
+    last5            4.955 [4.553,5.388]  vs control -1.097 [-1.485,-0.697]
+  top5_prec [real], units n=103
+    ensemble         0.169 [0.136,0.202]
+    structural       0.159 [0.128,0.192]  vs control -0.010 [-0.027,+0.008]
+    ridge            0.153 [0.124,0.186]  vs control -0.016 [-0.033,+0.000]
+    ensemble_mkt     0.167 [0.136,0.200]  vs control -0.002 [-0.012,+0.010]
+    hybrid           0.128 [0.099,0.159]  vs control -0.041 [-0.060,-0.023]
+    ensemble_plus    0.169 [0.138,0.202]  vs control +0.000 [-0.010,+0.010]
+    ppg              0.150 [0.117,0.183]  vs control -0.019 [-0.039,+0.000]
+    last5            0.118 [0.093,0.148]  vs control -0.050 [-0.078,-0.025]
+
+== D. top-10 mean actual points (realistic set, per GW) (lead 0, positions: all)
+  top10_pts [real], units n=103
+    ensemble         5.325 [4.997,5.673]
+    structural       5.408 [5.058,5.806]  vs control +0.083 [-0.097,+0.281]
+    ridge            5.288 [4.989,5.604]  vs control -0.037 [-0.177,+0.104]
+    ensemble_mkt     5.393 [5.052,5.743]  vs control +0.068 [-0.028,+0.167]
+    hybrid           5.137 [4.795,5.499]  vs control -0.188 [-0.381,+0.006]
+    ensemble_plus    5.416 [5.078,5.780]  vs control +0.090 [-0.003,+0.192]
+    ppg              5.134 [4.818,5.485]  vs control -0.191 [-0.378,+0.004]
+    last5            4.643 [4.349,4.977]  vs control -0.683 [-0.912,-0.434]
+  top10_prec [real], units n=103
+    ensemble         0.191 [0.167,0.217]
+    structural       0.195 [0.169,0.223]  vs control +0.004 [-0.011,+0.018]
+    ridge            0.186 [0.164,0.210]  vs control -0.005 [-0.017,+0.007]
+    ensemble_mkt     0.194 [0.170,0.219]  vs control +0.003 [-0.005,+0.011]
+    hybrid           0.176 [0.151,0.201]  vs control -0.016 [-0.035,+0.003]
+    ensemble_plus    0.196 [0.172,0.222]  vs control +0.005 [-0.004,+0.014]
+    ppg              0.177 [0.155,0.200]  vs control -0.015 [-0.031,+0.002]
+    last5            0.132 [0.113,0.153]  vs control -0.059 [-0.077,-0.042]
+
+== D2. by position: Spearman and top-3 points (lead 0, positions: GK)
+  spearman [real], units n=102
+    ensemble         0.251 [0.210,0.294]
+    structural       0.198 [0.150,0.245]  vs control -0.054 [-0.079,-0.029]
+    ridge            0.252 [0.214,0.292]  vs control +0.000 [-0.021,+0.022]
+    ppg              0.198 [0.156,0.239]  vs control -0.054 [-0.079,-0.028]
+  top3_pts [real], units n=102
+    ensemble         3.928 [3.572,4.327]
+    structural       3.814 [3.440,4.210]  vs control -0.114 [-0.353,+0.122]
+    ridge            3.627 [3.271,4.026]  vs control -0.301 [-0.529,-0.058]
+    ppg              3.575 [3.229,3.961]  vs control -0.353 [-0.625,-0.065]
+
+== C2. by position: pairwise accuracy (lead 0, positions: GK)
+  acc [pair], units n=9860
+    ensemble         0.5547 [0.5356,0.5738]
+    structural       0.5396 [0.5200,0.5605]  vs control -0.0151 [-0.0293,-0.0023]
+    ridge            0.5496 [0.5319,0.5680]  vs control -0.0051 [-0.0166,+0.0056]
+    ppg              0.5296 [0.5121,0.5488]  vs control -0.0251 [-0.0382,-0.0117]
+
+== D2. by position: Spearman and top-3 points (lead 0, positions: DEF)
+  spearman [real], units n=103
+    ensemble         0.300 [0.275,0.322]
+    structural       0.256 [0.228,0.283]  vs control -0.044 [-0.057,-0.032]
+    ridge            0.287 [0.263,0.309]  vs control -0.012 [-0.028,+0.003]
+    ppg              0.218 [0.194,0.241]  vs control -0.081 [-0.095,-0.067]
+  top3_pts [real], units n=103
+    ensemble         4.379 [3.845,4.945]
+    structural       4.421 [3.877,5.039]  vs control +0.042 [-0.246,+0.346]
+    ridge            4.058 [3.534,4.638]  vs control -0.320 [-0.719,+0.049]
+    ppg              3.702 [3.239,4.230]  vs control -0.676 [-1.100,-0.301]
+
+== C2. by position: pairwise accuracy (lead 0, positions: DEF)
+  acc [pair], units n=73929
+    ensemble         0.5889 [0.5781,0.5998]
+    structural       0.5738 [0.5624,0.5856]  vs control -0.0151 [-0.0207,-0.0085]
+    ridge            0.5783 [0.5659,0.5894]  vs control -0.0107 [-0.0183,-0.0039]
+    ppg              0.5545 [0.5431,0.5656]  vs control -0.0345 [-0.0431,-0.0265]
+
+== D2. by position: Spearman and top-3 points (lead 0, positions: MID)
+  spearman [real], units n=103
+    ensemble         0.312 [0.291,0.332]
+    structural       0.272 [0.250,0.293]  vs control -0.041 [-0.047,-0.034]
+    ridge            0.327 [0.307,0.346]  vs control +0.015 [+0.008,+0.022]
+    ppg              0.261 [0.241,0.282]  vs control -0.051 [-0.061,-0.040]
+  top3_pts [real], units n=103
+    ensemble         6.084 [5.472,6.680]
+    structural       5.974 [5.349,6.583]  vs control -0.110 [-0.498,+0.262]
+    ridge            5.932 [5.353,6.531]  vs control -0.152 [-0.482,+0.162]
+    ppg              5.929 [5.359,6.505]  vs control -0.155 [-0.583,+0.256]
+
+== C2. by position: pairwise accuracy (lead 0, positions: MID)
+  acc [pair], units n=27682
+    ensemble         0.5815 [0.5690,0.5941]
+    structural       0.5623 [0.5483,0.5761]  vs control -0.0192 [-0.0260,-0.0120]
+    ridge            0.5815 [0.5701,0.5937]  vs control +0.0000 [-0.0093,+0.0093]
+    ppg              0.5527 [0.5403,0.5658]  vs control -0.0288 [-0.0406,-0.0162]
+
+== D2. by position: Spearman and top-3 points (lead 0, positions: FWD)
+  spearman [real], units n=102
+    ensemble         0.251 [0.208,0.294]
+    structural       0.208 [0.168,0.252]  vs control -0.042 [-0.059,-0.025]
+    ridge            0.258 [0.217,0.299]  vs control +0.008 [-0.008,+0.023]
+    ppg              0.206 [0.167,0.246]  vs control -0.044 [-0.068,-0.022]
+  top3_pts [real], units n=102
+    ensemble         5.294 [4.827,5.799]
+    structural       5.144 [4.676,5.650]  vs control -0.150 [-0.455,+0.133]
+    ridge            5.147 [4.673,5.667]  vs control -0.147 [-0.508,+0.188]
+    ppg              4.958 [4.523,5.420]  vs control -0.337 [-0.736,+0.032]
+
+== C2. by position: pairwise accuracy (lead 0, positions: FWD)
+  acc [pair], units n=4434
+    ensemble         0.5748 [0.5555,0.5955]
+    structural       0.5565 [0.5358,0.5789]  vs control -0.0183 [-0.0314,-0.0051]
+    ridge            0.5777 [0.5596,0.5972]  vs control +0.0029 [-0.0098,+0.0159]
+    ppg              0.5544 [0.5365,0.5729]  vs control -0.0204 [-0.0358,-0.0049]
+
+== C3. pairwise win rate of the control by forecast gap (lead 0), accuracy / mean points gained per pair
+   gap 0-0.25: win 0.519 [0.513,0.524], gain/pair +0.181 [+0.121,+0.239], pairs 32,448
+   gap 0.25-0.5: win 0.559 [0.551,0.567], gain/pair +0.589 [+0.502,+0.672], pairs 27,954
+   gap 0.5-1.0: win 0.606 [0.593,0.618], gain/pair +1.027 [+0.889,+1.159], pairs 34,882
+   gap 1.0-2.0: win 0.664 [0.645,0.684], gain/pair +1.660 [+1.439,+1.875], pairs 17,014
+   gap 2.0-99: win 0.758 [0.710,0.798], gain/pair +3.967 [+3.084,+4.692], pairs 3,607
+
+== horizon dependence of the control (realistic sample): Spearman / pairwise acc / top-3 pts by lead
+   lead 0: RMSE 2.733, Spearman 0.323 [0.306,0.339], pair-acc 0.5837 [0.5743,0.5929], top3 pts 6.26 [5.66,6.87]
+   lead 1: RMSE 2.748, Spearman 0.311 [0.294,0.328], pair-acc 0.5815 [0.5719,0.5913], top3 pts 5.93 [5.33,6.53]
+   lead 2: RMSE 2.751, Spearman 0.297 [0.278,0.314], pair-acc 0.5752 [0.5657,0.5849], top3 pts 5.69 [5.05,6.35]
+   lead 3: RMSE 2.761, Spearman 0.291 [0.273,0.309], pair-acc 0.5683 [0.5587,0.5776], top3 pts 5.56 [4.88,6.27]
+   lead 4: RMSE 2.766, Spearman 0.286 [0.268,0.305], pair-acc 0.5723 [0.5625,0.5825], top3 pts 5.49 [4.87,6.13]

@@ -1,0 +1,12 @@
+WITHIN-CLUB ERROR CORRELATION BY POSITION PAIR (standardised weekly errors, lead 0, expected starters xm>=60, 3 seasons x GW8-34)
+  GK-GK: rho = -0.749 (ordered pairs 36)
+  GK-DEF: rho = +0.430 (ordered pairs 11,292)
+  GK-MID: rho = +0.078 (ordered pairs 11,654)
+  GK-FWD: rho = +0.029 (ordered pairs 2,584)
+  DEF-DEF: rho = +0.321 (ordered pairs 17,090)
+  DEF-MID: rho = +0.091 (ordered pairs 44,652)
+  DEF-FWD: rho = +0.051 (ordered pairs 10,226)
+  MID-MID: rho = +0.058 (ordered pairs 19,090)
+  MID-FWD: rho = +0.063 (ordered pairs 9,774)
+  FWD-FWD: rho = -0.059 (ordered pairs 340)
+  Reading: the dependence is a DEFENSIVE-BLOCK clean-sheet effect (GK-DEF 0.43, DEF-DEF 0.32), not a club-wide attack effect (MID-MID/MID-FWD ~0.06). Var of a sum of n equicorrelated unit-variance errors = n(1+(n-1)rho): three same-club defenders (rho 0.32) carry 1.64x the variance of three independent defenders; GK+2 DEF ~1.8x.
