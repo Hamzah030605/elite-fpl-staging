@@ -1,0 +1,4 @@
+pair,forecast advantage of waiting (GW18-22),"paired MC advantage of waiting (2 weeks, incl. bookings/injuries/response)",P(BB19 beats BB18),P(nobody out) BB18/BB19,advantage x 0.0,advantage x 0.2,advantage x 0.37,advantage x 0.6,advantage x 1.0
+no transfers,-0.36,-0.95,0.456,0.28/0.23,-0.0,-0.07,-0.13,-0.22,-0.36
+1 transfer,1.2,-0.74,0.459,0.23/0.23,0.0,0.24,0.44,0.72,1.2
+2 transfers,0.76,-2.53,0.366,0.23/0.18,0.0,0.15,0.28,0.46,0.76

@@ -1,0 +1,10 @@
+pair,basis,forecast advantage of waiting,risk side of waiting,break-even s,worth at s=0,worth at s=0.37 (validated),worth at s=1 (bound)
+no transfers,A net Bench Boost value,1.01,-1.56,1.54,-1.56,-1.18,-0.55
+no transfers,B two-week plan points,0.61,-1.56,2.55,-1.56,-1.33,-0.95
+no transfers,C five-week plan points,-0.36,-1.56,never (advantage <= 0),-1.56,-1.69,-1.92
+1 transfer,A net Bench Boost value,0.71,-1.95,2.74,-1.95,-1.68,-1.24
+1 transfer,B two-week plan points,1.21,-1.95,1.61,-1.95,-1.5,-0.74
+1 transfer,C five-week plan points,1.2,-1.95,1.62,-1.95,-1.5,-0.75
+2 transfers,A net Bench Boost value,0.49,-3.29,6.71,-3.29,-3.11,-2.8
+2 transfers,B two-week plan points,0.76,-3.29,4.33,-3.29,-3.01,-2.53
+2 transfers,C five-week plan points,0.76,-3.29,4.33,-3.29,-3.01,-2.53

@@ -1,0 +1,18 @@
+{
+ "created": "2026-12-29T12:52:34+00:00",
+ "label": "final",
+ "files": {
+  "PACK.md": "61043ac3176e10a9b478db5802245fa5f083c776ef49f680e500816dfd34dc6e",
+  "recommendation.json": "75aad48e09a77777d49460bf416354708d4d8c965166249a97b490dad34228d3",
+  "report.md": "8f612d304ba37c2caa1ca0779231d99c7f86a4d8efd3d53f66c141e781573e4f",
+  "solves.json": "65e7b4b7cf56a7b66e4ab637e827a990176344a8a010db12abd99f63a48c895d",
+  "study/gw18_bb_deterministic.csv": "a7a5f64c4d36e39b0801accd2c312ec02a357382d4d285352e41bbdcd4db394c",
+  "study/gw18_bb_monte_carlo.csv": "9ef4ea9e23b524c928b9e4fac2aacf0ae13a03a20905fe9c8b9454073fe00b0e",
+  "study/gw18_bb_study.txt": "ff967b299f991ed78cf0e17bd5970c5b4e4cb9df7fa03e7f882aedeea2688d43",
+  "study/gw18_bb_waiting.csv": "4972033c7b8bdcb4fee47899e318f501f77a2a7ae85238095f63b0bb165f3382",
+  "study/gw18_bb_waiting_bases.csv": "f486e907f0a5b7734936732b907a90f0cebf5f923d7bf9ac3d278ef38069917d",
+  "study/gw18_minutes_BB18_no_transfers.csv": "a2da85bb3eded41767b3dc62cad6647dc1d7052b5d9610e8745a4a2ecee1e746",
+  "study/gw18_minutes_Roll_BB19.csv": "955e5f8dda4a5a29e90f0ba10f791d38cb3d200f1ed8f8712b7c2bca7ace2e6c",
+  "study/gw18_response_tree_summary.csv": "585bfe7c05df5c00ae243a6f77f1622a7a3920890c26c2347855740ec3a5c96e"
+ }
+}

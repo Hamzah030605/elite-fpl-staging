@@ -1,0 +1,9 @@
+strategy,at risk,P(nobody banned),expected GW19 value with best response,without response,response gain
+"BB18, no transfers",4,0.411,57.1,56.66,0.44
+"BB18, 1 transfer",5,0.332,56.61,56.28,0.33
+"BB18, 2 transfers",5,0.332,56.83,56.35,0.48
+"BB18, 3 transfers (-4)",6,0.264,56.82,56.26,0.55
+"Roll, BB19",5,0.332,69.96,66.71,3.25
+"1 transfer, BB19",5,0.332,69.93,66.71,3.22
+"2 transfers, BB19",6,0.266,67.99,65.5,2.5
+"3 transfers (-4), BB19",4,0.411,69.09,67.02,2.07

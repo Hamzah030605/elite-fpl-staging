@@ -1,6 +1,6 @@
 # Stage 10 completion pass and GW18 preparation (27 Dec 2026, staging only)
 
-Status of this file: written during the pass; the "PENDING" items are filled in as their evidence arrives (the list is in section 9). **Stage 10 is not declared complete here.** Production is untouched, nothing was submitted to or changed on the FPL account, nothing was promoted.
+Status of this file: written during the pass and updated on 29 Dec 13:10 UTC with the operational evidence (sections 4, 7, 8, 10); the limitations are in section 9. **Stage 10 is not declared complete here.** Production is untouched, nothing was submitted to or changed on the FPL account, nothing was promoted.
 
 Commits (staging-2, pushed to the private staging remote): `cd672ff` part B, `e69959a` test fix, `bf710e2` parts C-F (candidate scoring, studies, pre-registration), `3951325` timed decision pack, then the dashboard commit. Rollback tags: `checkpoint/staging-2-pre-featureB-20261227` (2e97f5c), `checkpoint/staging-2-pre-partCF-20261227` (e69959a). Restore: `git checkout <tag>` in `~/elite-fpl-staging-2`, or the verified backup `~/elite-fpl-backups/stage10-20261227T211838Z`.
 
@@ -55,7 +55,22 @@ See the table in section 8. Measured so far (mains power, repaired code):
 | GW17 replay (Wildcard + Bench Boost, 46 solves) | 174.8 s, 210.3 s | 16.4 s, 17.7 s | 173.2 / 195.2 s, 203.8 / 223.5 s (squad / fringe player) | - |
 | GW6 four-chip replay (182 solves) | 482.2 s | 50.8 s | 525.3 s / 519.8 s | 317.5 s |
 
-(GW6 single-chip variants: only Free Hit 108.2 s, only Wildcard 105.9 s, only Triple Captain 190.4 s; every run: 0 rule violations.) GW12 rows and the remaining variants are PENDING (the benchmark was still running; final table in section 8). **The four-chip price-change case is the tightest: about 520 s against the 600 s target.** Quality was not traded for time: no solver limit or gap was changed.
+(GW6 single-chip variants: only Free Hit 108.2 s, only Wildcard 105.9 s, only Triple Captain 190.4 s; every run: 0 rule violations.) GW12 and the remaining variants are below (the benchmark finished 28 Dec 00:19 UTC). **The four-chip price-change case is the tightest: about 520 s against the 600 s target.** Quality was not traded for time: no solver limit or gap was changed.
+
+**Heavy four-chip replays, final table** (`stage10_verify/bench2`, mains power, 6 workers; my own light work overlapped some of these, so they are conservative; every row: 0 rule violations, 0 problems):
+
+| Case | GW6 | GW12 |
+|---|---|---|
+| cold, all chips available (182 / 167 solves) | 482.2 s | 523.3 s |
+| warm / prepared (cache hits) | 50.8 s | 150.3 s (40 solves not cached) |
+| price change on a squad player | 525.3 s | 521.1 s |
+| price change on a fringe player | 519.8 s | 505.9 s |
+| late injury (flag on a starter) | 317.5 s | 243.3 s |
+| only Free Hit / Wildcard / Triple Captain / Bench Boost left | 108.2 / 105.9 / 190.4 / 140.0 s | 118.0 / 104.4 / 207.7 / 156.4 s |
+| no chips left | 114.2 s | 126.6 s |
+| blank/double week | 106.9 s | 95.7 s |
+
+Four-chip cold or price-change runs (n = 6): median 520.5 s, worst 525.3 s, p95 about 525 s: **inside 600 s with a margin of about 75 s**. These are the tightest cases; they occur only in weeks where all four chips are available. **Live GW18 runs, one chip left, code of commit 15165b4 and after (engine identical to 89fcd16), uncontended and unattended:** 95.5 s (28 Dec 12:17, mains/battery 100%), 70.9 s, 79.2 s (mains), 99.6 s (battery, 3 workers, 29 Dec 12:52); 22 solves, 0 cache hits, 0 errors in each. The decision pack added 27 s (Bench Boost study at n = 20,000 and assembly): pack total 127 s.
 
 ## 5. Part E: Bench Boost GW18 against GW19 (the decision-relevant analysis)
 
@@ -88,36 +103,58 @@ Source: `scripts/v10/gw18_bb_study.py` (paired Monte Carlo, every strategy faces
 * The scheduler (launchd tick) will also run when the recommendation is stale; the first such run is expected Mon ~12:17 UTC and a watcher records the evidence (section 8).
 * The pack flags: battery power, failed engine run, failed study, missing official data.
 
-## 7. Part F: final GW17 scoring (PENDING)
+## 7. Part F: final GW17 scoring (done: data-checked 28 Dec, scored 16:16 UTC)
 
-The re-score watcher runs `refresh_postmortem.sh` when the API shows GW17 finished and data-checked. It re-scores every preserved candidate with official points, regret against the best preserved candidate, ranks/standings/forecast errors; the original provisional records are preserved (the final outputs are new files). `scripts/v10/wildcard_tracking.py` then updates the Wildcard comparison (static A = Wildcard squad vs B = original squad; pre-registered expectations +0.76 (GW17), +2.70 (GW17-19), +5.45 (GW17-21); per-week sd about 9.8-11.4). **The Wildcard will not be called a success or failure from GW17 alone.**
+Official: GW17 finished and data-checked; **our score 55** (average 60, highest 136), total 1,065, **overall rank 642,483 (from 462,572)**, GW17 rank 7,669,020, bench points 34 (uncounted: no Bench Boost). Mini-league: second, **2 points behind Steve (1,067)**, Louis 1,060. Outputs: `out/*.refresh_20261228T161616Z.txt` in the post-mortem scratch area (provisional versions preserved beside them).
 
-## 8. Acceptance table (PENDING items in bold)
+* **Forecast vs outcome.** Pre-deadline expected 55.5; realised 55 (the provisional 49 was Fernandes still to play). The 'stinker' of 49 became an average-minus-5 week, one sd (about 9.8) inside the forecast.
+* **Candidates, official points.** Submitted S9 55; engine mechanical S1 55 (identical XI and captain; S9 bench 34 vs S1 bench 12 uncounted); unchanged squad 58 (+3, z 0.41); no-chip challenger variants 61 and 62; hindsight-best XI of the S9 squad 83; best hindsight one- and two-transfer squads 78 and 98; hindsight Bench Boost plans 18-19 above S9 (not knowable beforehand: pre-deadline value had rank correlation -0.39 with realised among Bench Boost candidates).
+* **Wildcard tracking (static pair, A = Wildcard squad S9, B = original squad):** realised A - B = **-3** in GW17 against +0.76 expected (sd of the difference about 9); expectations GW17-19 +2.70, GW17-21 +5.45. **One week of -3 is 0.3 sd; the Wildcard is not called a success or a failure; the verdict date is after GW21.**
+* **League projection (static squads, GW18-22):** P(ahead of Steve after GW22) 0.81 (0.71-0.75 with the spread inflated 1.3-1.6x); P(top of the league) 0.72; illustrative, not calibrated.
+
+## 8. Acceptance table
 
 See section 11 of `STAGE10_REMEDIATION_RESULTS.md` for the original table; the changes this pass are:
 
 | Criterion | Status |
 |---|---|
-| First live scheduled run publishes a fresh, verified recommendation | **PENDING (due Mon ~12:17 UTC; watcher armed)** |
+| First live scheduled run publishes a fresh, verified recommendation | **met**: 28 Dec 12:17 UTC launchd tick ('material change: Barnes price 6.6 -> 6.7'), 95.5 s, verified, legal, page FULLY VERIFIED, health ok, 0 open alerts, launchd exit 0; later runs 28 Dec 18:17 (70.9 s), 29 Dec 08:17 (79.2 s) and an overnight hold for mains power (alerts 06:03-07:47) behaved as designed (evidence file `first_scheduled_run_evidence.json`: PASS) |
 | Dashboard FAILED explained and cleared by a successful run | met (stale `status.json` from the 26 Dec failure was newer than the old GW17 record; a real run on the live ledger published a verified GW18 record and the page shows FULLY VERIFIED) |
 | Automatic recovery after failures | met on scratch with the real clock (injected failure -> cold retry -> verified); sleep recovery unit-tested, **real sleep not benchmarked** |
 | Scheduler failures cannot be reported as successful | met (failure signatures, streak counter, warnings at 2, alerts at 3, backoff; tick exit code, notification) |
-| Heavy historical four-chip scenarios re-run | **PARTLY: GW6 done (all variants 0 violations); GW12 and remaining variants running** |
-| Cold/warm/prepared/price-change/late-injury runtimes reported separately | section 4; **final table after the benchmark finishes** |
+| Heavy historical four-chip scenarios re-run | **met for GW6 and GW12** (22 scenario rows, 0 violations); earlier GW3, GW14 and Stage 9 families were not re-run today |
+| Cold/warm/prepared/price-change/late-injury runtimes reported separately | met (section 4, final table) |
 | Independent XI verification, resolution labels, stop rule, suspension trees, shadow recording, equal review, three-way comparison | built, tested, committed (section 1) |
 | Minutes challenger evaluated and registered shadow-only | met (section 2; promotion criteria fixed in advance) |
 | Optimiser's curse explained and tested out of sample | met (section 3): incumbent policy retained |
-| GW18 vs GW19 Bench Boost prioritised | provisional (section 5); **final in the Tuesday packs** |
-| Final GW17 scoring | **PENDING (data check)** |
-| Complete backup restored successfully | met (restore-verified 21:18 UTC); a fresh rollback tag was added; **a final backup after the last commit is PENDING** |
+| GW18 vs GW19 Bench Boost prioritised | met (final pack `final_20261229T125234Z`, section 10) |
+| Final GW17 scoring | met (section 7); Wildcard verdict deliberately deferred to after GW21 |
+| Complete backup restored successfully | met (restore-verified 21:18 UTC); **met for commit 89fcd16: backup `stage10-20261229T125748Z` created and restore-tested 29 Dec 13:00 UTC (26 checks, 0 failures; bundle HEAD 89fcd16; restored code 43 tests pass; restored ledger verifies 225 files)**; later documentation commits are not in it |
 
 ## 9. Unresolved limitations (honest list)
 
-1. First live scheduled run unobserved at the time of writing.
-2. Heavy-scenario families re-run only partly; p95 over so few runs is the worst observed; battery-path timings and a real sleep/wake were not benchmarked.
+1. The first unattended run is verified, but only five unattended/live runs exist (all one-chip weeks); a failure-and-recovery sequence on the live ledger has not happened (it was shown on a scratch ledger); a real sleep/wake has not been benchmarked.
+2. Heavy-scenario families re-run for GW6 and GW12 only; p95 over six four-chip runs is the worst observed; four-chip runs finish in 506-525 s, about 75 s inside the target; battery-path timing exists for one live run (99.6 s).
 3. Part B equal review covers solve-free checks for every strategy; re-solve-based checks only for the recommendation.
 4. Minutes challenger is shadow only; evidence from random squads, not full historical decisions; promoted/new-player slice inconclusive; the 10-gameweek prospective test has not started.
 5. Curse ratio r is unstable by season (0.66/0.94/1.00): the policy is tested, not proven.
 6. Bench Boost studies model independent bookings and an assumed 2.5% unflagged unavailability; forecast error is in the model variances, not added again; the shrinkage 0.37 has a wide interval.
 7. Free-transfer count (2) is derived, not read from FPL: the user must confirm it on the transfers page.
 8. Production has none of this; promotion is out of scope and not authorised.
+
+## 10. Operations record, 28-29 Dec (feature freeze: operational verification only)
+
+* **Failure: the Tuesday 07:30 provisional and 12:30 final packs were never produced.** Cause: I had started them as background tasks of the working session; when that session ended, the tasks were stopped, and the watchers and the benchmark waiter with them (the GW17 and scheduled-run watchers had already completed). This broke the design rule that the weekly workflow must not need Claude running. Repair: the 12:52 UTC final pack was produced by hand at once; the 16:00 UTC last-check pack is now a one-shot **launchd job** (`com.elitefpl.gw18.check1600`, in `~/Library/LaunchAgents`, to be removed after use) that does not depend on any session. The 07:30 provisional pack cannot be recreated; the unattended 08:17 record (same mechanical label) stands in as the morning record.
+* **Final pack `~/elite-fpl-evidence/gw18/final_20261229T125234Z`** (immutable, hashed): engine run 20261229T125235Z-77310 verified and legal in 99.6 s on battery with 3 workers (22 solves); every decision feature executed in the live record (`xi_verification` max gap 0.00, `statistical_resolution`, `suspension_tree`, `strategy_reviews` x5, `shadow_minutes` M1 with 691 rows); study with all eight strategies at n = 20,000.
+* **Result:** mechanical roll + Bench Boost GW19; final judgement Bench Boost now with no transfers (record `FINAL_JUDGEMENT_20261229T1305Z.md`). Paired two-week means: BB18 1T 125.95, BB18 0T 125.81, BB18 2T 125.77, 1T+BB19 125.21, roll+BB19 124.86, 2T+BB19 123.25, BB18 3T 122.12, 3T+BB19 120.14. Waiting for GW19 is worth a positive amount on **0 of 9** pair/basis combinations at the validated shrinkage 0.37 and at 1.0: the risk of waiting (-1.6 to -3.3 points over two weeks) exceeds its forecast advantage (+0.5 to +1.2 before shrinkage, about +0.2 to +0.4 after), though by about one point, which is below the detectability limit.
+
+### Report deficiencies found by using the pack alone (to fix after GW18; not fixed during the freeze)
+
+1. **No decision line**: the pack reports the mechanical choice (roll + BB19) next to a study whose paired simulation prefers BB18; the reconciliation (objective vs pure points vs risk-aware simulation) had to be done by hand.
+2. **The main review and the equal review disagree about the same plan**: main review: optimiser's-curse ok (+0.83), confidence medium; equal review of the identical plan: curse fail, model agreement fail, confidence low. Cause: the main review's comparator is the objective runner-up (BB18 1T), the equal review's is the best pure-points alternative (2T no chip, 295.09). The conservative reading is used.
+3. **The pack omits the exact team sheet and the buy/sell prices of every strategy** (extracted by hand from `solves.json`/the squad): for BB18 0T there are no transfers; for the one-transfer variants Wirtz sells at £7.8m (market £8.1m) and Gibbs-White costs £7.9m, leaving £0.0m.
+4. **Two-week simulation vs five-week forecast**: the Monte Carlo covers GW18-19 only; the three-basis waiting table shows the conclusion survives, but the pack does not say which horizon governs.
+5. **Free transfers 2 are derived, not read**; the pack prints a reminder but cannot check.
+6. **Bench-boost study text is written before its last line**; 'finished in' never appears in the file (cosmetic); no pack-level execution-time line.
+7. **Timer fragility** (above).
+8. Strategy equal review covers solve-free checks only; simpler-alternative re-solves exist only for the recommendation (known).
