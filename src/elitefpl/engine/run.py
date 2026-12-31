@@ -843,11 +843,18 @@ def _challenger(v2, v2_pick, pick, sheet, es, gws, el, state, boot) -> dict:
             "expected_gw_points": s["expected_points_no_autosub"], "cumulative": EV.horizons(c["weeks"], es, "control", gws[0], gws[-1])}
 
 
+def _baseline_weeks(fam_c: dict, merged: dict, pick: dict) -> list:
+    """Weeks of the no-chip plan when a no-chip schedule family exists; otherwise the picked family's best plan. When the only chip expires THIS week (GW19's Bench Boost), there is no no-chip schedule and the
+    old lookup `fam_c["none"]` raised KeyError at the review stage (found 31 Dec 2026, before the scheduler's GW19 window opened)."""
+    fam = fam_c.get("none") or fam_c.get(pick.get("family")) or next(iter(fam_c.values()))
+    return merged[fam["best"]["id"]]["weeks"]
+
+
 def _investigations(boot, state, proj, es, gws, cands, merged, fam_c, sched_info, pick, sheet, tc_timing, rows_in, fixtures, work_data, previous) -> dict:
     """The questions the manual GW14/GW15 reviews asked, answered from this run's own solves (engine/investigate.py)."""
     el = {e["id"]: e for e in boot["elements"]}
     sell = {p.element: p.selling_price for p in state.picks}
-    base = merged[fam_c["none"]["best"]["id"]]["weeks"]
+    base = _baseline_weeks(fam_c, merged, pick)
     ids = set(pick["ids"])
     for c in cands:
         ids |= set(c["weeks"][0]["xi_ids"]) | set(c["weeks"][0]["bench_ids"])

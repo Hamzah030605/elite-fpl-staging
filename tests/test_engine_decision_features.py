@@ -118,3 +118,13 @@ def test_a_failing_shadow_model_never_costs_the_run(tmp_path):
     (tmp_path / "f" / "shadow_minutes_M1.parquet").write_bytes(b"not a parquet file")
     out = R._shadow_minutes(tmp_path / "f", tmp_path, {"ids": []}, None, [18], best_xi)
     assert out["ok"] is False and "error" in out  # corrupt file: reported, not raised
+
+
+def test_investigations_baseline_survives_a_chip_that_expires_this_week():
+    """GW19 (31 Dec 2026): the only chip, Bench Boost, expires this week, so there is no 'none' schedule family; the review stage used fam_c['none'] and raised KeyError, failing the whole run."""
+    from elitefpl.engine.run import _baseline_weeks
+
+    merged = {"a": {"weeks": ["none-plan"]}, "b": {"weeks": ["bb-plan"]}}
+    assert _baseline_weeks({"none": {"best": {"id": "a"}}, "bb": {"best": {"id": "b"}}}, merged, {"family": "bb"}) == ["none-plan"]
+    assert _baseline_weeks({"bb": {"best": {"id": "b"}}}, merged, {"family": "bb"}) == ["bb-plan"]
+    assert _baseline_weeks({"bb": {"best": {"id": "b"}}}, merged, {"family": "tc"}) == ["bb-plan"]
