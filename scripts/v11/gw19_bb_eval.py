@@ -88,3 +88,18 @@ for i in top_ids[:5]:
                      "response": "; ".join(f"{nm(o)} -> {nm(n)} (£{buy[n]:.1f}m, xP {float(vec.get(n, 0)):.2f})" for o, n in r_["moves"]) or "none (no free transfer or nothing affordable)", "recovered": round(r_["gain"], 2)})
 pd.DataFrame(cont).to_csv(out / "gw19_contingencies.csv", index=False)
 print("\nCONTINGENCY (a squad player ruled out before the deadline): see gw19_contingencies.csv")
+
+# ---- squad table (availability, suspensions, minutes, prices, fixtures) of the current 15
+tnm = tn
+vec = es.vec("control", G0)
+mins = es.mins("control", G0)
+srows2 = []
+for p in w.state.picks:
+    i = p.element
+    e = el[i]
+    f = [x for x in w.fx if x["event"] == G0 and e["team"] in (x["team_h"], x["team_a"])]
+    opp = "; ".join((tnm[x["team_a"]] + " (H)") if x["team_h"] == e["team"] else (tnm[x["team_h"]] + " (A)") for x in f) + " " + (f[0]["kickoff_time"][5:16] if f else "BLANK")
+    srows2.append({"player": e["web_name"], "club": tnm[e["team"]], "GW fixture (UTC)": opp, "status": e["status"], "chance": e["chance_of_playing_next_round"], "news": (e.get("news") or "")[:50], "price": e["now_cost"] / 10, "sell": p.selling_price / 10,
+                   "xMins": round(float(mins.get(i, 0)), 1), "P(start) model": round(w.model_p.get(i, float("nan")), 2), "P(start) M1 (shadow)": round(w.m1_p.get(i, float("nan")), 2),
+                   "P(appears)": round(auto.p_play(float(mins.get(i, 0)), es.pos[i] == 1), 3), "xP": round(float(vec.get(i, 0)), 2), "yellows": e["yellow_cards"], "suspended now": e["status"] == "s", "one booking from a ban": e["yellow_cards"] % 5 == 4})
+pd.DataFrame(srows2).to_csv(out / "gw19_squad_table.csv", index=False)

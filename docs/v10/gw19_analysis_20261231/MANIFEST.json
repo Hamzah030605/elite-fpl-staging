@@ -1,0 +1,16 @@
+{
+ "created": "2026-12-31T12:01:55.900203+00:00",
+ "label": "analysis",
+ "files": {
+  "PACK.md": "c7cdbaf6c306deefc8fa2c7d53a59e66eec4490a84c7b838127702e13131c7ad",
+  "errors.json": "0827c9adaacc4e311003518e8251944717b2b3513505d93a0c7d2e9d1961f332",
+  "eval_stdout.txt": "74c75e92bc168c7762e35f09e88b1a95e89fe8e44a4fbb100e4d23385b1f2d95",
+  "gw19_contingencies.csv": "40753cac6161cc9e55a4c847ea50bbbac16785ff092ca5a6ae8045bbef306fe7",
+  "gw19_corrected_simulation.csv": "134fd9b6a494c6e8da761ea1aaf2e29996e0f879be944a1f76197c1772ceee9a",
+  "gw19_squad_table.csv": "8cee1ddf58c86da563f01ebe0d54442ff631fb2c7a064205af31827f469b6646",
+  "gw19_strategies.csv": "a2d6c8e26341d6e28b2d5a95d5cc4f92f3a6508faadd5803f9ce05f0501bcb2c",
+  "recommendation.json": "add212caf37c85e74829f190371a7fb1e329bac5b8a24d9b0b430852ea256f5f",
+  "solves.json": "755d3e77e995da4ed526be267aa9bee2aa7df13e6bfb1f056ca1f652b1e62c0b",
+  "solves_h1.json": "39c37c84bcf22deabda490968fe3bfaedcaa5adeef83e136d769957175fa9d01"
+ }
+}
