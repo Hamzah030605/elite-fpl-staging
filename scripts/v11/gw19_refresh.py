@@ -69,6 +69,14 @@ def main() -> int:
     sol1 = sh([PY, "scripts/v11/gw19_bb_solve.py", str(run_dir), str(out / "solves_h1.json"), "3", "h1"])
     if sol.returncode or sol1.returncode:
         notes.append(f"SOLVE FAILED: {(sol.stderr + sol1.stderr)[-300:]}")
+    ch_log = []
+    for grp in ("reinvest", "retain", "scale", "engines", "wc", "ft", "tight"):
+        pr = sh([PY, "scripts/v11/gw19_challenge_solve.py", str(run_dir), str(out / f"ch_{grp}.json"), grp, "3"])
+        ch_log.append((grp, pr.returncode))
+        if pr.returncode:
+            notes.append(f"CHALLENGE SOLVE FAILED ({grp}): {pr.stderr[-200:]}")
+    rp = sh([PY, "scripts/v11/gw19_challenge_report.py", str(run_dir), str(out), "reinvest", "retain", "scale", "engines", "wc", "ft", "tight"])
+    (out / "challenge_report.txt").write_text(rp.stdout + rp.stderr[-500:])
     ev = sh([PY, "scripts/v11/gw19_bb_eval.py", str(run_dir), str(out / "solves.json"), str(out), str(a.n)])
     if ev.returncode:
         notes.append(f"EVAL FAILED: {ev.stderr[-400:]}")
@@ -110,6 +118,8 @@ def main() -> int:
         L += ["## Changes since the previous refresh", "", f"- previous top strategy {pv.get('top')} -> now {top_now}" + ("  **CHANGED**" if pv.get("top") != top_now else ""), f"- squad flag/news changes: {ch or 'none'}", ""]
     PREV.parent.mkdir(parents=True, exist_ok=True)
     PREV.write_text(json.dumps({"top": (st[st.hits == 0].iloc[0]["id"] if len(st) else None), "squad": {p["name"]: [p["status"], p["news"]] for p in rec["squad_now"]}, "at": started.isoformat()}))
+    if (out / "challenge_report.txt").exists():
+        L += ["## Challenge analyses (reinvestment, retaining Fernandes+Haaland+Palmer, break-even forecast scales, other forecast engines, Wildcard timing, free-transfer value, tight-gap re-solves)", "", "```", (out / "challenge_report.txt").read_text()[:30000], "```", ""]
     L += [f"Total pack time {time.time() - t0:.0f} s."]
     (out / "PACK.md").write_text("\n".join(L))
     man = {str(p.relative_to(out)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.rglob("*")) if p.is_file() and p.name != "MANIFEST.json"}
