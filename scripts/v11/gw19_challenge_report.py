@@ -55,6 +55,9 @@ def special(grp, res):
             print(f"  {r['id']:9s} {r['pure']:8.2f} ({r['pure'] - base5:+.2f}) gap {r.get('bound_gap_points') or 0:.2f}  GW19 in {[nm(i) for i in r['weeks'][0]['in']]} out {[nm(i) for i in r['weeks'][0]['out']]}  FT by week {[x['free_transfers'] for x in r['weeks']]}")
     elif grp == "ft":
         rs = sorted([x for x in res if "weeks" in x], key=lambda x: x["meta"]["k"])
+        if not rs:
+            print("No nine-week solve finished: " + "; ".join(sorted({x.get("error", "no result")[:110] for x in res})) + ". The free-transfer values quoted elsewhere come from the 31 December analysis run.")
+            return
         b0 = rs[0]["pure"]
         print("Nine-week horizon (GW19-27), free optimum with exactly k transfers now (k = 4 takes one hit); pure expected points; solver bound gap in brackets (differences below it are unresolved)")
         for r in rs:

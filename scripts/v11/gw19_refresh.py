@@ -53,6 +53,7 @@ def _run() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
     ap.add_argument("--no-engine", action="store_true")
+    ap.add_argument("--lean", action="store_true", help="skip the heavy challenge solve groups (the 16:00 check refresh is always lean: its job is to re-verify the decision on fresh data before the deadline)")
     ap.add_argument("--n", type=int, default=20000)
     ap.add_argument("--root", type=Path, default=HOME / "elite-fpl-evidence/gw19")
     a = ap.parse_args()
@@ -80,13 +81,19 @@ def _run() -> int:
     if sol.returncode or sol1.returncode:
         notes.append(f"SOLVE FAILED: {(sol.stderr + sol1.stderr)[-300:]}")
     ch_log = []
-    for grp in ("reinvest", "retain", "scale", "engines", "wc", "ft", "tight"):
+    lean = a.lean or a.label == "check"
+    if lean:
+        notes.append("LEAN REFRESH: the challenge solve groups (reinvest, retain, scale, engines, wc, ft, tight) were skipped to finish before the deadline; their results are in the 11:00 pack")
+    for grp in () if lean else ("reinvest", "retain", "scale", "engines", "wc", "ft", "tight"):
         pr = sh([PY, "scripts/v11/gw19_challenge_solve.py", str(run_dir), str(out / f"ch_{grp}.json"), grp, "3"])
         ch_log.append((grp, pr.returncode))
         if pr.returncode:
             notes.append(f"CHALLENGE SOLVE FAILED ({grp}): {pr.stderr[-200:]}")
-    rp = sh([PY, "scripts/v11/gw19_challenge_report.py", str(run_dir), str(out), "reinvest", "retain", "scale", "engines", "wc", "ft", "tight"])
-    (out / "challenge_report.txt").write_text(rp.stdout + rp.stderr[-500:])
+    if lean:
+        (out / "challenge_report.txt").write_text("Lean refresh: challenge groups skipped; see the 11:00 pack for the reinvestment, retain, break-even scale, engine, Wildcard and free-transfer analyses.\n")
+    else:
+        rp = sh([PY, "scripts/v11/gw19_challenge_report.py", str(run_dir), str(out), "reinvest", "retain", "scale", "engines", "wc", "ft", "tight"])
+        (out / "challenge_report.txt").write_text(rp.stdout + rp.stderr[-500:])
     ev = sh([PY, "scripts/v11/gw19_bb_eval.py", str(run_dir), str(out / "solves.json"), str(out), str(a.n)])
     if ev.returncode:
         notes.append(f"EVAL FAILED: {ev.stderr[-400:]}")
