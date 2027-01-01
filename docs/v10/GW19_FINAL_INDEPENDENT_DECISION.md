@@ -48,3 +48,37 @@ Strongest argument for / against, by row. *Roll:* a local optimum (no single sam
 
 ## E. Per-player detail (all 15; last five matches' minutes and points; underlying per-90; set pieces; fixtures to GW27)
 See `player_detail.csv` (copy of the scratch table) and `gw19_squad_table.csv`. Headlines: every player started every one of the last five matches except Gomez (78/90/79/70/76 minutes, 4th-highest bench xP, Brighton at home to United), De Cuyper (67/90/86/80/67), Jackson (59/90/87/76/80) and Barnes (90/75/90/84/90); Fernandes, Groß, Barnes, Haaland, Calvert-Lewin, Jackson (order 3), Hume (order 3) are penalty-order players; O'Nien and Hume (Sunderland v Hull at home) and Muharemovic/Calvert-Lewin/Trafford (Leeds v Everton at home) carry the clean-sheet value; six players are one booking from a ban (Silva, De Cuyper, Groß, Fernandes, Hume, O'Nien: four cautions each), which matters for GW20 only (calibrated P(at least one banned) about 0.53-0.60).
+
+
+## F. Independent adversarial review (separate subagent, own MILP, raw public API; full text `gw19_final_20270101/ADVERSARIAL_REVIEW.md`)
+It could not falsify the roll. Verified independently at 14:55 UTC: deadline 2027-01-01T18:30Z, squad 2/5/5/3 and club limits, all 15 statuses 'a', all 15 **sell prices recomputed from the transfer history match the pack exactly** (total 100.4m, bank 0.1m, budget 100.5m). Own MILP (scipy/HiGHS, not the engine's): GW19-only k=0 70.845, k=1 70.83, k=2 71.51, k=3 71.849 (the same three swaps as the pack: Gabriel, Tzolakis, Szoboszlai for Fernandes, Kinsky, O'Nien); hits never pay. Squad held GW19-22: roll 238.83 against 237.20 for the three swaps (+1.01 in GW19, -2.63 over GW20-22). Two-stage (transfers at GW19 and GW20): best roll path 239.36, best spend path 239.50 (+0.15, a statistical tie that uses all four transfers). Palmer best (k2) 234.83 over GW19-22 (about 4.0 below the roll; needs xP x1.18-1.24 on its held-squad objective); Pedro best 234.62 (about 4.2 below; needs x1.5-1.9); both 229-231. Haaland beats Fernandes as captain by 0.77 xP (every engine column +0.48 to +1.12; Fernandes outscores him in about 44% of simulated outcomes). Selling Haaland costs 3.4 over four weeks. One reviewer caution: the structural-only forecast's best plan beats the roll by 5.5 over four weeks but sells Haaland and loses 3.5 under the control forecast and 12.9 under ridge; the mean over five columns leaves the roll optimal within noise.
+**Free transfers.** The reviewer could not reproduce 3 (it traced 5 if chips do not affect the bank, 2 if a Wildcard resets it). My own trace over the official history reproduces the three readings: **chip weeks leave the banked count unchanged (the rule supported empirically: 0 of 19 discriminating weeks mispredicted) gives 3; "+1 still added" gives 5; "reset to 1" gives 2.** The count is not confirmed by official data. The decision does not depend on it: with 2 the three-swap plan would cost a hit; with 4-5 the best spend-now path is a 0.15-point tie.
+
+## G. Acceptance questions (status, with evidence)
+| # | Question | Status |
+|---|---|---|
+| 1 | Latest official data verified? | PASS (14:53 and 14:55 UTC, twice independently; the 16:00 refresh is scheduled) |
+| 2 | Every current player's availability checked? | PARTIAL: official flags and minutes yes; no reliable press-conference text later than 31 Dec was found (searches returned other seasons) |
+| 3 | Every legal transfer count optimised? | PASS (k=0..3, k=4 hit, reviewer to k=8; solver gaps <= 0.6 points) |
+| 4 | Affordability before truncation? | PASS for the strategy MILPs (budget is a constraint, no shortlist); the engine's own response search still truncates (disclosed) |
+| 5 | Spare budget reinvested optimally? | PASS |
+| 6 | Palmer genuinely investigated? | PARTIAL: minutes, per-90 stats, penalty order 1, fixtures, break-even, independent reconstruction; no current Chelsea press text |
+| 7 | Pedro genuinely investigated? | PARTIAL: minutes, base rates (n=68), manager quotes of 31 Dec, break-even; no confirmed line-up exists |
+| 8 | Better players outside my preferences considered? | PASS (whole pool; Gabriel, Szoboszlai, Thiago, Gibbs-White, Isak, Egan etc. appear) |
+| 9 | Bench Boost scoring independently verified? | PARTIAL: components reconstructed (total 71.62 vs 64.68, r=0.82) and the reviewer's MILP reproduces 70.845/71.849; the net 9.04 uses the engine's own autosub model |
+| 10 | Captaincy independently verified? | PASS (Haaland by 0.77 xP, 56/44) |
+| 11 | Vice-captain cover accounted? | PASS (0.56 in the net Bench Boost) |
+| 12 | Autosubs in the normal-week comparison? | PASS (5.58) |
+| 13 | Future free transfers correctly valued? | PARTIAL: nine-week costs of spending 1/2/3 now are 1.1/1.0/2.3 with solver gaps of 1.3-1.6 |
+| 14 | GW20 Wildcard investigated? | PARTIAL: horizon GW19-23 only (+0.1); later benefits not quantified |
+| 15 | Absence risks not double counted? | PARTIAL: the plan values add no layer; the simulation's extra injury/ban layers are bounded but not used for the ranking |
+| 16 | Compared with simple forecasts? | PASS |
+| 17 | Correlated agreement challenged? | PASS |
+| 18 | Solver vs predictive accuracy distinguished? | PASS |
+| 19 | Reversal assumptions tested? | PASS (break-even scales x1.3-1.5 Palmer, x2.0 Pedro; free-transfer count; engines) |
+| 20 | Unresolved defects disclosed? | PASS |
+| 21 | Strongest alternative independently checked? | PASS |
+| 22 | Stale inputs guarded? | PARTIAL until the 16:00 refresh lands (pack data 11:06 UTC, official re-read 14:53 UTC) |
+| 23 | Hindsight bias avoided? | PASS |
+| 24 | Prospective evidence preserved? | PASS (hashed packs; git) |
+| 25 | Executable without another question? | PASS for the action (Bench Boost, no transfers, Haaland C, Fernandes VC); the free-transfer count does not affect a roll |
