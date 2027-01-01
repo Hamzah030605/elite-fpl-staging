@@ -82,3 +82,18 @@ It could not falsify the roll. Verified independently at 14:55 UTC: deadline 202
 | 23 | Hindsight bias avoided? | PASS |
 | 24 | Prospective evidence preserved? | PASS (hashed packs; git) |
 | 25 | Executable without another question? | PASS for the action (Bench Boost, no transfers, Haaland C, Fernandes VC); the free-transfer count does not affect a roll |
+
+## H. Publication and engineering status (1 Jan 2027, 15:25 UTC)
+Published copies: this private repository (branch `staging-2`; a private repository returns 404 to anyone who is not signed in with access, which is a permissions matter and not a branch or name problem) and, with the owner's approval, ONE sanitised unlisted gist that is updated in place: https://gist.github.com/Hamzah030605/a0b7fa795fa3219837b2ffcab652b82e (latest text, no login: https://gist.githubusercontent.com/Hamzah030605/a0b7fa795fa3219837b2ffcab652b82e/raw, the bare form that always shows the newest revision).
+
+Publication defects found by the owner's outside review, and what was done (script `scripts/v11/gw19_publish.py`, commit 392c6e3, tested under launchd with no PATH and no Claude session: commit ee4346e, remote blob hashes equal, gist updated, unauthenticated read 200 with identical content):
+1. Every published field (chip, transfers with exact buy and sell prices, bank, captain, vice, XI, bench, expected points) is now derived from ONE explicitly selected strategy (default: highest GW19-22 zero-hit plan; an independent override file `docs/v10/GW19_FINAL_JUDGEMENT.json` wins). Previously the transfers came from the top strategy while XI, bench and captain came from the engine's own recommendation.
+2. That strategy is verified before publication: 15 distinct players, 2/5/5/3, at most 3 per club, bank not negative and equal to the plan's bank, hits = max(0, transfers - free transfers), captain highest outfield forecast, no unavailable player, expected points reproduced within 0.06.
+3. A manifest that is unreadable or mismatched prevents a verified publication (status FAILED, the last verified recommendation shown).
+4. `git add`, `git commit` and `git push` return codes are checked and the intended files are proved on the remote by blob hash (not just tip equality).
+5. Statuses: INITIAL, RUNNING, FINAL, FAILED, STALE.
+6. Exact buy and sell prices and the complete actionable decision are in the published text.
+7. The 16:00 refresh, the publisher and the watchdogs are launchd one-shots that work without a Claude session; the publisher finds `gh` and `git` by absolute path because launchd has no PATH.
+8. The gist was read back without authentication (curl, no token) and matched byte for byte.
+Two further defects found while doing this: the nine-week free-transfer solves in the 11:00 pack hit the solver time limit (5 of 5) and the pack's report section for them was a Python traceback, which the sanitiser correctly refused to publish; the report script now prints a clear message instead (the free-transfer values quoted come from the 31 December analysis run). The 11:00 pack also lists 4 of 43 strategy solves with no solution inside their limit. The pack is not edited (checksums).
+The 16:00 UTC refresh is now lean (engine run, strategy solves, Bench Boost-only solves, corrected simulation; the challenge groups are skipped because the full pack took 3.5 hours on battery); it is expected to finish around 17:15 UTC. The watchdogs at 16:30, 17:15 and 17:50 publish RUNNING or FAILED with the last verified recommendation if it has not finished.
