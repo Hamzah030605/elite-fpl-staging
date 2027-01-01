@@ -1,10 +1,10 @@
 # GW19 decision: verified recommendation (refresh pending)
 
-**Status: INITIAL**  |  published 2027-01-01 15:15:09 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
+**Status: INITIAL**  |  published 2027-01-01 15:15:45 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
 
 Statuses: INITIAL = verified earlier pack, refresh not finished; RUNNING = refresh started; FINAL = verified final or last-check refresh; FAILED = refresh or verification failed (last verified recommendation shown); STALE = data older than six hours.
 
-Data fetched 2027-01-01T11:06 UTC (4.1 h before this publication).
+Data fetched 2027-01-01T11:06 UTC (4.2 h before this publication).
 
 Initial verified recommendation from the 11:00 UTC pack and the independent adversarial review; the 16:00 UTC refresh will update this same gist.
 
