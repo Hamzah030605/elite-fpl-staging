@@ -1,12 +1,11 @@
-# GW19 decision: verified recommendation (refresh pending)
+# GW19 decision: refresh running
 
-**Status: INITIAL**  |  published 2027-01-01 15:19:03 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
+**Status: RUNNING**  |  published 2027-01-01 16:00:01 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
 
 Statuses: INITIAL = verified earlier pack, refresh not finished; RUNNING = refresh started; FINAL = verified final or last-check refresh; FAILED = refresh or verification failed (last verified recommendation shown); STALE = data older than six hours.
 
-Data fetched 2027-01-01T11:06 UTC (4.2 h before this publication).
-
-Initial verified recommendation from the 11:00 UTC pack and the independent adversarial review. Unattended (launchd) publication path verified; the 16:00 UTC check refresh will update this same gist.
+The refresh started 16:00 UTC. check refresh started 16:00 UTC; the last verified recommendation is shown below until the refresh completes
+The last verified recommendation is shown below until the refresh completes.
 
 ## Actionable decision
 
@@ -25,7 +24,7 @@ Initial verified recommendation from the 11:00 UTC pack and the independent adve
 - Verified for this exact strategy: 15 distinct players; squad shape 2 GK, 5 DEF, 5 MID, 3 FWD; at most 3 players per club; transfers in equal transfers out; no player both bought and sold; bank is non-negative and equals the plan's bank (+-0.06); transfer cost consistent with free transfers; captain and vice-captain are in the squad, different, not goalkeepers; captain is the highest-forecast outfield player of the squad; no suspended, injured or unavailable player in the new squad; expected points reproduce the plan (+-0.06)
 - Engine run 20270101T110621Z-48556: status verified, legal True, data fetched 2027-01-01T11:06:21.531544+00:00, confidence medium; squad flags: none
 
-Pack `final_20270101T110621Z`: 18 files, checksums ALL MATCH; created 2027-01-01T11:06:21.295931+00:00.
+Last verified pack `final_20270101T110621Z`, verified 2027-01-01T15:19:03+00:00 (stage initial): 18 files, checksums ALL MATCH; created 2027-01-01T11:06:21.295931+00:00.
 
 ## Strategy comparison (expected points, control forecast; hits charged; same horizons)
 
