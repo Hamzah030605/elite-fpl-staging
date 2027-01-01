@@ -1,17 +1,10 @@
 {
- "published_at": "2027-01-01T15:15:45+00:00",
+ "published_at": "2027-01-01T15:19:03+00:00",
  "status": "INITIAL",
  "stage": "initial",
  "pack": "/Users/malikyousufadem/elite-fpl-evidence/gw19/final_20270101T110621Z",
  "failure": null,
  "strategy": "F|free|k0",
  "gist_url": "https://gist.github.com/Hamzah030605/a0b7fa795fa3219837b2ffcab652b82e",
- "gist_ok": false,
- "git": {
-  "ok": true,
-  "commit": "d6705d8",
-  "remote_tip": "d6705d8",
-  "files_verified_on_remote": true,
-  "error": null
- }
+ "gist_ok": true
 }
