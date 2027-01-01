@@ -1,4 +1,4 @@
-# GW19 final independent decision (1 Jan 2027) - INITIAL, issued 14:57 UTC; deadline 18:30 UTC (official)
+# GW19 final independent decision (1 Jan 2027) - FINAL: issued 14:57 UTC, confirmed unchanged by the unattended 16:00 UTC refresh (pack finished 16:04 UTC); deadline 18:30 UTC (official)
 
 **CHIP:** Bench Boost. **TRANSFERS:** none (roll). **BANK:** £0.1m. **FREE TRANSFERS:** 3 now (derived, unconfirmed), 4 expected at GW20. **CAPTAIN:** Haaland. **VICE:** B.Fernandes.
 **XI (cosmetic under Bench Boost):** Trafford; Silva, De Cuyper, Muharemovic; Wirtz, Gross, B.Fernandes, Barnes; N.Jackson, Calvert-Lewin, Haaland. **BENCH:** Kinsky, Gomez, Hume, O'Nien.
@@ -6,7 +6,7 @@
 
 Evidence: the scheduled 11:00 UTC pack (`~/elite-fpl-evidence/gw19/final_20270101T110621Z`, copy in `gw19_final_20270101/`) completed (18 files, all checksums verify, engine run 20270101T110621Z-48556 verified and legal; 12,553 s on battery). Official data re-read 14:53 UTC: deadline 2027-01-01T18:30:00Z, no status, news, price or caution change for the 15 squad players, Palmer, Pedro, Welbeck, Rogers or Gibbs-White since the 11:06 data; chips used Free Hit GW14, Triple Captain GW15, Wildcard GW17; league Steve 1,146, owner 1,144. Web searches found no reliable news later than 31 Dec.
 Palmer for Fernandes -1.09 (GW19) / -1.52 (GW22); Pedro for Jackson -1.84 / -2.87; both -2.70 / -3.12; Palmer with Fernandes and Haaland kept -1.48 / -3.19; optimiser buys Palmer only at forecast x1.3 (GW19-only) to x1.5 (GW19-23), Pedro at x2.0. Strongest alternative: Gibbs-White for Wirtz (70.83, -0.52 over five weeks). No Wildcard at GW20 is advised (+0.1 over GW19-23).
-This file is updated below as the remaining checks complete.
+**16:00 UTC refresh (fresh official data fetched 16:00 UTC, engine run 20270101T160007Z-53586, verified, legal, pack `check_20270101T160007Z`, manifest verified): same top plan (F|free|k0: 70.84, 239.25 to GW22, 523.03 to GW27), no status, news or price change for any of the 15 players, Palmer, Pedro or Welbeck, and nothing in the 16:00 pack changes the ranking; see section I.**
 
 
 ## A. Official facts (read 14:53 UTC from the public API) versus inferred
@@ -57,7 +57,7 @@ It could not falsify the roll. Verified independently at 14:55 UTC: deadline 202
 ## G. Acceptance questions (status, with evidence)
 | # | Question | Status |
 |---|---|---|
-| 1 | Latest official data verified? | PASS (14:53 and 14:55 UTC, twice independently; the 16:00 refresh is scheduled) |
+| 1 | Latest official data verified? | PASS (14:53 and 14:55 UTC independently, and again by the unattended 16:00 UTC refresh on data fetched 16:00 UTC) |
 | 2 | Every current player's availability checked? | PARTIAL: official flags and minutes yes; no reliable press-conference text later than 31 Dec was found (searches returned other seasons) |
 | 3 | Every legal transfer count optimised? | PASS (k=0..3, k=4 hit, reviewer to k=8; solver gaps <= 0.6 points) |
 | 4 | Affordability before truncation? | PASS for the strategy MILPs (budget is a constraint, no shortlist); the engine's own response search still truncates (disclosed) |
@@ -78,7 +78,7 @@ It could not falsify the roll. Verified independently at 14:55 UTC: deadline 202
 | 19 | Reversal assumptions tested? | PASS (break-even scales x1.3-1.5 Palmer, x2.0 Pedro; free-transfer count; engines) |
 | 20 | Unresolved defects disclosed? | PASS |
 | 21 | Strongest alternative independently checked? | PASS |
-| 22 | Stale inputs guarded? | PARTIAL until the 16:00 refresh lands (pack data 11:06 UTC, official re-read 14:53 UTC) |
+| 22 | Stale inputs guarded? | PASS (16:00 UTC refresh on data fetched 16:00 UTC; the publisher marks a result STALE if its data are more than six hours old) |
 | 23 | Hindsight bias avoided? | PASS |
 | 24 | Prospective evidence preserved? | PASS (hashed packs; git) |
 | 25 | Executable without another question? | PASS for the action (Bench Boost, no transfers, Haaland C, Fernandes VC); the free-transfer count does not affect a roll |
@@ -97,3 +97,12 @@ Publication defects found by the owner's outside review, and what was done (scri
 8. The gist was read back without authentication (curl, no token) and matched byte for byte.
 Two further defects found while doing this: the nine-week free-transfer solves in the 11:00 pack hit the solver time limit (5 of 5) and the pack's report section for them was a Python traceback, which the sanitiser correctly refused to publish; the report script now prints a clear message instead (the free-transfer values quoted come from the 31 December analysis run). The 11:00 pack also lists 4 of 43 strategy solves with no solution inside their limit. The pack is not edited (checksums).
 The 16:00 UTC refresh is now lean (engine run, strategy solves, Bench Boost-only solves, corrected simulation; the challenge groups are skipped because the full pack took 3.5 hours on battery); it is expected to finish around 17:15 UTC. The watchdogs at 16:30, 17:15 and 17:50 publish RUNNING or FAILED with the last verified recommendation if it has not finished.
+
+## I. The 16:00 UTC refresh (started by launchd at 16:00:01 UTC with no Claude session; finished and published FINAL at 16:04:56 UTC)
+- Fresh data fetched 16:00 UTC, engine run 20270101T160007Z-53586: status verified, legal, confidence medium, "Bench Boost, roll the transfer". The run took 4 minutes 55 seconds on mains power (the 11:00 pack took 12,553 s on battery, which is why the solver limits were the binding constraint there).
+- Squad flags: none. Status available, no news, for all 15 (Wirtz, Fernandes, Calvert-Lewin, Haaland 100% chance flags). Prices and sell prices identical to the 11:00 pack (total sell value 100.4, bank 0.1).
+- Top zero-hit strategy F|free|k0 (no transfers): GW19 70.84, GW19-22 239.25, GW19-24 353.34, GW19-27 523.03, net Bench Boost 9.04; captain Haaland, vice B.Fernandes. Previous top strategy = now top strategy; squad flag/news changes: none.
+- Paired corrected simulation vs the roll (two-week): Palmer for Fernandes -1.69 +-0.05; Pedro+Justin for Jackson+Muharemovic -2.57; both -4.74; best one transfer (Egan for O'Nien) -0.51 (P better than roll 0.47); the roll is the top plan.
+- Across the two packs the 37 strategies that solved in both agree to within 0.07 points in GW19-22 except where the solver ran out of time at 11:00 (P|keep Fernandes|k2 +1.4, J|for Calvert-Lewin|k2 -1.7, and the four-transfer hit plans, which moved by up to 15 points because the 11:00 incumbents were time-limited). None of those changes reaches the roll (lead at least 1.5 points at every horizon).
+- Three solves (P keep Fernandes k1, J for Jackson k1, J for Calvert-Lewin k1) again found no solution inside 150 s; they are single-transfer variants that are dominated by other listed plans. The challenge groups (reinvestment, retain, break-even scale, engines, Wildcard, free-transfer value) were not re-run in the lean refresh; the 11:00 pack and the 31 December analysis hold them.
+- Publication: repository commits 14064e3 and b913cd8 (remote blob hashes equal), gist updated and read back without authentication.
