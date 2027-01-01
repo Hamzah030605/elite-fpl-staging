@@ -40,13 +40,23 @@ def md(df: pd.DataFrame) -> str:
     return "```\n" + df.to_string(index=False, max_colwidth=70) + "\n```"
 
 
-def main() -> int:
+def _publish(*args: str) -> None:
+    """Commit and push the latest decision to GitHub (repo Hamzah030605/elite-fpl-staging, branch staging-2); never raises."""
+    try:
+        r = sh([PY, "scripts/v11/gw19_publish.py", *args])
+        print("publish:", (r.stdout + r.stderr).strip()[-300:], flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("publish failed:", e, flush=True)
+
+
+def _run() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
     ap.add_argument("--no-engine", action="store_true")
     ap.add_argument("--n", type=int, default=20000)
     ap.add_argument("--root", type=Path, default=HOME / "elite-fpl-evidence/gw19")
     a = ap.parse_args()
+    _publish("--stage", "started", "--note", f"{a.label} refresh started {datetime.now(UTC):%H:%M} UTC; the last verified recommendation is shown below until the refresh completes")
     t0 = time.time()
     started = datetime.now(UTC)
     out = a.root / f"{a.label}_{started:%Y%m%dT%H%M%SZ}"
@@ -129,7 +139,21 @@ def main() -> int:
             p.chmod(0o444)
     notify(f"elite-fpl GW19 {a.label} refresh", f"{rec['status']}: {rec['mechanical_label']}; top {(st[st.hits == 0].iloc[0]['id'] if len(st) else '?')}")
     print(out)
-    return 0 if not [n for n in notes if "FAILED" in n] else 1
+    failed = [n for n in notes if "FAILED" in n]
+    if failed:
+        _publish("--failure", "; ".join(failed)[:400], "--stage", a.label)
+    else:
+        _publish("--pack", str(out), "--stage", a.label)
+    return 0 if not failed else 1
+
+
+def main() -> int:
+    try:
+        return _run()
+    except Exception as e:  # noqa: BLE001 - publish the failure and the last verified recommendation instead of going silent
+        import traceback
+        _publish("--failure", f"{type(e).__name__}: {str(e)[:200]} ({traceback.format_exc()[-300:].strip()})", "--stage", "failed")
+        raise
 
 
 if __name__ == "__main__":
