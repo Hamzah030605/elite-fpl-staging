@@ -1,0 +1,24 @@
+{
+ "created": "2027-01-01T11:06:21.295931+00:00",
+ "label": "final",
+ "files": {
+  "PACK.md": "284f788b9d7ea6bfe44bfcad051fdffd2a0a0016a1cea8539d845745d5925a2d",
+  "ch_engines.json": "b20384335b6e0791c896ca7d35adb57a9107e8580731f1c41b8f1c6b1327b3fb",
+  "ch_ft.json": "fcefe0dc2b43a898c1849dbf57f4da0e389311c692bba4cad3defc719fdb1919",
+  "ch_reinvest.json": "1f9b1cf2dd28d9702f3f3a55128453985fd134d86593cf6b1c325c04ccaa17c5",
+  "ch_retain.json": "d5585792234cfbf184649ea699c36723eb7b05747fc11f5d17ada55a6c4b97e8",
+  "ch_scale.json": "23bec3f8c4f3b4d9d7434ad9393f30f652a4724dd07b92621acf0c6a071e650c",
+  "ch_tight.json": "b1c0c89f67573aa733c629257e2baffed8b55164647b869ac83edbf8ce2e38ae",
+  "ch_wc.json": "ba7fb15ebfb422eae3142a5520f6b133a6d8bdd2e8c16f582c4d56dfcd89c5b9",
+  "challenge_report.txt": "cc2deddd76c0995624e37700a1786e19f67a57f2dd83309872d319053424d3a8",
+  "errors.json": "be68e53c182f45686b2943ceff3a03e2f7fca6062af43257ed64a5c1644c3f8b",
+  "eval_stdout.txt": "102ce96dab18955089ceb8b20e10e4f1bb4e19ede0b6e1a3a6cb70ad1835fe4f",
+  "gw19_contingencies.csv": "b82f75a18459926daf0a5e88b8887d93efc85a1a17d9fd0d1eb378669e1feea2",
+  "gw19_corrected_simulation.csv": "e560410dd67e56ea40c1e79f9d215f22ba46de02732af1beedf2f729c82f236b",
+  "gw19_squad_table.csv": "8c79a51235c430a98893cfe6ee66301ba5d37baa9ef70f1fd0fe5379ad56380f",
+  "gw19_strategies.csv": "0a6cc271a58e03102461b6de97da36eeca6821ac1c4f525345ade8593df3c7da",
+  "recommendation.json": "56d1c192f43d489736dd4d4245a85d9c59b8c28265e841e92949fd9a70c1827b",
+  "solves.json": "2f356b239703da28cd254fa6ccf79bc0ed0f86e4a29b17be32747b3efe59109f",
+  "solves_h1.json": "f06cbbf64ab72ebadeae42b3f78501a121d96c0fb7b5993387d049eaa006b7c8"
+ }
+}
