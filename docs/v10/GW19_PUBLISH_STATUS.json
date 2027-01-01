@@ -6,5 +6,12 @@
  "failure": null,
  "strategy": "F|free|k0",
  "gist_url": "https://gist.github.com/Hamzah030605/a0b7fa795fa3219837b2ffcab652b82e",
- "gist_ok": true
+ "gist_ok": true,
+ "git": {
+  "ok": true,
+  "commit": "ee4346e",
+  "remote_tip": "ee4346e",
+  "files_verified_on_remote": true,
+  "error": null
+ }
 }
