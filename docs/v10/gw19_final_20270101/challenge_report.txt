@@ -1,0 +1,92 @@
+
+===== reinvest =====
+            id                                  variant   pure  GW19  bank  FT@next  hits   gap        opt                                                                           GW19 transfers (in <- out)
+       R5|N|k0                                  neither 296.43 70.84   0.1      4.0     0  0.04 within_gap                                                                                             -  <-  -
+R5|P sell F|k1 Palmer for Fernandes + free reinvestment 294.91 69.75   2.3      3.0     0  0.00    optimal                                                                 Palmer £9.5m  <-  B.Fernandes £11.7m
+  R5|P free|k1                       Palmer, anyone out 294.91 69.75   2.3      3.0     0  0.00    optimal                                                                 Palmer £9.5m  <-  B.Fernandes £11.7m
+  R5|J free|k1                        Pedro, anyone out 291.60 66.44   8.0      3.0     0  0.60 within_gap                                                                 João Pedro £7.8m  <-  Haaland £15.7m
+       R5|N|k1                                  neither 295.91 70.75   0.1      3.0     0  0.34 within_gap                                                                         Egan £3.9m  <-  O'Nien £3.9m
+R5|P sell F|k2 Palmer for Fernandes + free reinvestment 294.82 69.66   2.3      2.0     0  0.11 within_gap                                       Egan £3.9m, Palmer £9.5m  <-  O'Nien £3.9m, B.Fernandes £11.7m
+  R5|P free|k2                       Palmer, anyone out 294.82 69.66   2.3      2.0     0  0.09 within_gap                                       Egan £3.9m, Palmer £9.5m  <-  O'Nien £3.9m, B.Fernandes £11.7m
+  R5|J free|k2                        Pedro, anyone out 293.34 69.00   0.2      2.0     0  0.59 within_gap                               Justin £4.6m, João Pedro £7.8m  <-  Muharemović £5.5m, N.Jackson £7.0m
+  R5|B free|k2                         both, anyone out 293.30 68.14   1.5      2.0     0  0.08 within_gap                              Palmer £9.5m, João Pedro £7.8m  <-  B.Fernandes £11.7m, N.Jackson £7.0m
+       R5|N|k2                                  neither 295.86 70.72   0.0      2.0     0  0.22 within_gap                                             Tzolakis £4.8m, Egan £3.9m  <-  Kinsky £4.5m, Hume £4.1m
+R5|P sell F|k3 Palmer for Fernandes + free reinvestment 294.70 69.54   2.3      1.0     0  0.18 within_gap         Petrović £4.5m, Egan £3.9m, Palmer £9.5m  <-  Kinsky £4.5m, O'Nien £3.9m, B.Fernandes £11.7m
+  R5|P free|k3                       Palmer, anyone out 294.70 69.54   2.3      1.0     0  0.33 within_gap         Petrović £4.5m, Egan £3.9m, Palmer £9.5m  <-  Kinsky £4.5m, O'Nien £3.9m, B.Fernandes £11.7m
+  R5|J free|k3                        Pedro, anyone out 293.25 68.91   0.2      1.0     0  0.59 within_gap     Egan £3.9m, Justin £4.6m, João Pedro £7.8m  <-  O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m
+  R5|B free|k3                         both, anyone out 291.90 67.91   2.4      1.0     0  0.60 within_gap Justin £4.6m, Palmer £9.5m, João Pedro £7.8m  <-  Muharemović £5.5m, B.Fernandes £11.7m, N.Jackso...
+       R5|N|k3                                  neither 295.41 70.39   0.2      1.0     0  0.27 within_gap       Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m  <-  Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m
+       R1|N|k0                                  neither  70.84 70.84   0.1      NaN     0  0.00    optimal                                                                                             -  <-  -
+R1|P sell F|k1 Palmer for Fernandes + free reinvestment  69.75 69.75   2.3      NaN     0  0.00    optimal                                                                 Palmer £9.5m  <-  B.Fernandes £11.7m
+  R1|P free|k1                       Palmer, anyone out  69.75 69.75   2.3      NaN     0  0.00    optimal                                                                 Palmer £9.5m  <-  B.Fernandes £11.7m
+  R1|J free|k1                        Pedro, anyone out  66.44 66.44   8.0      NaN     0  0.00    optimal                                                                 João Pedro £7.8m  <-  Haaland £15.7m
+       R1|N|k1                                  neither  70.83 70.83   0.0      NaN     0  0.00    optimal                                                                   Gibbs-White £7.9m  <-  Wirtz £7.8m
+R1|P sell F|k2 Palmer for Fernandes + free reinvestment  70.50 70.50   1.3      NaN     0  0.00    optimal                                  Palmer £9.5m, Thiago £8.0m  <-  B.Fernandes £11.7m, N.Jackson £7.0m
+  R1|P free|k2                       Palmer, anyone out  70.50 70.50   1.3      NaN     0  0.00    optimal                                  Palmer £9.5m, Thiago £8.0m  <-  B.Fernandes £11.7m, N.Jackson £7.0m
+  R1|J free|k2                        Pedro, anyone out  69.00 69.00   0.2      NaN     0  0.00    optimal                               Justin £4.6m, João Pedro £7.8m  <-  Muharemović £5.5m, N.Jackson £7.0m
+  R1|B free|k2                         both, anyone out  68.14 68.14   1.5      NaN     0  0.00    optimal                              Palmer £9.5m, João Pedro £7.8m  <-  B.Fernandes £11.7m, N.Jackson £7.0m
+       R1|N|k2                                  neither  71.51 71.51   0.4      NaN     0  0.06 within_gap                                Gabriel £8.4m, Szoboszlai £6.9m  <-  O'Nien £3.9m, B.Fernandes £11.7m
+R1|P sell F|k3 Palmer for Fernandes + free reinvestment  70.84 70.84   1.0      NaN     0 -0.00    optimal    Tzolakis £4.8m, Palmer £9.5m, Thiago £8.0m  <-  Kinsky £4.5m, B.Fernandes £11.7m, N.Jackson £7.0m
+  R1|P free|k3                       Palmer, anyone out  70.84 70.84   1.0      NaN     0  0.00    optimal    Tzolakis £4.8m, Palmer £9.5m, Thiago £8.0m  <-  Kinsky £4.5m, B.Fernandes £11.7m, N.Jackson £7.0m
+  R1|J free|k3                        Pedro, anyone out  69.63 69.63   0.0      NaN     0  0.03 within_gap Gabriel £8.4m, Gibbs-White £7.9m, João Pedro £7.8m  <-  Silva £5.3m, B.Fernandes £11.7m, N.Jackso...
+  R1|B free|k3                         both, anyone out  68.73 68.73   0.1      NaN     0  0.00    optimal Mukiele £5.3m, Palmer £9.5m, João Pedro £7.8m  <-  O'Nien £3.9m, B.Fernandes £11.7m, N.Jackson £7.0m
+       R1|N|k3                                  neither  71.85 71.85   0.1      NaN     0  0.07 within_gap  Tzolakis £4.8m, Gabriel £8.4m, Szoboszlai £6.9m  <-  Kinsky £4.5m, O'Nien £3.9m, B.Fernandes £11.7m
+
+===== retain =====
+              id                                         variant   pure  GW19  bank  FT@next  hits  gap        opt                                                                           GW19 transfers (in <- out)                                                           error
+T5|P keep F+H|k2           Palmer in, Fernandes and Haaland kept 294.38 69.36   0.0      2.0   0.0 0.49 within_gap                                         Egan £3.9m, Palmer £9.5m  <-  Muharemović £5.5m, Wirtz £7.8m                                                             NaN
+T5|B keep F+H|k2                                             NaN    NaN   NaN   NaN      NaN   NaN  NaN        NaN                                                                                                  NaN SolverError: T5|B keep F+H|k2: no feasible solution within 150s
+T5|P keep F+H|k3           Palmer in, Fernandes and Haaland kept 292.25 69.23   0.0      1.0   0.0 0.58 within_gap           Petrović £4.5m, Egan £3.9m, Palmer £9.5m  <-  Kinsky £4.5m, Muharemović £5.5m, Wirtz £7.8m                                                             NaN
+T5|B keep F+H|k3                                             NaN    NaN   NaN   NaN      NaN   NaN  NaN        NaN                                                                                                  NaN SolverError: T5|B keep F+H|k3: no feasible solution within 150s
+T5|P keep F+H|k4 Palmer in, Fernandes and Haaland kept (one hit) 287.95 69.16   0.0      1.0   1.0 0.60 within_gap Petrović £4.5m, Egan £3.9m, Justin £4.6m, Palmer £9.5m  <-  Trafford £5.2m, O'Nien £3.9m, Muharem...                                                             NaN
+T1|P keep F+H|k2           Palmer in, Fernandes and Haaland kept  69.79 69.79   0.1      NaN   0.0 0.00    optimal                                          Palmer £9.5m, Delap £5.3m  <-  Wirtz £7.8m, N.Jackson £7.0m                                                             NaN
+T1|B keep F+H|k2                                             NaN    NaN   NaN   NaN      NaN   NaN  NaN        NaN                                                                                                  NaN SolverError: T1|B keep F+H|k2: no feasible solution within 150s
+T1|P keep F+H|k3           Palmer in, Fernandes and Haaland kept  69.74 69.74   0.1      NaN   0.0 0.14 within_gap              Mukiele £5.3m, Palmer £9.5m, Delap £5.3m  <-  Silva £5.3m, Wirtz £7.8m, N.Jackson £7.0m                                                             NaN
+T1|B keep F+H|k3                                             NaN    NaN   NaN   NaN      NaN   NaN  NaN        NaN                                                                                                  NaN SolverError: T1|B keep F+H|k3: no feasible solution within 150s
+T1|P keep F+H|k4 Palmer in, Fernandes and Haaland kept (one hit)  65.90 69.90   0.7      NaN   1.0 0.12 within_gap Tzolakis £4.8m, Justin £4.6m, Palmer £9.5m, Delap £5.3m  <-  Kinsky £4.5m, Muharemović £5.5m, Wir...                                                             NaN
+
+===== scale =====
+Each player's xP is multiplied by s in every gameweek; the optimiser then chooses freely (any transfers, up to one hit, Bench Boost forced). 'in' = the player is bought this week.
+  Palmer (GW19-23): first chosen at s = 1.5; x1.0: out (296.43); x1.1: out (296.43); x1.2: out (296.43); x1.3: out (297.59); x1.5: IN (302.34); x1.75: IN (312.45); x2.0: IN (322.94); x2.5: IN (343.91)
+  Palmer (GW19 only): first chosen at s = 1.3; x1.0: out (71.85); x1.1: out (71.85); x1.2: out (71.85); x1.3: IN (72.13); x1.5: IN (73.42); x1.75: IN (75.57); x2.0: IN (77.71); x2.5: IN (82.01)
+  Pedro (GW19-23): first chosen at s = 2.0; x1.0: out (296.43); x1.1: out (296.43); x1.2: out (296.43); x1.3: out (296.43); x1.5: out (296.43); x1.75: out (296.43); x2.0: IN (297.72); x2.5: IN (304.64)
+  Pedro (GW19 only): first chosen at s = 2.0; x1.0: out (71.85); x1.1: out (71.85); x1.2: out (71.85); x1.3: out (71.85); x1.5: out (71.85); x1.75: out (71.85); x2.0: IN (72.16); x2.5: IN (73.54)
+
+===== engines =====
+engine    roll 5wk  free k3  Palmer for Fernandes  Pedro k3   (differences vs the roll under that engine's own forecast; ONE correlated error process, not independent corroboration)
+control     296.43    -1.24                 -1.52     -3.19
+struct      298.49    +3.25                 -2.17     -0.47
+ridge       298.04    +0.63                 -2.76     -1.82
+d4          291.56    +0.23                 -1.35     -4.06
+a1          295.18    -1.47                 -1.47     -3.24
+d5          290.78    +0.65                 -1.47     -3.77
+ppg         305.73    -0.67                 -6.06     -5.87
+
+===== wc =====
+Bench Boost GW19 + the fresh Wildcard at GW t, horizon GW19-23, pure points; no-Wildcard roll = 296.43
+  WC20|k0     296.41 (-0.02) gap 0.32  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
+  WC20|k1     296.48 (+0.05) gap 0.38  GW19 in ['Mukiele'] out ['Silva']  FT by week [3, 3, 3, 4, 5]
+  WC20|k2     297.20 (+0.77) gap 0.18  GW19 in ['Gabriel', 'Szoboszlai'] out ["O'Nien", 'B.Fernandes']  FT by week [3, 2, 2, 3, 4]
+  WC20|k3     297.54 (+1.11) gap 0.35  GW19 in ['Tzolakis', 'Gabriel', 'Szoboszlai'] out ['Kinsky', "O'Nien", 'B.Fernandes']  FT by week [3, 1, 1, 2, 3]
+  WC21|k0     296.54 (+0.10) gap 0.07  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
+  WC21|k1     296.25 (-0.19) gap 0.15  GW19 in ['Gibbs-White'] out ['Wirtz']  FT by week [3, 3, 4, 4, 5]
+  WC21|k2     296.41 (-0.02) gap 0.16  GW19 in ['Tzolakis', 'Van Hecke'] out ['Kinsky', 'Silva']  FT by week [3, 2, 3, 3, 4]
+  WC21|k3     296.32 (-0.11) gap 0.37  GW19 in ['Tzolakis', 'Egan', 'Van Hecke'] out ['Kinsky', "O'Nien", 'Silva']  FT by week [3, 1, 2, 2, 3]
+  WC22|k0     296.11 (-0.32) gap 0.03  GW19 in [] out []  FT by week [3, 4, 5, 5, 5]
+  WC22|k1     296.02 (-0.41) gap 0.22  GW19 in ['Egan'] out ["O'Nien"]  FT by week [3, 3, 4, 5, 5]
+  WC22|k2     295.99 (-0.45) gap 0.31  GW19 in ['Tzolakis', 'Egan'] out ['Kinsky', 'Hume']  FT by week [3, 2, 3, 4, 4]
+  WC22|k3     295.66 (-0.77) gap 0.35  GW19 in ['Tzolakis', 'Egan', 'Justin'] out ['Kinsky', "O'Nien", 'Muharemović']  FT by week [3, 1, 2, 3, 3]
+  WC23|k0     296.43 (+0.00) gap 0.00  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
+  WC23|k1     295.91 (-0.52) gap 0.36  GW19 in ['Egan'] out ["O'Nien"]  FT by week [3, 3, 4, 5, 5]
+  WC23|k2     295.86 (-0.57) gap 0.34  GW19 in ['Tzolakis', 'Egan'] out ['Kinsky', 'Hume']  FT by week [3, 2, 3, 4, 5]
+  WC23|k3     294.95 (-1.48) gap 0.82  GW19 in ['Tzolakis', 'Egan', 'Justin'] out ['Kinsky', "O'Nien", 'Muharemović']  FT by week [3, 1, 2, 3, 4]
+
+===== ft =====
+Traceback (most recent call last):
+  File "/Users/malikyousufadem/elite-fpl-staging-2/scripts/v11/gw19_challenge_report.py", line 75, in <module>
+    special(grp, res)
+    ~~~~~~~^^^^^^^^^^
+  File "/Users/malikyousufadem/elite-fpl-staging-2/scripts/v11/gw19_challenge_report.py", line 58, in special
+    b0 = rs[0]["pure"]
+         ~~^^^
+IndexError: list index out of range
