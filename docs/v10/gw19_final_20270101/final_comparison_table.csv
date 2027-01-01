@@ -1,0 +1,12 @@
+strategy,transfers in (buy £),out (sell £),hits,GW19,to GW20,to GW22,to GW24,to GW27,net BB,bank,FT@GW20,solver gap (pts),captain/vice,sim 2wk vs roll
+ROLL (incumbent),-,-,0,70.84,126.3,239.25,353.34,523.03,9.04,0.1,4,0.04,Haaland/B.Fernandes,0.0
+best 1 transfer,Egan 3.9,O'Nien 3.9,0,70.75,125.79,238.74,352.83,522.51,8.97,0.1,3,0.38,Haaland/B.Fernandes,-0.52
+best 2 transfers,"Tzolakis 4.8, Egan 3.9","Kinsky 4.5, Hume 4.1",0,70.72,125.75,238.69,352.78,522.46,9.08,0.0,2,0.22,Haaland/B.Fernandes,-0.63
+best 3 transfers (5-week optimum),"Tzolakis 4.8, Egan 3.9, Justin 4.6","Kinsky 4.5, O'Nien 3.9, Muharemović 5.5",0,70.86,125.67,238.24,351.88,520.9,9.04,0.7,1,0.43,Haaland/B.Fernandes,
+best hit (4 transfers),"Petrović 4.5, Egan 3.9, Van Hecke 5.1, Justin 4.6","Kinsky 4.5, O'Nien 3.9, Hume 4.1, Muharemović 5.5",1,66.2,121.43,234.19,348.33,517.35,8.52,0.0,1,0.11,Haaland/B.Fernandes,
+Palmer only (best),Palmer 9.5,B.Fernandes 11.7,0,69.75,124.78,237.73,351.82,521.51,8.82,2.3,3,0.0,Haaland/Wirtz,-1.64
+"Palmer only, 3 transfers","Petrović 4.5, Egan 3.9, Palmer 9.5","Kinsky 4.5, O'Nien 3.9, B.Fernandes 11.7",0,69.54,124.57,237.52,351.61,521.3,8.65,2.3,1,0.33,Haaland/Wirtz,
+Pedro only (best),"Justin 4.6, João Pedro 7.8","Muharemović 5.5, N.Jackson 7.0",0,69.0,123.81,236.38,350.02,519.04,7.77,0.2,2,0.59,Haaland/B.Fernandes,-2.58
+Both (best),"Palmer 9.5, João Pedro 7.8","B.Fernandes 11.7, N.Jackson 7.0",0,68.14,123.18,236.13,350.22,519.9,7.82,1.5,2,0.08,Haaland/Wirtz,-4.68
+GW19-only best (3 swaps),"Tzolakis 4.8, Gabriel 8.4, Szoboszlai 6.9","Kinsky 4.5, O'Nien 3.9, B.Fernandes 11.7",0,71.85,125.67,237.2,348.45,516.05,9.67,0.1,-,0.06,Haaland/Gabriel,
+"GW20 Wildcard prep (BB19+WC20, k3)","Tzolakis 4.8, Gabriel 8.4, Szoboszlai 6.9","Kinsky 4.5, O'Nien 3.9, B.Fernandes 11.7",0,71.85,127.31,240.36,354.8,524.49,9.67,0.1,1,0.35,Haaland/Gabriel,
