@@ -1,6 +1,6 @@
 # GW19 latest decision (auto-published)
 
-**Published 2027-01-01 15:07:53 UTC** by `scripts/v11/gw19_publish.py` (no Claude session needed). Repository `Hamzah030605/elite-fpl-staging` (private), branch `staging-2`. GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official).
+**Published 2027-01-01 15:08:19 UTC** by `scripts/v11/gw19_publish.py` (no Claude session needed). Repository `Hamzah030605/elite-fpl-staging` (private), branch `staging-2`. GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official).
 
 ## STATUS: INITIAL - pack `final_20270101T110621Z`
 
@@ -35,7 +35,7 @@ Pack integrity: 18 files, checksums ALL MATCH; created 2027-01-01T11:06:21.29593
 | P|keep Fernandes|k2 | 0 | 69.36 | 235.85 | 517.07 | Egan £3.9m, Palmer £9.5m | Muharemović £5.5m, Wirtz £7.8m |
 
 
-Note: Initial decision from the 11:00 UTC pack; official data re-read at 14:53 UTC showed no change. Adversarial review and the 16:00 refresh follow.
+Note: published by a launchd job (no Claude session) as a test; content is the verified 11:00 UTC pack
 
 ## Unresolved mathematical defects
 
