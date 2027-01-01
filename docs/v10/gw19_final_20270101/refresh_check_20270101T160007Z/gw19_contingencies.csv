@@ -1,0 +1,76 @@
+plan,unavailable,pts_lost_no_response,response,recovered
+F|free|k0,Kinsky,3.02,"Kinsky -> Petrović (£4.5m, xP 2.90)",2.9
+F|free|k0,Trafford,3.74,"Trafford -> Tzolakis (£4.8m, xP 3.36)",3.36
+F|free|k0,O'Nien,3.28,"O'Nien -> Egan (£3.9m, xP 3.19)",3.19
+F|free|k0,Hume,3.65,"Hume -> Egan (£3.9m, xP 3.19)",3.19
+F|free|k0,Silva,3.92,"Silva -> Mukiele (£5.3m, xP 3.87)",3.87
+F|free|k0,Muharemović,4.16,"Muharemović -> Bogle (£5.0m, xP 3.95)",3.95
+F|free|k0,De Cuyper,4.56,"De Cuyper -> Vuskovic (£5.7m, xP 3.99)",3.99
+F|free|k0,Gomez,4.1,"Gomez -> Janelt (£5.0m, xP 3.36)",3.36
+F|free|k0,Barnes,4.5,"Barnes -> Anthony (£5.9m, xP 3.71)",3.71
+F|free|k0,Groß,4.64,"Groß -> Anthony (£5.9m, xP 3.71)",3.71
+F|free|k0,Wirtz,4.82,"Wirtz -> Gibbs-White (£7.9m, xP 4.80)",4.8
+F|free|k0,B.Fernandes,5.39,"B.Fernandes -> Gibbs-White (£7.9m, xP 4.80)",4.8
+F|free|k0,N.Jackson,4.14,"N.Jackson -> Delap (£5.3m, xP 3.61)",3.61
+F|free|k0,Calvert-Lewin,4.6,"Calvert-Lewin -> Delap (£5.3m, xP 3.61)",3.61
+F|free|k0,Haaland,6.93,"Haaland -> Thiago (£8.0m, xP 4.88)",4.88
+N|neither|k0,Kinsky,3.02,"Kinsky -> Petrović (£4.5m, xP 2.90)",2.9
+N|neither|k0,Trafford,3.74,"Trafford -> Tzolakis (£4.8m, xP 3.36)",3.36
+N|neither|k0,O'Nien,3.28,"O'Nien -> Egan (£3.9m, xP 3.19)",3.19
+N|neither|k0,Hume,3.65,"Hume -> Egan (£3.9m, xP 3.19)",3.19
+N|neither|k0,Silva,3.92,"Silva -> Mukiele (£5.3m, xP 3.87)",3.87
+N|neither|k0,Muharemović,4.16,"Muharemović -> Bogle (£5.0m, xP 3.95)",3.95
+N|neither|k0,De Cuyper,4.56,"De Cuyper -> Vuskovic (£5.7m, xP 3.99)",3.99
+N|neither|k0,Gomez,4.1,"Gomez -> Janelt (£5.0m, xP 3.36)",3.36
+N|neither|k0,Barnes,4.5,"Barnes -> Anthony (£5.9m, xP 3.71)",3.71
+N|neither|k0,Groß,4.64,"Groß -> Anthony (£5.9m, xP 3.71)",3.71
+N|neither|k0,Wirtz,4.82,"Wirtz -> Gibbs-White (£7.9m, xP 4.80)",4.8
+N|neither|k0,B.Fernandes,5.39,"B.Fernandes -> Gibbs-White (£7.9m, xP 4.80)",4.8
+N|neither|k0,N.Jackson,4.14,"N.Jackson -> Delap (£5.3m, xP 3.61)",3.61
+N|neither|k0,Calvert-Lewin,4.6,"Calvert-Lewin -> Delap (£5.3m, xP 3.61)",3.61
+N|neither|k0,Haaland,6.93,"Haaland -> Thiago (£8.0m, xP 4.88)",4.88
+P|sell Fernandes|k1,Kinsky,3.02,"Kinsky -> Raya (£6.2m, xP 3.58)",3.58
+P|sell Fernandes|k1,Trafford,3.74,"Trafford -> Raya (£6.2m, xP 3.58)",3.58
+P|sell Fernandes|k1,O'Nien,3.28,"O'Nien -> Mukiele (£5.3m, xP 3.87)",3.87
+P|sell Fernandes|k1,Hume,3.65,"Hume -> Mukiele (£5.3m, xP 3.87)",3.87
+P|sell Fernandes|k1,Silva,3.92,"Silva -> Mukiele (£5.3m, xP 3.87)",3.87
+P|sell Fernandes|k1,Muharemović,4.16,"Muharemović -> Bogle (£5.0m, xP 3.95)",3.95
+P|sell Fernandes|k1,De Cuyper,4.56,"De Cuyper -> Vuskovic (£5.7m, xP 3.99)",3.99
+P|sell Fernandes|k1,Gomez,4.1,"Gomez -> Szoboszlai (£6.9m, xP 4.43)",4.43
+P|sell Fernandes|k1,Palmer,4.3,"Palmer -> B.Fernandes (£11.8m, xP 5.39)",5.39
+P|sell Fernandes|k1,Barnes,4.5,"Barnes -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|sell Fernandes|k1,Groß,4.64,"Groß -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|sell Fernandes|k1,Wirtz,4.82,"Wirtz -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|sell Fernandes|k1,N.Jackson,4.14,"N.Jackson -> Thiago (£8.0m, xP 4.88)",4.88
+P|sell Fernandes|k1,Calvert-Lewin,4.6,"Calvert-Lewin -> Thiago (£8.0m, xP 4.88)",4.88
+P|sell Fernandes|k1,Haaland,7.51,"Haaland -> Thiago (£8.0m, xP 4.88)",4.94
+P|free|k1,Kinsky,3.02,"Kinsky -> Raya (£6.2m, xP 3.58)",3.58
+P|free|k1,Trafford,3.74,"Trafford -> Raya (£6.2m, xP 3.58)",3.58
+P|free|k1,O'Nien,3.28,"O'Nien -> Mukiele (£5.3m, xP 3.87)",3.87
+P|free|k1,Hume,3.65,"Hume -> Mukiele (£5.3m, xP 3.87)",3.87
+P|free|k1,Silva,3.92,"Silva -> Mukiele (£5.3m, xP 3.87)",3.87
+P|free|k1,Muharemović,4.16,"Muharemović -> Bogle (£5.0m, xP 3.95)",3.95
+P|free|k1,De Cuyper,4.56,"De Cuyper -> Vuskovic (£5.7m, xP 3.99)",3.99
+P|free|k1,Gomez,4.1,"Gomez -> Szoboszlai (£6.9m, xP 4.43)",4.43
+P|free|k1,Palmer,4.3,"Palmer -> B.Fernandes (£11.8m, xP 5.39)",5.39
+P|free|k1,Barnes,4.5,"Barnes -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|free|k1,Groß,4.64,"Groß -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|free|k1,Wirtz,4.82,"Wirtz -> Gibbs-White (£7.9m, xP 4.80)",4.8
+P|free|k1,N.Jackson,4.14,"N.Jackson -> Thiago (£8.0m, xP 4.88)",4.88
+P|free|k1,Calvert-Lewin,4.6,"Calvert-Lewin -> Thiago (£8.0m, xP 4.88)",4.88
+P|free|k1,Haaland,7.51,"Haaland -> Thiago (£8.0m, xP 4.88)",4.94
+P|keep Fernandes|k2,Kinsky,3.02,"Kinsky -> Petrović (£4.5m, xP 2.90)",2.9
+P|keep Fernandes|k2,Trafford,3.74,"Trafford -> Tzolakis (£4.8m, xP 3.36)",3.36
+P|keep Fernandes|k2,Egan,3.19,"Egan -> Thomas (£3.9m, xP 2.42)",2.42
+P|keep Fernandes|k2,O'Nien,3.28,"O'Nien -> Thomas (£3.9m, xP 2.42)",2.42
+P|keep Fernandes|k2,Hume,3.65,"Hume -> Thomas (£3.9m, xP 2.42)",2.42
+P|keep Fernandes|k2,Silva,3.92,"Silva -> Bogle (£5.0m, xP 3.95)",3.95
+P|keep Fernandes|k2,De Cuyper,4.56,"De Cuyper -> Muharemović (£5.6m, xP 4.16)",4.16
+P|keep Fernandes|k2,Gomez,4.1,"Gomez -> Janelt (£5.0m, xP 3.36)",3.36
+P|keep Fernandes|k2,Palmer,4.3,"Palmer -> Wirtz (£8.1m, xP 4.82)",4.82
+P|keep Fernandes|k2,Barnes,4.5,"Barnes -> Anthony (£5.9m, xP 3.71)",3.71
+P|keep Fernandes|k2,Groß,4.64,"Groß -> Anthony (£5.9m, xP 3.71)",3.71
+P|keep Fernandes|k2,B.Fernandes,5.39,"B.Fernandes -> Wirtz (£8.1m, xP 4.82)",4.82
+P|keep Fernandes|k2,N.Jackson,4.14,"N.Jackson -> Delap (£5.3m, xP 3.61)",3.61
+P|keep Fernandes|k2,Calvert-Lewin,4.6,"Calvert-Lewin -> Delap (£5.3m, xP 3.61)",3.61
+P|keep Fernandes|k2,Haaland,6.93,"Haaland -> Thiago (£8.0m, xP 4.88)",4.88

@@ -1,11 +1,10 @@
-# GW19 decision: refresh running
+# GW19 decision: final refresh (check)
 
-**Status: RUNNING**  |  published 2027-01-01 16:00:01 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
+**Status: FINAL**  |  published 2027-01-01 16:04:56 UTC  |  GW19 deadline **Fri 1 Jan 2027 18:30 UTC** (official); GW20 deadline Tue 5 Jan 18:00 UTC
 
 Statuses: INITIAL = verified earlier pack, refresh not finished; RUNNING = refresh started; FINAL = verified final or last-check refresh; FAILED = refresh or verification failed (last verified recommendation shown); STALE = data older than six hours.
 
-The refresh started 16:00 UTC. check refresh started 16:00 UTC; the last verified recommendation is shown below until the refresh completes
-The last verified recommendation is shown below until the refresh completes.
+Data fetched 2027-01-01T16:00 UTC (0.1 h before this publication).
 
 ## Actionable decision
 
@@ -22,9 +21,9 @@ The last verified recommendation is shown below until the refresh completes.
 - **DEADLINE:** 2027-01-01T18:30:00+00:00 (official)
 - Strategy id `F|free|k0`; selected as: highest expected GW19-22 points among the zero-hit strategies in the pack (no independent override recorded)
 - Verified for this exact strategy: 15 distinct players; squad shape 2 GK, 5 DEF, 5 MID, 3 FWD; at most 3 players per club; transfers in equal transfers out; no player both bought and sold; bank is non-negative and equals the plan's bank (+-0.06); transfer cost consistent with free transfers; captain and vice-captain are in the squad, different, not goalkeepers; captain is the highest-forecast outfield player of the squad; no suspended, injured or unavailable player in the new squad; expected points reproduce the plan (+-0.06)
-- Engine run 20270101T110621Z-48556: status verified, legal True, data fetched 2027-01-01T11:06:21.531544+00:00, confidence medium; squad flags: none
+- Engine run 20270101T160007Z-53586: status verified, legal True, data fetched 2027-01-01T16:00:07.617972+00:00, confidence medium; squad flags: none
 
-Last verified pack `final_20270101T110621Z`, verified 2027-01-01T15:19:03+00:00 (stage initial): 18 files, checksums ALL MATCH; created 2027-01-01T11:06:21.295931+00:00.
+Pack `check_20270101T160007Z`: 11 files, checksums ALL MATCH; created 2027-01-01T16:00:07.400010+00:00.
 
 ## Strategy comparison (expected points, control forecast; hits charged; same horizons)
 
@@ -36,90 +35,42 @@ Last verified pack `final_20270101T110621Z`, verified 2027-01-01T15:19:03+00:00 
 | N|neither|k1 | 0 | 70.75 | 238.74 | 352.83 | 522.51 | 8.97 | 0.1 | 3 | Egan £3.9m | O'Nien £3.9m |
 | F|free|k2 | 0 | 70.72 | 238.69 | 352.78 | 522.46 | 9.08 | 0.0 | 2 | Tzolakis £4.8m, Egan £3.9m | Kinsky £4.5m, Hume £4.1m |
 | N|neither|k2 | 0 | 70.72 | 238.69 | 352.78 | 522.46 | 9.08 | 0.0 | 2 | Tzolakis £4.8m, Egan £3.9m | Kinsky £4.5m, Hume £4.1m |
+| F|free|k3 | 0 | 70.39 | 238.31 | 352.45 | 521.09 | 9.18 | 0.2 | 1 | Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m |
 | N|neither|k3 | 0 | 70.39 | 238.31 | 352.45 | 521.09 | 9.18 | 0.2 | 1 | Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m |
-| F|free|k3 | 0 | 70.86 | 238.24 | 351.88 | 520.9 | 9.04 | 0.7 | 1 | Tzolakis £4.8m, Egan £3.9m, Justin £4.6m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m |
-| P|free|k1 | 0 | 69.75 | 237.73 | 351.82 | 521.51 | 8.82 | 2.3 | 3 | Palmer £9.5m | B.Fernandes £11.7m |
 | P|sell Fernandes|k1 | 0 | 69.75 | 237.73 | 351.82 | 521.51 | 8.82 | 2.3 | 3 | Palmer £9.5m | B.Fernandes £11.7m |
+| P|free|k1 | 0 | 69.75 | 237.73 | 351.82 | 521.51 | 8.82 | 2.3 | 3 | Palmer £9.5m | B.Fernandes £11.7m |
 | P|free|k2 | 0 | 69.66 | 237.64 | 351.73 | 521.42 | 8.76 | 2.3 | 2 | Egan £3.9m, Palmer £9.5m | O'Nien £3.9m, B.Fernandes £11.7m |
 | P|sell Fernandes|k2 | 0 | 69.66 | 237.64 | 351.73 | 521.42 | 8.76 | 2.3 | 2 | Egan £3.9m, Palmer £9.5m | O'Nien £3.9m, B.Fernandes £11.7m |
 | P|sell Fernandes|k3 | 0 | 69.54 | 237.52 | 351.61 | 521.3 | 8.65 | 2.3 | 1 | Petrović £4.5m, Egan £3.9m, Palmer £9.5m | Kinsky £4.5m, O'Nien £3.9m, B.Fernandes £11.7m |
 | P|free|k3 | 0 | 69.54 | 237.52 | 351.61 | 521.3 | 8.65 | 2.3 | 1 | Petrović £4.5m, Egan £3.9m, Palmer £9.5m | Kinsky £4.5m, O'Nien £3.9m, B.Fernandes £11.7m |
+| P|keep Fernandes|k2 | 0 | 69.36 | 237.28 | 351.42 | 520.05 | 8.79 | 0.0 | 2 | Egan £3.9m, Palmer £9.5m | Muharemović £5.5m, Wirtz £7.8m |
 | J|free|k2 | 0 | 69.0 | 236.38 | 350.02 | 519.04 | 7.77 | 0.2 | 2 | Justin £4.6m, João Pedro £7.8m | Muharemović £5.5m, N.Jackson £7.0m |
 | J|for Jackson|k2 | 0 | 69.0 | 236.38 | 350.02 | 519.04 | 7.77 | 0.2 | 2 | Justin £4.6m, João Pedro £7.8m | Muharemović £5.5m, N.Jackson £7.0m |
-| J|free|k3 | 0 | 68.91 | 236.29 | 349.93 | 518.95 | 7.7 | 0.2 | 1 | Egan £3.9m, Justin £4.6m, João Pedro £7.8m | O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
 | J|for Jackson|k3 | 0 | 68.91 | 236.29 | 349.93 | 518.95 | 7.7 | 0.2 | 1 | Egan £3.9m, Justin £4.6m, João Pedro £7.8m | O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
-| B|sell Fernandes|k2 | 0 | 68.14 | 236.13 | 350.22 | 519.9 | 7.82 | 1.5 | 2 | Palmer £9.5m, João Pedro £7.8m | B.Fernandes £11.7m, N.Jackson £7.0m |
+| J|free|k3 | 0 | 68.91 | 236.29 | 349.93 | 518.95 | 7.7 | 0.2 | 1 | Egan £3.9m, Justin £4.6m, João Pedro £7.8m | O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
 | B|free|k2 | 0 | 68.14 | 236.13 | 350.22 | 519.9 | 7.82 | 1.5 | 2 | Palmer £9.5m, João Pedro £7.8m | B.Fernandes £11.7m, N.Jackson £7.0m |
-| J|for Calvert-Lewin|k2 | 0 | 68.04 | 236.01 | 350.09 | 519.78 | 7.7 | 0.0 | 2 | Egan £3.9m, João Pedro £7.8m | Silva £5.3m, Calvert-Lewin £6.3m |
-| P|keep Fernandes|k2 | 0 | 69.36 | 235.85 | 348.74 | 517.07 | 8.79 | 0.0 | 2 | Egan £3.9m, Palmer £9.5m | Muharemović £5.5m, Wirtz £7.8m |
+| B|sell Fernandes|k2 | 0 | 68.14 | 236.13 | 350.22 | 519.9 | 7.82 | 1.5 | 2 | Palmer £9.5m, João Pedro £7.8m | B.Fernandes £11.7m, N.Jackson £7.0m |
 | P|keep Fernandes|k3 | 0 | 69.23 | 235.73 | 348.62 | 516.95 | 8.68 | 0.0 | 1 | Petrović £4.5m, Egan £3.9m, Palmer £9.5m | Kinsky £4.5m, Muharemović £5.5m, Wirtz £7.8m |
 | B|sell Fernandes|k3 | 0 | 67.91 | 234.95 | 348.59 | 517.61 | 7.59 | 2.4 | 1 | Justin £4.6m, Palmer £9.5m, João Pedro £7.8m | Muharemović £5.5m, B.Fernandes £11.7m, N.Jackson £7.0m |
 | B|free|k3 | 0 | 67.91 | 234.95 | 348.59 | 517.61 | 7.59 | 2.4 | 1 | Justin £4.6m, Palmer £9.5m, João Pedro £7.8m | Muharemović £5.5m, B.Fernandes £11.7m, N.Jackson £7.0m |
 | B|keep Fernandes|k2 | 0 | 66.64 | 234.62 | 348.71 | 518.4 | 7.85 | 3.5 | 2 | Palmer £9.5m, João Pedro £7.8m | Gomez £5.0m, Haaland £15.7m |
 | J|for Calvert-Lewin|k3 | 0 | 68.15 | 234.47 | 347.72 | 516.0 | 7.79 | 0.4 | 1 | Justin £4.6m, Szoboszlai £6.9m, João Pedro £7.8m | Muharemović £5.5m, Wirtz £7.8m, Calvert-Lewin £6.3m |
-| J|free|k1 | 0 | 66.44 | 234.42 | 348.51 | 518.2 | 7.83 | 8.0 | 3 | João Pedro £7.8m | Haaland £15.7m |
+| J|free|k1 | 0 | 66.44 | 234.41 | 348.5 | 518.18 | 7.83 | 8.0 | 3 | João Pedro £7.8m | Haaland £15.7m |
+| J|for Calvert-Lewin|k2 | 0 | 67.8 | 234.3 | 347.19 | 515.52 | 7.69 | 0.2 | 2 | Egan £3.9m, João Pedro £7.8m | Muharemović £5.5m, Calvert-Lewin £6.3m |
 | F|free|k4 | 1 | 66.2 | 234.19 | 348.33 | 517.35 | 8.52 | 0.0 | 1 | Petrović £4.5m, Egan £3.9m, Van Hecke £5.1m, Justin £4.6m | Kinsky £4.5m, O'Nien £3.9m, Hume £4.1m, Muharemović £5.5m |
 | N|neither|k4 | 1 | 66.2 | 234.19 | 348.33 | 517.35 | 8.52 | 0.0 | 1 | Petrović £4.5m, Egan £3.9m, Van Hecke £5.1m, Justin £4.6m | Kinsky £4.5m, O'Nien £3.9m, Hume £4.1m, Muharemović £5.5m |
-| B|keep Fernandes|k3 | 0 | 67.13 | 233.7 | 347.91 | 517.67 | 8.23 | 3.0 | 1 | Verbruggen £5.0m, Palmer £9.5m, João Pedro £7.8m | Kinsky £4.5m, Gomez £5.0m, Haaland £15.7m |
-| P|free|k4 | 1 | 65.3 | 233.22 | 347.36 | 516.0 | 8.95 | 2.4 | 1 | Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m, Palmer £9.5m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, B.Fernandes £11.7m |
+| B|keep Fernandes|k3 | 0 | 66.98 | 233.55 | 347.64 | 517.33 | 8.16 | 3.2 | 1 | Tzolakis £4.8m, Palmer £9.5m, João Pedro £7.8m | Kinsky £4.5m, Gomez £5.0m, Haaland £15.7m |
 | P|sell Fernandes|k4 | 1 | 65.3 | 233.22 | 347.36 | 516.0 | 8.95 | 2.4 | 1 | Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m, Palmer £9.5m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, B.Fernandes £11.7m |
-| J|free|k4 | 1 | 64.79 | 232.17 | 345.81 | 514.83 | 7.59 | 0.2 | 1 | Petrović £4.5m, Egan £3.9m, Justin £4.6m, João Pedro £7.8m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
+| P|free|k4 | 1 | 65.3 | 233.22 | 347.36 | 516.0 | 8.95 | 2.4 | 1 | Tzolakis £4.8m, Egan £3.9m, Van Hecke £5.1m, Palmer £9.5m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, B.Fernandes £11.7m |
 | J|for Jackson|k4 | 1 | 64.79 | 232.17 | 345.81 | 514.83 | 7.59 | 0.2 | 1 | Petrović £4.5m, Egan £3.9m, Justin £4.6m, João Pedro £7.8m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
-| P|keep Fernandes|k4 | 1 | 65.16 | 231.47 | 344.43 | 511.79 | 8.66 | 0.0 | 1 | Petrović £4.5m, Egan £3.9m, Justin £4.6m, Palmer £9.5m | Trafford £5.2m, O'Nien £3.9m, Muharemović £5.5m, Wirtz £7.8m |
+| J|free|k4 | 1 | 64.79 | 232.17 | 345.81 | 514.83 | 7.59 | 0.2 | 1 | Petrović £4.5m, Egan £3.9m, Justin £4.6m, João Pedro £7.8m | Kinsky £4.5m, O'Nien £3.9m, Muharemović £5.5m, N.Jackson £7.0m |
+| P|keep Fernandes|k4 | 1 | 64.06 | 231.44 | 345.09 | 514.1 | 7.48 | 0.0 | 1 | Egan £3.9m, Justin £4.6m, Crooks £4.3m, Palmer £9.5m | O'Nien £3.9m, Muharemović £5.5m, Gomez £5.0m, Wirtz £7.8m |
 | B|free|k4 | 1 | 63.82 | 230.86 | 344.5 | 513.52 | 7.53 | 2.4 | 1 | Egan £3.9m, Justin £4.6m, Palmer £9.5m, João Pedro £7.8m | O'Nien £3.9m, Muharemović £5.5m, B.Fernandes £11.7m, N.Jackson £7.0m |
+| B|sell Fernandes|k4 | 1 | 63.82 | 230.86 | 344.5 | 513.52 | 7.53 | 2.4 | 1 | Egan £3.9m, Justin £4.6m, Palmer £9.5m, João Pedro £7.8m | O'Nien £3.9m, Muharemović £5.5m, B.Fernandes £11.7m, N.Jackson £7.0m |
 | J|for Calvert-Lewin|k4 | 1 | 64.49 | 230.81 | 344.07 | 512.34 | 8.1 | 0.1 | 1 | Tzolakis £4.8m, Justin £4.6m, Szoboszlai £6.9m, João Pedro £7.8m | Kinsky £4.5m, Muharemović £5.5m, Wirtz £7.8m, Calvert-Lewin £6.3m |
-| B|sell Fernandes|k4 | 1 | 60.42 | 215.64 | 324.37 | 492.7 | 5.0 | 2.6 | 1 | Dubravka £3.8m, Van Hecke £5.1m, Palmer £9.5m, João Pedro £7.8m | Kinsky £4.5m, Muharemović £5.5m, B.Fernandes £11.7m, N.Jackson £7.0m |
+| B|keep Fernandes|k4 | 1 | 63.04 | 229.61 | 343.82 | 513.58 | 8.17 | 3.0 | 1 | Verbruggen £5.0m, Egan £3.9m, Palmer £9.5m, João Pedro £7.8m | Kinsky £4.5m, O'Nien £3.9m, Gomez £5.0m, Haaland £15.7m |
 
-Solver failures in this pack: 4 solve(s) returned no feasible solution within their time limit (the table lists the strategies that solved; the machine runs on battery with three workers).
-
-### Break-even forecast scaling for Palmer and Pedro
-
-```
-Each player's xP is multiplied by s in every gameweek; the optimiser then chooses freely (any transfers, up to one hit, Bench Boost forced). 'in' = the player is bought this week.
-  Palmer (GW19-23): first chosen at s = 1.5; x1.0: out (296.43); x1.1: out (296.43); x1.2: out (296.43); x1.3: out (297.59); x1.5: IN (302.34); x1.75: IN (312.45); x2.0: IN (322.94); x2.5: IN (343.91)
-  Palmer (GW19 only): first chosen at s = 1.3; x1.0: out (71.85); x1.1: out (71.85); x1.2: out (71.85); x1.3: IN (72.13); x1.5: IN (73.42); x1.75: IN (75.57); x2.0: IN (77.71); x2.5: IN (82.01)
-  Pedro (GW19-23): first chosen at s = 2.0; x1.0: out (296.43); x1.1: out (296.43); x1.2: out (296.43); x1.3: out (296.43); x1.5: out (296.43); x1.75: out (296.43); x2.0: IN (297.72); x2.5: IN (304.64)
-  Pedro (GW19 only): first chosen at s = 2.0; x1.0: out (71.85); x1.1: out (71.85); x1.2: out (71.85); x1.3: out (71.85); x1.5: out (71.85); x1.75: out (71.85); x2.0: IN (72.16); x2.5: IN (73.54)
-```
-
-### Each forecast engine's preferred plan
-
-```
-engine    roll 5wk  free k3  Palmer for Fernandes  Pedro k3   (differences vs the roll under that engine's own forecast; ONE correlated error process, not independent corroboration)
-control     296.43    -1.24                 -1.52     -3.19
-struct      298.49    +3.25                 -2.17     -0.47
-ridge       298.04    +0.63                 -2.76     -1.82
-d4          291.56    +0.23                 -1.35     -4.06
-a1          295.18    -1.47                 -1.47     -3.24
-d5          290.78    +0.65                 -1.47     -3.77
-ppg         305.73    -0.67                 -6.06     -5.87
-```
-
-### GW20 Wildcard scenarios
-
-```
-Bench Boost GW19 + the fresh Wildcard at GW t, horizon GW19-23, pure points; no-Wildcard roll = 296.43
-  WC20|k0     296.41 (-0.02) gap 0.32  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
-  WC20|k1     296.48 (+0.05) gap 0.38  GW19 in ['Mukiele'] out ['Silva']  FT by week [3, 3, 3, 4, 5]
-  WC20|k2     297.20 (+0.77) gap 0.18  GW19 in ['Gabriel', 'Szoboszlai'] out ["O'Nien", 'B.Fernandes']  FT by week [3, 2, 2, 3, 4]
-  WC20|k3     297.54 (+1.11) gap 0.35  GW19 in ['Tzolakis', 'Gabriel', 'Szoboszlai'] out ['Kinsky', "O'Nien", 'B.Fernandes']  FT by week [3, 1, 1, 2, 3]
-  WC21|k0     296.54 (+0.10) gap 0.07  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
-  WC21|k1     296.25 (-0.19) gap 0.15  GW19 in ['Gibbs-White'] out ['Wirtz']  FT by week [3, 3, 4, 4, 5]
-  WC21|k2     296.41 (-0.02) gap 0.16  GW19 in ['Tzolakis', 'Van Hecke'] out ['Kinsky', 'Silva']  FT by week [3, 2, 3, 3, 4]
-  WC21|k3     296.32 (-0.11) gap 0.37  GW19 in ['Tzolakis', 'Egan', 'Van Hecke'] out ['Kinsky', "O'Nien", 'Silva']  FT by week [3, 1, 2, 2, 3]
-  WC22|k0     296.11 (-0.32) gap 0.03  GW19 in [] out []  FT by week [3, 4, 5, 5, 5]
-  WC22|k1     296.02 (-0.41) gap 0.22  GW19 in ['Egan'] out ["O'Nien"]  FT by week [3, 3, 4, 5, 5]
-  WC22|k2     295.99 (-0.45) gap 0.31  GW19 in ['Tzolakis', 'Egan'] out ['Kinsky', 'Hume']  FT by week [3, 2, 3, 4, 4]
-  WC22|k3     295.66 (-0.77) gap 0.35  GW19 in ['Tzolakis', 'Egan', 'Justin'] out ['Kinsky', "O'Nien", 'Muharemović']  FT by week [3, 1, 2, 3, 3]
-  WC23|k0     296.43 (+0.00) gap 0.00  GW19 in [] out []  FT by week [3, 4, 4, 4, 5]
-  WC23|k1     295.91 (-0.52) gap 0.36  GW19 in ['Egan'] out ["O'Nien"]  FT by week [3, 3, 4, 5, 5]
-  WC23|k2     295.86 (-0.57) gap 0.34  GW19 in ['Tzolakis', 'Egan'] out ['Kinsky', 'Hume']  FT by week [3, 2, 3, 4, 5]
-  WC23|k3     294.95 (-1.48) gap 0.82  GW19 in ['Tzolakis', 'Egan', 'Justin'] out ['Kinsky', "O'Nien", 'Muharemović']  FT by week [3, 1, 2, 3, 4]
-```
-
-### Value of banked free transfers
-
-This section of the pack's report failed (the nine-week solves hit the solver time limit); values quoted in the findings below come from the 31 December analysis run.
+Solver failures in this pack: 3 solve(s) returned no feasible solution within their time limit (the table lists the strategies that solved; the machine runs on battery with three workers).
 
 
 ## Palmer and João Pedro

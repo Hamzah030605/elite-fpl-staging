@@ -1,0 +1,17 @@
+{
+ "created": "2027-01-01T16:00:07.400010+00:00",
+ "label": "check",
+ "files": {
+  "PACK.md": "c556906d521efc99ec03e408bb13bafb107e5bcc859762c012baa7703467ae79",
+  "challenge_report.txt": "15356bf28625a678f9866ad8786862814c78252de6ee5975a3238e46be25b539",
+  "errors.json": "0827c9adaacc4e311003518e8251944717b2b3513505d93a0c7d2e9d1961f332",
+  "eval_stdout.txt": "f9779e09aa4894ff1e51057f1de8e904adb367d131b949c4266e4e08dc5f7f19",
+  "gw19_contingencies.csv": "1eb9edd94dc142a8139ba16e7b6c6d01a0c18b5d39c81dffbdcc21d2868ba5e4",
+  "gw19_corrected_simulation.csv": "2d1a0e4f7b60e82434ac55a66aae0d847ca9931610f67c8ac41b88558ad6520b",
+  "gw19_squad_table.csv": "ce61fbb6b6db141c55b4b922e77c226cc89a1e6b3168418eaa025d479318a1a8",
+  "gw19_strategies.csv": "05f35b67ab9b28e3b18cd7d67f606d94e23ffad6408b3b533acd38de378ab604",
+  "recommendation.json": "40d6e3c7a07a32fc56172ab580202ab88db45a210c7c18912ba220aea6f685ef",
+  "solves.json": "117cc4f8b21d06c3f8c739999769df5a6e50f908e7034095692b26f1f131e14d",
+  "solves_h1.json": "e401757d11b678d4ef0303800a7ff0b52679d68aa0e1d44c023b30b75aaad30c"
+ }
+}
